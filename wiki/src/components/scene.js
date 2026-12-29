@@ -275,7 +275,7 @@ export async function show(figure, fail) {
     paused = localStorage.getItem('island.pause') === 'true';
   } catch {}
   const frozen = () => paused || still.matches;
-  
+
   const leaf = figure.querySelector('[data-leaf]');
   const trigger = () => {
     if (!frozen() && director) director.cue('leaf',clock);
@@ -284,7 +284,7 @@ export async function show(figure, fail) {
   const lighting = new MutationObserver(() => {
     if (frozen() || !visible) {
       night = theme();
-      draw(clock);
+      if (visible && !document.hidden) draw(clock);
     }
   });
   lighting.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
@@ -447,10 +447,11 @@ export async function show(figure, fail) {
   );
   const resize = new ResizeObserver(() => {
     place();
-    draw(clock);
+    if (visible && !document.hidden) draw(clock);
   });
   const view = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
+    if (visible && frozen() && !document.hidden) draw(clock);
     update();
   });
   function dispose() {

@@ -7,7 +7,7 @@ const cards: { slug: string; title: string; text: string; color: string; path: s
     slug: 'first-ten-minutes',
     title: 'First ten minutes',
     text: pt ? 'Chame um parceiro e dê a primeira ordem.' : 'Meet your partner and give your first orders.',
-    color: 'var(--swatch-25)',
+    color: 'var(--start-icon)',
     path: 'M4 1h8v2h2v2h2v6h-2v2h-2v2H4v-2H2v-2H0V5h2V3h2z M5 5v6h6V5z M7 1v3h2V1z M7 12v3h2v-3z M1 7v2h3V7z M12 7v2h3V7z',
   },
   {
@@ -16,7 +16,7 @@ const cards: { slug: string; title: string; text: string; color: string; path: s
     text: pt
       ? `Veja ${count.moves} golpes por tipo e alcance.`
       : `Find ${count.moves} moves by type and reach.`,
-    color: 'var(--swatch-26)',
+    color: 'var(--moves-icon)',
     path: 'M8 1h5L9 7h5L4 16l2-6H2z',
   },
   {
@@ -25,28 +25,28 @@ const cards: { slug: string; title: string; text: string; color: string; path: s
     text: pt
       ? `${species.length} espécies, ${count.attacks} com ataques próprios.`
       : `${species.length} listed, ${count.attacks} with custom attacks.`,
-    color: 'var(--swatch-27)',
+    color: 'var(--species-icon)',
     path: 'M3 2h10v2h2v9h-2v2H3v-2H1V4h2z M1 7v2h5v2h4V9h5V7h-5V5H6v2z',
   },
   {
     slug: 'field-work',
     title: 'Field work',
     text: pt ? 'Colete madeira, minere e cuide da fazenda.' : 'Gather wood, mine ore and tend your farm.',
-    color: 'var(--swatch-28)',
+    color: 'var(--work-icon)',
     path: 'M1 12h14v3H1zM7 12V9H4V7H2V3h4v2h2v2h1V4h2V2h4v4h-2v2H9v4z',
   },
   {
     slug: 'life',
     title: 'Life with partners',
     text: pt ? 'Tire fotos, nade e procure tesouros.' : 'Take photos, swim and dig for treasure.',
-    color: 'var(--swatch-29)',
+    color: 'var(--life-icon)',
     path: 'M1 4h4V2h6v2h4v10H1z M5 6v6h6V6z M7 8h2v2H7z',
   },
   {
     slug: 'help',
     title: 'Help',
     text: pt ? 'Resolva problemas de instalação, voz e ordens.' : 'Troubleshoot setup, voice and orders.',
-    color: 'var(--swatch-30)',
+    color: 'var(--help-icon)',
     path: 'M4 1h8v1h2v6h-2v1h-2v2H6V8h2V7h2V4H6v2H2V2h2zm2 12h4v3H6z',
   },
 ];

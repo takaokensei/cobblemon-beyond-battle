@@ -23,9 +23,7 @@ const aliases = new Map(moves.map((m) => [m.name, m.alias]));
 <Finder kind="species" />
 <table class="catalog species" data-pagefind-ignore>
   <caption>
-    {species.length}
-    {pt ? 'espécies' : 'listed'} · {count.attacks}
-    {pt ? 'com ataques próprios' : 'with custom attacks'}
+    {species.length}{' '}{pt ? 'espécies' : 'listed'} · {count.attacks}{' '}{pt ? 'com ataques próprios' : 'with custom attacks'}
   </caption>
   <thead>
     <tr>

@@ -1,0 +1,47 @@
+---
+import Clip from './Clip.astro';
+const pt = Astro.locals.starlightRoute.locale === 'pt-br';
+const orders = [
+  ['flamethrower',pt?'Usar um golpe':'Cast a move','G',pt?'Segure e solte para disparar o Lança-chamas.':'Hold and release to fire Flamethrower.'],
+  ['farm',pt?'Cuidar da fazenda':'Work & farm','Shift + G',pt?'Ative o trabalho onde for permitido e mire na plantação.':'Enable field work where allowed and aim at the crops.'],
+  ['family-photo',pt?'Viver juntos':'Live together','/companions order family photo',pt?'Digite o comando para reunir a equipe.':'Type the command to gather everyone for a photo.'],
+  ['wood',pt?'Falar uma ordem':'Speak an order','V',pt?'Segure e diga “pega madeira pra mim” com o trabalho ativo.':'With field work enabled, hold and say “get wood”.'],
+];
+---
+<section class="demo" aria-labelledby="orders-title">
+  <div>
+    <h2 id="orders-title">{pt?'Dê sua primeira ordem':'Give your first order'}</h2>
+    <div class="choices" role="group" aria-labelledby="orders-title">
+      {orders.map(([id,title,key,caption],i)=>
+        <a href={import.meta.env.BASE_URL.replace(/\/$/,'')+'/clips/'+id+'.mp4'} data-caption={caption} data-key={key} aria-current={i===0?'true':'false'}>{title}</a>)}
+    </div>
+    <kbd>G</kbd>
+  </div>
+  <Clip name={orders[0][0]} caption={orders[0][3]}/>
+</section>
+<script>
+  const demo = document.querySelector('.demo')!;
+  const video = demo.querySelector('video')!;
+  const links = demo.querySelectorAll<HTMLAnchorElement>('.choices a');
+  for (const link of links) link.onclick = event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    links.forEach(item => item.setAttribute('aria-current',String(item===link)));
+    demo.querySelector('kbd')!.textContent = link.dataset.key!;
+    demo.querySelector('figcaption')!.textContent = video.ariaLabel = link.dataset.caption!;
+    video.src = link.href;
+    video.poster = video.dataset.poster = link.href.replace(/\.mp4$/,'.jpg');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) video.play().catch(()=>{});
+  };
+</script>
+<style>
+  .demo {display:grid;gap:2rem;align-items:center;margin-block:1rem 4rem}
+  h2 {font-size:clamp(2rem,4vw,3.4rem);line-height:1.05;max-width:12ch}
+  .choices {display:flex;flex-wrap:wrap;gap:.55rem;margin:1.5rem 0}
+  .choices a {display:grid;align-items:center;border:1px solid var(--line);padding:.5rem .9rem;min-height:44px;border-radius:2rem;text-decoration:none;color:var(--heading);font-weight:650}
+  .choices a[aria-current=true] {background:var(--leaf);color:var(--sl-color-bg)}
+  .choices a:active {transform:translateY(2px)}
+  @media(hover:hover){.choices a:hover {border-color:var(--leaf)}}
+  kbd {overflow-wrap:anywhere;white-space:normal}
+  @media(min-width:48rem){.demo {grid-template-columns:2fr 3fr}}
+</style>

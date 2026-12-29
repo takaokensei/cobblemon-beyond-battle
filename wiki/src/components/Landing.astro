@@ -2,13 +2,18 @@
 import Hero from './Hero.astro';
 import GuideLinks from './GuideLinks.astro';
 import Footer from './Footer.astro';
-import Clip from './Clip.astro';
+import OrdersDemo from './OrdersDemo.astro';
 const pt = Astro.locals.starlightRoute.locale === 'pt-br';
 ---
 <main data-pagefind-body>
   <Hero/>
   <div class="atlas-body">
-    <Clip name="flamethrower" caption={pt ? 'Segure G e solte para disparar.' : 'Hold G and release to fire.'}/>
+    <OrdersDemo/>
+    <section class="panel" id="new">
+      <h2>{pt?'Novidades da versão 1.0':'New in 1.0'}</h2>
+      <p>{pt?'Pegue uma onda com Surfe, mergulhe com seu parceiro ou dê ordens sem desmontar.':'Ride a wave with Surf, dive with your partner or give orders from the saddle.'}</p>
+      <a href="life/">{pt?'Veja como explorar em dupla':'Explore with a partner'}</a>
+    </section>
     <GuideLinks/>
   </div>
 </main>

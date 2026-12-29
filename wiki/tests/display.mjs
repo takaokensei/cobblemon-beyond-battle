@@ -20,6 +20,7 @@ try {
       .evaluate((c) => [c.clientWidth, c.clientHeight, c.width, c.height]);
     console.log(dpr, sizes);
     assert.ok(Math.abs(sizes[0] * dpr - sizes[2]) < 1 && Math.abs(sizes[1] * dpr - sizes[3]) < 1);
+    await page.locator('.tools [popovertarget]').click();
     await page.locator('[data-save]').click();
     await page.goto(base + 'pt-br/species/');
     await page.locator('[name=q]').fill('Ampharos');

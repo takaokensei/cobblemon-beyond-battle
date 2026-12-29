@@ -17,7 +17,7 @@ test.describe('Guides', () => {
     await expect(page.locator('.all-guides summary')).toBeFocused();
     const res = await page.goto('nested/unknown/');
     expect(res.status()).toBe(404);
-    await expect(page.locator('a[href$="/#guides"]').first()).toBeVisible();
+    await expect(page.locator('main a[href$="/#guides"]').first()).toBeVisible();
     await expect(page.locator('site-search button[data-open-modal]')).toBeEnabled();
   });
   test('moves filter, empty state, history, alias', async ({ page }) => {
@@ -232,4 +232,63 @@ test('leaf control follows motion and pause settings', async ({ page }) => {
   await leaf.press('Enter');
   await page.locator('[data-pause]').click();
   await expect(leaf).toBeHidden();
+});
+
+test('landing menu, theme persistence and localized first orders', async ({ page }) => {
+  await page.setViewportSize({width:320,height:568});
+  await page.goto('pt-br/');
+  await page.locator('#day').click();
+  const theme = await page.locator('html').getAttribute('data-theme');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme',theme);
+  await page.locator('[popovertarget="atlas-menu"]').click();
+  await expect(page.locator('#atlas-menu')).toContainText('Todos os guias');
+  await page.keyboard.press('Escape');
+  for (const [i,name] of ['flamethrower','farm','family-photo','wood'].entries()) {
+    await page.locator('.choices a').nth(i).click();
+    const clip = page.locator('.demo video');
+    await expect(clip).toHaveAttribute('src',new RegExp(name+'\\.mp4$'));
+    expect(await clip.evaluate(v => v.paused)).toBe(true);
+  }
+});
+
+test('reference pages wait for an explicit 3D request', async ({page}) => {
+  const requests = [];
+  page.on('request', r => { if (r.url().includes('.glb')) requests.push(r.url()); });
+  for (const route of ['install','commands','species','help','servers','data-packs']) {
+    await page.goto(route+'/');
+    await expect(page.locator('[data-load]')).toBeVisible();
+  }
+  expect(requests).toEqual([]);
+});
+
+test('island stays sharp and fits the first screen across orientations', async ({ browser, baseURL }) => {
+  test.setTimeout(90000);
+  for (const deviceScaleFactor of [1, 2]) {
+    const page = await browser.newPage({ deviceScaleFactor, reducedMotion: 'reduce' });
+    await page.goto(baseURL);
+    const canvas = page.locator('.scene.ready canvas');
+    await expect(canvas).toBeVisible({ timeout: 15000 });
+    for (const [width, height] of [
+      [320, 568], [844, 390], [390, 844], [320, 740], [768, 1024],
+      [820, 1000], [1024, 768], [1440, 900], [1920, 1080], [3440, 1440],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await expect.poll(() => canvas.evaluate(c =>
+        Math.min(c.width / c.clientWidth, c.height / c.clientHeight),
+      )).toBeGreaterThanOrEqual(deviceScaleFactor === 2 ? 1.8 : 1);
+      expect(JSON.parse(await canvas.getAttribute('data-stats')).calls).toBeLessThanOrEqual(25);
+      if (height <= 568) {
+        await expect(page.locator('h1')).toBeInViewport({ratio: 1});
+        await expect(page.locator('.stage .cta').first()).toBeInViewport({ratio: 1});
+        await expect(page.locator('.scene')).toBeInViewport({ratio: .5});
+      }
+      const ratio = await page.locator('.horizon svg svg').evaluate(svg => {
+        const m = svg.getScreenCTM();
+        return m.a / m.d;
+      });
+      expect(ratio).toBeCloseTo(1, 1);
+    }
+    await page.close();
+  }
 });

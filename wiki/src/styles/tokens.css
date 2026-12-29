@@ -3,14 +3,14 @@
 :root {
   --sl-color-accent-low: #10313a;
   --sl-color-bg: #101c24;
-  --sl-color-bg-nav: #0d1820;
-  --sl-color-bg-sidebar: #0d1820;
+  --sl-color-bg-nav: var(--video-bg);
+  --sl-color-bg-sidebar: var(--sl-color-bg-nav);
 }
 :root[data-theme='light'] {
   --sl-color-accent-low: #d3f1ee;
   --sl-color-bg: #fbfcf8;
   --sl-color-bg-nav: #f4f7f2;
-  --sl-color-bg-sidebar: #f4f7f2;
+  --sl-color-bg-sidebar: var(--sl-color-bg-nav);
 }
 /* Island daylight and twilight */
 :root {
@@ -18,33 +18,32 @@
   --line: #2b414b;
   --heading: #f3f8f4;
   --leaf: #7de3bb;
-  --sky: #122839;
-  --mist: #336369;
-  --cloud: #294657;
+  --sky-night: #122839;
+  --sky: var(--sky-night);
+  --mist-night: #336369;
+  --mist: var(--mist-night);
   --far: #29525b;
   --near: #1c4147;
-  --forest: #152f35;
   --sl-color-accent: #378e78;
-  --sl-color-accent-high: var(--leaf);
 }
 :root[data-theme='light'] {
   --paper: #fff;
   --line: #d8e4dc;
   --heading: #142f33;
   --leaf: #096d57;
-  --sky: #c2e8f9;
-  --mist: #fdf7cd;
-  --cloud: #f2fcff;
+  --sky: var(--sky-day);
+  --mist: var(--mist-day);
   --far: #a7d6cf;
   --near: #7dbab0;
-  --forest: #508e82;
-  --sl-color-accent: #096d57;
-  --sl-color-accent-high: var(--leaf);
+  --sl-color-accent: var(--leaf);
 }
 :root {
   --reveal: 320ms;
   --theme: 260ms;
   --press: 120ms;
+  --sky-day: #c2e8f9;
+  --mist-day: #fdf7cd;
+  --sl-color-accent-high: var(--leaf);
   --focus: var(--leaf);
   --gap: 0.8rem;
   --anchor: calc(var(--sl-nav-height) + 3.5rem);
@@ -57,35 +56,35 @@
   --sl-nav-height: 4rem;
 }
 :root {
-  --swatch-1: #0d1820;
-  --swatch-2: #10151f;
-  --swatch-3: #b9bfca;
-  --swatch-4: #ff9a52;
-  --swatch-5: #7bb6ff;
-  --swatch-6: #82d173;
-  --swatch-7: #ffd84d;
-  --swatch-8: #9be4e6;
-  --swatch-9: #f0928a;
-  --swatch-10: #d09af0;
-  --swatch-11: #e2b877;
-  --swatch-12: #b3c6ff;
-  --swatch-13: #ff9dbd;
-  --swatch-14: #bccb4e;
-  --swatch-15: #d0c08a;
-  --swatch-16: #b7a3e0;
-  --swatch-17: #9da5ff;
-  --swatch-18: #b5a79c;
-  --swatch-19: #aebfcf;
-  --swatch-20: #ffb3e2;
-  --swatch-21: #0002;
-  --swatch-22: #081c2512;
-  --swatch-23: #081c25b5;
-  --swatch-24: #044d41;
-  --swatch-25: #ecaa4c;
-  --swatch-26: #f37645;
-  --swatch-27: #70afff;
-  --swatch-28: #65bd70;
-  --swatch-29: #f28894;
-  --swatch-30: #ac99ff;
+  --video-bg: #0d1820;
+  --type-ink: #10151f;
+  --type-default: #b9bfca;
+  --fire: #ff9a52;
+  --water: #7bb6ff;
+  --grass: #82d173;
+  --electric: #ffd84d;
+  --ice: #9be4e6;
+  --fighting: #f0928a;
+  --poison: #d09af0;
+  --ground: #e2b877;
+  --flying: #b3c6ff;
+  --psychic: #ff9dbd;
+  --bug: #bccb4e;
+  --rock: #d0c08a;
+  --ghost: #b7a3e0;
+  --dragon: #9da5ff;
+  --dark: #b5a79c;
+  --steel: #aebfcf;
+  --fairy: #ffb3e2;
+  --icon-shadow: #0002;
+  --clip-shadow: #081c2512;
+  --overlay: #081c25b5;
+  --button-depth: #044d41;
+  --start-icon: #ecaa4c;
+  --moves-icon: #f37645;
+  --species-icon: #70afff;
+  --work-icon: #65bd70;
+  --life-icon: #f28894;
+  --help-icon: #ac99ff;
 }
 }

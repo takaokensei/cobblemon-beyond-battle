@@ -17,15 +17,15 @@ const { download = false } = Astro.props;
         : 'Published'}
   </strong>
   {download && (
-    <p>
-      {release.pending && <a class="cta" href={repo + '/releases/latest'}>{pt ? 'Baixar no GitHub' : 'Download on GitHub'}</a>}{' '}
+    <p class="downloads">
+      {release.pending && <a class="cta" href={repo + '/releases/latest'}>{pt ? 'Baixar no GitHub' : 'Download on GitHub'} <Arrow /></a>}{' '}
       <a class:list={{cta: !release.pending}} href={project}>
         {release.pending
           ? pt
             ? 'Consultar Beyond Battle no Modrinth'
             : 'Check Beyond Battle on Modrinth'
-          : pt ? 'Baixar Beyond Battle' : 'Download Beyond Battle'}{' '}
-        <Arrow />
+          : pt ? 'Baixar Beyond Battle' : 'Download Beyond Battle'}
+        {!release.pending && <Arrow />}
       </a>
     </p>
   )}

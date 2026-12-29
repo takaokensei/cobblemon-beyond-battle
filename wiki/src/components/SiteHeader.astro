@@ -15,7 +15,9 @@ const links = ['install','orders','moves','species','help'];
   </nav>
   <Search/>
   <button id="day" aria-label={pt?'Alternar tema':'Toggle theme'}><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
-  <a class="language" href={alternate} hreflang={pt?'en':'pt-BR'}>{pt?'English':'Português'}</a>
+  <a class="language" href={alternate} hreflang={pt?'en':'pt-BR'} aria-label={pt?'English':'Português'}>
+    <span>{pt?'English':'Português'}</span><b>{pt?'EN':'PT'}</b>
+  </a>
   <button popovertarget="atlas-menu" aria-label="Menu"><svg width="22" height="22" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 5h20M1 11h20M1 17h20"/></svg></button>
   <div popover id="atlas-menu">
     <a href={root+'#guides'}>{pt?'Todos os guias':'All guides'}</a>

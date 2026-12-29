@@ -53,6 +53,7 @@
 .scene .tools button {
   font-size: 0.81rem;
   min-width: 44px;
+  min-height: 44px;
   padding-inline: 0.5rem;
   line-height: 1;
 }
@@ -60,7 +61,6 @@
   font-size: 1.3rem;
 }
 
-.scene .tools button {min-width:44px;min-height:44px}
 .scene .tools > button:not([data-load]) {width:44px;border-radius:50%;background:color-mix(in srgb,var(--paper) 88%,transparent);border-color:var(--line)}
 .tools svg {width:21px;fill:none;stroke:currentColor;stroke-width:2}
 [data-pause][aria-pressed=true] path:first-child,[data-pause]:not([aria-pressed=true]) path:last-child {display:none}

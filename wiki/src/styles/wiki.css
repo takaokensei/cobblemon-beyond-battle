@@ -17,7 +17,7 @@
   width: 100%;
   height: auto;
   border-radius: 0.5rem;
-  background: var(--swatch-1);
+  background: var(--video-bg);
 }
 .clip figcaption {
   margin-top: 0.5rem;
@@ -30,59 +30,59 @@
   border-radius: 0.25rem;
   font-size: var(--sl-text-xs);
   font-weight: 600;
-  color: var(--swatch-2);
-  background: var(--swatch-3);
+  color: var(--type-ink);
+  background: var(--type-default);
 }
 .type-fire {
-  background: var(--swatch-4);
+  background: var(--fire);
 }
 .type-water {
-  background: var(--swatch-5);
+  background: var(--water);
 }
 .type-grass {
-  background: var(--swatch-6);
+  background: var(--grass);
 }
 .type-electric {
-  background: var(--swatch-7);
+  background: var(--electric);
 }
 .type-ice {
-  background: var(--swatch-8);
+  background: var(--ice);
 }
 .type-fighting {
-  background: var(--swatch-9);
+  background: var(--fighting);
 }
 .type-poison {
-  background: var(--swatch-10);
+  background: var(--poison);
 }
 .type-ground {
-  background: var(--swatch-11);
+  background: var(--ground);
 }
 .type-flying {
-  background: var(--swatch-12);
+  background: var(--flying);
 }
 .type-psychic {
-  background: var(--swatch-13);
+  background: var(--psychic);
 }
 .type-bug {
-  background: var(--swatch-14);
+  background: var(--bug);
 }
 .type-rock {
-  background: var(--swatch-15);
+  background: var(--rock);
 }
 .type-ghost {
-  background: var(--swatch-16);
+  background: var(--ghost);
 }
 .type-dragon {
-  background: var(--swatch-17);
+  background: var(--dragon);
 }
 .type-dark {
-  background: var(--swatch-18);
+  background: var(--dark);
 }
 .type-steel {
-  background: var(--swatch-19);
+  background: var(--steel);
 }
 .type-fairy {
-  background: var(--swatch-20);
+  background: var(--fairy);
 }
 .finder {
   display: flex;
@@ -254,7 +254,7 @@ h3 {
 
 .guides svg {
   width: 2rem;
-  filter: drop-shadow(0 2px 0 var(--swatch-21));
+  filter: drop-shadow(0 2px 0 var(--icon-shadow));
 }
 .guides strong {
   font-size: 1.1rem;
@@ -269,7 +269,7 @@ h3 {
 }
 .clip video {
   border-radius: 0.9rem;
-  box-shadow: 0 4px 16px var(--swatch-22);
+  box-shadow: 0 4px 16px var(--clip-shadow);
 }
 .guide-title {
   display: flex;
@@ -316,7 +316,7 @@ h3 {
   table-layout: fixed;
 }
 .preview { width:min(90vw,42rem); margin:auto; padding:1rem; background:var(--paper); color:var(--heading); border:1px solid var(--line); border-radius:.65rem; }
-.preview::backdrop { background:var(--swatch-23); }
+.preview::backdrop { background:var(--overlay); }
 .preview form { float:right; }
 .preview video { width:100%; display:block; padding-block:.75rem; }
 .preview-link { display:block; padding:.65rem 0; min-height:44px; }
