@@ -1,0 +1,16 @@
+{
+  "requirements": [],
+  "interactions": [
+    {
+      "grouping": "companions:flower_greeting",
+      "cooldown": "60",
+      "requirements": [
+        { "variant": "owner_held_item", "itemCondition": "#minecraft:small_flowers" }
+      ],
+      "effects": [
+        { "variant": "play_sound", "sound": "minecraft:block.amethyst_block.chime" },
+        { "variant": "script", "script": "q.pokemon.run_action_effect('companions:flower_greeting');" }
+      ]
+    }
+  ]
+}

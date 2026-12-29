@@ -1,0 +1,26 @@
+gradle.projectsEvaluated {
+    def project = gradle.rootProject
+    if (!project.hasProperty('probeDir')) return
+    def lab = new File(project.property('probeDir').toString())
+    def compileCC = project.tasks.register('compileCloseCombatProbe', JavaCompile) {
+        source = project.fileTree('tools/closecombat') { include '*.java' }
+        classpath = project.tasks.named('compileMotionProbe').get().classpath
+        options.encoding = 'UTF-8'
+        options.compilerArgs.add('-proc:none')
+        destinationDirectory = new File(lab, 'closecombat-classes')
+    }
+    def ccJar = project.tasks.register('closeCombatProbeJar', Jar) {
+        from compileCC
+        from 'tools/closecombat/fabric.mod.json'
+        archiveFileName = 'closecombat-probe.jar'
+        destinationDirectory = new File(lab, 'probe')
+    }
+    def runTaskClass = project.tasks.named('flameClient').get().getClass()
+    project.tasks.register('closeCombatClient', runTaskClass) {
+        mods.setFrom(project.fileTree(new File(lab, 'mods')) { exclude 'fieldlabprobe.jar' }, ccJar)
+        runDir = new File(lab, 'closecombat-run')
+        jvmArgs.addAll('-Dfieldlab.disposableDemo=true', '-Dcompanions.trace=true', '-Dcompanions.disablePartnerGlow=true', '-Xmx3g')
+        programArgs.addAll('--demo', '--width', '960', '--height', '540')
+        useXVFB = true
+    }
+}

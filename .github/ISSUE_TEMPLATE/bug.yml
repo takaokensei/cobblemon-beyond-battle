@@ -1,0 +1,38 @@
+name: Bug report
+description: Something does not work, looks wrong or crashes
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: A screenshot or a short video helps a lot.
+    validations: {required: true}
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to see it again
+      placeholder: |
+        1. Send out Charizard
+        2. Aim at a wall and press G
+    validations: {required: true}
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: Beyond Battle 1.0.0, Cobblemon 1.8.4, Fabric Loader 0.19.5
+    validations: {required: true}
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where were you playing?
+      options: [Alone, On a server, World opened to LAN]
+    validations: {required: true}
+  - type: textarea
+    id: mods
+    attributes: {label: Other mods and shaders}
+  - type: textarea
+    id: log
+    attributes:
+      label: Log or crash report
+      description: Attach latest.log or the crash report. Remove server addresses and access tokens first.

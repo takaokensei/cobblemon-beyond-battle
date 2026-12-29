@@ -1,0 +1,49 @@
+[18:38:40] [main/INFO]: Loading Minecraft 1.21.1 with Fabric Loader 0.19.5
+[18:38:40] [main/INFO]: Loading 317 mods:
+	- architectury 13.0.11
+	- cloth-config 15.0.140
+	- cobblemon 1.8.4+1.21.1
+	- companions 0.1.1-m1
+	- fabric-api 0.116.18+1.21.1
+	- fabric-language-kotlin 1.14.2+kotlin.2.4.21
+	- fabricloader 0.19.5
+	- fieldlabprobe 1.0.0
+	- forgeconfigapiport 21.1.6
+	- iris 1.8.14-beta.1+mc1.21.1
+	- java 21
+	- minecraft 1.21.1
+	- mobsbegone 0.0.9
+	- sodium 0.8.13+mc1.21.1
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+Caused by: java.net.UnknownHostException: sessionserver.mojang.com
+[18:39:05] [Render thread/INFO]: Field Lab M1.1 ready. Damage disabled. Block-only guards: [mobsbegone]
+java.util.concurrent.CompletionException: java.lang.IllegalStateException: Failed to load Apex Hosting Partner Link plans from API
+Caused by: java.lang.IllegalStateException: Failed to load Apex Hosting Partner Link plans from API
+[18:39:15] [Render thread/INFO]: Initializing Cobblemon client
+[18:39:24] [Render thread/INFO]: OpenGL Renderer: llvmpipe (LLVM 19.1.7, 256 bits)
+[18:39:24] [Render thread/ERROR]: Couldn't set icon
+[18:39:28] [Render thread/INFO]: Using shaderpack: COBBLEVERSE - Shaders
+[18:39:29] [Render thread/WARN]: Removed resource pack file/PokeDiscs.zip from options because it doesn't seem to exist anymore
+[18:39:29] [Render thread/WARN]: Removed resource pack file/Original Pokemon Battle Music.zip from options because it doesn't seem to exist anymore
+[18:39:29] [Render thread/WARN]: Removed resource pack file/JigglyRadio.zip from options because it doesn't seem to exist anymore
+[18:39:29] [Render thread/WARN]: Removed resource pack file/COBBLEVERSE Soundtrack.zip from options because it doesn't seem to exist anymore
+[18:40:03] [Render thread/WARN]: Missing sound for event: minecraft:item.crossbow.loading_end
+[18:40:13] [Render thread/INFO]: Loaded 1470 particle effects
+[18:40:21] [Render thread/INFO]: Loaded 13527 animations from 1365 animation groups
+[18:40:23] [Render thread/INFO]: Loaded 1620 models.
+[18:40:24] [Render thread/INFO]: Loaded 1435 posers.
+[18:40:24] [Render thread/INFO]: Loaded assets
+[18:40:58] [Render thread/WARN]: Missing sound for event: minecraft:item.crossbow.loading_end
+[18:41:04] [Render thread/INFO]: Loaded 1470 particle effects
+[18:41:10] [Render thread/INFO]: Loaded 13527 animations from 1365 animation groups
+[18:41:11] [Render thread/INFO]: Loaded 1620 models.
+[18:41:11] [Render thread/INFO]: Loaded 1435 posers.
+[18:41:11] [Render thread/INFO]: Loaded assets
+[18:41:15] [Render thread/WARN]: Game took 162.395 seconds to start
+[18:41:15] [Render thread/INFO]: FieldLab clip=ready mesh=true
+[18:41:15] [Render thread/INFO]: [STDOUT]: PROBE launching fresh demo
+[18:42:04] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 22832ms or 456 ticks behind
+[18:42:07] [Server thread/INFO]: Changing view distance to 8, from 10
+[18:42:07] [Server thread/INFO]: Changing simulation distance to 8, from 0
+[18:42:21] [Server thread/INFO]: Player702 joined the game
+[18:42:25] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2821ms or 56 ticks behind

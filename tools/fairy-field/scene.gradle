@@ -1,0 +1,31 @@
+// Opt-in only. Use the same Loom runtime as workClient in a separate disposable world.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    def lab = p.file(p.property('probeDir'))
+    def compile = p.tasks.register('compileFairyProbe', JavaCompile) {
+        source = p.fileTree('tools/fairy-field') { include '*.java' }
+        classpath = p.tasks.named('compileWorkProbe').get().classpath
+        options.compilerArgs.add('-proc:none')
+        destinationDirectory = new File(lab, 'fairy-classes')
+    }
+    def probe = p.tasks.register('fairyProbeJar', Jar) {
+        from compile
+        from 'tools/fairy-field/fabric.mod.json'
+        archiveFileName = 'fairy-probe.jar'
+        destinationDirectory = new File(lab, 'probe')
+    }
+    def client = p.tasks.named('workClient').get().class.superclass
+    p.tasks.register('fairyClient', client) {
+        mods.setFrom(p.fileTree(new File(lab, 'mods')) { exclude 'fieldlabprobe.jar' }, probe)
+        runDir = new File(lab, 'fairy-run')
+        jvmArgs.addAll('-Dfieldlab.disposableDemo=true', '-Dcompanions.trace=true', '-Xmx3g')
+        programArgs.add('--demo')
+        useXVFB = true
+        doLast {
+            ['garden', 'heal', 'book', 'pick', 'apple'].each { name ->
+                if (!new File(lab, "fairy-run/screenshots/fairy_${name}_result.png").length())
+                    throw new GradleException("Missing Fairy result ${name}")
+            }
+        }
+    }
+}

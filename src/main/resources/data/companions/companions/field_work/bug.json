@@ -1,0 +1,23 @@
+{
+  "move": "stringshot",
+  "boosts": ["cobblemon:silver_powder", "cobblemon:bug_gem"],
+  "particle": "minecraft:happy_villager",
+  "sound": "minecraft:block.cobweb.place",
+  "steps": [
+    { "do": "convert", "says": "web", "from": "minecraft:string", "to": "minecraft:cobweb", "per": 4, "cooldown": 100 },
+    { "do": "convert", "says": "compost", "from": "minecraft:wheat_seeds", "to": "minecraft:bone_meal", "per": 4, "cooldown": 100 },
+    { "do": "convert", "says": "compost", "from": "minecraft:pumpkin_seeds", "to": "minecraft:bone_meal", "per": 4, "cooldown": 100 },
+    { "do": "convert", "says": "compost", "from": "minecraft:melon_seeds", "to": "minecraft:bone_meal", "per": 4, "cooldown": 100 },
+    { "do": "convert", "says": "compost", "from": "minecraft:beetroot_seeds", "to": "minecraft:bone_meal", "per": 4, "cooldown": 100 },
+    { "do": "convert", "says": "compost", "from": "minecraft:sweet_berries", "to": "minecraft:bone_meal", "per": 4, "cooldown": 100 },
+    { "do": "convert", "says": "compost", "from": "minecraft:glow_berries", "to": "minecraft:bone_meal", "per": 4, "cooldown": 100 },
+    { "do": "convert", "says": "compost", "from": "minecraft:short_grass", "to": "minecraft:bone_meal", "per": 4, "cooldown": 100 },
+    { "do": "convert", "says": "compost", "from": "minecraft:tall_grass", "to": "minecraft:bone_meal", "per": 4, "cooldown": 100 },
+    { "do": "convert", "says": "compost", "from": "minecraft:fern", "to": "minecraft:bone_meal", "per": 4, "cooldown": 100 },
+    { "do": "convert", "says": "compost", "from": "minecraft:kelp", "to": "minecraft:bone_meal", "per": 4, "cooldown": 100 },
+    { "do": "convert", "says": "compost", "from": "minecraft:seagrass", "to": "minecraft:bone_meal", "per": 4, "cooldown": 100 },
+    { "do": "convert", "says": "compost", "from": "#minecraft:leaves", "to": "minecraft:bone_meal", "per": 4, "cooldown": 100 },
+    { "do": "convert", "says": "compost", "from": "#minecraft:flowers", "to": "minecraft:bone_meal", "per": 4, "cooldown": 100 },
+    { "do": "convert", "says": "compost", "from": "#minecraft:saplings", "to": "minecraft:bone_meal", "per": 4, "cooldown": 100 }
+  ]
+}

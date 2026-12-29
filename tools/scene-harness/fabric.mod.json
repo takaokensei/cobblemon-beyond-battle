@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "companions_scene_harness",
+  "name": "Disposable JSON-driven scene harness",
+  "version": "1.0.0",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.companions.check.SceneHarness"] },
+  "depends": { "companions": "*" }
+}

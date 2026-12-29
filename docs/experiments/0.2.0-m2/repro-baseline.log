@@ -1,0 +1,28 @@
+[00:58:39] [main/WARN]: Error loading class: juuxel/adorn/block/variant/BlockVariantSets (java.lang.ClassNotFoundException: juuxel/adorn/block/variant/BlockVariantSets)
+[00:58:39] [main/WARN]: Error loading class: net/minecraft/class_1140 (java.lang.ClassNotFoundException: net/minecraft/class_1140)
+[00:58:46] [main/ERROR]: No data fixer registered for cobblemon:pokemon
+[00:58:46] [main/ERROR]: No data fixer registered for cobblemon:empty_pokeball
+[00:58:46] [main/ERROR]: No data fixer registered for cobblemon:boat
+[00:58:46] [main/ERROR]: No data fixer registered for cobblemon:chest_boat
+[00:58:46] [main/ERROR]: No data fixer registered for cobblemon:poke_bobber
+[00:58:46] [main/ERROR]: No data fixer registered for cobblemon:generic_bedrock
+[00:58:46] [main/ERROR]: No data fixer registered for cobblemon:npc
+[00:58:50] [main/ERROR]: Failed to load properties from file: server.properties
+java.nio.file.NoSuchFileException: server.properties
+	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92) ~[?:?]
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106) ~[?:?]
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111) ~[?:?]
+[00:59:03] [Server thread/ERROR]: .old File tm_moves for dae9aa11-12fe-4f15-844d-99af76a21e89 is corrupt or missing. Data is lost
+[00:59:03] [Server thread/ERROR]: .old File pokedex for dae9aa11-12fe-4f15-844d-99af76a21e89 is corrupt or missing. Data is lost
+[00:59:03] [Server thread/ERROR]: .old File cobblemonplayerdata for dae9aa11-12fe-4f15-844d-99af76a21e89 is corrupt or missing. Data is lost
+[00:59:04] [Server thread/INFO]: [STDOUT]: REPRO_M1 A1_BEHIND_RANGE invalid=alguém bloqueia a trajetória ownerDist=2.50 partnerDist=6.04
+[00:59:04] [Server thread/INFO]: [STDOUT]: REPRO_M1 A2_TRAINER_BLOCKS invalid=alguém bloqueia a trajetória
+[00:59:04] [Server thread/INFO]: [STDOUT]: REPRO_M1 A3_PARALLAX invalid=null block=class_2338{x=-4733068, y=-57, z=-2485195}
+[00:59:04] [Server thread/INFO]: [STDOUT]: REPRO_M1 B_START invalid=null bodyYaw=180.0 headYaw=180.0
+[00:59:04] [Server thread/INFO]: FieldLab db83b8e2-5eff-45f6-a2d6-cc3da3283ed3 event=begin age=0 
+[00:59:04] [Server thread/INFO]: [STDOUT]: REPRO_M1 B_TICK t=1 stopped=false yRot=-180.0 yHeadRot=-180.0 yBodyRot=164.6 lookAngle=(1.2246468525851679E-16, -0.0, -1.0)
+[00:59:04] [Server thread/INFO]: FieldLab db83b8e2-5eff-45f6-a2d6-cc3da3283ed3 event=CHARGE age=6 
+[00:59:04] [Server thread/INFO]: [STDOUT]: REPRO_M1 B_TICK t=6 stopped=false yRot=-180.0 yHeadRot=5.0 yBodyRot=164.6 lookAngle=(1.2246468525851679E-16, -0.0, -1.0)
+[00:59:04] [Server thread/INFO]: [STDOUT]: REPRO_M1 B_TICK t=10 stopped=false yRot=-180.0 yHeadRot=-0.0 yBodyRot=164.6 lookAngle=(1.2246468525851679E-16, -0.0, -1.0)
+[00:59:04] [Server thread/INFO]: FieldLab db83b8e2-5eff-45f6-a2d6-cc3da3283ed3 event=end age=11 o parceiro não conseguiu alinhar a cabeça
+[00:59:04] [Server thread/INFO]: [STDOUT]: REPRO_M1 B_TICK t=11 stopped=true yRot=-180.0 yHeadRot=-0.0 yBodyRot=164.6 lookAngle=(1.2246468525851679E-16, -0.0, -1.0)

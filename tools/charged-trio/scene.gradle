@@ -1,0 +1,27 @@
+gradle.projectsEvaluated {
+    def project = gradle.rootProject
+    if (!project.hasProperty('probeDir')) return
+    def lab = new File(project.property('probeDir').toString())
+    def compileTrio = project.tasks.register('compileChargedTrioProbe', JavaCompile) {
+        dependsOn project.tasks.named('remapJar')
+        source = project.fileTree('tools/charged-trio') { include '*.java' }
+        classpath = project.tasks.named('compileMotionProbe').get().classpath + project.files(project.tasks.named('remapJar').get().archiveFile)
+        options.compilerArgs.add('-proc:none')
+        destinationDirectory = new File(lab, 'charged-trio-classes')
+    }
+    def trioJar = project.tasks.register('chargedTrioProbeJar', Jar) {
+        from compileTrio
+        from 'tools/charged-trio/fabric.mod.json'
+        archiveFileName = 'charged-trio-probe.jar'
+        destinationDirectory = new File(lab, 'probe')
+    }
+    def runTaskClass = project.tasks.named('flameClient').get().getClass()
+    project.tasks.register('chargedTrioClient', runTaskClass) {
+        mods.setFrom(project.fileTree(new File(lab, 'mods')) { exclude 'fieldlabprobe.jar' }, trioJar)
+        runDir = new File(lab, 'charged-trio-run')
+        jvmArgs.addAll('-Dfieldlab.disposableDemo=true', '-Dcompanions.trace=true', '-Xmx3g')
+        if (project.hasProperty('airCharge')) jvmArgs.add('-Dfieldlab.airCharge=true')
+        programArgs.addAll('--demo', '--width', '960', '--height', '540')
+        useXVFB = true
+    }
+}

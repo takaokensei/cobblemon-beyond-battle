@@ -1,0 +1,19 @@
+PASS  client finished
+PASS  animation, mesh, particles and sounds loaded
+PASS  jet leaves the animated mouth
+PASS  mouth faces the target while firing
+PASS  both casts have mouth samples
+PASS  repeat cast within body and head tolerances
+PASS  sound order of the full cast
+PASS  nothing plays after cancel
+PASS  health and PP unchanged, no fire
+PASS  six screenshots
+PASS  repeat cast before cancel
+PASS  partner picked up and delivered one diamond
+PASS  three fetch screenshots
+PASS  four presence screenshots
+
+mouthDot while firing: [0.999, 1.0, 0.996, 0.996, 0.996, 0.997, 0.999, 0.995]
+sounds: ['charge', 'ignite', 'loop_start', 'impact', 'loop_stop', 'tail', 'charge', 'ignite', 'loop_start', 'loop_stop', 'tail']
+server samples: [(25.0, 15, 'false')]
+repeat body/head differences in degrees: [0.0, 0.0]

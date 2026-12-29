@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "dev.companions.spectacle.mixin",
+  "refmap": "client-companions-refmap.json",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "CameraMixin",
+    "SurfLiftMixin",
+    "QuickAttackOffsetMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "fieldlabprobe",
+  "version": "1.0.0",
+  "name": "Poison Field Probe",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.companions.check.PoisonProbe"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "companions": "*"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "move": "watergun",
+  "boosts": ["cobblemon:mystic_water", "cobblemon:water_gem"],
+  "particle": "minecraft:splash",
+  "sound": "minecraft:item.bucket.empty",
+  "steps": [
+    { "do": "douse", "spread": true },
+    { "do": "fill_cauldron" },
+    { "do": "hydrate", "spread": true, "reach": 3 },
+    { "do": "cool_lava", "spread": true },
+    { "do": "convert", "says": "fill_water", "from": "minecraft:bucket", "to": "minecraft:water_bucket" },
+    {
+      "do": "convert", "says": "fill_water", "from": "minecraft:glass_bottle",
+      "to": { "id": "minecraft:potion", "components": { "minecraft:potion_contents": { "potion": "minecraft:water" } } }
+    },
+    {
+      "do": "replace", "says": "harden", "spread": true,
+      "blocks": {
+        "minecraft:white_concrete_powder": "minecraft:white_concrete",
+        "minecraft:orange_concrete_powder": "minecraft:orange_concrete",
+        "minecraft:magenta_concrete_powder": "minecraft:magenta_concrete",
+        "minecraft:light_blue_concrete_powder": "minecraft:light_blue_concrete",
+        "minecraft:yellow_concrete_powder": "minecraft:yellow_concrete",
+        "minecraft:lime_concrete_powder": "minecraft:lime_concrete",
+        "minecraft:pink_concrete_powder": "minecraft:pink_concrete",
+        "minecraft:gray_concrete_powder": "minecraft:gray_concrete",
+        "minecraft:light_gray_concrete_powder": "minecraft:light_gray_concrete",
+        "minecraft:cyan_concrete_powder": "minecraft:cyan_concrete",
+        "minecraft:purple_concrete_powder": "minecraft:purple_concrete",
+        "minecraft:blue_concrete_powder": "minecraft:blue_concrete",
+        "minecraft:brown_concrete_powder": "minecraft:brown_concrete",
+        "minecraft:green_concrete_powder": "minecraft:green_concrete",
+        "minecraft:red_concrete_powder": "minecraft:red_concrete",
+        "minecraft:black_concrete_powder": "minecraft:black_concrete"
+      }
+    },
+    { "do": "replace", "says": "mud", "spread": true, "blocks": { "#minecraft:convertable_to_mud": "minecraft:mud" } }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "move.flamethrower.actor": {
+    "subtitle": "subtitles.companions.flamethrower.charge",
+    "sounds": [
+      { "type": "event", "name": "cobblemon:move.flamethrower.actor" }
+    ]
+  },
+  "move.flamethrower.target": {
+    "subtitle": "subtitles.companions.flamethrower.impact",
+    "sounds": [
+      { "type": "event", "name": "cobblemon:move.flamethrower.target" }
+    ]
+  }
+}

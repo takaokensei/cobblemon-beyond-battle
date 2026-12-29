@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "companions",
+  "version": "${version}",
+  "name": "Cobblemon Beyond Battle",
+  "description": "Your Pokémon live and work beside you. Point and give an order: they use their moves outside battle, gather wood and stone, tend your farm, and keep monsters away. For Cobblemon.",
+  "authors": [
+    "Cau\u00e3 Vitor (takaokensei)"
+  ],
+  "license": "Apache-2.0",
+  "icon": "assets/companions/icon.png",
+  "environment": "*",
+  "mixins": [
+    "companions.mixins.json",
+    {
+      "config": "companions.glow.mixins.json",
+      "environment": "client"
+    },
+    {
+      "config": "companions.spectacle.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "entrypoints": {
+    "main": [
+      "dev.companions.Companions",
+      "dev.companions.WheelHint",
+      "dev.companions.HydroImpact",
+      "dev.companions.PartnerMemory",
+      "dev.companions.fight.DuoTurnCoordinator"
+    ],
+    "client": [
+      "dev.companions.FieldClient",
+      "dev.companions.OrderWheel",
+      "dev.companions.glow.PartnerGlow",
+      "dev.companions.FieldWorkBadge",
+      "dev.companions.spectacle.HydroSpray",
+      "dev.companions.spectacle.SolarBeam",
+      "dev.companions.spectacle.Naps"
+    ],
+    "modmenu": [
+      "dev.companions.settings.ModMenuEntry"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": ">=0.116.18",
+    "cobblemon": "1.8.4+1.21.1",
+    "fabric-language-kotlin": ">=1.13.6"
+  }
+}

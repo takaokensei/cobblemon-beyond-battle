@@ -1,0 +1,13 @@
+{
+  "memory.companions.no_partner": "Send out a partner first",
+  "memory.companions.saved_spot": "%s will remember this spot (%s, %s, %s)",
+  "memory.companions.none": "%s has no saved memories yet",
+  "memory.companions.header": "%s remembers (%s):",
+  "memory.companions.entry.first_met": "- First met at (%s, %s, %s) [%s]",
+  "memory.companions.entry.big_fight": "- Big fight at (%s, %s, %s) [%s]",
+  "memory.companions.entry.favorite_spot": "- Favorite spot at (%s, %s, %s) [%s]",
+  "memory.companions.forgot": "%s cleared its saved memories",
+  "memory.companions.recall.first_met": "%s remembers where you first met",
+  "memory.companions.recall.big_fight": "%s remembers the fight here",
+  "memory.companions.recall.favorite_spot": "%s looks happy to be back at its favorite spot"
+}

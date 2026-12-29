@@ -1,0 +1,18 @@
+{
+  "wheel.companions.help_here": "Help here",
+  "wheel.companions.helping": "Helping",
+  "wheel.companions.stop_help": "Stop help",
+  "wheel.companions.field": "Field work",
+  "wheel.companions.enable": "Turn on",
+  "wheel.companions.disable": "Turn off",
+  "wheel.companions.short.fetch": "Bring nearby drops",
+  "wheel.companions.short.follow": "Follow you",
+  "wheel.companions.short.stay": "Wait here",
+  "wheel.companions.short.come": "Come to you once",
+  "wheel.companions.missing.partner": "Send out a partner first",
+  "wheel.companions.missing.move": "No supported move equipped",
+  "wheel.companions.target.block": "Blocks",
+  "wheel.companions.target.entity": "Creatures",
+  "wheel.companions.target.area": "Area",
+  "wheel.companions.target.gather": "Resources"
+}

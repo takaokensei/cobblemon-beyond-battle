@@ -1,0 +1,8 @@
+{
+  "work.companions.done.bottle_poison": "%s brewed a Splash Potion of Poison",
+  "work.companions.done.tip_arrows": "%s made Arrows of Poison ×%s",
+  "work.companions.done.mushroom": "%s grew fungi ×%s",
+  "work.companions.done.mycelium": "%s spread mycelium ×%s",
+  "work.companions.done.rot": "%s spoiled food ×%s",
+  "work.companions.done.slime": "%s brewed slime ×%s"
+}

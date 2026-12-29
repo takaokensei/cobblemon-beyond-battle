@@ -1,0 +1,26 @@
+gradle.projectsEvaluated {
+    def project = gradle.rootProject
+    if (!project.hasProperty('probeDir')) return
+    def lab = new File(project.property('probeDir').toString())
+    def compileCharged = project.tasks.register('compileChargedFlameProbe', JavaCompile) {
+        dependsOn project.tasks.named('remapJar')
+        source = project.fileTree('tools/charged-flame') { include '*.java' }
+        classpath = project.tasks.named('compileMotionProbe').get().classpath + project.files(project.tasks.named('remapJar').get().archiveFile)
+        options.compilerArgs.add('-proc:none')
+        destinationDirectory = new File(lab, 'charged-flame-classes')
+    }
+    def chargedJar = project.tasks.register('chargedFlameProbeJar', Jar) {
+        from compileCharged
+        from 'tools/charged-flame/fabric.mod.json'
+        archiveFileName = 'charged-flame-probe.jar'
+        destinationDirectory = new File(lab, 'probe')
+    }
+    def runTaskClass = project.tasks.named('flameClient').get().getClass()
+    project.tasks.register('chargedFlameClient', runTaskClass) {
+        mods.setFrom(project.fileTree(new File(lab, 'mods')) { exclude 'fieldlabprobe.jar' }, chargedJar)
+        runDir = new File(lab, 'charged-flame-run')
+        jvmArgs.addAll('-Dfieldlab.disposableDemo=true', '-Dcompanions.trace=true', '-Xmx3g')
+        programArgs.addAll('--demo', '--width', '960', '--height', '540')
+        useXVFB = true
+    }
+}

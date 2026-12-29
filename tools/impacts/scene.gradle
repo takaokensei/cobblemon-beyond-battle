@@ -1,0 +1,25 @@
+gradle.projectsEvaluated {
+    def project = gradle.rootProject
+    if (!project.hasProperty('probeDir')) return
+    def lab = new File(project.property('probeDir').toString())
+    def compileImpacts = project.tasks.register('compileImpactProbe', JavaCompile) {
+        source = project.fileTree('tools/impacts') { include '*.java' }
+        classpath = project.tasks.named('compileMotionProbe').get().classpath
+        options.compilerArgs.add('-proc:none')
+        destinationDirectory = new File(lab, 'impact-classes')
+    }
+    def impactJar = project.tasks.register('impactProbeJar', Jar) {
+        from compileImpacts
+        from 'tools/impacts/fabric.mod.json'
+        archiveFileName = 'impact-probe.jar'
+        destinationDirectory = new File(lab, 'probe')
+    }
+    def runTaskClass = project.tasks.named('flameClient').get().getClass()
+    project.tasks.register('impactClient', runTaskClass) {
+        mods.setFrom(project.fileTree(new File(lab, 'mods')) { exclude 'fieldlabprobe.jar' }, impactJar)
+        runDir = new File(lab, 'impact-run')
+        jvmArgs.addAll('-Dfieldlab.disposableDemo=true', '-Dcompanions.trace=true', '-Xmx3g')
+        programArgs.addAll('--demo', '--width', '960', '--height', '540')
+        useXVFB = true
+    }
+}

@@ -1,0 +1,47 @@
+{
+  "move": "fairywind",
+  "boosts": ["cobblemon:fairy_feather", "cobblemon:fairy_gem"],
+  "particle": "minecraft:cherry_leaves",
+  "sound": "minecraft:block.amethyst_block.chime",
+  "steps": [
+    {
+      "do": "convert", "says": "fairy_apple", "cooldown": 1200,
+      "from": "minecraft:golden_apple", "per": 8, "limit": 8, "to": "minecraft:enchanted_golden_apple"
+    },
+    {
+      "do": "convert", "says": "fairy_book", "cooldown": 400,
+      "from": "minecraft:book", "limit": 1,
+      "to": {
+        "id": "minecraft:enchanted_book",
+        "components": { "minecraft:stored_enchantments": { "levels": { "minecraft:unbreaking": 2 } } }
+      }
+    },
+    {
+      "do": "convert", "says": "fairy_pick", "cooldown": 400,
+      "from": "minecraft:iron_pickaxe", "limit": 1,
+      "to": {
+        "id": "minecraft:iron_pickaxe",
+        "components": { "minecraft:enchantments": { "levels": { "minecraft:efficiency": 2 } } }
+      }
+    },
+    {
+      "do": "convert", "says": "fairy_heal", "cooldown": 200,
+      "from": "minecraft:glass_bottle", "limit": 1,
+      "to": {
+        "id": "minecraft:potion",
+        "components": { "minecraft:potion_contents": { "potion": "minecraft:healing" } }
+      }
+    },
+    {
+      "do": "replace", "says": "fairy_bloom", "spread": true,
+      "blocks": {
+        "minecraft:short_grass": "minecraft:pink_tulip",
+        "minecraft:fern": "minecraft:allium"
+      }
+    },
+    {
+      "do": "grow", "says": "fairy_petals", "spread": true,
+      "blocks": ["minecraft:pink_petals"]
+    }
+  ]
+}

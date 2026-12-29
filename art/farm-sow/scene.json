@@ -1,0 +1,28 @@
+{
+  "suite": "farm",
+  "partner": "bulbasaur level=80",
+  "partnerOffset": [
+    2.5,
+    0,
+    2.5
+  ],
+  "scenes": [
+    {
+      "name": "sow",
+      "aim": [
+        0.5,
+        -0.063,
+        4.5
+      ],
+      "setup": [
+        "fill {-2 -1 4} {2 -1 4} farmland[moisture=7]",
+        "setblock {0 -1 5} water",
+        "setblock {3 0 4} chest",
+        "item replace block {3 0 4} container.0 with minecraft:wheat_seeds 5"
+      ],
+      "expect": "block {-2 0 4} wheat if block {-1 0 4} wheat if block {0 0 4} wheat if block {1 0 4} wheat if block {2 0 4} wheat unless items block {3 0 4} container.* minecraft:wheat_seeds",
+      "shotEvery": 24,
+      "checkTick": 480
+    }
+  ]
+}

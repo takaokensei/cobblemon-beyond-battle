@@ -1,0 +1,30 @@
+name: Task
+description: Work with a closed scope, for a person or an agent
+body:
+  - type: textarea
+    id: goal
+    attributes: {label: Goal and acceptance criteria}
+    validations: {required: true}
+  - type: textarea
+    id: scope
+    attributes:
+      label: Paths it may change
+      description: Everything outside this list is read-only.
+      placeholder: src/client/kotlin/dev/companions/JetMesh.kt
+    validations: {required: true}
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies and reserved files
+      description: Issues or PRs that must land first, and files in use by another task.
+  - type: textarea
+    id: tests
+    attributes:
+      label: Tests
+      description: Say what CI covers and what needs a manual in-game test.
+    validations: {required: true}
+  - type: input
+    id: owner
+    attributes:
+      label: Owner, branch and base SHA
+      placeholder: Codex · ai/issue-12/sound · 1f2ed4b

@@ -1,0 +1,5 @@
+{
+  "duo.companions.turn": "%s assume a vez contra %s",
+  "duo.companions.idle": "Nenhuma luta em dupla ativa agora",
+  "duo.companions.status": "Vez da dupla: %s ativo (%s trocas)"
+}

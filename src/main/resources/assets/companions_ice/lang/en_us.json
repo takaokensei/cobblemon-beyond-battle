@@ -1,0 +1,7 @@
+{
+  "work.companions.done.freeze_surface": "%s froze the water ×%s",
+  "work.companions.done.pack_ice": "%s made packed ice ×%s",
+  "work.companions.done.powder_cauldron": "%s turned the water into powder snow",
+  "work.companions.done.pack_snow": "%s packed the snow into a block",
+  "work.companions.done.soften_snow": "%s made powder snow"
+}

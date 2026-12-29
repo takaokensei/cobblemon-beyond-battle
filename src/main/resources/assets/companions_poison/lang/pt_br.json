@@ -1,0 +1,8 @@
+{
+  "work.companions.done.bottle_poison": "%s preparou uma poção arremessável de veneno",
+  "work.companions.done.tip_arrows": "%s fez flechas de veneno ×%s",
+  "work.companions.done.mushroom": "%s fez fungos crescerem ×%s",
+  "work.companions.done.mycelium": "%s espalhou micélio ×%s",
+  "work.companions.done.rot": "%s estragou comida ×%s",
+  "work.companions.done.slime": "%s fez gosma ×%s"
+}

@@ -1,0 +1,25 @@
+gradle.projectsEvaluated {
+    def project = gradle.rootProject
+    if (!project.hasProperty('probeDir')) return
+    def lab = new File(project.property('probeDir').toString())
+    def compileBug = project.tasks.register('compileBugProbe', JavaCompile) {
+        source = project.fileTree('tools/bug-field') { include '*.java' }
+        classpath = project.tasks.named('compileMotionProbe').get().classpath
+        options.compilerArgs.add('-proc:none')
+        destinationDirectory = new File(lab, 'bug-classes')
+    }
+    def bugJar = project.tasks.register('bugProbeJar', Jar) {
+        from compileBug
+        from 'tools/bug-field/fabric.mod.json'
+        archiveFileName = 'bug-probe.jar'
+        destinationDirectory = new File(lab, 'probe')
+    }
+    def runTaskClass = project.tasks.named('workClient').get().getClass()
+    project.tasks.register('bugClient', runTaskClass) {
+        mods.setFrom(project.fileTree(new File(lab, 'mods')) { exclude 'fieldlabprobe.jar' }, bugJar)
+        runDir = new File(lab, 'bug-run')
+        jvmArgs.addAll('-Dfieldlab.disposableDemo=true', '-Dcompanions.trace=true', '-Xmx3g')
+        programArgs.add('--demo')
+        useXVFB = true
+    }
+}

@@ -1,0 +1,26 @@
+gradle.projectsEvaluated {
+    def project = gradle.rootProject
+    if (!project.hasProperty('probeDir')) return
+    def lab = new File(project.property('probeDir').toString())
+    def compileScizor = project.tasks.register('compileScizorProbe', JavaCompile) {
+        source = project.fileTree('tools/blender/scizor') { include '*.java' }
+        classpath = project.tasks.named('compileMotionProbe').get().classpath
+        options.encoding = 'UTF-8'
+        options.compilerArgs.add('-proc:none')
+        destinationDirectory = new File(lab, 'scizor-classes')
+    }
+    def scizorJar = project.tasks.register('scizorProbeJar', Jar) {
+        from compileScizor
+        from 'tools/blender/scizor/fabric.mod.json'
+        archiveFileName = 'scizor-probe.jar'
+        destinationDirectory = new File(lab, 'probe')
+    }
+    def runTaskClass = project.tasks.named('flameClient').get().getClass()
+    project.tasks.register('scizorClient', runTaskClass) {
+        mods.setFrom(project.fileTree(new File(lab, 'mods')) { exclude 'fieldlabprobe.jar' }, scizorJar)
+        runDir = new File(lab, 'scizor-run')
+        jvmArgs.addAll('-Dfieldlab.disposableDemo=true', '-Dcompanions.trace=true', '-Dcompanions.disablePartnerGlow=true', '-Xmx3g')
+        programArgs.addAll('--demo', '--width', '854', '--height', '480')
+        useXVFB = true
+    }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "waterfall",
+  "displayNamePtBr": "Cachoeira",
+  "mechanism": "PROJECTILE",
+  "minRange": 0.75,
+  "maxRange": 10.0,
+  "sustainRange": 12.0,
+  "approachMaxRange": 18.0,
+  "supportedTargets": ["BLOCK", "ENTITY"],
+  "allowedGatherKinds": [],
+  "allowedBlockTags": [],
+  "chargeTicks": 24,
+  "emitTicks": 22,
+  "contactDelayTicks": 4,
+  "restTicks": 12,
+  "cooldownTicks": 40,
+  "causesFireWhenEnabled": false,
+  "breaksBlocksWhenEnabled": false,
+  "cobblemonMoveNames": ["waterfall"]
+}

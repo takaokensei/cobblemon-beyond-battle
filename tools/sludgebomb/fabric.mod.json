@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "companions_sludgebomb_probe",
+  "name": "Disposable Muk Sludge Bomb probe",
+  "version": "1.0.0",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.companions.check.SludgeProbe"] },
+  "depends": { "companions": "*" }
+}

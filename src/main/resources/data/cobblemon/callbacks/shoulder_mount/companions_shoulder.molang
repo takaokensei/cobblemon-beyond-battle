@@ -1,0 +1,3 @@
+'Gentle chime when a small partner hops onto the trainer shoulder.';
+
+q.player.play_sound_on_server('minecraft:entity.experience_orb.pickup', 'neutral', 0.45, 1.45);

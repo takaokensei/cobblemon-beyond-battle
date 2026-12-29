@@ -1,0 +1,13 @@
+{
+  "companions.voice.preparing": "Baixando a voz, só uma vez",
+  "companions.voice.ready": "Pronto! Segure e fale",
+  "companions.voice.connecting": "Conectando...",
+  "companions.voice.listening": "Ouvindo",
+  "companions.voice.decoding": "Reconhecendo...",
+  "companions.voice.empty": "Não entendi a ordem",
+  "companions.voice.silent": "Seu microfone está mudo",
+  "companions.voice.offline": "Não baixou. Aperte de novo",
+  "companions.voice.unsupported": "A voz não roda neste sistema",
+  "companions.voice.error": "A voz falhou. Confira o microfone",
+  "companions.voice.timeout": "Tempo esgotado. Solte a tecla"
+}

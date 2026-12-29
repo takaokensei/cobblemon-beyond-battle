@@ -1,0 +1,24 @@
+{
+  "move": "flamethrower",
+  "boosts": ["cobblemon:charcoal_stick", "cobblemon:fire_gem"],
+  "particle": "minecraft:flame",
+  "sound": "minecraft:item.firecharge.use",
+  "steps": [
+    { "do": "light" },
+    { "do": "convert", "says": "fill_lava", "from": "minecraft:bucket", "to": "minecraft:lava_bucket", "limit": 1, "cooldown": 200 },
+    { "do": "smelt" },
+    {
+      "do": "replace", "says": "melt", "spread": true,
+      "blocks": {
+        "minecraft:ice": "minecraft:water",
+        "minecraft:frosted_ice": "minecraft:water",
+        "minecraft:packed_ice": "minecraft:ice",
+        "minecraft:blue_ice": "minecraft:packed_ice",
+        "minecraft:snow": "minecraft:air",
+        "minecraft:snow_block": "minecraft:air",
+        "minecraft:powder_snow": "minecraft:air"
+      }
+    },
+    { "do": "replace", "says": "evaporate", "spread": true, "blocks": { "minecraft:water": "minecraft:air" } }
+  ]
+}

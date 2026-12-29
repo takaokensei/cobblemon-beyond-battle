@@ -1,0 +1,37 @@
+{
+  "suite": "ghost",
+  "worldName": "Ghost_World",
+  "partner": "gengar level=80",
+  "partnerOffset": [1.9, 0.0, 4.0],
+  "fieldWork": true,
+  "scenes": [
+    {
+      "name": "sculk",
+      "aim": [-0.5, 0.5, 6.0],
+      "setup": [
+        "fill {-3 0 6} {1 1 6} moss_block",
+        "fill {-3 -1 4} {1 -1 6} moss_block"
+      ],
+      "expect": "block {-1 0 6} minecraft:sculk",
+      "count": 1
+    },
+    {
+      "name": "haunt",
+      "aim": [-0.5, 0.0, 6.0],
+      "setup": [
+        "summon item {-0.5 0.1 6.0} {Item:{id:\"minecraft:pumpkin\",count:3}}"
+      ],
+      "expect": "items entity @me container.* minecraft:jack_o_lantern",
+      "count": 3
+    },
+    {
+      "name": "echo",
+      "aim": [-0.5, 0.0, 6.0],
+      "setup": [
+        "summon item {-0.5 0.1 6.0} {Item:{id:\"minecraft:amethyst_shard\",count:8}}"
+      ],
+      "expect": "items entity @me container.* minecraft:echo_shard",
+      "count": 1
+    }
+  ]
+}

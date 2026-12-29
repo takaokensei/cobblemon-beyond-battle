@@ -1,0 +1,49 @@
+{
+  "suite": "fairy",
+  "worldName": "Fairy_World",
+  "partner": "gardevoir level=80",
+  "partnerOffset": [1.9, 0.0, 4.0],
+  "fieldWork": true,
+  "scenes": [
+    {
+      "name": "garden",
+      "aim": [-0.5, 0.0, 6.0],
+      "duration": 340,
+      "setup": ["fill {-3 0 5} {1 0 8} short_grass"],
+      "expect": "block {-1 0 6} minecraft:pink_tulip",
+      "count": 1
+    },
+    {
+      "name": "heal",
+      "aim": [-0.5, 0.0, 6.0],
+      "duration": 350,
+      "setup": ["summon item {-0.5 0.1 6.5} {Item:{id:\"minecraft:glass_bottle\",count:1}}"],
+      "expect": "items entity @me container.* minecraft:potion[potion_contents={potion:\"minecraft:healing\"}]",
+      "count": 1
+    },
+    {
+      "name": "book",
+      "aim": [-0.5, 0.0, 6.0],
+      "duration": 540,
+      "setup": ["summon item {-0.5 0.1 6.5} {Item:{id:\"minecraft:book\",count:1}}"],
+      "expect": "items entity @me container.* minecraft:enchanted_book[stored_enchantments={levels:{\"minecraft:unbreaking\":2}}]",
+      "count": 1
+    },
+    {
+      "name": "pick",
+      "aim": [-0.5, 0.0, 6.0],
+      "duration": 540,
+      "setup": ["summon item {-0.5 0.1 6.5} {Item:{id:\"minecraft:iron_pickaxe\",count:1}}"],
+      "expect": "items entity @me container.* minecraft:iron_pickaxe[enchantments={levels:{\"minecraft:efficiency\":2}}]",
+      "count": 1
+    },
+    {
+      "name": "apple",
+      "aim": [-0.5, 0.0, 6.0],
+      "duration": 340,
+      "setup": ["summon item {-0.5 0.1 6.5} {Item:{id:\"minecraft:golden_apple\",count:8}}"],
+      "expect": "items entity @me container.* minecraft:enchanted_golden_apple",
+      "count": 1
+    }
+  ]
+}

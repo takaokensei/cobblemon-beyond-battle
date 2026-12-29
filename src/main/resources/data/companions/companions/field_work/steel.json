@@ -1,0 +1,23 @@
+{
+  "move": "bulletpunch",
+  "boosts": ["cobblemon:metal_coat", "cobblemon:steel_gem"],
+  "particle": "minecraft:electric_spark",
+  "sound": "minecraft:block.anvil.use",
+  "steps": [
+    {
+      "do": "replace", "says": "repair_anvil", "spread": true, "cooldown": 120,
+      "blocks": {
+        "minecraft:damaged_anvil": "minecraft:anvil",
+        "minecraft:chipped_anvil": "minecraft:anvil"
+      }
+    },
+    {
+      "do": "convert", "says": "repair_anvil", "from": "minecraft:damaged_anvil",
+      "to": "minecraft:anvil", "limit": 4, "cooldown": 120
+    },
+    {
+      "do": "convert", "says": "repair_anvil", "from": "minecraft:chipped_anvil",
+      "to": "minecraft:anvil", "limit": 4, "cooldown": 120
+    }
+  ]
+}

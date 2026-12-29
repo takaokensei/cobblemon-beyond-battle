@@ -1,0 +1,13 @@
+{
+  "companions.voice.preparing": "Getting voice, just once",
+  "companions.voice.ready": "Ready! Hold and speak",
+  "companions.voice.connecting": "Connecting...",
+  "companions.voice.listening": "Listening",
+  "companions.voice.decoding": "Recognizing...",
+  "companions.voice.empty": "I did not catch an order",
+  "companions.voice.silent": "Your microphone is silent",
+  "companions.voice.offline": "Download failed. Press again",
+  "companions.voice.unsupported": "Voice does not run on this system",
+  "companions.voice.error": "Voice failed. Check your microphone",
+  "companions.voice.timeout": "Time up. Release to retry"
+}

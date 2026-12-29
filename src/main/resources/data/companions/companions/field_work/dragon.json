@@ -1,0 +1,18 @@
+{
+  "move": "dragonbreath",
+  "boosts": ["cobblemon:dragon_fang", "cobblemon:dragon_gem"],
+  "particle": "minecraft:dragon_breath",
+  "sound": "minecraft:entity.ender_dragon.shoot",
+  "steps": [
+    { "do": "convert", "says": "bottle_breath", "from": "minecraft:glass_bottle", "to": "minecraft:dragon_breath", "limit": 1, "cooldown": 400 },
+    { "do": "convert", "says": "crying_obsidian", "from": "minecraft:obsidian", "to": "minecraft:crying_obsidian", "limit": 4, "cooldown": 200 },
+    { "do": "convert", "says": "chorus_flower", "from": "minecraft:allium", "to": "minecraft:chorus_flower", "per": 4, "limit": 4, "cooldown": 400 },
+    { "do": "convert", "says": "chorus_fruit", "from": "minecraft:glow_berries", "to": "minecraft:chorus_fruit", "per": 4, "limit": 8, "cooldown": 200 },
+    { "do": "convert", "says": "ender_pearl", "from": "minecraft:amethyst_shard", "to": "minecraft:ender_pearl", "per": 8, "limit": 8, "cooldown": 400 },
+    { "do": "convert", "says": "shulker_shell", "from": "minecraft:nautilus_shell", "to": "minecraft:shulker_shell", "per": 2, "limit": 2, "cooldown": 600 },
+    {
+      "do": "replace", "says": "end_stone", "spread": true,
+      "blocks": { "minecraft:cobblestone": "minecraft:end_stone" }
+    }
+  ]
+}

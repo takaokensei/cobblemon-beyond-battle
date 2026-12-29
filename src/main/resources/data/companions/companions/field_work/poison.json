@@ -1,0 +1,46 @@
+{
+  "move": "sludgebomb",
+  "boosts": ["cobblemon:poison_barb", "cobblemon:poison_gem"],
+  "particle": "minecraft:witch",
+  "sound": "minecraft:entity.slime.squish",
+  "steps": [
+    {
+      "do": "convert", "says": "bottle_poison", "from": "minecraft:glass_bottle",
+      "to": { "id": "minecraft:splash_potion", "components": { "minecraft:potion_contents": { "potion": "minecraft:poison" } } },
+      "limit": 1, "cooldown": 200
+    },
+    {
+      "do": "convert", "says": "tip_arrows", "from": "minecraft:arrow",
+      "to": { "id": "minecraft:tipped_arrow", "components": { "minecraft:potion_contents": { "potion": "minecraft:poison" } } },
+      "limit": 8, "cooldown": 200
+    },
+    {
+      "do": "grow", "says": "mushroom", "times": 4, "spread": true,
+      "blocks": [
+        "minecraft:red_mushroom",
+        "minecraft:brown_mushroom",
+        "minecraft:crimson_fungus",
+        "minecraft:warped_fungus"
+      ]
+    },
+    { "do": "harvest", "spread": true },
+    { "do": "convert", "says": "slime", "from": "minecraft:mud", "to": "minecraft:slime_ball", "per": 4, "cooldown": 100 },
+    { "do": "convert", "says": "rot", "from": "minecraft:beef", "to": "minecraft:rotten_flesh" },
+    { "do": "convert", "says": "rot", "from": "minecraft:porkchop", "to": "minecraft:rotten_flesh" },
+    { "do": "convert", "says": "rot", "from": "minecraft:mutton", "to": "minecraft:rotten_flesh" },
+    { "do": "convert", "says": "rot", "from": "minecraft:chicken", "to": "minecraft:rotten_flesh" },
+    { "do": "convert", "says": "rot", "from": "minecraft:rabbit", "to": "minecraft:rotten_flesh" },
+    { "do": "convert", "says": "rot", "from": "minecraft:cod", "to": "minecraft:rotten_flesh" },
+    { "do": "convert", "says": "rot", "from": "minecraft:salmon", "to": "minecraft:rotten_flesh" },
+    { "do": "convert", "says": "rot", "from": "minecraft:apple", "to": "minecraft:rotten_flesh" },
+    { "do": "convert", "says": "rot", "from": "minecraft:bread", "to": "minecraft:rotten_flesh" },
+    {
+      "do": "replace", "says": "mycelium", "spread": true, "open_above": true,
+      "blocks": {
+        "minecraft:dirt": "minecraft:mycelium",
+        "minecraft:coarse_dirt": "minecraft:mycelium",
+        "minecraft:podzol": "minecraft:mycelium"
+      }
+    }
+  ]
+}

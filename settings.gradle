@@ -1,0 +1,8 @@
+pluginManagement {
+    repositories {
+        maven { url = 'https://maven.fabricmc.net/'; content { includeGroup 'fabric-loom'; includeGroupByRegex 'net[.]fabricmc(.*)' } }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+rootProject.name = 'companions'

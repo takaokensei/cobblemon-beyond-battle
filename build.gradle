@@ -1,0 +1,173 @@
+plugins {
+    id 'fabric-loom' version '1.11.8'
+    id 'org.jetbrains.kotlin.jvm' version '2.2.20'
+    id 'com.modrinth.minotaur' version '2.10.0'
+}
+group = 'dev.companions'
+version = providers.gradleProperty('mod_version').get()
+loom {
+    splitEnvironmentSourceSets()
+    mods {
+        companions {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+repositories {
+    mavenCentral()
+    maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
+}
+dependencies {
+    minecraft 'com.mojang:minecraft:1.21.1'
+    mappings loom.officialMojangMappings()
+    modImplementation 'net.fabricmc:fabric-loader:0.19.5'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.116.18+1.21.1'
+    modImplementation 'net.fabricmc:fabric-language-kotlin:1.13.6+kotlin.2.2.20'
+    modImplementation files('local/cobblemon.jar')
+    modCompileOnly 'maven.modrinth:modmenu:11.0.3' // Optional: opens our settings from its list.
+    testImplementation 'org.jetbrains.kotlin:kotlin-test-junit5:2.2.20'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.12.2'
+}
+java { toolchain.languageVersion = JavaLanguageVersion.of(21); withSourcesJar() }
+kotlin { jvmToolchain(21) }
+test { useJUnitPlatform() }
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand version: project.version }
+}
+jar {
+    inputs.property 'archivesName', project.base.archivesName
+    from('LICENSE') { rename { "${it}_${inputs.properties.archivesName}" } }
+}
+
+// Opens the real client on the disposable folder created by `tools/lab.py client`. Its mods come from that folder only.
+if (project.hasProperty('probeDir')) {
+    def lab = file(project.property('probeDir'))
+    // Compile against the same disposable intermediary jars as tools/lab.py. Never package a probe in the mod.
+    def baseProbeClasspath = files(
+        fileTree(lab) { include '*.jar' },
+        fileTree('local') { include 'fabric-loader-*.jar' },
+        fileTree(new File(gradle.gradleUserHomeDir, 'caches/fabric-loom/minecraftMaven/net/minecraft')) {
+            include 'minecraft-common-intermediary/1.21.1-*/*.jar', 'minecraft-clientonly-intermediary/1.21.1-*/*.jar'
+        }
+    )
+    def modProbeClasspath = files(
+        baseProbeClasspath,
+        fileTree(new File(lab, 'mods')) { include '*.jar' },
+        fileTree('local') { include 'kotlin-stdlib-*.jar' }
+    )
+    def registerProbe = { String name, String sourceDir, String classesDir, String archiveName, Object cp ->
+        def compileTask = tasks.register("compile${name}Probe", JavaCompile) {
+            source = fileTree(sourceDir) { include '*.java' }
+            classpath = cp
+            options.encoding = 'UTF-8'
+            options.compilerArgs.add('-proc:none')
+            destinationDirectory = new File(lab, classesDir)
+        }
+        return tasks.register("${name.uncapitalize()}ProbeJar", Jar) {
+            from compileTask
+            from "${sourceDir}/fabric.mod.json"
+            archiveFileName = archiveName
+            destinationDirectory = new File(lab, 'probe')
+        }
+    }
+    def wheel = registerProbe('Wheel', 'tools/wheel', 'wheel-classes', 'wheel-probe.jar', baseProbeClasspath)
+    def motion = registerProbe('Motion', 'tools/attack-motion', 'motion-classes', 'motion-probe.jar', modProbeClasspath)
+    def ghost = registerProbe('Ghost', 'tools/ghost', 'ghost-classes', 'ghost-probe.jar', modProbeClasspath)
+    def work = registerProbe('Work', 'tools/work', 'work-classes', 'work-probe.jar', modProbeClasspath)
+    def flame = registerProbe('Flame', 'tools/flame', 'flame-classes', 'flame-probe.jar', modProbeClasspath)
+    def trip = registerProbe('Trip', 'tools/trip', 'trip-classes', 'trip-probe.jar', modProbeClasspath)
+    def scene = registerProbe('Scene', 'tools/scene-harness', 'scene-classes', 'scene-harness.jar', modProbeClasspath)
+    // Run separately so the work probe keeps its own partner, camera and world.
+    def ghostClient = tasks.register('ghostClient', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+        mods.setFrom(fileTree(new File(lab, 'mods')) { exclude 'fieldlabprobe.jar' }, ghost)
+        runDir = new File(lab, 'ghost-run')
+        jvmArgs.addAll('-Dfieldlab.disposableDemo=true', '-Dcompanions.trace=true', '-Xmx3g')
+        programArgs.add('--demo')
+        useXVFB = true
+        doLast {
+            ['sculk', 'haunt', 'echo'].each { recipe ->
+                def result = new File(lab, "ghost-run/screenshots/ghost_${recipe}_result.png")
+                if (result.length() == 0) throw new GradleException("Missing Ghost result ${recipe}")
+            }
+        }
+    }
+    // The four field work scenes, in their own world. The older probe would fight over the same partner and camera.
+    tasks.register('workClient', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+        dependsOn ghostClient
+        mods.setFrom(fileTree(new File(lab, 'mods')) { exclude 'fieldlabprobe.jar' }, work)
+        runDir = new File(lab, 'run')
+        jvmArgs.addAll('-Dfieldlab.disposableDemo=true', '-Dcompanions.trace=true', '-Xmx3g')
+        programArgs.add('--demo')
+        useXVFB = true
+        doLast {
+            project.copy {
+                from new File(lab, 'ghost-run/screenshots')
+                include 'ghost_*.png'
+                into new File(lab, 'run/screenshots')
+            }
+        }
+    }
+    // Films Flamethrower tick by tick. Pictures only: it checks nothing by itself.
+    tasks.register('flameClient', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+        mods.setFrom(fileTree(new File(lab, 'mods')) { exclude 'fieldlabprobe.jar' }, flame)
+        runDir = new File(lab, 'run')
+        jvmArgs.addAll('-Dfieldlab.disposableDemo=true', '-Dcompanions.trace=true', '-Xmx3g')
+        programArgs.addAll('--demo', '--width', '960', '--height', '540')
+        useXVFB = true
+    }
+    // Films a partner that goes far for wood and stone. `lab.py trip` checks the deliveries.
+    tasks.register('tripClient', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+        mods.setFrom(fileTree(new File(lab, 'mods')) { exclude 'fieldlabprobe.jar' }, trip)
+        runDir = new File(lab, 'run')
+        jvmArgs.addAll('-Dfieldlab.disposableDemo=true', '-Dcompanions.trace=true', '-Xmx3g')
+        programArgs.addAll('--demo', '--width', '960', '--height', '540')
+        useXVFB = true
+    }
+    // Runs any declarative JSON suite in `tools/scene-harness` via `python3 tools/lab.py scene --scene <path>`.
+    tasks.register('sceneClient', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+        mods.setFrom(fileTree(new File(lab, 'mods')) { exclude 'fieldlabprobe.jar' }, scene)
+        runDir = new File(lab, 'run')
+        jvmArgs.addAll('-Dfieldlab.disposableDemo=true', '-Dcompanions.trace=true', '-Xmx3g',
+            '-Dcompanions.scene=' + providers.gradleProperty('sceneFile').orElse(file('tools/scene-harness/examples/ghost.json').absolutePath).get())
+        programArgs.addAll('--demo', '--width', '960', '--height', '540')
+        useXVFB = true
+    }
+    tasks.register('probeClient', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+        mods.setFrom(fileTree(new File(lab, 'mods')), wheel, motion)
+        runDir = new File(lab, 'run') // Loom empties this folder on every start.
+        jvmArgs.addAll('-Dfieldlab.disposableDemo=true', '-Dcompanions.trace=true', '-Xmx3g',
+            '-Dfieldlab.speech=' + file('tools/voice/samples/usa-ataque-rapido.wav'),
+            '-Dfieldlab.speech.en=' + file('tools/voice/samples/en/use-quick-attack.wav'))
+        programArgs.add('--demo')
+        useXVFB = true
+        doLast {
+            ['before', 'windup', 'ranged', 'contact'].each { stage ->
+                def shot = new File(lab, "run/screenshots/motion_${stage}.png")
+                if (shot.length() == 0) throw new GradleException("Missing motion capture ${shot.name}")
+            }
+        }
+    }
+}
+
+// Publishing is explicit: the project ID is supplied by the release workflow.
+modrinth {
+    token = System.getenv('MODRINTH_TOKEN')
+    projectId = providers.gradleProperty('modrinth_project_id').orElse('').get()
+    versionNumber = project.version.toString()
+    versionName = "${project.name} ${project.version}"
+    versionType = providers.gradleProperty('modrinth_version_type').orElse('beta').get()
+    uploadFile = remapJar
+    gameVersions = ['1.21.1']
+    loaders = ['fabric']
+    changelog = file('CHANGELOG.md').text
+    dependencies {
+        required.project 'cobblemon'
+        required.project 'fabric-api'
+    }
+}

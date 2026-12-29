@@ -1,0 +1,19 @@
+{
+  "dig.companions.wheel": "Cavar",
+  "dig.companions.no_partner": "Envie um parceiro do tipo Terra ou de bom faro primeiro",
+  "dig.companions.not_eligible": "%s não sabe farejar tesouros. Tente um tipo Terra ou de bom faro",
+  "dig.companions.already_dug": "%s já encontrou algo hoje. Tente novamente amanhã",
+  "dig.companions.too_far": "Seu parceiro está longe demais",
+  "dig.companions.busy": "Seu parceiro já está cavando um tesouro",
+  "dig.companions.protected": "Área protegida. Seu parceiro não pode cavar aqui",
+  "dig.companions.no_spot": "Não há terra ou areia macia por perto para cavar",
+  "dig.companions.started": "%s farejou um ponto e está indo cavar",
+  "dig.companions.digging": "%s está cavando com as patas",
+  "dig.companions.found": "%s achou ×%s %s e está trazendo para você",
+  "dig.companions.done": "%s desenterrou ×%s %s",
+  "dig.companions.inventory_full_dropped": "Inventário cheio. %s deixou ×%s %s aos seus pés",
+  "dig.companions.no_active": "Nenhuma escavação de tesouro ativa para cancelar",
+  "dig.companions.canceled": "Escavação de tesouro cancelada",
+  "dig.companions.interrupted": "Escavação de tesouro interrompida",
+  "dig.companions.interrupted_dropped": "Escavação interrompida. %s deixou ×%s %s em segurança"
+}

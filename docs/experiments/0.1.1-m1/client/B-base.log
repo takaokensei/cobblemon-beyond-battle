@@ -1,0 +1,31 @@
+[18:23:51] [main/INFO]: Loading Minecraft 1.21.1 with Fabric Loader 0.19.5
+[18:23:52] [main/INFO]: Loading 315 mods:
+	- architectury 13.0.11
+	- cloth-config 15.0.140
+	- cobblemon 1.8.4+1.21.1
+	- fabric-api 0.116.18+1.21.1
+	- fabric-language-kotlin 1.14.2+kotlin.2.4.21
+	- fabricloader 0.19.5
+	- forgeconfigapiport 21.1.6
+	- iris 1.8.14-beta.1+mc1.21.1
+	- java 21
+	- minecraft 1.21.1
+	- mobsbegone 0.0.9
+	- sodium 0.8.13+mc1.21.1
+Caused by: java.net.UnknownHostException: sessionserver.mojang.com
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+java.util.concurrent.CompletionException: java.lang.IllegalStateException: Failed to load Apex Hosting Partner Link plans from API
+Caused by: java.lang.IllegalStateException: Failed to load Apex Hosting Partner Link plans from API
+[18:24:35] [Render thread/INFO]: Initializing Cobblemon client
+[18:24:42] [Render thread/INFO]: OpenGL Renderer: llvmpipe (LLVM 19.1.7, 256 bits)
+[18:24:43] [Render thread/ERROR]: Couldn't set icon
+[18:24:46] [Render thread/INFO]: Using shaderpack: COBBLEVERSE - Shaders
+[18:24:47] [Render thread/WARN]: Removed resource pack file/PokeDiscs.zip from options because it doesn't seem to exist anymore
+[18:24:47] [Render thread/WARN]: Removed resource pack file/Original Pokemon Battle Music.zip from options because it doesn't seem to exist anymore
+[18:24:47] [Render thread/WARN]: Removed resource pack file/JigglyRadio.zip from options because it doesn't seem to exist anymore
+[18:24:47] [Render thread/WARN]: Removed resource pack file/COBBLEVERSE Soundtrack.zip from options because it doesn't seem to exist anymore
+[18:24:56] [Render thread/INFO]: Using shaderpack: COBBLEVERSE - Shaders
+[18:25:23] [Render thread/WARN]: Missing sound for event: minecraft:item.crossbow.loading_end
+[18:25:42] [Render thread/INFO]: Loaded 1470 particle effects
+[18:25:53] [Render thread/INFO]: Loaded 13526 animations from 1364 animation groups
+[18:25:55] [Render thread/INFO]: Loaded 1620 models.

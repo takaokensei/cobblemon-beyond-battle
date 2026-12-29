@@ -1,0 +1,27 @@
+{
+  "move": "shadowball",
+  "boosts": ["cobblemon:spell_tag", "cobblemon:ghost_gem"],
+  "particle": "minecraft:sculk_soul",
+  "sound": "minecraft:block.sculk_catalyst.bloom",
+  "steps": [
+    {
+      "do": "convert", "says": "echo", "cooldown": 600,
+      "from": "minecraft:amethyst_shard", "to": "minecraft:echo_shard", "per": 8, "limit": 8
+    },
+    {
+      "do": "convert", "says": "haunt", "cooldown": 100,
+      "from": "minecraft:pumpkin", "to": "minecraft:jack_o_lantern", "limit": 8
+    },
+    {
+      "do": "convert", "says": "haunt", "cooldown": 100,
+      "from": "minecraft:carved_pumpkin", "to": "minecraft:jack_o_lantern", "limit": 8
+    },
+    {
+      "do": "replace", "says": "sculk", "spread": true, "cooldown": 160,
+      "blocks": {
+        "minecraft:moss_block": "minecraft:sculk",
+        "minecraft:deepslate": "minecraft:sculk"
+      }
+    }
+  ]
+}

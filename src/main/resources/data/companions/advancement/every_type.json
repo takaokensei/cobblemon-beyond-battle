@@ -1,0 +1,35 @@
+{
+  "parent": "companions:first_order",
+  "display": {
+    "icon": {"id": "minecraft:ender_eye"},
+    "title": {"translate": "advancements.companions.every_type.title"},
+    "description": {"translate": "advancements.companions.every_type.description"},
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "bug": {"trigger": "minecraft:impossible"},
+    "dark": {"trigger": "minecraft:impossible"},
+    "dragon": {"trigger": "minecraft:impossible"},
+    "electric": {"trigger": "minecraft:impossible"},
+    "fairy": {"trigger": "minecraft:impossible"},
+    "fighting": {"trigger": "minecraft:impossible"},
+    "fire": {"trigger": "minecraft:impossible"},
+    "flying": {"trigger": "minecraft:impossible"},
+    "ghost": {"trigger": "minecraft:impossible"},
+    "grass": {"trigger": "minecraft:impossible"},
+    "ground": {"trigger": "minecraft:impossible"},
+    "ice": {"trigger": "minecraft:impossible"},
+    "normal": {"trigger": "minecraft:impossible"},
+    "poison": {"trigger": "minecraft:impossible"},
+    "psychic": {"trigger": "minecraft:impossible"},
+    "rock": {"trigger": "minecraft:impossible"},
+    "steel": {"trigger": "minecraft:impossible"},
+    "water": {"trigger": "minecraft:impossible"}
+  },
+  "requirements": [
+    ["bug"], ["dark"], ["dragon"], ["electric"], ["fairy"], ["fighting"], ["fire"], ["flying"], ["ghost"],
+    ["grass"], ["ground"], ["ice"], ["normal"], ["poison"], ["psychic"], ["rock"], ["steel"], ["water"]
+  ]
+}

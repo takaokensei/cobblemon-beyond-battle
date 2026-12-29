@@ -1,0 +1,25 @@
+gradle.projectsEvaluated {
+    def project = gradle.rootProject
+    if (!project.hasProperty('probeDir')) return
+    def lab = new File(project.property('probeDir').toString())
+    def compileArch = project.tasks.register('compileArchetypeProbe', JavaCompile) {
+        source = project.fileTree('tools/flight-archetypes') { include '*.java' }
+        classpath = project.tasks.named('compileMotionProbe').get().classpath
+        options.compilerArgs.add('-proc:none')
+        destinationDirectory = new File(lab, 'arch-classes')
+    }
+    def archJar = project.tasks.register('archetypeProbeJar', Jar) {
+        from compileArch
+        from 'tools/flight-archetypes/fabric.mod.json'
+        archiveFileName = 'archetype-probe.jar'
+        destinationDirectory = new File(lab, 'probe')
+    }
+    def runTaskClass = project.tasks.named('tripClient').get().getClass()
+    project.tasks.register('archetypeClient', runTaskClass) {
+        mods.setFrom(project.fileTree(new File(lab, 'mods')) { exclude 'fieldlabprobe.jar' }, archJar)
+        runDir = new File(lab, 'arch-run')
+        jvmArgs.addAll('-Dfieldlab.disposableDemo=true', '-Dcompanions.trace=true', '-Xmx3g')
+        programArgs.addAll('--demo', '--width', '960', '--height', '540')
+        useXVFB = true
+    }
+}

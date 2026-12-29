@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "chargedtrioprobe",
+  "version": "1.0.0",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.companions.check.ChargedTrioProbe"] },
+  "depends": { "fabricloader": "*", "fabric-api": "*", "minecraft": "1.21.1", "companions": "*" }
+}

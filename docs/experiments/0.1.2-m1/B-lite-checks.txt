@@ -1,0 +1,15 @@
+[20:27:11] [main/INFO]: Loading Minecraft 1.21.1 with Fabric Loader 0.19.5
+[20:27:12] [main/INFO]: Loading 316 mods:
+- cobblemon 1.8.4+1.21.1
+- companions 0.1.2-m1
+- fabric-api 0.116.18+1.21.1
+- fabric-language-kotlin 1.14.2+kotlin.2.4.21
+- mobsbegone 0.0.9
+[20:27:42] [Render thread/INFO]: Field Lab ready. Damage disabled. Block-only guards: [mobsbegone]
+[20:28:04] [Render thread/INFO]: Shaders are disabled because enableShaders is set to false in iris.properties
+[20:28:12] [Render thread/INFO]: Shaders are disabled because enableShaders is set to false in iris.properties
+[20:28:56] [Render thread/INFO]: Loaded 13527 animations from 1365 animation groups
+[20:28:57] [Render thread/INFO]: Loaded 1620 models.
+[20:29:47] [Render thread/INFO]: Loaded 13527 animations from 1365 animation groups
+[20:29:48] [Render thread/INFO]: Loaded 1620 models.
+[20:29:52] [Render thread/INFO]: FieldLab clip=ready mesh=true

@@ -1,0 +1,26 @@
+gradle.projectsEvaluated {
+    def project = gradle.rootProject
+    if (!project.hasProperty('probeDir')) return
+    def lab = new File(project.property('probeDir').toString())
+    def compileScale = project.tasks.register('compileMoveScaleProbe', JavaCompile) {
+        dependsOn project.tasks.named('remapJar')
+        source = project.fileTree('tools/move-scale') { include '*.java' }
+        classpath = project.tasks.named('compileMotionProbe').get().classpath + project.files(project.tasks.named('remapJar').get().archiveFile)
+        options.compilerArgs.add('-proc:none')
+        destinationDirectory = new File(lab, 'move-scale-classes')
+    }
+    def scaleJar = project.tasks.register('moveScaleProbeJar', Jar) {
+        from compileScale
+        from 'tools/move-scale/fabric.mod.json'
+        archiveFileName = 'move-scale-probe.jar'
+        destinationDirectory = new File(lab, 'probe')
+    }
+    def runTaskClass = project.tasks.named('flameClient').get().getClass()
+    project.tasks.register('moveScaleClient', runTaskClass) {
+        mods.setFrom(project.fileTree(new File(lab, 'mods')) { exclude 'fieldlabprobe.jar' }, scaleJar)
+        runDir = new File(lab, 'move-scale-run')
+        jvmArgs.addAll('-Dfieldlab.disposableDemo=true', '-Dcompanions.trace=true', '-Xmx3g')
+        programArgs.addAll('--demo', '--width', '640', '--height', '360')
+        useXVFB = true
+    }
+}

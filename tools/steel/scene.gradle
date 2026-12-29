@@ -1,0 +1,26 @@
+// Extra client experiment. Keep all standard probes and their tasks untouched.
+gradle.projectsEvaluated {
+    def root = gradle.rootProject
+    def lab = root.file(root.property('probeDir'))
+    def compile = root.tasks.register('compileSteelProbe', JavaCompile) {
+        source = root.fileTree('tools/steel') { include '*.java' }
+        classpath = root.tasks.named('compileMotionProbe').get().classpath
+        options.compilerArgs.add('-proc:none')
+        destinationDirectory = new File(lab, 'steel-classes')
+    }
+    def probe = root.tasks.register('steelProbeJar', Jar) {
+        from compile
+        from 'tools/steel/fabric.mod.json'
+        archiveFileName = 'steel-probe.jar'
+        destinationDirectory = new File(lab, 'probe')
+    }
+    def work = root.tasks.named('workClient').get()
+    root.tasks.register('steelClient', work.class.superclass) {
+        mods.setFrom(root.fileTree(new File(lab, 'mods')) { exclude 'fieldlabprobe.jar' }, probe)
+        runDir = new File(lab, 'run')
+        jvmArgs.addAll('-Dfieldlab.disposableDemo=true', '-Dcompanions.trace=true', '-Xmx3g',
+            '-Dsteel.baseline=' + root.property('steelBaseline'))
+        programArgs.addAll('--demo', '--width', '960', '--height', '540')
+        useXVFB = work.useXVFB.get()
+    }
+}

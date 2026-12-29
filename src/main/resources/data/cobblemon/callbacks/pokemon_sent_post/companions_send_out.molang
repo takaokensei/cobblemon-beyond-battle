@@ -1,0 +1,10 @@
+'Extra particle cues for shiny and alpha party arrivals; common send-out already plays Cobblemon cry.';
+
+q.pokemon.is_in_party ? {
+    q.pokemon.is_shiny ? {
+        q.pokemon_entity.spawn_bedrock_particles('cobblemon:protect-sparkle', 'middle');
+    };
+    q.pokemon.is_alpha ? {
+        q.pokemon_entity.spawn_bedrock_particles('cobblemon:alphaboost_actorsparks', 'middle');
+    };
+};

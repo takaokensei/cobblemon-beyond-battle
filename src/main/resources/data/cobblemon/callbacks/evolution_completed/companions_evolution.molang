@@ -1,0 +1,8 @@
+'Celebratory Cobblemon burst and cry clip when a sent-out partner finishes evolving.';
+
+t.ent = q.pokemon.entity;
+q.pokemon.is_in_party && t.ent != 0 ? {
+    t.ent.spawn_bedrock_particles('cobblemon:alphaboost_actorburst', 'middle');
+    t.ent.spawn_bedrock_particles('cobblemon:shine_sparkle1', 'middle');
+    t.ent.play_animation('cry');
+};
