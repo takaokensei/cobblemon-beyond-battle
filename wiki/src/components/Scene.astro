@@ -1,7 +1,7 @@
 ---
 import Landscape from './Landscape.astro';
 import { manifest } from '../data/assets.mjs';
-const { name, label, variant = 'feature', side = -0.5 } = Astro.props;
+const { autoplay = true, name, label, variant = 'feature', side = -0.5 } = Astro.props;
 const wide = variant === 'hero';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const { file, rev, actors } = variant === 'none' ? {} : manifest(name);
@@ -12,6 +12,7 @@ const pt = Astro.locals.starlightRoute.locale === 'pt-br';
   <figure
     class:list={['scene', variant, { wide }]}
     data-scene={`${base}/${file}?v=${rev}`}
+    data-autoplay={String(autoplay)}
     data-side={side}
     data-actors={JSON.stringify(actors)}
   >
@@ -138,7 +139,7 @@ const pt = Astro.locals.starlightRoute.locale === 'pt-br';
       economy ||= localStorage.getItem('island.static') === 'true';
     } catch {}
     tools.hidden = false;
-    if (!economy) near.observe(figure);
+    if (!economy && figure.dataset.autoplay === 'true') near.observe(figure);
     window.addEventListener(
       'pagehide',
       (e) => {

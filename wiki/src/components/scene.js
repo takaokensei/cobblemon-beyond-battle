@@ -4,7 +4,7 @@ import { props } from './props.js';
 import { partners } from './partners.js';
 import {
   ACESFilmicToneMapping,
-  Color,
+  Color, CircleGeometry, Mesh,
   Raycaster,
   DirectionalLight,
   Group,
@@ -186,11 +186,12 @@ export async function show(figure, fail) {
   let push = 0;
   let held = null;
 
-  let pixelBudget = 800000;
+  const MIN_DPR = 1.0;
+  let economical = false;
   const place = () => {
     const { clientWidth: w, clientHeight: h } = viewport;
     if (!w || !h) return;
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2, Math.sqrt(pixelBudget / (w * h))));
+    renderer.setPixelRatio(Math.max(MIN_DPR, Math.min(devicePixelRatio, economical ? 1.82 : 2)));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     frameCamera(camera, size, radius, figure.classList.contains('wide'));
@@ -209,7 +210,22 @@ export async function show(figure, fail) {
   const clear = new Color('#ffffff'),
     deep = new Color('#6398ca');
   let night = theme();
-  let batch;
+  const home = figure.classList.contains('wide');
+  let batch = home ? fastStage(scene, model, materials.toy) : null;
+  if (home) {
+    renderer.shadowMap.enabled = false;
+    const shape = new CircleGeometry(1, 24);
+    const shade = new MeshBasicMaterial({color:0x132c34, transparent:true, opacity:.28, depthWrite:false});
+    for (const name of ['bob_ember','bob_moss','bob_tide']) {
+      const actor = model.getObjectByName(name);
+      const shadow = new Mesh(shape, shade);
+      shadow.rotation.x = -Math.PI / 2;
+      shadow.position.copy(actor.position);
+      shadow.position.y = name === 'bob_tide' ? -.14 : .015;
+      shadow.scale.set(.61,.43,1);
+      model.add(shadow);
+    }
+  }
   const draw = (t) => {
     for (const [i, [move, o]] of actors.entries()) move(o, t, i);
     spray.forEach((mist, i) => {
@@ -235,7 +251,6 @@ export async function show(figure, fail) {
     renderer.render(scene, camera);
   };
 
-  const home = figure.classList.contains('wide');
   let clock = home ? 0 : url.pathname.endsWith('/moves.glb') ? 1.1 : 1.6,
     last = 0,
     visible = false,
@@ -280,30 +295,26 @@ export async function show(figure, fail) {
       fast: !!batch,
     });
   }
-  let samples = 0,
-    slow = 0;
+  let samples = 0, slow = 0, fast = 0;
   const frame = (now) => {
     const dt = last ? (now - last) / 1000 : 0;
     last = now;
     clock += Math.min(0.25, dt);
     night += Math.sign(theme() - night) * Math.min(Math.abs(theme() - night), dt / 0.26);
     // Avoid degrading a scene because of a single shader compilation or background tab.
-    if (dt > 0 && samples < 32) {
-      samples++;
-      if (dt > 0.034) slow++;
-      if (samples === 16 && slow >= 10) {
+    if (dt > 0 && ++samples > 20) {
+      slow = dt > .034 ? slow + 1 : Math.max(0, slow - 1);
+      fast = dt < .021 ? fast + 1 : 0;
+      if (!economical && slow >= 12) {
+        economical = true;
         renderer.shadowMap.enabled = false;
-        fires.forEach((light) => (light.visible = false));
-        batch = fastStage(scene, model, materials.toy);
-        model.children.filter((o) => o.isPointLight).forEach((o) => (o.visible = false));
-        pixelBudget = 180000;
+        batch ??= fastStage(scene, model, materials.toy);
+        place();
+      } else if (economical && fast >= 90) {
+        economical = false;
         slow = 0;
         place();
       }
-    }
-    if (samples === 32 && batch && slow >= 10 && pixelBudget > 120000) {
-      pixelBudget = 120000;
-      place();
     }
     const step = Math.min(dt, 0.08);
     if (held === null && target !== null) {
@@ -318,8 +329,7 @@ export async function show(figure, fail) {
       push *= decay;
     }
     draw(clock);
-    if (samples === 16 || samples === 32) report();
-    if (samples === 32) samples++;
+    if (samples % 20 === 0) report();
   };
   function update() {
     last = 0;

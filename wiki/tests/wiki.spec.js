@@ -203,7 +203,7 @@ test('slow frames activate batching and keep the scene interactive', async ({ pa
   await expect(canvas).toHaveAttribute('data-stats', /"fast":true/, { timeout: 25000 });
   const stats = JSON.parse(await canvas.getAttribute('data-stats'));
   expect(await canvas.evaluate(c => c.width / c.clientWidth)).toBeGreaterThanOrEqual(1);
-  expect(stats.calls).toBeLessThan(50);
+  expect(stats.calls).toBeLessThanOrEqual(25);
   expect(stats.triangles).toBeGreaterThan(20000);
   await page.locator('[data-pause]').click();
   const before = await canvas.screenshot();

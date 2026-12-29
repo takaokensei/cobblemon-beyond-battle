@@ -8,11 +8,24 @@ export default defineConfig({
   site: 'https://takaokensei.github.io',
   base: '/cobblemon-beyond-battle',
   trailingSlash: 'always',
+  vite: {
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (id.includes('/three/build/three.core')) return 'three-core';
+            if (id.includes('/three/build/three.module')) return 'three-renderer';
+            if (id.includes('/three/examples/')) return 'three-loaders';
+          },
+        },
+      },
+    },
+  },
   integrations: [
     starlight({
       title: 'Beyond Battle',
       description: 'How to play Cobblemon Beyond Battle: orders, moves, field work, partners and servers.',
-      logo: { src: './src/assets/logo.png', alt: '' },
+      logo: { src: './src/assets/logo.webp', alt: '' },
       favicon: '/favicon.png',
       social: [{ icon: 'github', label: 'GitHub', href: repo }],
       editLink: { baseUrl: `${repo}/edit/main/wiki/` },

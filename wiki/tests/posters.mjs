@@ -18,7 +18,7 @@ try {
     await page.addStyleTag({
       content: `body * {visibility:hidden!important} html,body {background:transparent!important} .scene {position:fixed!important;left:0!important;top:0!important;width:960px!important;height:776px!important;border:0!important;z-index:100!important} .scene canvas {visibility:visible!important} .stage,.main-pane {overflow:visible!important}`,
     });
-    if (await page.locator('[data-load]:enabled').isVisible()) await page.locator('[data-load]').evaluate(b=>b.click());
+    if (await page.locator('[data-autoplay=false]').count()) await page.locator('[data-load]').evaluate(b=>b.click());
     await page.waitForSelector('.scene.ready', { state: 'attached', timeout: 15000 });
     const png = await page.screenshot({ omitBackground: true, clip: { x: 0, y: 0, width: 960, height: 720 } });
     await sharp(png)

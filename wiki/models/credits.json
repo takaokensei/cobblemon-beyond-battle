@@ -101,7 +101,8 @@
       "public/posters/voice.webp",
       "public/posters/voice-night.webp",
       "public/share.jpg",
-      "src/assets/logo.png"
+      "src/assets/logo.png",
+      "src/assets/logo.webp"
     ],
     "author": "Cobblemon team and contributors",
     "version": "Cobblemon 1.8.4",
