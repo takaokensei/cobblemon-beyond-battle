@@ -1,20 +1,59 @@
 ---
-// The home page's title, with the 3D scene beside it instead of a picture.
-import { LinkButton } from '@astrojs/starlight/components';
 import Landscape from './Landscape.astro';
 import Scene from './Scene.astro';
-const { data } = Astro.locals.starlightRoute.entry;
-const { title = data.title, tagline, actions = [] } = data.hero ?? {};
+import { deps, cobble, docs, repo, project, release } from '../data/site.mjs';
+const { locale, entry } = Astro.locals.starlightRoute;
+const pt = locale === 'pt-br';
 ---
+
+<a class="skip-guides" href="#guides">
+  {pt ? 'Pular para guias' : 'Skip to guides'}
+</a>
 <div class="stage">
-  <div class="horizon"><Landscape /></div>
+  <div class="horizon">
+    <Landscape />
+  </div>
   <div class="words">
-    <div class="edition">Fabric <span>◆</span> Minecraft 1.21.1</div>
-    <h1 id="_top" data-page-title>{title === 'Cobblemon Beyond Battle' ? <>Cobblemon <em>Beyond Battle</em></> : title}</h1>
-    <p>{tagline}</p>
+    <div class="edition">
+      Fabric ◆ Minecraft {deps.minecraft}
+      <br />
+      Cobblemon {cobble} ◆ Java {deps.java.replace('>=', '')}+
+    </div>
+    <h1 id="_top" data-page-title>
+      Beyond <em>Battle</em>
+    </h1>
+    <p>{entry.data.hero?.tagline}</p>
     <div class="actions">
-      {actions.map(({ text, link, variant, icon }) => <LinkButton href={link} variant={variant} icon={icon?.name}>{text}</LinkButton>)}
+      <a class="cta" href="install/">
+        {pt ? 'Guia de instalação' : 'Installation guide'} →
+      </a>
+      <a class="cta alt" href={project}>
+        {release.pending ? (pt ? 'Modrinth · em análise' : 'Modrinth · in review') : 'Download on Modrinth'} ↗
+      </a>
+    </div>
+    <div class="revision">
+      {pt ? 'Guia' : 'Docs for'} {docs} ·{' '}
+      <a href={repo + '/blob/main/CHANGELOG.md#' + docs.replaceAll('.', '')}>
+        {pt ? 'Novidades' : 'What changed'}
+      </a>{' '}
+      · <a href="install/#limits">{pt ? 'Limitações' : 'Known limitations'}</a>
+      <span class="locale-shortcut">
+        {' '}
+        ·{' '}
+        <a hreflang={pt ? 'en' : 'pt-BR'} href={pt ? '../' : 'pt-br/'}>
+          {pt ? 'English' : 'Português'}
+        </a>
+      </span>
     </div>
   </div>
-  <Scene name="home" wide label="A floating island with Charmander by a campfire, Squirtle in a pond, Bulbasaur on the bank and Pidgey overhead. Drag to turn it." />
+  <Scene
+    name="home"
+    side={-0.22}
+    variant="hero"
+    label={
+      pt
+        ? 'Ilha ilustrativa com uma fogueira, lago e quatro parceiros.'
+        : 'Illustration of four partners around a campfire and a pond.'
+    }
+  />
 </div>

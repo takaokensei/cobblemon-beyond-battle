@@ -7,16 +7,20 @@ import SpeciesTable from '../../components/SpeciesTable.astro';
 import { count } from '../../data/mod.mjs';
 import Scene from '../../components/Scene.astro';
 
-<Scene name="species" side={-1.15} label="Squirtle, Charmander and Bulbasaur on stands." />
+[Find a species](#species-list)
 
 Any Pokémon that Cobblemon has can be your partner. Some also have animations made for this mod:
 
 - **Own attack** ({count.attacks} species): the body has its own movement for that move. Eevee zigzags into Quick Attack, and Snorlax falls on its belly for Body Slam.
-- **Own charge pose** ({count.charge} species): what it does while you hold **G**.
+- **Own charge pose** ({count.charge} species): what it does while you hold <kbd>G</kbd>.
 - **Own habit** ({count.habits} species): something it does now and then at rest. Pikachu rubs its cheeks.
 - **Own travel**: how it takes off, or how it runs on long trips.
 
 All others use an animation that fits their kind of body, or Cobblemon's own.
+
+<Scene name="species" side={-1.15} label="Squirtle, Charmander and Bulbasaur on stands." />
+
+<span id="species-list"></span>
 
 <SpeciesTable />
 

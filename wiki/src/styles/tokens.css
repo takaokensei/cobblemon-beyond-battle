@@ -1,0 +1,50 @@
+:root {
+  --sl-color-accent-low: #10313a;
+  --sl-color-accent: #267880;
+  --sl-color-accent-high: #a9f0e4;
+  --sl-color-bg: #101c24;
+  --sl-color-bg-nav: #0d1820;
+  --sl-color-bg-sidebar: #0d1820;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #d3f1ee;
+  --sl-color-accent: #1b6a72;
+  --sl-color-accent-high: #0f3f45;
+  --sl-color-bg: #fbfcf8;
+  --sl-color-bg-nav: #f4f7f2;
+  --sl-color-bg-sidebar: #f4f7f2;
+}
+/* Island daylight and twilight */
+:root {
+  --paper: #182932;
+  --line: #2b414b;
+  --heading: #f3f8f4;
+  --leaf: #7de3bb;
+  --sky: #122839;
+  --mist: #336369;
+  --cloud: #294657;
+  --far: #29525b;
+  --near: #1c4147;
+  --forest: #152f35;
+  --sl-color-accent: #378e78;
+  --sl-color-accent-high: var(--leaf);
+}
+:root[data-theme='light'] {
+  --paper: #fff;
+  --line: #d8e4dc;
+  --heading: #142f33;
+  --leaf: #096d57;
+  --sky: #c2e8f9;
+  --mist: #fdf7cd;
+  --cloud: #f2fcff;
+  --far: #a7d6cf;
+  --near: #7dbab0;
+  --forest: #508e82;
+  --sl-color-accent: #096d57;
+  --sl-color-accent-high: var(--leaf);
+}
+:root {
+  --focus: var(--leaf);
+  --gap: 0.8rem;
+  --anchor: calc(var(--sl-nav-height) + 3.5rem);
+}

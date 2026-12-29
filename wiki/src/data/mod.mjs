@@ -1,5 +1,6 @@
 // Reads the mod's own files, so that the tables always match the code on the same commit.
 import fs from 'node:fs';
+import { validate } from './validate.mjs';
 import path from 'node:path';
 import types from './move-types.json' with { type: 'json' };
 
@@ -10,18 +11,37 @@ const resources = 'src/main/resources';
 const animations = `${resources}/assets/companions/bedrock/animations`;
 
 const catalog = read('src/main/kotlin/dev/companions/action/OfficialMoveCatalog.kt');
-const custom = {
-  flamethrower: ['Flamethrower', false],
-  solarbeam: ['Solar Beam', false],
-  surf: ['Surf', false],
-  waterfall: ['Waterfall', false],
-  hyperbeam: ['Hyper Beam', false],
-};
+const registry = read('src/main/kotlin/dev/companions/action/MoveCatalog.kt');
+const names = registry.match(/listOf\(([^)]+)\) \+ OfficialMoveCatalog.specs/)?.[1].split(', ');
+const directory = `${resources}/data/companions/companions/moves`;
+const files = fs.readdirSync(path.join(root, directory)).filter((f) => f.endsWith('.json'));
+if (!names || files.length !== names.length) throw Error('MoveCatalog and move JSON files disagree');
+const special = files.flatMap((file) => {
+  const { id, mechanism, displayNamePtBr: alias, maxRange: range } = JSON.parse(read(directory + '/' + file));
+  const key = names.find((key) => key.replaceAll('_', '').toLowerCase() === id);
+  if (!key || file !== id + '.json' || !registry.includes('id = "' + id + '"'))
+    throw Error('Orphan move ' + file);
+  const name = key
+    .toLowerCase()
+    .split('_')
+    .map((w) => w[0].toUpperCase() + w.slice(1))
+    .join(' ');
+  return mechanism === 'UTILITY' ? [] : [{ id, name, alias, range, contact: false }];
+});
+const [, close, far] = catalog.match(/maxRange = if \(contact\) ([\d.]+) else ([\d.]+)/) ?? [];
+const status = new Set(
+  'amnesia cottonguard doubleteam growl haze hypnosis kinesis leechseed leer lightscreen mist mudsport nastyplot poisongas poisonpowder powder protect ragepowder reflect sandattack scaryface sing sleeppowder smokescreen spore stringshot stunspore supersonic swordsdance tailwhip thunderwave toxic watersport willowisp withdraw'.split(
+    ' ',
+  ),
+);
 
 const table = (name) => {
   const found = catalog.match(new RegExp(`const val ${name} = """([\\s\\S]*?)"""`));
   if (!found) throw new Error(`The move list ${name} was not found in OfficialMoveCatalog.kt`);
-  return found[1].trim().split('\n').map((line) => line.trim().split('|'));
+  return found[1]
+    .trim()
+    .split('\n')
+    .map((line) => line.trim().split('|'));
 };
 
 const clips = {};
@@ -29,25 +49,24 @@ const habits = [];
 for (const file of fs.readdirSync(path.join(root, animations))) {
   const found = file.match(/^companions_(habit_)?(\w+)\.animation\.json$/);
   if (!found) continue;
-  const names = Object.keys(JSON.parse(read(`${animations}/${file}`)).animations).map((name) => name.split('.').at(-1));
-  if (found[1]) habits.push(found[2]);
-  else clips[found[2]] = names;
+  const tracks = JSON.parse(read(`${animations}/${file}`)).animations;
+  const names = Object.keys(tracks).map((name) => name.split('.').at(-1));
+  if (found[1]) {
+    const key = 'animation.companions_habit_' + found[2] + '.habit';
+    const entry = tracks[key];
+    if (!(entry?.animation_length > 0)) throw Error('Missing habit animation ' + key);
+    habits.push(found[2]);
+  } else clips[found[2]] = names;
 }
 
-const range = (id) => {
-  const file = `${resources}/data/companions/companions/moves/${id}.json`;
-  return JSON.parse(read(file)).maxRange;
-};
-
-export const moves = [
-  ...Object.entries(custom).map(([id, [name]]) => ({ id, name, contact: false, range: range(id) })),
-  ...table('RANGED').map(([id, name]) => ({ id, name, contact: false, range: 12 })),
-  ...table('CONTACT').map(([id, name]) => ({ id, name, contact: true, range: 3.5 })),
-]
-  .map((move) => {
-    if (!types[move.id]) throw new Error(`Add the type of ${move.id} to wiki/src/data/move-types.json`);
-    return { ...move, type: types[move.id] };
-  })
+const official = (key, contact) =>
+  table(key).map((fields) => {
+    if (fields.length !== 3) throw Error('Invalid ' + key + ' row ' + fields);
+    const [id, name, alias] = fields;
+    return { id, name, alias, contact, range: Number(contact ? close : far) };
+  });
+export const moves = validate([...special, ...official('RANGED', false), ...official('CONTACT', true)], types)
+  .map((move) => ({ ...move, type: types[move.id], status: status.has(move.id) }))
   .sort((a, b) => a.name.localeCompare(b.name));
 
 const moveNames = Object.fromEntries(moves.map((move) => [move.id, move.name]));
@@ -56,14 +75,37 @@ const title = (name) => name[0].toUpperCase() + name.slice(1);
 // Shared clips have names of body shapes, not of species. They have no charge pose or listed move of their own.
 const shared = new Set(['body', 'dance', 'edge', 'flight', 'joy', 'mood', 'solar', 'surf', 'wake']);
 
+// Two shipped body clips are not registered as field moves in this release.
+// Keep them out of search and require review if another unmatched clip appears.
+const dormant = new Set(['golem.earthquake', 'lucario.aurasphere']);
+for (const [actor, tracks] of Object.entries(clips)) {
+  if (shared.has(actor)) continue;
+  for (const clip of tracks) {
+    if (
+      moveNames[clip] ||
+      /^(hold.*|boost|brake|gallop|landing|release|release_flying|start|takeoff)$/.test(clip)
+    )
+      continue;
+    if (!dormant.has(actor + '.' + clip)) throw Error('Unregistered animation ' + actor + '.' + clip);
+  }
+}
+
 export const species = [...new Set([...Object.keys(clips).filter((name) => !shared.has(name)), ...habits])]
   .sort()
   .map((id) => ({
+    id,
     name: title(id),
-    moves: (clips[id] ?? []).filter((clip) => moveNames[clip]).map((clip) => moveNames[clip]).sort(),
+    moves: (clips[id] ?? [])
+      .filter((clip) => moveNames[clip])
+      .map((clip) => moveNames[clip])
+      .sort(),
     charge: (clips[id] ?? []).some((clip) => clip.startsWith('hold')),
     habit: habits.includes(id),
-    travel: (clips[id] ?? []).includes('takeoff') ? 'Flight' : (clips[id] ?? []).includes('gallop') ? 'Gallop' : '',
+    travel: (clips[id] ?? []).includes('takeoff')
+      ? 'Flight'
+      : (clips[id] ?? []).includes('gallop')
+        ? 'Gallop'
+        : '',
   }))
   .filter((one) => one.moves.length || one.charge || one.habit || one.travel);
 
@@ -81,7 +123,9 @@ const made = (to) => {
   if (to.count > 1) text = `${to.count} × ${text}`;
   if (potion) text += ` of ${potion}`;
   if (spells) {
-    const list = Object.entries(spells).map(([key, level]) => `${words(key)} ${level}`).join(', ');
+    const list = Object.entries(spells)
+      .map(([key, level]) => `${words(key)} ${level}`)
+      .join(', ');
     text += ` with ${list}`;
   }
   if (parts['minecraft:food']) text += ' (a better meal)';
@@ -94,10 +138,22 @@ export function recipes(type) {
   return steps.flatMap((step) => {
     if (step.do === 'convert') {
       const note = [step.limit && `up to ${step.limit} at a time`, step.min_tier && 'needs a strong partner'];
-      return [{ from: step.per > 1 ? `${step.per} × ${words(step.from)}` : words(step.from), to: made(step.to), on: 'Dropped items', note: note.filter(Boolean).join(', ') }];
+      return [
+        {
+          from: step.per > 1 ? `${step.per} × ${words(step.from)}` : words(step.from),
+          to: made(step.to),
+          on: 'Dropped items',
+          note: note.filter(Boolean).join(', '),
+        },
+      ];
     }
     if (step.do === 'replace') {
-      return Object.entries(step.blocks).map(([from, to]) => ({ from: words(from), to: words(to), on: 'Blocks', note: '' }));
+      return Object.entries(step.blocks).map(([from, to]) => ({
+        from: words(from),
+        to: words(to),
+        on: 'Blocks',
+        note: '',
+      }));
     }
     return [];
   });

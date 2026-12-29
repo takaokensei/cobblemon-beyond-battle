@@ -1,0 +1,88 @@
+---
+const pt = Astro.locals.starlightRoute.locale === 'pt-br';
+const commands = [
+  ['order come here', 'Call your partner', 'Chamar o parceiro'],
+  ['stop', 'Cancel the order', 'Cancelar a ordem'],
+  ['partner', 'Cycle partners', 'Trocar de parceiro'],
+  ['status', 'Check activity', 'Consultar atividade'],
+  ['work', 'Work where you aim', 'Trabalhar no alvo'],
+  ['work on', 'Enable your work mode', 'Ativar trabalho pessoal'],
+  ['work off', 'Return to moves', 'Voltar aos golpes'],
+  ['work allow', 'Allow work in this world', 'Autorizar trabalho no mundo'],
+  ['work deny', 'Block work in this world', 'Bloquear trabalho no mundo'],
+  ['defense on', 'Enable protection', 'Ativar proteção'],
+  ['defense off', 'Disable protection', 'Desativar proteção'],
+  ['defense allow', 'Allow damage to hostile monsters', 'Permitir dano a monstros hostis'],
+  ['defense deny', 'Block damage to hostile monsters', 'Bloquear dano a monstros hostis'],
+  ['dig', 'Search for treasure', 'Procurar tesouro'],
+  ['dig cancel', 'Stop digging', 'Parar de cavar'],
+  ['lift', 'Bring an item with a Psychic partner', 'Trazer item com parceiro psíquico'],
+  ['lift cancel', 'Stop lifting', 'Parar de levitar'],
+  ['farm size 4', 'Set farm radius to 4 (1–8)', 'Raio da fazenda de 4 (1–8)'],
+];
+---
+
+<label hidden class="command-query">
+  {pt ? 'Buscar comando ou função' : 'Search commands or roles'} <input type="search" placeholder="work" />
+</label>
+<span role="status" class="copy-status"></span>
+<div class="commands">
+  {commands.map(([cmd, en, br]) => {
+    const full = '/companions' + (cmd.startsWith('farm') ? '' : ' ') + cmd;
+    return (
+      <div>
+        <div>
+          <code>{full}</code>
+          <br />
+          {pt ? br : en} ·{' '}
+          <small>
+            {/ (allow|deny)$/.test(cmd)
+              ? pt
+                ? 'Dono ou operador'
+                : 'Owner or operator'
+              : pt
+                ? 'Jogador, se permitido'
+                : 'Player, where allowed'}
+          </small>
+        </div>
+        <button hidden data-copy={full} aria-label={(pt ? 'Copiar ' : 'Copy ') + full}>
+          {pt ? 'Copiar' : 'Copy'}
+        </button>
+      </div>
+    );
+  })}
+</div>
+<script>
+  import { normalize } from '../data/normalize.js';
+  const input = document.querySelector<HTMLInputElement>('.command-query input')!;
+  input.parentElement!.hidden = false;
+  input.oninput = () => {
+    const q = normalize(input.value);
+    let count = 0;
+    for (const row of document.querySelectorAll<HTMLElement>('.commands>div')) {
+      row.hidden = !normalize(row.firstElementChild!.textContent!).includes(q);
+      if (!row.hidden) count++;
+    }
+    document.querySelector('.copy-status')!.textContent = count
+      ? count + (pt ? ' comandos' : ' commands')
+      : pt
+        ? 'Nenhum comando. Limpe a busca.'
+        : 'No commands. Clear the search.';
+  };
+  const pt = document.documentElement.lang.startsWith('pt');
+  for (const b of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+    b.hidden = false;
+    b.onclick = async () => {
+      let status = '';
+      try {
+        await navigator.clipboard.writeText(b.dataset.copy!);
+        status = pt ? 'Copiado' : 'Copied';
+      } catch {
+        status = pt ? 'Selecione o comando para copiar' : 'Select the command to copy';
+      }
+      document.querySelector('.copy-status')!.textContent = status + ' ' + b.dataset.copy;
+      b.textContent = status;
+      setTimeout(() => (b.textContent = pt ? 'Copiar' : 'Copy'), 2200);
+    };
+  }
+</script>

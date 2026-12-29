@@ -1,0 +1,99 @@
+[
+  {
+    "files": [
+      "public/models/commands.glb",
+      "public/models/data-packs.glb",
+      "public/models/farm-team.glb",
+      "public/models/field-work.glb",
+      "public/models/help.glb",
+      "public/models/home.glb",
+      "public/models/install.glb",
+      "public/models/life.glb",
+      "public/models/moves.glb",
+      "public/models/orders.glb",
+      "public/models/servers.glb",
+      "public/models/species.glb",
+      "public/models/voice.glb"
+    ],
+    "author": "takaokensei",
+    "version": "1.0.0",
+    "license": "Apache-2.0",
+    "source": "https://github.com/takaokensei/cobblemon-beyond-battle/tree/main/wiki/models",
+    "changes": "Procedural island scenery and original placeholder shapes, baked contact shadows, Meshopt compression."
+  },
+  {
+    "files": [
+      "public/partners/bulbasaur.glb",
+      "public/partners/charmander-jet.glb",
+      "public/partners/charmander.glb",
+      "public/partners/pidgey.glb",
+      "public/partners/squirtle.glb"
+    ],
+    "author": "Cobblemon team and contributors",
+    "version": "Cobblemon 1.8.4",
+    "license": "CC BY-NC 3.0 https://creativecommons.org/licenses/by-nc/3.0/",
+    "source": "https://modrinth.com/mod/cobblemon/version/PdOzYHKU",
+    "changes": "Rigid parts with sampled vertex paint and baked poses. Includes a separate open-jaw clip. Model folder licenses in assets/cobblemon/bedrock/pokemon/models/{0001_bulbasaur,0004_charmander,0007_squirtle,0016_pidgey}/license."
+  },
+  {
+    "files": [
+      "public/clips/charizard.jpg",
+      "public/clips/charizard.mp4",
+      "public/clips/dance.jpg",
+      "public/clips/dance.mp4",
+      "public/clips/delivery.jpg",
+      "public/clips/delivery.mp4",
+      "public/clips/family-photo.jpg",
+      "public/clips/family-photo.mp4",
+      "public/clips/farm.jpg",
+      "public/clips/farm.mp4",
+      "public/clips/flamethrower.jpg",
+      "public/clips/flamethrower.mp4",
+      "public/clips/order-wheel.jpg",
+      "public/clips/order-wheel.mp4",
+      "public/clips/saddle.jpg",
+      "public/clips/saddle.mp4",
+      "public/clips/starters-photo.jpg",
+      "public/clips/starters-photo.mp4",
+      "public/clips/surf.jpg",
+      "public/clips/surf.mp4",
+      "public/clips/waterfall.jpg",
+      "public/clips/waterfall.mp4",
+      "public/clips/wood.jpg",
+      "public/clips/wood.mp4"
+    ],
+    "author": "takaokensei (capture), Cobblemon contributors and game asset owners",
+    "version": "Cobblemon 1.8.4",
+    "license": "Game footage. Original asset rights retained. Check individual permissions before reuse.",
+    "source": "https://modrinth.com/mod/cobblemon/version/PdOzYHKU",
+    "changes": "In-game video capture and still frames, including time-compressed farm footage."
+  },
+  {
+    "files": [
+      "models/interaction.jpg",
+      "models/review.jpg",
+      "models/wiki-preview.jpg",
+      "public/favicon.png",
+      "public/posters/commands.webp",
+      "public/posters/data-packs.webp",
+      "public/posters/farm-team.webp",
+      "public/posters/field-work.webp",
+      "public/posters/help.webp",
+      "public/posters/home.webp",
+      "public/posters/install.webp",
+      "public/posters/life.webp",
+      "public/posters/moves.webp",
+      "public/posters/orders.webp",
+      "public/posters/servers.webp",
+      "public/posters/species.webp",
+      "public/posters/voice.webp",
+      "public/share.jpg",
+      "src/assets/logo.png"
+    ],
+    "author": "Cobblemon team and contributors",
+    "version": "Cobblemon 1.8.4",
+    "license": "CC BY-NC 3.0 https://creativecommons.org/licenses/by-nc/3.0/",
+    "source": "https://modrinth.com/mod/cobblemon/version/PdOzYHKU",
+    "changes": "Rendered portraits, static scene frames and wiki screenshots. review.jpg is historical and predates articulated web meshes."
+  }
+]

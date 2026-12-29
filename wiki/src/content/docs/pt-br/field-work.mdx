@@ -1,0 +1,177 @@
+---
+title: Trabalho de campo
+description: Ative o trabalho e consulte receitas por ingrediente, resultado e alvo.
+---
+
+import Clip from '../../../components/Clip.astro';
+import Finder from '../../../components/Finder.astro';
+import Permissions from '../../../components/Permissions.astro';
+import Recipes from '../../../components/Recipes.astro';
+import Scene from '../../../components/Scene.astro';
+
+[Buscar receitas](#receitas)
+
+O trabalho altera blocos e itens e começa desligado. Faça backup do mundo.
+
+<span id="turn-it-on"></span>
+
+## Como ativar
+
+<Permissions />
+
+Mire em um bloco ou item caído a até 16 blocos e toque em <kbd>G</kbd>. Se o parceiro ativo não puder ajudar, outro que estiver fora pode assumir. Ao sair do mundo ou recolher o último parceiro, o modo desliga.
+
+<Scene name="field-work" label="Forno, madeira e minerais próximos ao parceiro." />
+
+## Coleta
+
+Peça madeira ou minério. Parceiros voadores procuram a até 160 blocos e os demais a até 96. Só contam minérios expostos ou visíveis. O item equipado ajuda a escolher o tipo de trabalho.
+
+<Clip name="wood" caption="Peça madeira e observe a decolagem para a busca." />
+<Clip name="delivery" caption="Após a ordem, o parceiro retorna com a madeira." />
+
+## Receitas
+
+Os nomes dos itens seguem o catálogo em inglês. Procure por exemplo *cobweb* ou *bone meal*.
+
+<Finder kind="recipes" />
+
+<section data-recipe-group="">
+
+### Fogo · acender e fundir
+
+<Recipes type="fire" />
+
+</section>
+
+<section data-recipe-group="">
+
+### Água · regar e apagar fogo
+
+<Recipes type="water" />
+
+</section>
+
+<section data-recipe-group="">
+
+### Planta · colher e replantar
+
+<Recipes type="grass" />
+
+</section>
+
+<section data-recipe-group="">
+
+### Elétrico · energizar
+
+<Recipes type="electric" />
+
+</section>
+
+<section data-recipe-group="">
+
+### Gelo · congelar
+
+<Recipes type="ice" />
+
+</section>
+
+<section data-recipe-group="">
+
+### Pedra · abrir túneis
+
+<Recipes type="rock" />
+
+</section>
+
+<section data-recipe-group="">
+
+### Terra · arar
+
+<Recipes type="ground" />
+
+</section>
+
+<section data-recipe-group="">
+
+### Aço · reparar bigornas
+
+<Recipes type="steel" />
+
+</section>
+
+<section data-recipe-group="">
+
+### Lutador · partir troncos
+
+<Recipes type="fighting" />
+
+</section>
+
+<section data-recipe-group="">
+
+### Veneno · produzir veneno
+
+<Recipes type="poison" />
+
+</section>
+
+<section data-recipe-group="">
+
+### Fada · encantar
+
+<Recipes type="fairy" />
+
+</section>
+
+<section data-recipe-group="">
+
+### Fantasma · cultivar sculk
+
+<Recipes type="ghost" />
+
+</section>
+
+<section data-recipe-group="">
+
+### Sombrio · tingir vidro
+
+<Recipes type="dark" />
+
+</section>
+
+<section data-recipe-group="">
+
+### Dragão · criar itens do End
+
+<Recipes type="dragon" />
+
+</section>
+
+<section data-recipe-group="">
+
+### Inseto · tecer e compostar
+
+<Recipes type="bug" />
+
+</section>
+
+<section data-recipe-group="">
+
+### Voador · colher frutas
+
+<Recipes type="flying" />
+
+</section>
+
+<section data-recipe-group="">
+
+### Normal · cozinhar
+
+<Recipes type="normal" />
+
+</section>
+
+### Psíquico
+
+Use `/companions lift` para trazer um item caído a até 16 blocos. Para ajuda contínua, escolha Help here na roda até selecionar Stop help. Veja a [equipe agrícola](../farm-team/).

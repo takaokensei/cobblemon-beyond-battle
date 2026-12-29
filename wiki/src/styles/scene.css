@@ -1,0 +1,67 @@
+.scene {
+  position: relative;
+  margin: 1.5rem 0;
+  height: clamp(19rem, 38vw, 25rem);
+  overflow: hidden;
+  border-radius: 1rem;
+}
+.scene.compact {
+  height: 16rem;
+}
+.scene .viewport {
+  position: absolute;
+  inset: 0 0 3.5rem;
+  margin: 0;
+}
+.scene .viewport :is(canvas, picture, img, .landscape) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: contain;
+}
+.scene .viewport .landscape {
+  opacity: 0.42;
+}
+.scene canvas {
+  cursor: grab;
+  touch-action: pan-y;
+  opacity: 0;
+}
+.scene canvas:active {
+  cursor: grabbing;
+}
+.scene.ready canvas {
+  opacity: 1;
+}
+.scene.ready picture {
+  opacity: 0;
+}
+.scene .tools {
+  position: absolute;
+  inset: auto 0 0.4rem;
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  margin: 0;
+}
+.scene:not(.ready) button:not([data-load]),
+.scene.ready [data-load] {
+  display: none;
+}
+.scene .tools button {
+  font-size: 0.81rem;
+  min-width: 44px;
+  padding-inline: 0.5rem;
+  line-height: 1;
+}
+.scene .tools [data-turn]:not([data-turn='0']) {
+  font-size: 1.3rem;
+}
+@media (max-width: 360px) {
+  .scene .tools button {
+    min-width: 36px;
+    padding-inline: 0.3rem;
+  }
+}

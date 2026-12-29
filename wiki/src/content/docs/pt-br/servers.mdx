@@ -1,0 +1,38 @@
+---
+title: Servidores
+description: Limites, permissões e configurações padrão.
+---
+
+import Permissions from '../../../components/Permissions.astro';
+import Scene from '../../../components/Scene.astro';
+
+Confira `config/companions-server.json`. A restrição do servidor prevalece sobre a regra do mundo e a opção do jogador. Instale a mesma versão em todos os clientes e no servidor.
+
+<Permissions />
+
+O servidor cria o arquivo na primeira inicialização. O operador pode aplicar mudanças com `/reload`. Proteção de spawn e modo aventura continuam valendo. Ainda faltam testes com grupos de jogadores e mods de proteção de terrenos.
+
+## Padrões
+
+```json
+{
+  "_doc": "reach: trainerAimBlocks (2..64), partnerControlBlocks (4..96). cooldowns: moveScale & workScale (0..10), minTicks (0..1200). work: allowed (true/false), disabledTypes (list of work types to block). Invalid values fall back to defaults with one log warning.",
+  "reach": {
+    "trainerAimBlocks": 16.0,
+    "partnerControlBlocks": 22.0
+  },
+  "cooldowns": {
+    "moveScale": 1.0,
+    "workScale": 1.0,
+    "minTicks": 0
+  },
+  "work": {
+    "allowed": true,
+    "disabledTypes": []
+  }
+}
+```
+
+O alcance da mira aceita 2 a 64 blocos e o do parceiro, 4 a 96. Os multiplicadores de recarga aceitam 0 a 10 e o mínimo, 0 a 1.200 ticks. Verifique os avisos no log em caso de valores inválidos.
+
+<Scene variant="compact" name="servers" label="Ilhas conectadas por pontes." />

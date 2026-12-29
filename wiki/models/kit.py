@@ -187,7 +187,7 @@ def ember(at, turn=0, fire=False):
     p.box((-0.78, 0, 0.84), (0.22, 0.2, 0.32), d, rot=(0, 10, 0), bevel=0.06)
     p.done()
     r = math.radians(turn)
-    flames((at[0] - 0.8 * math.cos(r), at[1] - 0.8 * math.sin(r), at[2] + 0.98), 0.6, 4, 0.16)
+    flames((at[0] - 0.8 * math.cos(r), at[1] - 0.8 * math.sin(r), at[2] + 0.98), 0.6, 4, 0.16, name="flame_tail")
 
 
 def tide(at, turn=0, name="bob_tide"):

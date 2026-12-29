@@ -1,0 +1,60 @@
+---
+import Default from '@astrojs/starlight/components/Search.astro';
+import { moves, species } from '../data/mod.mjs';
+const pt = Astro.locals.starlightRoute.locale === 'pt-br';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + (pt ? '/pt-br/' : '/');
+const records = [
+  ...moves.map((m) => [pt ? m.alias : m.name, pt ? m.name : m.alias, 'moves/#move-' + m.id]),
+  ...species.map((s) => [s.name, '', 'species/#species-' + s.id]),
+];
+---
+
+<Default {...Astro.props} />
+<template id="entities" data-base={base} data-records={JSON.stringify(records)}></template>
+<script>
+  import { normalize } from '../data/normalize.js';
+  const source = document.querySelector<HTMLElement>('#entities')!;
+  const records: string[][] = JSON.parse(source.dataset.records!);
+  const dialog = document.querySelector<HTMLDialogElement>('site-search dialog')!;
+  const ready = new MutationObserver(() => {
+    const field = dialog.querySelector('input');
+    if (!field) return;
+    ready.disconnect();
+    if (dialog.open) field.focus();
+  });
+  ready.observe(dialog, { childList: true, subtree: true });
+  const results = document.createElement('div');
+  results.className = 'entities';
+  document.querySelector('site-search .search-container')?.prepend(results);
+  document.querySelector('site-search')?.addEventListener('input', (event) => {
+    if (!(event.target instanceof HTMLInputElement)) return;
+    const q = normalize(event.target.value);
+    results.replaceChildren();
+    if (!q) return;
+    const score = ([name, alias]: string[]) =>
+      Math.min(...[name, alias].map((x) => (normalize(x) === q ? 0 : normalize(x).startsWith(q) ? 1 : 2)));
+    const matches = records
+      .filter(([a, b]) => normalize(a).includes(q) || normalize(b).includes(q))
+      .sort((a, b) => score(a) - score(b));
+    for (const [name, alias, path] of matches.slice(0, 5)) {
+      const a = document.createElement('a');
+      a.href = source.dataset.base + path;
+      a.textContent = name + (alias ? ' · ' + alias : '') + ' →';
+      a.onclick = () => document.querySelector('site-search dialog')?.closest('dialog')?.close();
+      results.append(a);
+    }
+  });
+  document.querySelector('site-search')?.addEventListener('keydown', (event) => {
+    if (
+      event instanceof KeyboardEvent &&
+      event.target instanceof HTMLInputElement &&
+      results.firstElementChild &&
+      ['ArrowDown', 'Enter'].includes(event.key)
+    ) {
+      event.preventDefault();
+      const a = results.firstElementChild as HTMLAnchorElement;
+      if (event.key === 'Enter') a.click();
+      else a.focus();
+    }
+  });
+</script>

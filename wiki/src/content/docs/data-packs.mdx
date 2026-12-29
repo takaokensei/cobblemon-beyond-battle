@@ -5,7 +5,15 @@ description: Change or turn off any field work recipe.
 
 import Scene from '../../components/Scene.astro';
 
-<Scene name="data-packs" side={-1.05} label="Three stacked crates." />
+For Minecraft 1.21.1, create this folder in a **disposable test world**.
+
+```text
+datapacks/my-work/
+├── pack.mcmeta
+└── data/companions/companions/field_work/bug.json
+```
+
+In `pack.mcmeta` use `{"pack":{"pack_format":48,"description":"Bug work test"}}`.
 
 Each type of field work is one file:
 
@@ -29,6 +37,8 @@ For example, this makes Bug types only spin cobwebs:
 }
 ```
 
+As operator, run `/reload`, check `/datapack list enabled` and read `logs/latest.log`. With [field work enabled](../field-work/#turn-it-on), aim a Bug partner at four dropped strings and tap G. Expect one cobweb. Remove the test folder and reload to restore defaults. This does not undo item changes.
+
 ## Common steps
 
 | Step | What it does | Settings |
@@ -45,3 +55,5 @@ For example, this makes Bug types only spin cobwebs:
 Every step also takes `spread` (reaches connected blocks), `reach` (how much farther), `cooldown` in ticks and `says` (the message key).
 
 The files of the mod are a good start: [see them on GitHub](https://github.com/takaokensei/cobblemon-beyond-battle/tree/main/src/main/resources/data/companions/companions/field_work).
+
+<Scene variant="compact" name="data-packs" side={-1.05} label="Three stacked crates." />

@@ -1,47 +1,75 @@
 ---
-import { moves } from '../data/mod.mjs';
+import { moves, species } from '../data/mod.mjs';
 import Type from './Type.astro';
-const types = [...new Set(moves.map((move) => move.type))].sort();
+import Finder from './Finder.astro';
+const pt = Astro.locals.starlightRoute.locale === 'pt-br';
 ---
-<div class="finder not-content" data-finder>
-  <label>Move <input type="search" placeholder="Thunderbolt" data-text /></label>
-  <label>Type
-    <select data-type>
-      <option value="">All types</option>
-      {types.map((type) => <option>{type}</option>)}
-    </select>
-  </label>
-  <output data-count aria-live="polite">{moves.length} moves</output>
-</div>
-<table class="moves">
-  <thead><tr><th>Move</th><th>Type</th><th>Reach</th></tr></thead>
+
+<Finder kind="moves" />
+<table class="catalog moves" data-pagefind-ignore>
+  <caption>
+    {pt
+      ? 'Golpes fora de batalha. Abra um nome para ver detalhes.'
+      : 'Field moves. Expand a name for instructions and animations.'}
+  </caption>
+  <thead>
+    <tr>
+      {(pt ? ['Golpe', 'Tipo', 'Alcance'] : ['Move', 'Type', 'Reach']).map((h) => (
+        <th scope="col">{h}</th>
+      ))}
+    </tr>
+  </thead>
   <tbody>
-    {moves.map((move) => (
-      <tr data-name={move.name.toLowerCase()} data-kind={move.type}>
-        <td>{move.name}</td>
-        <td><Type name={move.type} /></td>
-        <td>{move.contact ? 'Close' : `${move.range} blocks`}</td>
-      </tr>
-    ))}
+    {moves.map((move) => {
+      const actors = species.filter((one) => one.moves.includes(move.name));
+      return (
+        <tr
+          id={'move-' + move.id}
+          data-row="moves"
+          data-name={move.name + ' ' + move.alias}
+          data-kind={move.type}
+        >
+          <th scope="row">
+            <details>
+              <summary>{pt ? move.alias : move.name}</summary>
+              <p>
+                {pt
+                  ? 'Com trabalho desligado, mire e toque em Y. Escolha o golpe aprendido nas diagonais.'
+                  : 'Turn field work off, aim and tap Y. Choose this learned move on a diagonal. Scroll for more.'}
+              </p>
+              <p>
+                {move.status
+                  ? pt
+                    ? 'Sem dano direto.'
+                    : 'No direct damage. Treat status effects as a visual demonstration.'
+                  : pt
+                    ? 'Só pode ferir monstros hostis se permitido.'
+                    : 'Can hurt hostile monsters only, where allowed.'}
+              </p>
+              {['surf', 'waterfall', 'hyperbeam', 'flamethrower'].includes(move.id) && (
+                <a href={'#' + (move.id === 'hyperbeam' ? 'hyper-beam' : move.id)}>
+                  {pt ? 'Como usar' : 'How it works'}
+                </a>
+              )}
+              {actors.length > 0 && (
+                <p>
+                  {pt ? 'Animações próprias' : 'Custom animations'} ·{' '}
+                  {actors.map((one) => (
+                    <a href={'../species/#species-' + one.id}>{one.name} </a>
+                  ))}
+                </p>
+              )}
+            </details>
+          </th>
+          <td>
+            <Type name={move.type} />
+          </td>
+          <td>
+            {move.contact ? (pt ? 'Perto' : 'Close') + ' · ' : ''}
+            {move.range} {pt ? 'blocos' : 'blocks'}
+          </td>
+        </tr>
+      );
+    })}
   </tbody>
 </table>
-<script>
-  for (const finder of document.querySelectorAll<HTMLElement>('[data-finder]')) {
-    const rows = [...finder.parentElement!.querySelectorAll<HTMLElement>('table.moves tbody tr')];
-    const text = finder.querySelector<HTMLInputElement>('[data-text]')!;
-    const type = finder.querySelector<HTMLSelectElement>('[data-type]')!;
-    const count = finder.querySelector('[data-count]')!;
-    const update = () => {
-      let shown = 0;
-      for (const row of rows) {
-        const fits = row.dataset.name!.includes(text.value.trim().toLowerCase()) && (!type.value || row.dataset.kind === type.value);
-        row.hidden = !fits;
-        if (fits) shown++;
-      }
-      count.textContent = shown === 1 ? '1 move' : `${shown} moves`;
-    };
-    text.addEventListener('input', update);
-    type.addEventListener('change', update);
-    update();
-  }
-</script>
