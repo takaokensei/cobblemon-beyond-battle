@@ -8,7 +8,7 @@ page.on('pageerror', (e) => {
 });
 await page.addInitScript(() => localStorage.setItem('island.static', 'true'));
 for (const [width, height] of [
-  [1440, 940],
+  [1440, 900], [320, 568], [844, 390], [1920, 1080], [3440, 1440],
   [320, 740],
   [390, 844],
   [768, 1024],
@@ -41,7 +41,7 @@ for (const [width, height] of [
       await page.locator('.finder').scrollIntoViewIfNeeded();
     }
     const overflow = await page.evaluate(() =>
-      [document.documentElement, ...document.querySelectorAll('table,.scene,header.header,.finder')]
+      [document.documentElement, ...document.querySelectorAll('table,.stage,.horizon,.scene,header.header,.finder')]
         .filter((e) => e.scrollWidth > e.clientWidth + 2)
         .map((e) => [e.className, e.scrollWidth, e.clientWidth]),
     );
@@ -55,7 +55,7 @@ for (const [width, height] of [
         await page.addScriptTag({ path: 'node_modules/axe-core/axe.min.js' });
         const errors = await page.evaluate(async () =>
           (
-            await window.axe.run({ runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] } })
+            await window.axe.run({ runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice'] } })
           ).violations.map((v) => [
             v.id,
             v.nodes.length,

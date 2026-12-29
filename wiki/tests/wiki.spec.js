@@ -201,6 +201,7 @@ test('slow frames activate batching and keep the scene interactive', async ({ pa
   const canvas = page.locator('.scene.ready canvas');
   await expect(canvas).toHaveAttribute('data-stats', /"fast":true/, { timeout: 25000 });
   const stats = JSON.parse(await canvas.getAttribute('data-stats'));
+  expect(await canvas.evaluate(c => c.width / c.clientWidth)).toBeGreaterThanOrEqual(1);
   expect(stats.calls).toBeLessThan(50);
   expect(stats.triangles).toBeGreaterThan(20000);
   await page.locator('[data-pause]').click();
@@ -215,6 +216,7 @@ test('Portuguese species preview reuses a single player', async ({ page }) => {
   await page.locator('#species-lapras .preview-link').click();
   const video = page.locator('dialog.preview video');
   await expect(video).toHaveAttribute('src', /clips\/surf.mp4$/);
+  expect(await video.evaluate(v => v.paused)).toBe(true);
   await page.locator('[data-replay]').click();
   await page.keyboard.press('Escape');
   await expect.poll(() => video.evaluate((v) => v.paused)).toBe(true);
