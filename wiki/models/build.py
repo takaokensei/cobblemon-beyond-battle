@@ -16,10 +16,10 @@ def home():
     w.done()
     for i in range(5):
         Part(f"drop_{i}", (4.68, -2 + (i % 3 - 1) * 0.28, -0.4 - i * 0.9), "water").box((0, 0, 0), (0.24, 0.3, 0.8), "#8fdcf0", bevel=0.05, vary=0.05).done()
-    tree((-2.6, 2, 0), 3)
-    tree((0.4, 3, 0), 2, ("#6fb84f", "#7cc45a", "#5fa845"))
+    tree((-3.05, 2, 0), 3)
+    tree((-0.75, 3, 0), 2, ("#6fb84f", "#7cc45a", "#5fa845"))
     campfire((0, -2.4, 0))
-    ember((-1.3, -0.6, 0), -22)
+    ember((-1.3, -0.6, 0), -54)
     tide((2.6, -1.8, -0.25), 150)
     moss((1.7, 1.3, 0), -60)
     gust((-0.6, 0.6, 3.9), -20)
@@ -50,8 +50,11 @@ def moves():
     for i in range(7):
         x, w = -0.35 + i * 0.36, 0.16 + i * 0.055
         Part(f"flame_jet_{i + 1}", (x, 0.04 * (-1) ** i, 0.78 - i * 0.06), "glow", turn=i * 25).box((0, 0, 0), w * 1.5, ("#fff0a8", "#ffd34d", "#ffb02e", "#ff8a1f")[min(3, i // 2)], bevel=0.03, vary=0).done()
+    anchor = bpy.data.objects.new("target_flame", None)
+    bpy.context.collection.objects.link(anchor)
+    anchor.location = (2.1, 0, 0.14)
     ring((2.1, 0, 0.05), 0.85, "#ffb347")
-    flames((2.1, 0, 0.02), 1.3, 6, 0.4)
+    flames((2.1, 0, 0.02), 1.3, 6, 0.4, name="flame_impact")
     p = Part("rocks")
     p.box((0.3, 2.1, 0.35), (0.9, 0.8, 0.7), STONE[0], rot=(0, 0, 20), bevel=0.12)
     p.box((-0.4, 2.4, 0.2), 0.45, STONE[2], rot=(0, 0, 50), bevel=0.08)

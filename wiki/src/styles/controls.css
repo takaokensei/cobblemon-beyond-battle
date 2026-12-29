@@ -1,0 +1,246 @@
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+:where([id], a, button, summary, input, select) {
+  scroll-margin-top: var(--anchor);
+}
+:where(.scene, .finder, .commands) button,
+.cta,
+.all-guides summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--heading) 50%, var(--paper));
+  background: var(--paper);
+  color: var(--heading);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+  padding: 0.45rem 0.85rem;
+  text-decoration: none;
+}
+:is(.scene, .finder, .commands) button:hover,
+.cta:hover,
+.all-guides summary:hover {
+  border-color: var(--leaf);
+  color: var(--leaf);
+}
+.cta:not(.alt) {
+  background: var(--leaf);
+  color: var(--sl-color-bg);
+  border-color: transparent;
+  box-shadow: 0 3px 0 #044d41;
+}
+.cta:not(.alt):hover {
+  filter: brightness(1.08);
+}
+.skip-guides,
+.copy-status:empty {
+  position: absolute;
+  clip-path: inset(100%);
+}
+.skip-guides:focus {
+  position: fixed;
+  top: var(--sl-nav-height);
+  clip-path: none;
+  background: var(--paper);
+  padding: 1rem;
+  z-index: 10;
+}
+.finder .flag {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+}
+.finder input[type='checkbox'] {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--leaf);
+}
+.finder label:first-child {
+  flex: 1 1 12rem;
+}
+.finder output {
+  flex-basis: 100%;
+  overflow-wrap: anywhere;
+}
+.sl-markdown-content .catalog {
+  table-layout: fixed;
+  display: table;
+  overflow: visible;
+}
+.catalog caption {
+  text-align: left;
+  padding: 0.8rem 0;
+}
+.catalog tr:target :is(th, td) {
+  background: color-mix(in srgb, var(--leaf) 20%, var(--paper));
+  box-shadow: inset 0 -2px var(--leaf);
+}
+.catalog :is(th, td) {
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+.catalog.moves th:first-child {
+  width: 45%;
+}
+.catalog.moves details {
+  margin: 0;
+  border: none;
+  padding: 0;
+  background: none;
+  font-weight: 400;
+}
+.catalog.moves summary {
+  cursor: pointer;
+  padding: 0.15rem 0;
+  list-style: inside disclosure-closed;
+  margin: 0;
+  font-weight: 650;
+}
+.catalog.moves details[open] summary {
+  list-style-type: disclosure-open;
+}
+.catalog.moves details :is(a, p) {
+  font-size: 0.91rem;
+}
+.catalog a,
+.entities a,
+.all-guides a {
+  display: inline-block;
+  min-height: 28px;
+  margin: 0 0.3rem 0 0;
+}
+.entities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.entities a {
+  padding: 0.5rem;
+  background: var(--sl-color-bg-sidebar);
+  border-radius: 0.4rem;
+  color: var(--leaf);
+}
+.commands > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap);
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.commands button {
+  flex: none;
+  margin: 0;
+}
+.commands code,
+.panel code {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.panel {
+  padding: 1rem 1.25rem;
+  border-inline-start: 4px solid var(--leaf);
+  background: var(--paper);
+  border-radius: 0.3rem 0.85rem 0.85rem 0.3rem;
+}
+.wheel {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.wheel svg {
+  max-width: 100%;
+}
+kbd:not(site-search kbd) {
+  display: inline-block;
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--line);
+  border-bottom-width: 3px;
+  background: var(--paper);
+  color: var(--heading);
+  border-radius: 0.3rem;
+  font: 600 0.9em monospace;
+}
+@media (max-width: 70rem) {
+  .sl-markdown-content table.species,
+  .species :is(tbody, tr, th) {
+    display: block;
+    width: 100%;
+  }
+  .species thead {
+    position: absolute;
+    clip-path: inset(100%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .species caption {
+    display: block;
+  }
+  .species tr {
+    margin-bottom: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.6rem;
+    overflow: hidden;
+  }
+  .sl-markdown-content .species :is(td, th) {
+    padding: 0.4rem 0.8rem;
+  }
+  .species td {
+    display: grid;
+    grid-template-columns: 38% 1fr;
+  }
+  .species td::before {
+    content: attr(data-label);
+    font-weight: 600;
+  }
+  .species td a {
+    grid-column: 2;
+  }
+}
+@media (max-width: 38rem) {
+  .sl-markdown-content .moves :is(td, th) {
+    padding: 0.5rem 0.2rem;
+    font-size: 0.86rem;
+  }
+  .catalog.moves th:first-child {
+    width: 40%;
+  }
+  .moves .type {
+    padding: 0.1rem 0.25rem;
+  }
+  .commands > div {
+    flex-wrap: wrap;
+  }
+}
+.command-query {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 600;
+}
+.command-query input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--sl-color-gray-3);
+  background: var(--paper);
+  border-radius: 0.5rem;
+  font: inherit;
+  color: var(--heading);
+}
+.copy-status {
+  display: block;
+  color: var(--leaf);
+  overflow-wrap: anywhere;
+}

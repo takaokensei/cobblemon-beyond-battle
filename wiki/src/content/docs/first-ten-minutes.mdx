@@ -4,41 +4,46 @@ description: From sending out a partner to your first field work.
 ---
 
 import Clip from '../../components/Clip.astro';
+import Wheel from '../../components/Wheel.astro';
 import Scene from '../../components/Scene.astro';
 
-<Scene name="orders" side={-1.15} label="Charmander in the middle of the order wheel." />
+You need a Pokémon in your party and some open ground. Defaults can be changed under **Options → Controls → Key Binds**.
 
-You need a Pokémon in your party and some open ground. The keys below are the defaults.
+<Wheel />
+
+<span id="start"></span>
 
 ## 1. Call your partner over
 
-1. Press **R** to send out a Pokémon.
-2. Tap **Y** to open the order wheel and press **3** for **Stay**.
-3. Walk a few blocks away. Open the wheel again and press **4** for **Come**.
-4. For a walk together, press **2** for **Follow**.
+1. Press <kbd>R</kbd> to send out a Pokémon.
+2. Tap <kbd>Y</kbd> to open the order wheel and press <kbd>3</kbd> for **Stay**.
+3. Walk a few blocks away. Open the wheel again and press <kbd>4</kbd> for **Come**.
+4. For a walk together, press <kbd>2</kbd> for **Follow**.
 
-<Clip name="order-wheel" caption="Picking Flamethrower on the order wheel." />
+<Clip name="order-wheel" caption="Aim, tap Y and choose Flamethrower on a diagonal if learned." />
 
 ## 2. Fetch an item
 
-Drop an item on open ground and step back. Aim beside it, tap **Y** and press **1** for **Fetch**. Your partner picks it up and brings it to you. Leave room in your inventory.
+Drop an item on open ground and step back. Aim beside it, tap <kbd>Y</kbd> and press <kbd>1</kbd> for **Fetch**. Your partner picks it up and brings it to you. Leave room in your inventory.
 
 ## 3. Try a move
 
-Aim at a block or a monster nearby and press **G**. Your partner may walk closer and turn first, so step out of its way.
+Aim at a block or a monster nearby and press <kbd>G</kbd>. Your partner may walk closer and turn first, so step out of its way.
 
-**Hold G** to charge. A small bar fills under the crosshair, and a full charge does up to 60% more damage to monsters. It takes a little over two seconds.
+Hold <kbd>G</kbd> to charge, then release to fire. A small bar fills under the crosshair, and a full charge does up to 60% more damage to monsters. It takes a little over two seconds.
 
 Is the wheel empty? Your partner knows none of the [moves that work outside battle](../moves/). Try another one.
 
 ## 4. Say it or type it
 
-Hold **V**, say *"come here"* and let go. The first time, the mod downloads a [speech model](../voice/), so wait for "Ready! Hold and speak". You can also type `/companions order come here`.
+Hold <kbd>V</kbd>, say *"come here"* and let go. The first time, the mod downloads a [speech model](../voice/), so wait for "Ready! Hold and speak". You can also type `/companions order come here`.
 
 ## 5. Put it to work
 
-1. In your world, run `/companions work allow` once.
-2. Press **Shift + G**. A badge appears beside the hotbar.
-3. With a Fire type, aim at an unlit campfire and press **G**.
+1. Ask the world owner or operator to run `/companions work allow` once.
+2. Press <kbd>Shift + G</kbd>. A badge appears beside the hotbar.
+3. With a Fire type, aim at an unlit campfire and press <kbd>G</kbd>.
 
-While field work is on, **G** works instead of attacking. Press **Shift + G** again to go back to moves. See [what each type can do](../field-work/).
+While field work is on, <kbd>G</kbd> works instead of attacking. Press <kbd>Shift + G</kbd> again to go back to moves. See [what each type can do](../field-work/).
+
+<Scene variant="compact" name="orders" side={-1.15} label="Charmander in the middle of the order wheel." />

@@ -1,0 +1,30 @@
+---
+title: Instalação
+description: Requisitos, disponibilidade e teste da roda de ordens.
+---
+
+import Compatibility from '../../../components/Compatibility.astro';
+import Scene from '../../../components/Scene.astro';
+
+<Compatibility download />
+
+## Prepare o perfil
+
+1. Crie um perfil Fabric com as versões acima. Use uma atualização recente do Java.
+2. Quando o mod estiver disponível, coloque os arquivos do Fabric API, Cobblemon e Beyond Battle na pasta `mods`. Confira se há duplicatas.
+3. Abra o jogo e pressione <kbd>R</kbd> para enviar um Pokémon.
+4. Toque em <kbd>Y</kbd>. Procure as opções de buscar, ficar e seguir na roda. Se ela não abrir, [confira os atalhos](../help/#wheel).
+
+[Dar a primeira ordem](../first-ten-minutes/#start)
+
+:::caution
+Faça backup do mundo antes de ativar o [trabalho de campo](../field-work/). Ele altera blocos e itens.
+:::
+
+<span id="limits"></span>
+
+## Limitações conhecidas
+
+Ainda faltam testes com grupos de jogadores em servidor, outros complementos e diferentes shaders. O custo de seis parceiros com vários golpes grandes não foi medido. Se houver lentidão, desative os efeitos grandes nas configurações.
+
+<Scene variant="compact" name="install" side={-1.15} label="Ilha com um baú aberto e um presente flutuante." />

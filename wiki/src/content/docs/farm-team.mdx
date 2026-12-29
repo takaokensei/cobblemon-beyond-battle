@@ -4,13 +4,14 @@ description: Let several partners run one field together.
 ---
 
 import Clip from '../../components/Clip.astro';
+import Permissions from '../../components/Permissions.astro';
 import Scene from '../../components/Scene.astro';
-
-<Scene name="farm-team" side={-0.7} label="Squirtle and Bulbasaur work a wheat field with water in the middle." />
 
 Turn on [field work](../field-work/), send out your partners, aim at farmland or a crop and say *"farm this field"*. One Water or Grass type is enough. With more partners, each one gets a job.
 
-<Clip name="farm" caption="A team works on a wheat field. The clip is sped up." />
+<Scene name="farm-team" side={-0.7} label="Squirtle and Bulbasaur work a wheat field with water in the middle." />
+
+<Clip name="farm" caption="Ask the team to farm this field with work enabled. The harvest is shown at increased speed." />
 
 | Job | Who does it best | What it does |
 |---|---|---|
@@ -23,6 +24,16 @@ Turn on [field work](../field-work/), send out your partners, aim at farmland or
 The wheel shows who does what.
 
 ## Set up a good field
+
+<Permissions />
+
+```text
+Chest → soil  soil  soil
+        soil  water soil
+        soil  soil  soil
+```
+
+A dry row five blocks from the nearest water is outside the four-block limit.
 
 1. Put water within four blocks of the soil.
 2. Place a chest next to the field. Put seeds in it, and leave room for the harvest.

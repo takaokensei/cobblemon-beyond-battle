@@ -1,16 +1,57 @@
 ---
-import { species } from '../data/mod.mjs';
+import { species, moves, count } from '../data/mod.mjs';
+import Finder from './Finder.astro';
+const pt = Astro.locals.starlightRoute.locale === 'pt-br';
+const labels = pt
+  ? ['Pokémon', 'Ataque', 'Carga', 'Hábito', 'Viagem']
+  : ['Pokémon', 'Attack', 'Charge', 'Habit', 'Travel'];
+const id = new Map(moves.map((m) => [m.name, m.id]));
+const aliases = new Map(moves.map((m) => [m.name, m.alias]));
 ---
-<table>
-  <thead><tr><th>Pokémon</th><th>Own attack</th><th>Own charge pose</th><th>Own habit</th><th>Own travel</th></tr></thead>
+
+<p>
+  {pt
+    ? 'A lista indica animações próprias. Ela não determina quais golpes podem ser aprendidos. Qualquer espécie pode ser parceira.'
+    : 'These are custom animations. They do not determine which moves a Pokémon can learn. Unlisted species can still be partners.'}
+</p>
+<Finder kind="species" />
+<table class="catalog species" data-pagefind-ignore>
+  <caption>
+    {species.length}
+    {pt ? 'espécies' : 'listed'}·{count.attacks}
+    {pt ? 'com ataques próprios' : 'with custom attacks'}
+  </caption>
+  <thead>
+    <tr>
+      {labels.map((h) => (
+        <th scope="col">{h}</th>
+      ))}
+    </tr>
+  </thead>
   <tbody>
     {species.map((one) => (
-      <tr>
-        <td>{one.name}</td>
-        <td>{one.moves.join(', ') || '–'}</td>
-        <td>{one.charge ? 'Yes' : '–'}</td>
-        <td>{one.habit ? 'Yes' : '–'}</td>
-        <td>{one.travel || '–'}</td>
+      <tr
+        id={'species-' + one.id}
+        data-row="species"
+        data-name={one.name}
+        data-attack={one.moves.length || null}
+        data-charge={one.charge || null}
+        data-habit={one.habit || null}
+        data-travel={one.travel}
+      >
+        <th scope="row">{one.name}</th>
+        <td data-label={labels[1]}>
+          {one.moves.length
+            ? one.moves.map((name) => (
+                <a href={'../moves/#move-' + id.get(name)}>{pt ? aliases.get(name) : name} </a>
+              ))
+            : '–'}
+        </td>
+        {[one.charge, one.habit, one.travel].map((v, i) => (
+          <td data-label={labels[i + 2]}>
+            {v === true ? (pt ? 'Sim' : 'Yes') : pt && v ? (v === 'Flight' ? 'Voo' : 'Galope') : v || '–'}
+          </td>
+        ))}
       </tr>
     ))}
   </tbody>

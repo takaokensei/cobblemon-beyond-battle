@@ -2,20 +2,59 @@
 const { name, caption } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
+
 <figure class="clip">
-  <video src={`${base}/clips/${name}.mp4`} poster={`${base}/clips/${name}.jpg`} muted loop playsinline controls preload="none" aria-label={caption}></video>
+  <video
+    src={`${base}/clips/${name}.mp4`}
+    poster={`${base}/clips/${name}.jpg`}
+    muted
+    loop
+    playsinline
+    controls
+    preload="none"
+    aria-label={caption}
+  ></video>
   <figcaption>{caption}</figcaption>
 </figure>
 <script>
-  // Clips play only while they are on screen, and never for people who prefer less motion.
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const seen = new IntersectionObserver((entries) => {
-      for (const { target, isIntersecting } of entries) {
-        const video = target as HTMLVideoElement;
-        if (isIntersecting) video.play().catch(() => {});
-        else video.pause();
-      }
-    }, { threshold: 0.4 });
-    document.querySelectorAll('.clip video').forEach((video) => seen.observe(video));
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const videos = [...document.querySelectorAll<HTMLVideoElement>('.clip video')];
+  const manual = new WeakSet<HTMLVideoElement>(),
+    automatic = new WeakSet<HTMLVideoElement>();
+  const seen = new Map<HTMLVideoElement, number>();
+  function pause(video: HTMLVideoElement) {
+    if (!video.paused) {
+      automatic.add(video);
+      video.pause();
+    }
   }
+  function sync() {
+    const eligible = videos.filter((v) => (seen.get(v) ?? 0) >= 0.4 && !manual.has(v));
+    const next = motion.matches || document.hidden ? null : (eligible.find((v) => !v.paused) ?? eligible[0]);
+    videos.forEach((v) => {
+      if (v !== next) pause(v);
+    });
+    if (next?.paused) next.play().catch(() => {});
+  }
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) seen.set(e.target as HTMLVideoElement, e.intersectionRatio);
+      sync();
+    },
+    { threshold: [0, 0.4, 1] },
+  );
+  videos.forEach((v) => {
+    observer.observe(v);
+    v.onpause = () => {
+      if (!automatic.delete(v)) manual.add(v);
+    };
+    v.onplay = () => {
+      manual.delete(v);
+      videos.forEach((other) => {
+        if (v !== other) pause(other);
+      });
+    };
+  });
+  motion.addEventListener('change', sync);
+  document.addEventListener('visibilitychange', sync);
 </script>

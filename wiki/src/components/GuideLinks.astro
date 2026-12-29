@@ -1,22 +1,90 @@
 ---
-import { count } from '../data/mod.mjs';
-const guides = [
-  ['first-ten-minutes', 'First ten minutes', 'Meet your partner and give your first orders.', '#e9a13b', 'M3 2h11v3h-2v6H5v2h9v2H3v-2H2V4h1z', 'M5 4h5v1H5zm0 3h4v1H5z'],
-  ['moves', 'Moves', `Find all ${count.moves} moves by type and reach.`, '#f37645', 'M8 1h5v2h-2v2H9v1h5v2h-2v2h-2v2H8v2H6v1H4v-3h1v-2h1V9H2V7h2V5h2V3h2z', 'M8 4h1v2H8v1H6V6h1V5h1z'],
-  ['species', 'Species', `Discover ${count.attacks} Pokémon with unique attacks.`, '#589ddd', 'M3 3h10v1h1v2h1v5h-1v2h-2v1H4v-1H2v-2H1V6h1V4h1z', 'M2 8h4V6h4v2h4v2h-4v2H6v-2H2z'],
-  ['field-work', 'Field work', 'Gather wood, mine ore and tend your farm.', '#65ad5a', 'M1 3h5v1h2v3h1V4h2V3h4v4h-1v2h-4v2H9v4H7V9H3V8H1z', 'M3 5h2v1H3zm8 1h2v1h-2z'],
-  ['life', 'Life with partners', 'Take photos, go swimming and hunt for treasure.', '#eb7085', 'M2 3h4v1h1v1h2V4h1V3h4v1h1v5h-2v2h-2v2H9v2H7v-2H5v-2H3V9H1V4h1z', 'M3 5h2v1H4v2H3z'],
-  ['help', 'Help', 'Troubleshoot setup, voice and orders.', '#9780db', 'M4 1h8v1h2v6h-2v1h-2v2H6V8h2V7h2V4H6v2H2V2h2zm2 12h4v3H6z', 'M4 2h5v1H4z'],
+import { count, species } from '../data/mod.mjs';
+import { groups, labels } from '../data/site.mjs';
+const pt = Astro.locals.starlightRoute.locale === 'pt-br';
+const cards: { slug: string; title: string; text: string; color: string; path: string }[] = [
+  {
+    slug: 'first-ten-minutes',
+    title: 'First ten minutes',
+    text: pt ? 'Chame um parceiro e dê a primeira ordem.' : 'Meet your partner and give your first orders.',
+    color: '#ecaa4c',
+    path: 'M4 1h8v2h2v2h2v6h-2v2h-2v2H4v-2H2v-2H0V5h2V3h2z M5 5v6h6V5z M7 1v3h2V1z M7 12v3h2v-3z M1 7v2h3V7z M12 7v2h3V7z',
+  },
+  {
+    slug: 'moves',
+    title: 'Moves',
+    text: pt
+      ? `Veja ${count.moves} golpes por tipo e alcance.`
+      : `Find ${count.moves} moves by type and reach.`,
+    color: '#f37645',
+    path: 'M8 1h5L9 7h5L4 16l2-6H2z',
+  },
+  {
+    slug: 'species',
+    title: 'Species',
+    text: pt
+      ? `${species.length} espécies, ${count.attacks} com ataques próprios.`
+      : `${species.length} listed, ${count.attacks} with custom attacks.`,
+    color: '#70afff',
+    path: 'M3 2h10v2h2v9h-2v2H3v-2H1V4h2z M1 7v2h5v2h4V9h5V7h-5V5H6v2z',
+  },
+  {
+    slug: 'field-work',
+    title: 'Field work',
+    text: pt ? 'Colete madeira, minere e cuide da fazenda.' : 'Gather wood, mine ore and tend your farm.',
+    color: '#65bd70',
+    path: 'M1 12h14v3H1zM7 12V9H4V7H2V3h4v2h2v2h1V4h2V2h4v4h-2v2H9v4z',
+  },
+  {
+    slug: 'life',
+    title: 'Life with partners',
+    text: pt ? 'Tire fotos, nade e procure tesouros.' : 'Take photos, swim and dig for treasure.',
+    color: '#f28894',
+    path: 'M1 4h4V2h6v2h4v10H1z M5 6v6h6V6z M7 8h2v2H7z',
+  },
+  {
+    slug: 'help',
+    title: 'Help',
+    text: pt ? 'Resolva problemas de instalação, voz e ordens.' : 'Troubleshoot setup, voice and orders.',
+    color: '#ac99ff',
+    path: 'M4 1h8v1h2v6h-2v1h-2v2H6V8h2V7h2V4H6v2H2V2h2zm2 12h4v3H6z',
+  },
 ];
 ---
-<nav class="guides not-content" aria-label="Explore the wiki">
-  {guides.map(([slug, title, text, color, outline, shine]) => (
-    <a href={slug + '/'} style={`--ink:${color}`}>
+
+<div class="guide-title" id="guides" tabindex="-1">
+  <h2>{pt ? 'Explore a wiki' : 'Explore the wiki'}</h2>
+  <details class="all-guides">
+    <summary>{pt ? 'Todos os guias' : 'All guides'}</summary>
+    <nav>
+      {groups.map((group) => (
+        <section>
+          <strong>{pt ? group.translations['pt-br'] : group.label}</strong>
+          {group.items.map((slug) => (
+            <a href={slug + '/'}>{pt ? labels[slug] : slug.replaceAll('-', ' ')}</a>
+          ))}
+        </section>
+      ))}
+    </nav>
+  </details>
+</div>
+<nav class="guides not-content" aria-label={pt ? 'Destaques' : 'Featured guides'}>
+  {cards.map(({ slug, title, text, color, path }) => (
+    <a href={slug + '/'} style={'--ink:' + color}>
       <svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges">
-        <path d={outline} fill={color}/><path d={shine} fill="white" opacity=".8"/>
+        <path d={path} fill={color} fill-rule="evenodd" />
       </svg>
-      <strong>{title}</strong>
+      <strong>{pt ? labels[slug] : title}</strong>
       <span>{text}</span>
     </a>
   ))}
 </nav>
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.all-guides');
+  document.addEventListener('keydown', (e) => {
+    if (menu?.open && !document.querySelector('dialog[open]') && e.key === 'Escape') {
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    }
+  });
+</script>

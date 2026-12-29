@@ -4,37 +4,38 @@ description: The keys, the order wheel and everything you can ask for.
 ---
 
 import Clip from '../../components/Clip.astro';
+import Wheel from '../../components/Wheel.astro';
 import Scene from '../../components/Scene.astro';
-
-<Scene name="orders" side={-1.15} label="Charmander in the middle of the order wheel." />
 
 ## Keys
 
 | Key | What it does |
 |---|---|
-| **R** | Send out or recall a Pokémon (Cobblemon) |
-| **Y** | Open the order wheel |
-| **G** | Use a move where you aim. Hold it to charge. With field work on, it works instead |
-| **V** (hold) | Speak an order |
-| **H** | Change the active partner |
-| **Shift + G** | Turn your field work on or off |
-| **Backspace** | Cancel |
+| <kbd>R</kbd> | Send out or recall a Pokémon (Cobblemon) |
+| <kbd>Y</kbd> | Open the order wheel |
+| <kbd>G</kbd> | Use a move where you aim. Hold to charge and release to fire. With field work on, it works instead |
+| <kbd>V</kbd> (hold) | Speak an order |
+| <kbd>H</kbd> | Change the active partner |
+| <kbd>Shift + G</kbd> | Turn your field work on or off |
+| <kbd>Backspace</kbd> | Cancel |
 
 You can change them in **Options → Controls → Key Binds**.
 
-**G** uses Flamethrower if your partner knows it. Otherwise, it uses the first move it knows that works outside battle. To choose a move, use the wheel or say its name.
+<kbd>G</kbd> uses Flamethrower if your partner knows it. Otherwise, it uses the first move it knows that works outside battle. To choose a move, use the wheel or say its name.
 
 ## The order wheel
 
-Aim first, then open the wheel. Click a choice, press its number, or hold **Y**, point and release.
+<Wheel />
+
+Aim first, then open the wheel. Click a choice, press its number, or hold <kbd>Y</kbd>, point and release.
 
 | Place | Key | Order |
 |---|---|---|
-| Up | **1** | **Fetch** the items where you aim |
-| Right | **2** | **Follow** you |
-| Down | **3** | **Stay** here |
-| Left | **4** | **Come** to you once |
-| Diagonals | **5** to **8** | A move. Scroll for more |
+| Up | <kbd>1</kbd> | **Fetch** the items where you aim |
+| Right | <kbd>2</kbd> | **Follow** you |
+| Down | <kbd>3</kbd> | **Stay** here |
+| Left | <kbd>4</kbd> | **Come** to you once |
+| Diagonals | <kbd>5</kbd> to <kbd>8</kbd> | A move. Scroll for more |
 
 The wheel also has field work, *Help here*, *Dive* and the settings: voice language, camera shake, big effects and light.
 
@@ -60,6 +61,8 @@ The same orders work in [Portuguese](../voice/).
 
 ## From the saddle
 
-Press **G** while you ride, and your mount attacks. With field work on, it cuts or mines what is ahead.
+Press <kbd>G</kbd> while you ride, and your mount attacks. With field work on, it cuts or mines what is ahead.
 
-<Clip name="saddle" caption="Riding Charizard while it breathes fire." />
+<Clip name="saddle" caption="Tap G in the saddle with work off. Watch the mount aim ahead." />
+
+<Scene variant="compact" name="orders" side={-1.15} label="Charmander in the middle of the order wheel." />

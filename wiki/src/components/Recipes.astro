@@ -1,16 +1,45 @@
 ---
 import { boosts, recipes } from '../data/mod.mjs';
+const pt = Astro.locals.starlightRoute.locale === 'pt-br';
 const { type } = Astro.props;
 const rows = recipes(type);
+import { labels } from '../data/types';
+const typePt = labels[type[0].toUpperCase() + type.slice(1)];
+const target = (on: string) => (on === 'Blocks' ? 'Blocos' : 'Itens no chão');
 const helped = boosts(type);
 ---
-{helped.length > 0 && <p><strong>Held items that help:</strong> {helped.join(', ')}</p>}
+
+{helped.length > 0 && (
+  <p>
+    <strong>{pt ? 'Itens equipados que ajudam' : 'Held items that help'}</strong> {helped.join(', ')}
+  </p>
+)}
 {rows.length > 0 && (
-  <details>
-    <summary>Recipes ({rows.length})</summary>
+  <details data-recipe>
+    <summary>
+      {pt ? typePt : type} · {pt ? 'Receitas' : 'Recipes'} ({rows.length})
+    </summary>
+    <a href="#turn-it-on">{pt ? 'Como ativar' : 'How to enable field work'}</a>
     <table>
-      <thead><tr><th>From</th><th>To</th><th>Aim at</th></tr></thead>
-      <tbody>{rows.map((row) => <tr><td>{row.from}</td><td>{row.to}{row.note && ` (${row.note})`}</td><td>{row.on}</td></tr>)}</tbody>
+      <thead>
+        <tr>
+          <th scope="col">{pt ? 'Entrada' : 'From'}</th>
+          <th scope="col">{pt ? 'Saída' : 'To'}</th>
+          <th scope="col">{pt ? 'Alvo' : 'Aim at'}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr data-row="recipes" data-name={[type, typePt, row.from, row.to, row.on, target(row.on)].join(' ')}>
+            <td>{row.from}</td>
+            <td>
+              {row.to}
+              {row.note && ` (${row.note})`}
+            </td>
+            <td>{pt ? target(row.on) : row.on}</td>
+          </tr>
+        ))}
+      </tbody>
     </table>
   </details>
 )}

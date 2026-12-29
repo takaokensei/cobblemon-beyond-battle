@@ -5,20 +5,20 @@ description: Talk to your partner. How it works, and what stays on your computer
 
 import Scene from '../../components/Scene.astro';
 
-<Scene name="voice" side={-0.7} label="Bulbasaur listens to a microphone." />
+No microphone? Use the [order wheel](../orders/) or type `/companions order come here`. Audio stays local. Only recognized text reaches the server.
 
-Hold **V**, say a short order and let go. A small microphone over your partner shows that it hears you.
+Hold <kbd>V</kbd>, say a short order and let go. A small microphone over your partner shows that it hears you.
 
 The first time, the mod downloads a speech model once: about 67 MB for English or 58 MB for Portuguese. After that, it works offline.
 
 | English | Portuguese | What happens |
 |---|---|---|
-| *come here*, *stay*, *follow me*, *fetch the items* | *vem*, *fica*, *segue*, *busca os itens* | Partner orders |
-| *use* and the name of a move | *usa*, *solta* or *manda* and the name in Portuguese | Uses the move where you aim |
-| *get wood*, *mine stone* | *pega madeira pra mim*, *minere pedra* | [Gathers](../field-work/), when field work is on |
-| *cook the meat*, *harvest the wheat* | *assa essa carne*, *colhe o trigo* | Field work where you aim |
-| *stop*, *cancel* | *para*, *cancela* | Stops |
-| *yes*, *no* | *sim*, *não* | Answers a question |
+| *come here*, *stay*, *follow me*, *fetch the items* | <span lang="pt-BR">*vem*, *fica*, *segue*, *busca os itens*</span> | Partner orders |
+| *use* and the name of a move | <span lang="pt-BR">*usa*, *solta* or *manda* and the name in Portuguese</span> | Uses the move where you aim |
+| *get wood*, *mine stone* | <span lang="pt-BR">*pega madeira pra mim*, *minere pedra*</span> | [Gathers](../field-work/), when field work is on |
+| *cook the meat*, *harvest the wheat* | <span lang="pt-BR">*assa essa carne*, *colhe o trigo*</span> | Field work where you aim |
+| *stop*, *cancel* | <span lang="pt-BR">*para*, *cancela*</span> | Stops |
+| *yes*, *no* | <span lang="pt-BR">*sim*, *não*</span> | Answers a question |
 
 A question bubble means that your partner did not understand. Try again with a shorter phrase, or check **Y → Settings → Voice language**.
 
@@ -29,8 +29,10 @@ These moves have words that the speech model does not know, so use the wheel or 
 
 ## Privacy
 
-- The microphone records only while you hold **V**, for eight seconds at most.
+- The microphone records only while you hold <kbd>V</kbd>, for eight seconds at most.
 - Your voice is recognized on your own computer. The sound is never saved or sent.
 - Only the recognized text goes to the game server, as if you had typed it.
 
 To remove the speech files, delete the `companions-voice` folder in the game folder. Voice runs on Windows x64, Linux x64 and macOS.
+
+<Scene variant="compact" name="voice" side={-0.7} label="Bulbasaur listens to a microphone." />

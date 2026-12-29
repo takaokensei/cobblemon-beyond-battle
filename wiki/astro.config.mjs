@@ -1,3 +1,4 @@
+import { groups } from './src/data/site.mjs';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
@@ -15,14 +16,17 @@ export default defineConfig({
       favicon: '/favicon.png',
       social: [{ icon: 'github', label: 'GitHub', href: repo }],
       editLink: { baseUrl: `${repo}/edit/main/wiki/` },
-      components: { Hero: './src/components/Hero.astro', Footer: './src/components/Footer.astro' },
+      components: {
+        Head: './src/components/Head.astro',
+        Search: './src/components/Search.astro',
+        Hero: './src/components/Hero.astro',
+        Footer: './src/components/Footer.astro',
+      },
       customCss: ['./src/styles/wiki.css'],
       lastUpdated: false,
-      sidebar: [
-        { label: 'Start here', items: ['install', 'first-ten-minutes', 'orders'] },
-        { label: 'In the world', items: ['moves', 'species', 'field-work', 'farm-team', 'life'] },
-        { label: 'Reference', items: ['commands', 'voice', 'servers', 'data-packs', 'help'] },
-      ],
+      sidebar: groups,
+      defaultLocale: 'root',
+      locales: { root: { label: 'English', lang: 'en' }, 'pt-br': { label: 'Português', lang: 'pt-BR' } },
     }),
   ],
 });

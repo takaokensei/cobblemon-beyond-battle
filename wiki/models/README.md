@@ -43,3 +43,11 @@ The web meshes, animations and renders adapt assets from
 and contributors. Each of these four model folders includes the same
 [CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/) terms.
 The adaptations retain those terms.
+
+## Scene contract and attribution
+
+Use the node names `flame_tail_*` for fallback tail embers, `flame_jet_*` for fallback jet geometry, `flame_impact_*` for arrival effects and `target_flame` for the impact point. The articulated model already supplies `locator_fire`. Leave the target empty in the Blender export and retain named nodes during optimization. Use gltfpack 1.3.0 with the options above. Rebuild the wiki so the asset manifest and content revisions follow the new GLBs.
+
+The public inventory comes from [credits.json](credits.json) at the wiki's `credits.json` endpoint. The four model directory licenses match the noncommercial terms in NOTICE. The pinned JAR and supplied GLB metadata credit the Cobblemon team collectively. Individual artists were not independently identified. Do not infer commercial clearance or a blanket license for third-party game footage. Review attribution with the upstream team before redistributing outside this context.
+
+The current `wiki-preview.jpg` and `interaction.jpg` were captured with Chromium at 1440 × 940, DPR 1 and reduced motion, from the wiki audit branch based on 36f8f64. The homepage shows light and dark themes. The interaction sheet uses dark mode. Keep `review.jpg` solely for comparison with the historical sprite implementation. It is not a deployed resource.
