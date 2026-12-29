@@ -65,3 +65,19 @@ The projection checks in `check-partners.mjs` share the production camera and
 orbit. They test the eight corners of actor bounds, the flame envelope and
 the target at eight angles and five aspect ratios. Buttons occupy a separate
 strip below the viewport.
+
+## Living Island overlays
+
+The home branch is named `sway_bough`. Keep its pivot at the trunk. The gust acts on
+parent nodes so the two Blender canopy clips remain independent. In island coordinates
+Blender Z is up and Blender Y maps to negative Z. Keep the six cells in `pond.js`
+aligned with `build.home`. The leaf underside crosses the oscillating top at about
+2.65 seconds. The two rings and the lean share one interpolated contact time.
+Use **Stir leaves** after recovery to replay the sequence.
+
+The four-second illustrative attack uses the Flamethrower data at 20 ticks per second.
+Charge lasts eight ticks, emission lasts 24, and the front travels for four ticks.
+Recovery overlaps the departing flame. The remaining idle time is illustrative.
+Farm team samples the mouth at launch and sweeps the tallest ears of wheat groups
+5–7 over a 3.6-second loop. Splash bends use parent pivots to preserve the wind clips.
+These changes reuse the credited partners and retain the CC BY-NC 3.0 terms above.

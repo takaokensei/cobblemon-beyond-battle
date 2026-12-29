@@ -1,3 +1,4 @@
+import { inside, waterY } from '../src/components/pond.js';
 import { props } from '../src/components/props.js';
 // Exercise the production mixer and effect anchors without a browser or game install.
 import assert from 'node:assert/strict';
@@ -150,6 +151,7 @@ for (const name of [
     if (phase(i / 60).open === 0) assert.ok(Math.abs(jawBone.quaternion.w) > 0.999);
     assert.ok(!scene.getObjectByName('flame_jet_1').visible);
     assert.equal(scene.getObjectByName('jet-start').visible, power > 0);
+    assert.equal(scene.getObjectByName('flame_impact_0').visible, i >= 36 && i < 108);
     if (!power) continue;
     if (reach === 1)
       assert.ok(
@@ -160,6 +162,66 @@ for (const name of [
     const jaw = point('locator_jaw_upper').lerp(point('locator_jaw_lower'), 0.5);
     const nozzle = scene.getObjectByName('jet-start').localToWorld(new Vector3(0, 0, -0.5));
     assert.ok(jaw.distanceTo(nozzle) < 0.02, 'Jet separated from the jaw at sample ' + i);
+  }
+  if (name === 'home') {
+    const leaf = scene.getObjectByName('amber-leaf');
+    const ring = scene.getObjectByName('wake-0');
+    const second = scene.getObjectByName('wake-1');
+    let reference;
+    for (const fps of [24, 30, 60, 120]) {
+      let active = false,
+        count = 0,
+        echo = 0,
+        echoActive = false;
+      for (let i = 0; i < 18 * fps; i++) {
+        const t = i / fps;
+        if (t < 4) draw.trigger(t);
+        draw(t);
+        if (ring.visible && !active) {
+          assert.ok(t > 2.6 && t < 2.8);
+          count++;
+          reference ??= ring.position.clone();
+          assert.ok(Math.abs(ring.position.x - reference.x) < 1e-6);
+          assert.ok(Math.abs(ring.position.y - waterY(t) - 0.014) < 1e-6);
+        }
+        if (second.visible && !echoActive) {
+          assert.ok(active);
+          echo++;
+        }
+        active = ring.visible;
+        echoActive = second.visible;
+        if (active) {
+          for (let a = 0; a < 6.29; a += 0.1)
+            assert.ok(
+              inside(
+                ring.position.x + ring.scale.x * Math.cos(a),
+                ring.position.z + ring.scale.x * Math.sin(a),
+              ),
+            );
+          const frozen = leaf.position.clone();
+          draw(t);
+          assert.ok(frozen.equals(leaf.position));
+        }
+      }
+      assert.equal(count, 1);
+      assert.equal(echo, 1);
+      assert.equal(leaf.visible, false);
+    }
+    draw.trigger(18);
+    draw(21);
+    assert.ok(ring.visible);
+  }
+  if (name === 'farm-team') {
+    const drop = scene.getObjectByName('water-0');
+    draw(3.6);
+    const origin = drop.position.clone();
+    draw(3.97);
+    const middle = drop.position.clone();
+    draw(4.34 - 1e-8);
+    assert.ok(drop.position.distanceTo(scene.getObjectByName('sway_wheat_5').parent.position) < 1);
+    const expected = origin.lerp(drop.position, 0.5);
+    expected.y += 0.9;
+    assert.ok(middle.distanceTo(expected) < 1e-5);
   }
   console.log(
     name,

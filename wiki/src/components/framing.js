@@ -1,9 +1,9 @@
 import { Box3, Vector3 } from 'three';
 
 export const orbit = (o, t, p) => {
-  const a = t * 0.45 + p;
-  o.position.set(Math.cos(a) * 3.1, o.userData.p.y + 0.25 * Math.sin(t * 1.7), Math.sin(a) * 3.1);
-  o.rotation.set(0.18, -a - Math.PI / 2, 0);
+  const a = t * 0.58 - 1.95;
+  o.position.set(Math.cos(a) * 0.94 - 0.38, o.userData.p.y + 0.25 * Math.sin(t * 1.7), Math.sin(a) * 1.65);
+  o.rotation.set(0.18, Math.atan2(-0.94 * Math.sin(a), 1.65 * Math.cos(a)) - Math.PI / 2, 0);
 };
 
 export function bounds(model) {
@@ -25,7 +25,8 @@ export function frameCamera(camera, size, radius, wide) {
   const half = Math.tan((camera.fov * Math.PI) / 360);
   const tall = size.y * Math.cos(tilt) + radius * 2 * Math.sin(tilt);
   const far =
-    (wide ? 1.01 : 1) * Math.max((radius * 1.2) / (half * camera.aspect), (tall * 0.5) / half) + radius * 0.35;
+    (wide ? 1.01 : 1) * Math.max((radius * 1.2) / (half * camera.aspect), (tall * 0.5) / half) +
+    radius * 0.35;
   camera.position.set(0, Math.sin(tilt) * far, Math.cos(tilt) * far);
   camera.lookAt(0, 0, 0);
   camera.updateProjectionMatrix();

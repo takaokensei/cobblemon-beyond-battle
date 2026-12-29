@@ -2,6 +2,12 @@
 import { species, moves, count } from '../data/mod.mjs';
 import Finder from './Finder.astro';
 const pt = Astro.locals.starlightRoute.locale === 'pt-br';
+const base = import.meta.env.BASE_URL.replace(/\/$/,'');
+const previews = new Map([
+  ['Charizard', ['charizard','Flamethrower']],
+  ['Lapras', ['surf','Surf']],
+  ['Gyarados', ['waterfall','Waterfall']],
+]);
 const labels = pt
   ? ['Pokémon', 'Ataque', 'Carga', 'Hábito', 'Viagem']
   : ['Pokémon', 'Attack', 'Charge', 'Habit', 'Travel'];
@@ -46,6 +52,11 @@ const aliases = new Map(moves.map((m) => [m.name, m.alias]));
                 <a href={'../moves/#move-' + id.get(name)}>{pt ? aliases.get(name) : name} </a>
               ))
             : '–'}
+          {previews.has(one.name) && one.moves.includes(previews.get(one.name)![1]) && (
+            <a class="preview-link" href={`${base}/clips/${previews.get(one.name)![0]}.mp4`}>
+              {pt ? 'Ver' : 'Preview'} {pt ? aliases.get(previews.get(one.name)![1]) : previews.get(one.name)![1]}
+            </a>
+          )}
         </td>
         {[one.charge, one.habit, one.travel].map((v, i) => (
           <td data-label={labels[i + 2]}>
@@ -56,3 +67,27 @@ const aliases = new Map(moves.map((m) => [m.name, m.alias]));
     ))}
   </tbody>
 </table>
+<dialog class="preview not-content" aria-labelledby="preview-name">
+  <form method="dialog"><button class="cta alt">{pt ? 'Fechar' : 'Close'}</button></form>
+  <strong id="preview-name"></strong>
+  <video muted controls playsinline preload="none"></video>
+  <button class="cta alt" data-replay>{pt ? 'Repetir' : 'Replay'}</button>
+</dialog>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('dialog.preview')!;
+  const video = dialog.querySelector('video')!;
+  const play = () => { video.currentTime = 0; video.play().catch(() => {}); };
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('.preview-link')) {
+    link.addEventListener('click',e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      dialog.querySelector('strong')!.textContent = link.closest('tr')!.querySelector('th')!.textContent + ' · ' + link.textContent;
+      video.src = link.href;
+      dialog.showModal();
+      play();
+    });
+  }
+  dialog.querySelector('[data-replay]')!.addEventListener('click',play);
+  dialog.addEventListener('close',() => video.pause());
+  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',() => video.pause());
+</script>

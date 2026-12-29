@@ -14,14 +14,23 @@ def home():
     for x, y in pond:
         w.box((x, y, -0.32), (1, 1, 0.28), "#5cc3e0", bevel=0, vary=0.02)
     w.done()
-    for i in range(5):
-        Part(f"drop_{i}", (4.68, -2 + (i % 3 - 1) * 0.28, -0.4 - i * 0.9), "water").box((0, 0, 0), (0.24, 0.3, 0.8), "#8fdcf0", bevel=0.05, vary=0.05).done()
-    tree((-3.05, 2, 0), 3)
-    tree((-0.75, 3, 0), 2, ("#6fb84f", "#7cc45a", "#5fa845"))
+    tree((-2.6, 2, 0), 3)
+    tree((2.25, 0.35, 0), 3, ("#6fb84f", "#7cc45a", "#5fa845"))
+    # An overhanging bough and a sheltered landing at the edge of the pond.
+    branch = Part("sway_bough", (2.25, .35, 2.45))
+    branch.box((-.24, -.68, .04), (.18, 1.42, .17), "#795233", rot=(0, 0, -18))
+    branch.box((-.46, -1.23, .12), (.84, .85, .68), "#89bb44", bevel=.09)
+    branch.box((-.73, -1.43, .32), (.48, .5, .45), "#bfd451", bevel=.06)
+    branch.done()
+    reeds = Part("reeds")
+    for i in range(6):
+        h = .45 + .12 * (i % 3)
+        reeds.box((2.07 + .065*i, -3.36, h/2-.24), (.07, .14, h), "#689e40", bevel=0)
+    reeds.done()
     campfire((0, -2.4, 0))
-    ember((-1.3, -0.6, 0), -54)
-    tide((2.6, -1.8, -0.25), 150)
-    moss((1.7, 1.3, 0), -60)
+    ember((-1.54, -0.65, 0), -36)
+    tide((3.16, -1.52, -0.21), 136)
+    moss((1.15, 1.25, 0), -60)
     gust((-0.6, 0.6, 3.9), -20)
     p = Part("plants")
     for x, y, c in ((-3.2, -0.6, "#ff9fc0"), (-3, -1.4, "#ffd166"), (-1.8, -2.6, "#ffffff"), (3, 1.6, "#ff8f8a"), (2.6, 2.4, "#ffd166"), (-3.5, 0.6, "#c9a7ff")):

@@ -84,9 +84,22 @@ def animate(p, flight, attack):
         p.pose(FPS * f / 30)
         head = p.bones["head"]
         if attack:
-            head.rotation_euler.x += math.radians(12 + 3 * math.sin(phase * 2))
-            p.bones["jaw"].rotation_euler.x += math.radians(43 + 5 * math.sin(phase * 2))
-            p.bones["torso2"].rotation_euler.x += math.radians(5 * math.sin(phase))
+            # Eight charge ticks, 24 emitting, eight recovery. Stagger the
+            # upper body around the hips so the leg hierarchy stays planted.
+            def ease(a, b):
+                u = min(1, max(0, (f - a) / (b - a)))
+                return u*u*(3 - 2*u)
+
+            def effort(lag):
+                return ease(8+lag, 13+lag) - ease(50+lag, 60+lag)
+
+            inhale = ease(0, 8) - ease(8, 14)
+            p.bones["torso2"].rotation_euler.x += math.radians(-12*inhale + 6*effort(0))
+            p.bones["arms"].rotation_euler.x += math.radians(-16*inhale + 10*effort(1))
+            p.bones["neck"].rotation_euler.x += math.radians(-4*inhale + 4*effort(1))
+            head.rotation_euler.x += math.radians(4*effort(2) + 2*math.sin(phase*4)*effort(1))
+            p.bones["jaw"].rotation_euler.x += math.radians(43*(ease(6,12)-ease(49,56)))
+            p.bones["tail"].rotation_euler.x += math.radians(-10*effort(4))
         elif not flight:
             head.rotation_euler.y += math.radians(18 * math.sin(phase))
             head.rotation_euler.x += math.radians(7 * math.sin(phase * 2))

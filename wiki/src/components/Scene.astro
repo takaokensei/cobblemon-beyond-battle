@@ -46,6 +46,7 @@ const pt = Astro.locals.starlightRoute.locale === 'pt-br';
       <button data-pause data-play={pt ? 'Retomar' : 'Resume'}>
         {pt ? 'Pausar' : 'Pause'}
       </button>
+      {wide && <button data-leaf hidden>{pt ? 'Soprar' : 'Stir leaves'}</button>}
       <button data-save aria-label={pt ? 'Usar apenas imagens' : 'Use static images'}>
         2D
       </button>

@@ -48,11 +48,17 @@ export function fastStage(scene, model, material) {
     geometry.setAttribute('slot', new Float32BufferAttribute(slots, 1));
     geometry.setIndex(indices);
     const shader = new ShaderMaterial({
-      uniforms: { pieces: { value: transforms }, fire: { value: new Vector3() }, brightness: { value: 0 } },
+      uniforms: {
+        night: { value: 0 },
+        pieces: { value: transforms },
+        fire: { value: new Vector3() },
+        brightness: { value: 0 },
+      },
       vertexShader: `
         uniform mat4 pieces[${parts.length}];
         uniform vec3 fire;
         uniform float brightness;
+        uniform float night;
         attribute vec3 paint;
         attribute float slot;
         varying vec3 tint;
@@ -65,7 +71,8 @@ export function fastStage(scene, model, material) {
           float rim=max(0.,dot(n,normalize(vec3(-2.,1.,-2.))));
           vec3 delta=fire-world.xyz;
           float heat=brightness*max(0.,dot(n,delta))/(.3+dot(delta,delta));
-          tint=paint*(sky+sun*vec3(1.,.88,.68)+rim*vec3(.09,.26,.37)+heat*vec3(.48,.15,.02));
+          vec3 daylight=sky+sun*vec3(1.,.88,.68)+rim*vec3(.09,.26,.37);
+          tint=paint*(daylight*mix(vec3(1.),vec3(.4,.57,.86),night)+heat*vec3(.48,.15,.02));
           gl_Position=projectionMatrix*viewMatrix*world;
         }`,
       fragmentShader: `
@@ -81,10 +88,11 @@ export function fastStage(scene, model, material) {
     batches.push({ parts, transforms, shader });
   }
   const light = model.children.find((o) => o.isPointLight);
-  return () => {
+  return (night) => {
     model.updateWorldMatrix(true, true);
     for (const { parts, transforms, shader } of batches) {
       for (let i = 0; i < parts.length; i++) transforms[i].copy(parts[i].matrixWorld);
+      shader.uniforms.night.value = night;
       if (light) {
         shader.uniforms.fire.value.setFromMatrixPosition(light.matrixWorld);
         shader.uniforms.brightness.value = light.intensity;

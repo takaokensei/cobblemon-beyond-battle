@@ -26,7 +26,7 @@
 }
 .scene canvas {
   cursor: grab;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
   opacity: 0;
 }
 .scene canvas:active {
@@ -64,4 +64,8 @@
     min-width: 36px;
     padding-inline: 0.3rem;
   }
+}
+@media (max-width: 440px) {
+  .scene.wide .tools button { min-width: 36px; font-size:.76rem; padding-inline:.3rem; }
+  .scene.wide .tools { gap:2px; }
 }

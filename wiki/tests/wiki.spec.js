@@ -69,7 +69,9 @@ test.describe('Guides', () => {
     const input = page.locator('.finder input');
     for (const term of ['teia de aranha', 'cobweb']) {
       await input.fill(term);
-      await expect(page.locator('details[open] tr[data-row]:visible').first()).toContainText('teia de aranha');
+      await expect(page.locator('details[open] tr[data-row]:visible').first()).toContainText(
+        'teia de aranha',
+      );
     }
   });
   test('recipe output and restore', async ({ page }) => {
@@ -90,9 +92,9 @@ test.describe('Guides', () => {
     await expect(page.locator('main')).toContainText('tokens');
   });
 });
-test('poster is available without JavaScript', async ({ browser }) => {
+test('poster is available without JavaScript', async ({ browser, baseURL }) => {
   const page = await browser.newPage({ javaScriptEnabled: false });
-  await page.goto('http://localhost:4321/cobblemon-beyond-battle/');
+  await page.goto(baseURL);
   expect(await page.locator('.scene img').evaluate((img) => img.naturalWidth)).toBe(960);
   await expect(page.locator('.tools')).toBeHidden();
   await page.close();
@@ -206,4 +208,24 @@ test('slow frames activate batching and keep the scene interactive', async ({ pa
   await page.locator('[data-turn="1"]').press('Enter');
   expect(await canvas.screenshot()).not.toEqual(before);
   expect(errors).toEqual([]);
+});
+
+test('Portuguese species preview reuses a single player', async ({ page }) => {
+  await page.goto('pt-br/species/?q=Lapras');
+  await page.locator('#species-lapras .preview-link').click();
+  const video = page.locator('dialog.preview video');
+  await expect(video).toHaveAttribute('src', /clips\/surf.mp4$/);
+  await page.locator('[data-replay]').click();
+  await page.keyboard.press('Escape');
+  await expect.poll(() => video.evaluate((v) => v.paused)).toBe(true);
+});
+test('leaf control follows motion and pause settings', async ({ page }) => {
+  await page.goto('./');
+  await expect(page.locator('.scene.ready')).toBeVisible({ timeout: 18000 });
+  const leaf = page.locator('[data-leaf]');
+  await expect(leaf).toBeHidden();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await leaf.press('Enter');
+  await page.locator('[data-pause]').click();
+  await expect(leaf).toBeHidden();
 });
