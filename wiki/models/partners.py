@@ -3,6 +3,7 @@ import math
 import sys
 from collections import defaultdict
 from pathlib import Path
+from winding import inward_face
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "tools/blender"))
@@ -33,7 +34,7 @@ def paint(p):
                 if face.area < 1e-6:
                     continue
                 a, b, _, d = [mesh.vertices[i].co for i in face.vertices]
-                inward = (b - a).cross(d - a).dot(face.center - center) < 0
+                inward = inward_face(a, b, d, face.center, center)
                 uv = [mesh.uv_layers.active.data[i].uv for i in face.loop_indices]
                 u, v = uv[0]
                 du, dv = uv[1].x - u, uv[3].y - v

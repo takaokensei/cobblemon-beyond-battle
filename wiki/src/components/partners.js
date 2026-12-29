@@ -1,7 +1,7 @@
 import {
   AnimationMixer,
   Box3,
-  BoxGeometry,
+  Object3D,
   Mesh,
   MeshBasicMaterial,
   PointLight,
@@ -9,6 +9,7 @@ import {
   Vector3,
 } from 'three';
 
+import { particles } from './particles.js';
 // Original actors provide the placement and a fallback if a GLB fails to load.
 const cast = {
   bob_ember: ['charmander', 1.48],
@@ -32,11 +33,11 @@ export function phase(time) {
   };
 }
 function fire(model, partner, actor, attack) {
-  const cube = new BoxGeometry();
-  const colors = [0xfff5b5, 0xffd441, 0xff9922, 0xff5b15].map(
-    (color) => new MeshBasicMaterial({ color, toneMapped: false }),
+  const { allocate: blocks, upload } = particles(
+    model,
+    [0xfff5b5, 0xffd441, 0xff9922, 0xff5b15],
+    attack ? 29 : 5,
   );
-
   const tip = partner.getObjectByName('locator_fire');
   const upper = partner.getObjectByName('locator_jaw_upper');
   const lower = partner.getObjectByName('locator_jaw_lower');
@@ -46,12 +47,6 @@ function fire(model, partner, actor, attack) {
     if (/^flame_(jet|tail)_/.test(node.name)) node.visible = false;
     if (node.name.startsWith('flame_impact_')) embers.push(node);
   });
-  const blocks = (count) =>
-    Array.from({ length: count }, (_, i) => {
-      const block = new Mesh(cube, colors[Math.floor((i * colors.length) / count)]);
-      model.add(block);
-      return block;
-    });
   const tail = blocks(5);
   const stream = blocks(attack ? 15 : 0);
   const sparks = blocks(attack ? 9 : 0);
@@ -80,7 +75,7 @@ function fire(model, partner, actor, attack) {
       block.scale.setScalar((0.26 - i * 0.04) * (1 + wave * 0.16));
       block.rotation.y = time + i;
     });
-    if (!attack) return;
+    if (!attack) return upload();
     const { power, reach, impact } = phase(time);
     model.worldToLocal(target.getWorldPosition(end));
     light.position.copy(end);
@@ -92,7 +87,7 @@ function fire(model, partner, actor, attack) {
     }
     for (const block of stream) block.visible = power > 0;
     for (const spark of sparks) spark.visible = power > 0;
-    if (power === 0) return;
+    if (power === 0) return upload();
     upper.getWorldPosition(origin);
     lower.getWorldPosition(bottom);
     model.worldToLocal(origin.lerp(bottom, 0.5));
@@ -116,13 +111,13 @@ function fire(model, partner, actor, attack) {
       spark.scale.setScalar(power * 0.11 * Math.sin(Math.PI * u));
       spark.rotation.z = time * 7 + i;
     });
+    upload();
   };
 }
 
 function water(model, partner, pond) {
-  const cube = new BoxGeometry();
-  const blue = new MeshBasicMaterial({ color: 0x87e5ff, toneMapped: false });
   if (pond) {
+    const blue = new MeshBasicMaterial({ color: 0x87e5ff, toneMapped: false });
     const surface = model.getObjectByName('ripple_pond');
     const level = new Box3().setFromObject(surface).max;
     const height = model.worldToLocal(level).y - surface.position.y;
@@ -130,11 +125,16 @@ function water(model, partner, pond) {
     ripple.rotation.x = -Math.PI / 2;
     model.add(ripple);
     blue.transparent = true;
+    const bounds = new Box3().setFromObject(surface);
+    const lower = model.worldToLocal(bounds.min),
+      upper = model.worldToLocal(bounds.max);
     return (time) => {
       const u = (time * 0.5) % 1;
       ripple.position.copy(partner.position);
       ripple.position.y = surface.position.y + height + 0.014;
-      ripple.scale.setScalar(0.37 + u * 0.46);
+      const { x, z } = partner.position;
+      const edge = Math.min(x - lower.x, upper.x - x, z - lower.z, upper.z - z, 0.88);
+      ripple.scale.setScalar(Math.min(0.37 + u * 0.46, Math.max(0.01, edge - 0.02)));
       blue.opacity = 0.8 * Math.sin(Math.PI * u);
     };
   }
@@ -142,25 +142,54 @@ function water(model, partner, pond) {
   const stalk = model.getObjectByName('sway_wheat_5');
   const start = new Vector3(),
     crop = new Vector3();
-  const drops = Array.from({ length: 12 }, () => {
-    const drop = new Mesh(cube, blue);
-    model.add(drop);
-    return drop;
+  const { allocate, upload } = particles(model, [0x87e5ff], 12);
+  const drops = allocate(12);
+  // Isolate the impact from Blender's wind track, even when paused or seeking.
+  const bend = new Object3D();
+  bend.position.copy(stalk.position);
+  stalk.parent.add(bend);
+  bend.add(stalk);
+  stalk.position.setScalar(0);
+  const launches = drops.map(() => ({ cycle: null, origin: new Vector3() }));
+  // Follow an actual ear in the target cluster, not the centre of an empty block.
+  const tip = new Vector3();
+  let best = -Infinity;
+  stalk.updateWorldMatrix(true, true);
+  stalk.traverse((node) => {
+    if (!node.isMesh) return;
+    const position = node.geometry.attributes.position,
+      v = new Vector3();
+    for (let i = 0; i < position.count; i++) {
+      v.fromBufferAttribute(position, i).applyMatrix4(node.matrixWorld);
+      stalk.worldToLocal(v);
+      if (v.y > best) {
+        best = v.y;
+        tip.copy(v);
+      }
+    }
   });
   return (time) => {
     model.worldToLocal(mouth.getWorldPosition(start));
     const hit = 0.5 + 0.5 * Math.sin((time - 0.8) * Math.PI);
-    stalk.rotation.z = -0.13 * hit;
-    model.worldToLocal(stalk.getWorldPosition(crop));
-    crop.y += 0.65;
+    bend.rotation.z = -0.13 * hit;
+    crop.copy(tip);
+    model.worldToLocal(stalk.localToWorld(crop));
     drops.forEach((drop, i) => {
-      const u = (time * 1.25 + i / drops.length) % 1;
+      const age = time * 1.25 + i / drops.length;
+      const cycle = Math.floor(age),
+        u = age - cycle;
+      const launch = launches[i];
+      if (launch.cycle !== cycle) {
+        launch.origin.copy(start);
+        launch.cycle = cycle;
+      }
 
-      drop.position.lerpVectors(start, crop, u);
+      drop.position.lerpVectors(launch.origin, crop, u);
       drop.position.y += 1.8 * u * (1 - u);
       drop.scale.setScalar((0.07 + 0.024 * Math.sin(i)) * (0.8 + 0.2 * Math.sin((time - u * 0.8) * Math.PI)));
       drop.rotation.z = i + time * 3;
     });
+    upload();
   };
 }
 
@@ -222,15 +251,13 @@ export async function partners(model, url, loader, material, versions = {}) {
           partner.rotation.x = -0.045 * Math.sin(Math.PI * Math.min(1, (time % 4) / 0.75));
         }
         if (focus) {
-          const pulse = (1 + Math.sin(time * (bars.length ? 3 : 1.6))) * 0.5;
+          const pulse = bars.length
+            ? Math.min(1, Math.max(...bars.map((bar) => bar.scale.y / bar.userData.s.y)) - 0.3)
+            : Math.min(1, Math.max(0, (focus.position.y - 1.48) * 1.6));
           const aim =
             Math.atan2(actor.position.z - focus.position.z, focus.position.x - actor.position.x) - Math.PI / 2;
           const delta = aim - partner.rotation.y;
           partner.rotation.y += Math.atan2(Math.sin(delta), Math.cos(delta)) * (0.35 + 0.65 * pulse);
-          bars.forEach(
-            (bar, i) =>
-              (bar.scale.y = bar.userData.s.y * (0.45 + pulse * (0.8 + 0.2 * Math.sin(time * 8 + i)))),
-          );
         }
         if (species === 'pidgey') partner.rotation.z = 0.14 * Math.sin(time * 1.7);
         effect?.(time);

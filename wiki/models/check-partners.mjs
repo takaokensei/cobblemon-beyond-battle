@@ -1,7 +1,9 @@
+import { props } from '../src/components/props.js';
 // Exercise the production mixer and effect anchors without a browser or game install.
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { Group, MeshStandardMaterial, Vector3 } from 'three';
+import { bounds, frameCamera, orbit } from '../src/components/framing.js';
+import { Box3, PerspectiveCamera, Group, MeshStandardMaterial, Vector3 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { partners, phase } from '../src/components/partners.js';
@@ -35,11 +37,29 @@ for (const name of [
   'voice',
 ]) {
   const url = new URL('../public/models/' + name + '.glb', import.meta.url);
-  const { scene } = await loader.loadAsync(url);
+  const { scene, animations } = await loader.loadAsync(url);
+  const env = props(scene, animations);
+  assert.equal(
+    animations.length,
+    { home: 2, life: 2, install: 1, voice: 5, 'field-work': 1, 'farm-team': 11 }[name] ?? 0,
+  );
+  for (const clip of animations) {
+    assert.ok(Math.abs(clip.duration - 4) < 1e-4, clip.name);
+    let changed = false;
+    for (const track of clip.tracks) {
+      const n = track.getValueSize(),
+        values = track.values;
+      for (let j = 0; j < n; j++)
+        assert.ok(Math.abs(values[j] - values[values.length - n + j]) < 0.002, track.name);
+      changed ||= values.some((x, i) => Math.abs(x - values[i % n]) > 0.005);
+    }
+    assert.ok(changed, clip.name + ' has no movement');
+  }
   const stage = new Group();
   stage.add(scene);
   scene.position.set(1, -2, 3);
   scene.traverse((node) => {
+    node.userData.p = node.position.clone();
     node.userData.s = node.scale.clone();
     node.userData.r = node.rotation.y;
   });
@@ -63,12 +83,59 @@ for (const name of [
       voice: 1,
     }[name],
   );
+  env.sample(1.6);
+  draw(1.6);
+  const { middle, size, radius } = bounds(scene);
+  scene.position.sub(middle);
+  // Sample narrow and wide viewports, including the entire orbit and eight camera angles.
+  const cameras = [288 / 232, 358 / 287, 736 / 392, 560 / 504, 3.5].map((aspect) => {
+    const camera = new PerspectiveCamera(26, aspect, 0.1, 200);
+    frameCamera(camera, size, radius, name === 'home');
+    return camera;
+  });
+  const bird = scene.getObjectByName('fly_gust');
+  const target = scene.getObjectByName('target_flame');
+  const tip = scene.getObjectByName('locator_fire');
+  let extent = 0;
+  for (let i = 0; i < 40; i++) {
+    const t = (i * Math.PI * 2) / (40 * 0.45);
+    if (bird) orbit(bird, t, 0);
+    env.sample(t);
+    draw(t);
+    for (let angle = 0; angle < 8; angle++) {
+      stage.rotation.y = (angle * Math.PI) / 4;
+      stage.updateMatrixWorld(true);
+      const boxes = actors.map((actor) => new Box3().setFromObject(actor));
+      if (tip)
+        boxes.push(
+          new Box3().setFromCenterAndSize(
+            tip.getWorldPosition(new Vector3()).add(new Vector3(0, 0.18, 0)),
+            new Vector3(0.5, 0.56, 0.5),
+          ),
+        );
+      if (target)
+        boxes.push(new Box3().setFromObject(target).expandByPoint(target.getWorldPosition(new Vector3())));
+      const v = new Vector3();
+      for (const box of boxes)
+        for (let j = 0; j < 8; j++)
+          for (const camera of cameras) {
+            v.set(
+              j & 1 ? box.min.x : box.max.x,
+              j & 2 ? box.min.y : box.max.y,
+              j & 4 ? box.min.z : box.max.z,
+            ).project(camera);
+            extent = Math.max(extent, Math.abs(v.x), Math.abs(v.y));
+          }
+    }
+  }
+  assert.ok(extent < 0.99, name + ' outside safe frame ' + extent);
   const poses = actors.map(() => new Set());
   const point = (id) => scene.getObjectByName(id).getWorldPosition(new Vector3());
   for (let i = 0; i < 240; i++) {
     stage.rotation.y = (2 * Math.PI * i) / 240;
     stage.scale.setScalar(1 + i / 480);
     if (name === 'moves') scene.getObjectByName('target_flame').position.z = Math.sin(i / 30) * 0.2;
+    env.sample(i / 60);
     draw(i / 60);
     scene.updateMatrixWorld(true);
     actors.forEach((actor, j) => {

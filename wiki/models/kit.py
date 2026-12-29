@@ -284,4 +284,10 @@ def export(path):
         o.data.color_attributes.render_color_index = 0
         for uv in list(o.data.uv_layers):
             o.data.uv_layers.remove(uv)
-    bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", export_animations=False, export_vertex_color="MATERIAL", export_yup=True)
+    from environment import animate_props
+    animated = animate_props()
+    bpy.ops.export_scene.gltf(
+        filepath=path, export_format="GLB", export_animations=animated,
+        export_animation_mode="SCENE", export_frame_range=True, export_force_sampling=True,
+        export_vertex_color="MATERIAL", export_yup=True,
+    )

@@ -35,3 +35,10 @@ Set CHROME to a local Chromium executable to skip the browser download. The suit
 - `python3 tests/links.py --external` also probes remote references twice. Confirm network failures manually before changing targets.
 - `node tests/posters.mjs` regenerates the static 3D frames and sharing image. Pass one scene name for a targeted refresh. Rebuild after changing public assets.
 - `node tests/review.mjs` updates the two current contact sheets and writes an eight-angle check under the repository build directory.
+
+## Maintaining translated recipes
+
+The recipe table reads the mod's field-work definitions. Add descriptive Portuguese names to
+`src/data/items-pt.json` when the input or output changes. The build checks translations
+after stripping numeric prefixes. Both languages are indexed by the local filter.
+See [the asset pipeline](models/README.md) for the Blender bake, Meshopt and pose checks.

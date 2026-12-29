@@ -22,6 +22,7 @@ export default defineConfig({
         Hero: './src/components/Hero.astro',
         Footer: './src/components/Footer.astro',
       },
+      expressiveCode: { defaultProps: { wrap: true } },
       customCss: ['./src/styles/wiki.css'],
       lastUpdated: false,
       sidebar: groups,

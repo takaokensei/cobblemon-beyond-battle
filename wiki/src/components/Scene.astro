@@ -29,7 +29,12 @@ const pt = Astro.locals.starlightRoute.locale === 'pt-br';
       </picture>
       <canvas aria-hidden="true"></canvas>
     </div>
-    <div class="tools not-content" hidden>
+    <div
+      class="tools not-content"
+      role="group"
+      aria-label={pt ? 'Controles da ilha 3D' : '3D island controls'}
+      hidden
+    >
       <button data-load>{pt ? 'Carregar 3D' : 'Load 3D'}</button>
       <button data-turn="-1" aria-label={pt ? 'Girar à esquerda' : 'Rotate left'}>
         ↶
@@ -67,19 +72,34 @@ const pt = Astro.locals.starlightRoute.locale === 'pt-br';
       load.disabled = false;
       load.textContent = text;
     }
-    async function start() {
+    let bundleFailed = false;
+    async function start(manual = false) {
+      if (bundleFailed) {
+        location.reload();
+        return;
+      }
       const id = ++attempt;
       load.disabled = true;
       load.textContent = '3D…';
       figure.classList.remove('failed');
       try {
-        const { show } = await import('./scene.js');
+        const { show } = await import('./scene.js').catch((error) => {
+          bundleFailed = true;
+          throw error;
+        });
         if (id !== attempt) return;
         const dispose = await show(figure, fail);
         if (id !== attempt) dispose();
-        else cleanup = dispose;
+        else {
+          cleanup = dispose;
+          if (manual && document.activeElement === document.body)
+            figure.querySelector<HTMLButtonElement>('[data-turn]')!.focus({ preventScroll: true });
+        }
       } catch {
-        if (id === attempt) fail();
+        if (id === attempt) {
+          fail();
+          if (manual && document.activeElement === document.body) load.focus({ preventScroll: true });
+        }
       }
     }
     function fail() {
@@ -95,7 +115,7 @@ const pt = Astro.locals.starlightRoute.locale === 'pt-br';
     load.onclick = () => {
       near.disconnect();
       save(false);
-      start();
+      start(true);
     };
     figure.querySelector<HTMLButtonElement>('[data-save]')!.onclick = () => {
       save(true);
