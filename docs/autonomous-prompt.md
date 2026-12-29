@@ -80,6 +80,17 @@ phrases. Do not repeat that.
 - If the result would be small, add the next visible part of the same feature before you deliver.
 </budget>
 
+<identity>
+Another email makes GitHub list a stranger as a contributor. Before your first commit, run this inside the repository:
+  git config user.name "takaokensei"
+  git config user.email "68575177+takaokensei@users.noreply.github.com"
+Start your branch from a freshly fetched main. The history was rewritten on 2026-12-29, so never push or merge an older copy.
+Before every push, run: git fetch origin main && git log origin/main..HEAD --format='%h %an <%ae> | %cn <%ce> | %s'
+Only your own commits may appear, all with that name and email. If yours differ and were not pushed, fix the last one with
+git commit --amend --reset-author --no-edit. If you see commits that are not yours, do not push: make a new clone and move
+only your work to it. If a wrong email was already pushed, say so in the PR. Do not force-push.
+</identity>
+
 <claim>
 Before writing code, create the branch ai/<short-topic> from the latest main, push an empty commit and open a draft
 PR. Its description must contain the goal and this line, with the files or folders you will change:
