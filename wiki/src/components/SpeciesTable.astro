@@ -1,0 +1,17 @@
+---
+import { species } from '../data/mod.mjs';
+---
+<table>
+  <thead><tr><th>Pokémon</th><th>Own attack</th><th>Own charge pose</th><th>Own habit</th><th>Own travel</th></tr></thead>
+  <tbody>
+    {species.map((one) => (
+      <tr>
+        <td>{one.name}</td>
+        <td>{one.moves.join(', ') || '–'}</td>
+        <td>{one.charge ? 'Yes' : '–'}</td>
+        <td>{one.habit ? 'Yes' : '–'}</td>
+        <td>{one.travel || '–'}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>

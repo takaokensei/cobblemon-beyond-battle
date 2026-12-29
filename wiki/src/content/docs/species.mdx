@@ -1,0 +1,20 @@
+---
+title: Species
+description: Which Pokémon have animations made for their own body.
+---
+
+import SpeciesTable from '../../components/SpeciesTable.astro';
+import { count } from '../../data/mod.mjs';
+
+Any Pokémon that Cobblemon has can be your partner. Some also have animations made for this mod:
+
+- **Own attack** ({count.attacks} species): the body has its own movement for that move. Eevee zigzags into Quick Attack, and Snorlax falls on its belly for Body Slam.
+- **Own charge pose** ({count.charge} species): what it does while you hold **G**.
+- **Own habit** ({count.habits} species): something it does now and then at rest. Pikachu rubs its cheeks.
+- **Own travel**: how it takes off, or how it runs on long trips.
+
+All others use an animation that fits their kind of body, or Cobblemon's own.
+
+<SpeciesTable />
+
+This table is made from the mod's own files, so it lists every species with something of its own in this version.

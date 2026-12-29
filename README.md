@@ -163,6 +163,12 @@ New here? Read [your first ten minutes](docs/guide.md). If something goes wrong,
 
 ---
 
+## 📖 Wiki
+
+Every move, species, recipe and command is in the [wiki](https://takaokensei.github.io/cobblemon-beyond-battle/).
+
+---
+
 ## 🛠️ Build it yourself
 
 You need JDK 21 and Python 3.10 or newer.
