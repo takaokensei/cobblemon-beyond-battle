@@ -1,0 +1,22 @@
+---
+import { count } from '../data/mod.mjs';
+const guides = [
+  ['first-ten-minutes', 'First ten minutes', 'Meet your partner and give your first orders.', '#e9a13b', 'M3 2h11v3h-2v6H5v2h9v2H3v-2H2V4h1z', 'M5 4h5v1H5zm0 3h4v1H5z'],
+  ['moves', 'Moves', `Find all ${count.moves} moves by type and reach.`, '#f37645', 'M8 1h5v2h-2v2H9v1h5v2h-2v2h-2v2H8v2H6v1H4v-3h1v-2h1V9H2V7h2V5h2V3h2z', 'M8 4h1v2H8v1H6V6h1V5h1z'],
+  ['species', 'Species', `Discover ${count.attacks} Pokémon with unique attacks.`, '#589ddd', 'M3 3h10v1h1v2h1v5h-1v2h-2v1H4v-1H2v-2H1V6h1V4h1z', 'M2 8h4V6h4v2h4v2h-4v2H6v-2H2z'],
+  ['field-work', 'Field work', 'Gather wood, mine ore and tend your farm.', '#65ad5a', 'M1 3h5v1h2v3h1V4h2V3h4v4h-1v2h-4v2H9v4H7V9H3V8H1z', 'M3 5h2v1H3zm8 1h2v1h-2z'],
+  ['life', 'Life with partners', 'Take photos, go swimming and hunt for treasure.', '#eb7085', 'M2 3h4v1h1v1h2V4h1V3h4v1h1v5h-2v2h-2v2H9v2H7v-2H5v-2H3V9H1V4h1z', 'M3 5h2v1H4v2H3z'],
+  ['help', 'Help', 'Troubleshoot setup, voice and orders.', '#9780db', 'M4 1h8v1h2v6h-2v1h-2v2H6V8h2V7h2V4H6v2H2V2h2zm2 12h4v3H6z', 'M4 2h5v1H4z'],
+];
+---
+<nav class="guides not-content" aria-label="Explore the wiki">
+  {guides.map(([slug, title, text, color, outline, shine]) => (
+    <a href={slug + '/'} style={`--ink:${color}`}>
+      <svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges">
+        <path d={outline} fill={color}/><path d={shine} fill="white" opacity=".8"/>
+      </svg>
+      <strong>{title}</strong>
+      <span>{text}</span>
+    </a>
+  ))}
+</nav>

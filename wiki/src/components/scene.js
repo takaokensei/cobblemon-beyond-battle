@@ -1,7 +1,7 @@
 import { partners } from './partners.js';
 import {
   ACESFilmicToneMapping, Box3, DirectionalLight, Group, HemisphereLight, MeshBasicMaterial, MeshStandardMaterial,
-  PCFSoftShadowMap, PerspectiveCamera, PointLight, Scene, Vector3, WebGLRenderer,
+  PCFShadowMap, PerspectiveCamera, PointLight, Scene, Vector3, WebGLRenderer,
 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
@@ -43,7 +43,7 @@ export async function show(figure) {
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = PCFSoftShadowMap;
+  renderer.shadowMap.type = PCFShadowMap;
 
   const actors = [];
   const drops = [];
@@ -74,13 +74,13 @@ export async function show(figure) {
   model.position.sub(middle);
   stage.add(model);
 
-  const drawPartners = await partners(model, figure.dataset.scene);
+  const drawPartners = await partners(model, new URL(figure.dataset.scene, document.baseURI).href, loader, materials.toy);
   const scene = new Scene();
   scene.add(stage, new HemisphereLight('#dff1ff', '#6b5a72', 1.7));
   const sun = new DirectionalLight('#fff0d6', 3.1);
   sun.position.set(radius * 1.1, radius * 2.2, radius * 1.3);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.mapSize.set(1024, 1024);
   sun.shadow.bias = -0.0006;
   sun.shadow.normalBias = 0.05;
   Object.assign(sun.shadow.camera, { left: -radius * 1.5, right: radius * 1.5, top: radius * 1.5, bottom: -radius * 1.5, far: radius * 7 });
@@ -122,10 +122,16 @@ export async function show(figure) {
     for (const [i, [move, o]] of actors.entries()) move(o, t, i);
     fires.forEach((light, i) => { light.intensity = 5 + Math.sin(t * 11 + i) + Math.sin(t * 7.3); });
     stage.rotation.y = turn;
-    drawPartners(t, turn);
+    drawPartners(t);
     renderer.render(scene, camera);
   };
 
+  figure.querySelector('.rotate').addEventListener('click', () => {
+    push = 0;
+    dragged += Math.PI / 4;
+    turn += Math.PI / 4;
+    draw(clock || 0.6);
+  });
   canvas.addEventListener('pointerdown', (e) => { held = e.clientX; canvas.setPointerCapture(e.pointerId); });
   canvas.addEventListener('pointermove', (e) => {
     if (held === null) return;
