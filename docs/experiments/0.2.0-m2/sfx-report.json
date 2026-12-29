@@ -1,0 +1,58 @@
+{
+  "sample_rate": 44100,
+  "channels": 1,
+  "license": "Original procedural synthesis (Companions)",
+  "sounds": [
+    {
+      "file": "charge.ogg",
+      "bytes": 9675,
+      "channels": 1,
+      "sample_rate": 44100,
+      "duration_s": 0.45,
+      "peak_dbfs": -2.48,
+      "rms_dbfs": -15.17,
+      "clipping_samples": 0
+    },
+    {
+      "file": "ignite.ogg",
+      "bytes": 7674,
+      "channels": 1,
+      "sample_rate": 44100,
+      "duration_s": 0.3471,
+      "peak_dbfs": -1.82,
+      "rms_dbfs": -17.3,
+      "clipping_samples": 0
+    },
+    {
+      "file": "loop.ogg",
+      "bytes": 16257,
+      "channels": 1,
+      "sample_rate": 44100,
+      "duration_s": 1.25,
+      "peak_dbfs": -2.87,
+      "rms_dbfs": -14.89,
+      "clipping_samples": 0,
+      "loop_seam_delta_dbfs": -54.75
+    },
+    {
+      "file": "impact.ogg",
+      "bytes": 9874,
+      "channels": 1,
+      "sample_rate": 44100,
+      "duration_s": 0.45,
+      "peak_dbfs": -2.39,
+      "rms_dbfs": -19.59,
+      "clipping_samples": 0
+    },
+    {
+      "file": "tail.ogg",
+      "bytes": 8251,
+      "channels": 1,
+      "sample_rate": 44100,
+      "duration_s": 0.45,
+      "peak_dbfs": -3.32,
+      "rms_dbfs": -19.27,
+      "clipping_samples": 0
+    }
+  ]
+}

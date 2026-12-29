@@ -1,0 +1,375 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "bedrock",
+		"box_uv": true
+	},
+	"name": "Grip",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 16,
+		"height": 16
+	},
+	"elements": [
+		{
+			"name": "palm",
+			"box_uv": true,
+			"rescale": false,
+			"locked": false,
+			"light_emission": 0,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-2,
+				-1,
+				-2
+			],
+			"to": [
+				2,
+				1,
+				2
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						4,
+						8,
+						6
+					]
+				},
+				"east": {
+					"uv": [
+						0,
+						4,
+						4,
+						6
+					]
+				},
+				"south": {
+					"uv": [
+						12,
+						4,
+						16,
+						6
+					]
+				},
+				"west": {
+					"uv": [
+						8,
+						4,
+						12,
+						6
+					]
+				},
+				"up": {
+					"uv": [
+						8,
+						4,
+						4,
+						0
+					]
+				},
+				"down": {
+					"uv": [
+						12,
+						0,
+						8,
+						4
+					]
+				}
+			},
+			"type": "cube",
+			"uuid": "ae52f1d6-1272-4ced-9b14-3d50d86d3de6"
+		},
+		{
+			"name": "grip",
+			"box_uv": true,
+			"rescale": false,
+			"locked": false,
+			"light_emission": 0,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-1.9,
+				1,
+				-1.5
+			],
+			"to": [
+				1.9,
+				4.8,
+				0
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				2.9,
+				-0.75
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1,
+						1,
+						4,
+						4
+					]
+				},
+				"east": {
+					"uv": [
+						0,
+						1,
+						1,
+						4
+					]
+				},
+				"south": {
+					"uv": [
+						5,
+						1,
+						8,
+						4
+					]
+				},
+				"west": {
+					"uv": [
+						4,
+						1,
+						5,
+						4
+					]
+				},
+				"up": {
+					"uv": [
+						4,
+						1,
+						1,
+						0
+					]
+				},
+				"down": {
+					"uv": [
+						7,
+						0,
+						4,
+						1
+					]
+				}
+			},
+			"type": "cube",
+			"uuid": "5e497ce1-f346-4f42-bd1b-89b96382b67a"
+		},
+		{
+			"name": "thumb",
+			"box_uv": true,
+			"rescale": false,
+			"locked": false,
+			"light_emission": 0,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				2,
+				0,
+				-1
+			],
+			"to": [
+				3,
+				2,
+				1
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				2.5,
+				1,
+				0
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						2,
+						2,
+						3,
+						4
+					]
+				},
+				"east": {
+					"uv": [
+						0,
+						2,
+						2,
+						4
+					]
+				},
+				"south": {
+					"uv": [
+						5,
+						2,
+						6,
+						4
+					]
+				},
+				"west": {
+					"uv": [
+						3,
+						2,
+						5,
+						4
+					]
+				},
+				"up": {
+					"uv": [
+						3,
+						2,
+						2,
+						0
+					]
+				},
+				"down": {
+					"uv": [
+						4,
+						0,
+						3,
+						2
+					]
+				}
+			},
+			"type": "cube",
+			"uuid": "ad970024-cad1-416e-b848-bbf35971dccf"
+		},
+		{
+			"name": "cuff",
+			"box_uv": true,
+			"rescale": false,
+			"locked": false,
+			"light_emission": 0,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-1.5,
+				-1,
+				2
+			],
+			"to": [
+				1.5,
+				1,
+				4
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				0,
+				3
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						2,
+						2,
+						5,
+						4
+					]
+				},
+				"east": {
+					"uv": [
+						0,
+						2,
+						2,
+						4
+					]
+				},
+				"south": {
+					"uv": [
+						7,
+						2,
+						10,
+						4
+					]
+				},
+				"west": {
+					"uv": [
+						5,
+						2,
+						7,
+						4
+					]
+				},
+				"up": {
+					"uv": [
+						5,
+						2,
+						2,
+						0
+					]
+				},
+				"down": {
+					"uv": [
+						8,
+						0,
+						5,
+						2
+					]
+				}
+			},
+			"type": "cube",
+			"uuid": "8e1618c0-e355-4642-ac62-dbea38434f90"
+		}
+	],
+	"groups": [
+		{
+			"name": "hand_primary",
+			"uuid": "3ac4d92a-ca51-43ab-a326-d96237f9c3d1",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"export": true,
+			"visibility": true,
+			"mirror_uv": false,
+			"reset": false,
+			"color": 0,
+			"autouv": 0,
+			"shade": true,
+			"locked": false
+		}
+	],
+	"outliner": [
+		{
+			"uuid": "3ac4d92a-ca51-43ab-a326-d96237f9c3d1",
+			"isOpen": false,
+			"children": [
+				"ae52f1d6-1272-4ced-9b14-3d50d86d3de6",
+				"5e497ce1-f346-4f42-bd1b-89b96382b67a",
+				"ad970024-cad1-416e-b848-bbf35971dccf",
+				"8e1618c0-e355-4642-ac62-dbea38434f90"
+			]
+		}
+	],
+	"textures": [],
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "companions"
+}

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "companions_wheel_probe",
+  "name": "Disposable order wheel probe",
+  "version": "1.0.0",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.companions.check.WheelProbe", "dev.companions.check.GlowProbe"] },
+  "depends": { "fieldlabprobe": "*" }
+}

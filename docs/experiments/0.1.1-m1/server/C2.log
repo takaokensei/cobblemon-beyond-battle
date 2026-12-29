@@ -1,0 +1,43 @@
+[18:38:57] [main/INFO]: Loading Minecraft 1.21.1 with Fabric Loader 0.19.5
+[18:38:58] [main/INFO]: Loading 71 mods:
+	- architectury 13.0.11
+	- cloth-config 15.0.140
+	- cobblemon 1.8.4+1.21.1
+	   |-- fabric-language-kotlin 1.13.6+kotlin.2.2.20
+	- companions 0.1.1-m1
+	- fabric-api 0.116.18+1.21.1
+	- fabricloader 0.19.5
+	- fieldchecks 1.0.0
+	- fightorflight 0.12.0
+	- java 21
+	- minecraft 1.21.1
+[18:39:10] [main/INFO]: Field Lab M1.1 ready. Damage disabled. Block-only guards: [fightorflight]
+[18:39:11] [Yggdrasil Key Fetcher/ERROR]: Failed to request yggdrasil public key
+[18:39:17] [main/INFO]: Loaded 936 moves
+[18:39:21] [main/INFO]: Loaded 1025 Pokémon species
+[18:39:29] [Server thread/INFO]: Started game test server
+[18:39:30] [Server thread/INFO]: Running test batch 'defaultBatch:0' (5 tests)...
+[18:39:31] [Server thread/ERROR]: .old File tm_moves for 096787e0-c2d1-42a5-9a29-e83c467f3eab is corrupt or missing. Data is lost
+[18:39:31] [Server thread/ERROR]: .old File pokedex for 096787e0-c2d1-42a5-9a29-e83c467f3eab is corrupt or missing. Data is lost
+[18:39:31] [Server thread/ERROR]: .old File cobblemonplayerdata for 096787e0-c2d1-42a5-9a29-e83c467f3eab is corrupt or missing. Data is lost
+[18:39:31] [Server thread/INFO]: FieldLab b1ca0d52-3bac-480b-b44b-029588c4ddba event=begin age=0
+[18:39:31] [Server thread/INFO]: FieldLab b1ca0d52-3bac-480b-b44b-029588c4ddba event=CHARGE age=6
+[18:39:31] [Server thread/INFO]: FieldLab b1ca0d52-3bac-480b-b44b-029588c4ddba event=FIRE age=11
+[18:39:31] [Server thread/INFO]: FieldLab b1ca0d52-3bac-480b-b44b-029588c4ddba event=contact age=15 block
+[18:39:31] [Server thread/INFO]: FieldLab b1ca0d52-3bac-480b-b44b-029588c4ddba event=REST age=28
+[18:39:31] [Server thread/INFO]: FieldLab b1ca0d52-3bac-480b-b44b-029588c4ddba event=end age=36 fim
+[18:39:31] [Server thread/INFO]: FieldLab f249235a-f276-467c-ab88-56c1b0b229bb event=begin age=0
+[18:39:31] [Server thread/INFO]: FieldLab f249235a-f276-467c-ab88-56c1b0b229bb event=FIRE age=11
+[18:39:31] [Server thread/INFO]: FieldLab f249235a-f276-467c-ab88-56c1b0b229bb event=end age=14 cancelado
+[18:39:32] [Server thread/ERROR]: .old File tm_moves for 02de80d0-319b-4fef-9491-9fab4f378d79 is corrupt or missing. Data is lost
+[18:39:32] [Server thread/ERROR]: .old File pokedex for 02de80d0-319b-4fef-9491-9fab4f378d79 is corrupt or missing. Data is lost
+[18:39:32] [Server thread/ERROR]: .old File cobblemonplayerdata for 02de80d0-319b-4fef-9491-9fab4f378d79 is corrupt or missing. Data is lost
+[18:39:32] [Server thread/INFO]: FieldLab 12d4ff46-deaf-4bed-9fac-83f3762e55ee event=begin age=0
+[18:39:32] [Server thread/INFO]: FieldLab 12d4ff46-deaf-4bed-9fac-83f3762e55ee event=CHARGE age=6
+[18:39:32] [Server thread/INFO]: FieldLab 12d4ff46-deaf-4bed-9fac-83f3762e55ee event=FIRE age=11
+[18:39:32] [Server thread/INFO]: FieldLab 12d4ff46-deaf-4bed-9fac-83f3762e55ee event=contact age=15 block
+[18:39:32] [Server thread/INFO]: FieldLab 12d4ff46-deaf-4bed-9fac-83f3762e55ee event=REST age=28
+[18:39:32] [Server thread/INFO]: FieldLab 12d4ff46-deaf-4bed-9fac-83f3762e55ee event=end age=36 fim
+[18:39:32] [Server thread/INFO]: ========= 5 GAME TESTS COMPLETE IN 2.507 s ======================
+[18:39:32] [Server thread/INFO]: All 5 required tests passed :)
+[18:39:38] [Server thread/INFO]: Game test server shutting down

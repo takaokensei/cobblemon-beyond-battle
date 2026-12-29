@@ -1,0 +1,5 @@
+{
+  "criteria": {
+    "sent_out": {"trigger": "minecraft:impossible"}
+  }
+}

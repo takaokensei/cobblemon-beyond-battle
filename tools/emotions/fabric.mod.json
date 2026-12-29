@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "fieldlabprobe",
+  "version": "1.0.0",
+  "name": "EmotionProbe",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.companions.check.EmotionProbe"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "cobblemon": ">=1.8.0"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "move": "scratch",
+  "boosts": [],
+  "particle": "minecraft:crit",
+  "sound": "minecraft:block.wood.break",
+  "steps": [
+    { "do": "fell", "blocks": "#minecraft:logs", "leaves": "#minecraft:leaves" }
+  ]
+}

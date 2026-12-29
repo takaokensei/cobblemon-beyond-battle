@@ -1,0 +1,119 @@
+name: Verify Companions
+on:
+  # Only by hand: one run takes about 20 of the 3,000 free minutes a month. Agents run the same checks on their machines.
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  field-lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: gradle/actions/setup-gradle@v4
+      # Pinned public dependencies only. lab.py checks the SHA-512 even on cache hits.
+      - uses: actions/cache@v4
+        with:
+          path: local
+          key: local-${{ hashFiles('reference/test-deps.json') }}
+      - run: python tools/lab.py prepare
+      - run: bash gradlew --no-daemon build
+      - run: python tools/lab.py bench
+      - name: Agent reservation tests
+        run: python -m unittest discover -v -s tools -p 'test_*.py'
+      - run: python tools/lab.py voice
+      - run: python tools/lab.py A
+      # No --cobbleverse: that pack contains third-party files and must stay on its builder's PC.
+      - run: python tools/profiles.py --comparators
+      - name: Upload installable packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: companions-packages
+          path: |
+            build/libs/companions-*.jar
+            !build/libs/*-sources.jar
+            build/profiles/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: companions-evidence
+          path: |
+            build/test-results/test/*.xml
+            build/intent.tsv
+            build/fieldlab-*/result.xml
+            build/fieldlab-*/server.log
+            build/fieldlab-*/logs/latest.log
+            build/fieldlab-*/crash-reports/
+          retention-days: 7
+
+  # The speech library is native code, so check the finished JAR on Windows too.
+  voice-windows:
+    needs: field-lab
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: companions-packages
+          path: build
+      - run: python tools/lab.py voice
+
+  # Opens the real game without a screen, gives orders (one of them spoken), checks the log and stores screenshots.
+  client:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: actions/cache@v4
+        with:
+          path: local
+          key: local-${{ hashFiles('reference/test-deps.json') }}
+      - run: sudo apt-get update -q && sudo apt-get install -yq xvfb libgl1-mesa-dri libglx-mesa0 pulseaudio pulseaudio-utils
+      - run: python3 tools/lab.py prepare
+      - id: assemble
+        run: bash gradlew assemble
+      - run: python3 tools/lab.py client
+      - run: python3 tools/lab.py work
+        if: always() && steps.assemble.outcome == 'success'
+      - name: Upload screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: companions-client
+          path: |
+            build/fieldlab-probe-*/client-report.txt
+            build/fieldlab-probe-*/client.log
+            build/fieldlab-probe-*/work.log
+            build/fieldlab-probe-*/run/logs/latest.log
+            build/fieldlab-probe-*/run/crash-reports/
+            build/fieldlab-probe-*/run/screenshots/
+          retention-days: 14

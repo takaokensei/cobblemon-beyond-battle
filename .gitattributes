@@ -1,0 +1,10 @@
+# A Windows clone must not change line endings of Unix scripts or archived
+# evidence, because that changes the recorded hashes.
+gradlew text eol=lf
+gradlew.bat text eol=crlf
+docs/experiments/** -text
+*.jar binary
+*.mrpack binary
+*.zip binary
+*.blend binary
+*.ogg binary

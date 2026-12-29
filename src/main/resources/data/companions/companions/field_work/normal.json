@@ -1,0 +1,48 @@
+{
+  "move": "present",
+  "boosts": ["cobblemon:silk_scarf", "cobblemon:normal_gem"],
+  "particle": "minecraft:smoke",
+  "sound": "minecraft:block.smoker.smoke",
+  "steps": [
+    {
+      "do": "convert", "says": "specialty", "min_tier": 2, "from": "minecraft:beef",
+      "to": {
+        "id": "minecraft:cooked_beef",
+        "components": {
+          "minecraft:item_name": "{\"translate\": \"item.companions.campfire.steak\", \"color\": \"gold\"}",
+          "minecraft:food": {"nutrition": 10, "saturation": 14.0}
+        }
+      }
+    },
+    {
+      "do": "convert", "says": "specialty", "min_tier": 2, "from": "minecraft:salmon",
+      "to": {
+        "id": "minecraft:cooked_salmon",
+        "components": {
+          "minecraft:item_name": "{\"translate\": \"item.companions.campfire.salmon\", \"color\": \"gold\"}",
+          "minecraft:food": {"nutrition": 8, "saturation": 11.0}
+        }
+      }
+    },
+    {
+      "do": "convert", "says": "specialty", "min_tier": 1, "from": "minecraft:potato",
+      "to": {
+        "id": "minecraft:baked_potato",
+        "components": {
+          "minecraft:item_name": "{\"translate\": \"item.companions.campfire.potato\", \"color\": \"gold\"}",
+          "minecraft:food": {"nutrition": 7, "saturation": 8.0}
+        }
+      }
+    },
+    { "do": "convert", "says": "meal", "from": "minecraft:beef", "to": "minecraft:cooked_beef" },
+    { "do": "convert", "says": "meal", "from": "minecraft:salmon", "to": "minecraft:cooked_salmon" },
+    { "do": "convert", "says": "meal", "from": "minecraft:potato", "to": "minecraft:baked_potato" },
+    { "do": "convert", "says": "meal", "from": "minecraft:chicken", "to": "minecraft:cooked_chicken" },
+    { "do": "convert", "says": "meal", "from": "minecraft:cod", "to": "minecraft:cooked_cod" },
+    { "do": "convert", "says": "meal", "from": "minecraft:mutton", "to": "minecraft:cooked_mutton" },
+    { "do": "convert", "says": "meal", "from": "minecraft:porkchop", "to": "minecraft:cooked_porkchop" },
+    { "do": "convert", "says": "meal", "from": "minecraft:rabbit", "to": "minecraft:cooked_rabbit" },
+    { "do": "convert", "says": "meal", "from": "minecraft:kelp", "to": "minecraft:dried_kelp" },
+    { "do": "convert", "says": "meal", "from": "cobblemon:medicinal_leek", "to": "cobblemon:roasted_leek" }
+  ]
+}

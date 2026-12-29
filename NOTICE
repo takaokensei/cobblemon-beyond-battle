@@ -1,0 +1,19 @@
+Cobblemon Beyond Battle
+Copyright 2026 takaokensei
+
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+This mod needs Cobblemon (https://modrinth.com/mod/cobblemon), whose code is
+licensed under MPL-2.0. Its models carry their own licenses. Cobblemon's files
+are used at runtime and are not included in this repository. Screenshots and
+animation previews in the documentation show Cobblemon's models; those models
+belong to their authors and are not covered by this repository's license.
+
+The speech recognition library and voice models by Vosk
+(https://alphacephei.com/vosk/) keep their own licenses.
+
+The skills in .agents/skills/ that come from other projects keep their own
+licenses. See .agents/skills/SOURCES.md.
+
+Unofficial fan project. Not affiliated with Cobblemon, Mojang Studios,
+Microsoft, Nintendo or The Pokemon Company.

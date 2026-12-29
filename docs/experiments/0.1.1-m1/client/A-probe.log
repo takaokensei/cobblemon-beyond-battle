@@ -1,0 +1,72 @@
+[18:37:00] [main/INFO]: Loading Minecraft 1.21.1 with Fabric Loader 0.19.5
+[18:37:00] [main/INFO]: Loading 78 mods:
+	- cobblemon 1.8.4+1.21.1
+	   |-- fabric-language-kotlin 1.13.6+kotlin.2.2.20
+	- companions 0.1.1-m1
+	- fabric-api 0.116.18+1.21.1
+	- fabricloader 0.19.5
+	- fieldlabprobe 1.0.0
+	- java 21
+	- minecraft 1.21.1
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+Caused by: java.net.UnknownHostException: sessionserver.mojang.com
+[18:37:13] [Render thread/INFO]: Field Lab M1.1 ready. Damage disabled. Block-only guards: []
+[18:37:13] [Render thread/INFO]: Initializing Cobblemon client
+[18:37:14] [Render thread/ERROR]: Couldn't set icon
+[18:37:17] [Render thread/WARN]: Missing sound for event: minecraft:item.crossbow.loading_end
+[18:37:18] [Render thread/INFO]: Loaded 1111 particle effects
+[18:37:24] [Render thread/INFO]: Loaded 10288 animations from 1057 animation groups
+[18:37:25] [Render thread/INFO]: Loaded 1228 models.
+[18:37:26] [Render thread/INFO]: Loaded 1120 posers.
+[18:37:26] [Render thread/INFO]: Loaded assets
+[18:37:28] [Render thread/INFO]: FieldLab clip=ready mesh=true
+[18:37:29] [Render thread/INFO]: [STDOUT]: PROBE launching fresh demo
+[18:37:48] [Server thread/INFO]: Changing view distance to 3, from 10
+[18:37:48] [Server thread/INFO]: Changing simulation distance to 5, from 0
+[18:37:50] [Server thread/INFO]: Player354 joined the game
+[18:37:51] [Render thread/INFO]: [STDOUT]: PROBE clientTime=20 screen=none
+[18:37:52] [Server thread/INFO]: [STDOUT]: PROBE stage ready
+[18:37:52] [Render thread/INFO]: [STDOUT]: PROBE clientTime=40 screen=none
+[18:37:53] [Render thread/INFO]: [STDOUT]: PROBE clientTime=60 screen=none
+[18:37:53] [Server thread/INFO]: [STDOUT]: PROBE packet tick=65 age=0 end=false canSend=true
+[18:37:54] [Render thread/INFO]: FieldLab animation attached at tick 0
+[18:37:54] [Render thread/INFO]: FieldLab anchor=special
+[18:37:54] [Server thread/INFO]: [STDOUT]: PROBE packet tick=71 age=6 end=false canSend=true
+[18:37:54] [Render thread/INFO]: [STDOUT]: PROBE clientTime=80 screen=none
+[18:37:54] [Server thread/INFO]: [STDOUT]: PROBE packet tick=76 age=11 end=false canSend=true
+[18:37:54] [Server thread/INFO]: [STDOUT]: PROBE packet tick=80 age=15 end=false canSend=true
+[18:37:55] [Render thread/INFO]: [STDOUT]: PROBE clientTime=100 screen=none
+[18:37:56] [Render thread/INFO]: [STDOUT]: PROBE clientTime=120 screen=none
+[18:37:57] [Render thread/INFO]: [STDOUT]: PROBE clientTime=140 screen=none
+[18:37:57] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2483ms or 49 ticks behind
+[18:37:57] [Server thread/INFO]: [STDOUT]: PROBE packet tick=93 age=28 end=false canSend=true
+[18:37:58] [Server thread/INFO]: [STDOUT]: PROBE packet tick=101 age=36 end=true canSend=true
+[18:37:58] [Render thread/INFO]: [STDOUT]: PROBE clientTime=160 screen=none
+[18:37:59] [Render thread/INFO]: [STDOUT]: PROBE clientTime=180 screen=none
+[18:38:00] [Server thread/INFO]: [STDOUT]: PROBE packet tick=145 age=0 end=false canSend=true
+[18:38:00] [Render thread/INFO]: FieldLab animation attached at tick 0
+[18:38:00] [Render thread/INFO]: FieldLab anchor=special
+[18:38:00] [Render thread/INFO]: [STDOUT]: PROBE clientTime=200 screen=none
+[18:38:00] [Server thread/INFO]: [STDOUT]: PROBE packet tick=151 age=6 end=false canSend=true
+[18:38:00] [Server thread/INFO]: [STDOUT]: PROBE packet tick=156 age=11 end=false canSend=true
+[18:38:00] [Server thread/INFO]: [STDOUT]: PROBE packet tick=160 age=15 end=false canSend=true
+[18:38:01] [Server thread/INFO]: [STDOUT]: PROBE packet tick=163 age=18 end=true canSend=true
+[18:38:01] [Render thread/INFO]: [STDOUT]: PROBE clientTime=220 screen=none
+[18:38:02] [Render thread/INFO]: [STDOUT]: PROBE clientTime=240 screen=none
+[18:38:03] [Render thread/INFO]: [STDOUT]: PROBE clientTime=260 screen=none
+[18:38:04] [Server thread/INFO]: [STDOUT]: PROBE packet tick=225 age=0 end=false canSend=true
+[18:38:04] [Render thread/INFO]: FieldLab animation attached at tick 0
+[18:38:04] [Render thread/INFO]: FieldLab anchor=special
+[18:38:04] [Render thread/INFO]: [STDOUT]: PROBE clientTime=280 screen=none
+[18:38:04] [Server thread/INFO]: [STDOUT]: PROBE packet tick=231 age=6 end=false canSend=true
+[18:38:04] [Server thread/INFO]: [STDOUT]: PROBE packet tick=236 age=11 end=false canSend=true
+[18:38:04] [Server thread/INFO]: [STDOUT]: PROBE packet tick=240 age=15 end=false canSend=true
+[18:38:05] [Render thread/INFO]: [STDOUT]: PROBE clientTime=300 screen=none
+[18:38:05] [Server thread/INFO]: [STDOUT]: PROBE packet tick=253 age=28 end=false canSend=true
+[18:38:06] [Server thread/INFO]: [STDOUT]: PROBE packet tick=261 age=36 end=true canSend=true
+[18:38:06] [Render thread/INFO]: [STDOUT]: PROBE clientTime=320 screen=none
+[18:38:07] [Render thread/INFO]: [STDOUT]: PROBE clientTime=340 screen=none
+[18:38:08] [Render thread/INFO]: [STDOUT]: PROBE clientTime=360 screen=none
+[18:38:09] [Render thread/INFO]: [STDOUT]: PROBE clientTime=380 screen=none
+[18:38:10] [Server thread/INFO]: Stopping server
+[18:38:10] [Server thread/INFO]: ThreadedAnvilChunkStorage: All dimensions are saved

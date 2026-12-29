@@ -1,0 +1,35 @@
+{
+  "move": "rockthrow",
+  "boosts": ["cobblemon:hard_stone", "cobblemon:rock_gem", "cobblemon:metal_coat", "cobblemon:steel_gem", "cobblemon:soft_sand", "cobblemon:ground_gem", "cobblemon:black_belt", "cobblemon:fighting_gem"],
+  "particle": "minecraft:crit",
+  "sound": "minecraft:block.stone.break",
+  "steps": [
+    {
+      "do": "mine",
+      "ores": [
+        "#minecraft:coal_ores",
+        "#minecraft:iron_ores",
+        "#minecraft:copper_ores",
+        "#minecraft:gold_ores",
+        "#minecraft:redstone_ores",
+        "#minecraft:lapis_ores",
+        "#minecraft:diamond_ores",
+        "#minecraft:emerald_ores",
+        "minecraft:nether_quartz_ore",
+        "minecraft:nether_gold_ore",
+        "minecraft:ancient_debris"
+      ],
+      "blocks": [
+        "#minecraft:base_stone_overworld",
+        "#minecraft:base_stone_nether",
+        "minecraft:sandstone",
+        "minecraft:red_sandstone",
+        "minecraft:calcite",
+        "minecraft:tuff",
+        "minecraft:dripstone_block",
+        "minecraft:amethyst_block",
+        "minecraft:obsidian"
+      ]
+    }
+  ]
+}

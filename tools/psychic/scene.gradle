@@ -1,0 +1,25 @@
+gradle.projectsEvaluated {
+    def project = gradle.rootProject
+    if (!project.hasProperty('probeDir')) return
+    def lab = new File(project.property('probeDir').toString())
+    def compilePsychic = project.tasks.register('compilePsychicProbe', JavaCompile) {
+        source = project.fileTree('tools/psychic') { include '*.java' }
+        classpath = project.tasks.named('compileMotionProbe').get().classpath
+        options.compilerArgs.add('-proc:none')
+        destinationDirectory = new File(lab, 'psychic-classes')
+    }
+    def psychicJar = project.tasks.register('psychicProbeJar', Jar) {
+        from compilePsychic
+        from 'tools/psychic/fabric.mod.json'
+        archiveFileName = 'psychic-probe.jar'
+        destinationDirectory = new File(lab, 'probe')
+    }
+    def runTaskClass = project.tasks.named('flameClient').get().getClass()
+    project.tasks.register('psychicClient', runTaskClass) {
+        mods.setFrom(project.fileTree(new File(lab, 'mods')) { exclude 'fieldlabprobe.jar' }, psychicJar)
+        runDir = new File(lab, 'psychic-run')
+        jvmArgs.addAll('-Dfieldlab.disposableDemo=true', '-Dcompanions.trace=true', '-Xmx3g')
+        programArgs.addAll('--demo', '--width', '960', '--height', '540')
+        useXVFB = true
+    }
+}

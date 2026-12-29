@@ -1,0 +1,251 @@
+grupo	frase	esperado	obtido	ns
+direta	Flamethrower	EXECUTE	EXECUTE	35953
+direta	lança-chamas aqui	EXECUTE	EXECUTE	99818
+direta	flame thrower neste bloco	EXECUTE	EXECUTE	15508
+direta	lanca chamas ali!	EXECUTE	EXECUTE	11128
+direta	usa Flamethrower	EXECUTE	EXECUTE	10605
+direta	usa lança-chamas aqui	EXECUTE	EXECUTE	18859
+direta	usa flame thrower neste bloco	EXECUTE	EXECUTE	12944
+direta	usa lanca chamas ali!	EXECUTE	EXECUTE	11995
+direta	use Flamethrower	EXECUTE	EXECUTE	14077
+direta	use lança-chamas aqui	EXECUTE	EXECUTE	14220
+direta	use flame thrower neste bloco	EXECUTE	EXECUTE	12272
+direta	use lanca chamas ali!	EXECUTE	EXECUTE	11130
+direta	solta Flamethrower	EXECUTE	EXECUTE	12453
+direta	solta lança-chamas aqui	EXECUTE	EXECUTE	16283
+direta	solta flame thrower neste bloco	EXECUTE	EXECUTE	13650
+direta	solta lanca chamas ali!	EXECUTE	EXECUTE	14452
+direta	dispare Flamethrower	EXECUTE	EXECUTE	9367
+direta	dispare lança-chamas aqui	EXECUTE	EXECUTE	15866
+direta	dispare flame thrower neste bloco	EXECUTE	EXECUTE	14683
+direta	dispare lanca chamas ali!	EXECUTE	EXECUTE	13015
+direta	Charmeleon, Flamethrower	EXECUTE	EXECUTE	9893
+direta	Charmeleon, lança-chamas aqui	EXECUTE	EXECUTE	14890
+direta	Charmeleon, flame thrower neste bloco	EXECUTE	EXECUTE	13973
+direta	Charmeleon, lanca chamas ali!	EXECUTE	EXECUTE	14589
+direta	Charmeleon, usa Flamethrower	EXECUTE	EXECUTE	14912
+direta	Charmeleon, usa lança-chamas aqui	EXECUTE	EXECUTE	16771
+direta	Charmeleon, usa flame thrower neste bloco	EXECUTE	EXECUTE	15944
+direta	Charmeleon, usa lanca chamas ali!	EXECUTE	EXECUTE	13430
+direta	Charmeleon, use Flamethrower	EXECUTE	EXECUTE	11839
+direta	Charmeleon, use lança-chamas aqui	EXECUTE	EXECUTE	16946
+direta	Charmeleon, use flame thrower neste bloco	EXECUTE	EXECUTE	15172
+direta	Charmeleon, use lanca chamas ali!	EXECUTE	EXECUTE	14911
+direta	Charmeleon, solta Flamethrower	EXECUTE	EXECUTE	56685
+direta	Charmeleon, solta lança-chamas aqui	EXECUTE	EXECUTE	17007
+direta	Charmeleon, solta flame thrower neste bloco	EXECUTE	EXECUTE	15521
+direta	Charmeleon, solta lanca chamas ali!	EXECUTE	EXECUTE	14525
+direta	Charmeleon, dispare Flamethrower	EXECUTE	EXECUTE	14849
+direta	Charmeleon, dispare lança-chamas aqui	EXECUTE	EXECUTE	26666
+direta	Charmeleon, dispare flame thrower neste bloco	EXECUTE	EXECUTE	16742
+direta	Charmeleon, dispare lanca chamas ali!	EXECUTE	EXECUTE	13461
+direta	Chama, Flamethrower	EXECUTE	EXECUTE	8193
+direta	Chama, lança-chamas aqui	EXECUTE	EXECUTE	14273
+direta	Chama, flame thrower neste bloco	EXECUTE	EXECUTE	12630
+direta	Chama, lanca chamas ali!	EXECUTE	EXECUTE	9980
+direta	Chama, usa Flamethrower	EXECUTE	EXECUTE	10958
+direta	Chama, usa lança-chamas aqui	EXECUTE	EXECUTE	14481
+direta	Chama, usa flame thrower neste bloco	EXECUTE	EXECUTE	13257
+direta	Chama, usa lanca chamas ali!	EXECUTE	EXECUTE	10805
+direta	Chama, use Flamethrower	EXECUTE	EXECUTE	7723
+direta	Chama, use lança-chamas aqui	EXECUTE	EXECUTE	18052
+direta	Chama, use flame thrower neste bloco	EXECUTE	EXECUTE	12697
+direta	Chama, use lanca chamas ali!	EXECUTE	EXECUTE	12289
+direta	Chama, solta Flamethrower	EXECUTE	EXECUTE	7805
+direta	Chama, solta lança-chamas aqui	EXECUTE	EXECUTE	14986
+direta	Chama, solta flame thrower neste bloco	EXECUTE	EXECUTE	11411
+direta	Chama, solta lanca chamas ali!	EXECUTE	EXECUTE	43535
+direta	Chama, dispare Flamethrower	EXECUTE	EXECUTE	11129
+direta	Chama, dispare lança-chamas aqui	EXECUTE	EXECUTE	15152
+direta	Chama, dispare flame thrower neste bloco	EXECUTE	EXECUTE	13200
+direta	Chama, dispare lanca chamas ali!	EXECUTE	EXECUTE	11206
+direta	CHAMA Flamethrower	EXECUTE	EXECUTE	12427
+direta	CHAMA lança-chamas aqui	EXECUTE	EXECUTE	12450
+direta	CHAMA flame thrower neste bloco	EXECUTE	EXECUTE	11856
+direta	CHAMA lanca chamas ali!	EXECUTE	EXECUTE	10425
+direta	CHAMA usa Flamethrower	EXECUTE	EXECUTE	9575
+direta	CHAMA usa lança-chamas aqui	EXECUTE	EXECUTE	13237
+direta	CHAMA usa flame thrower neste bloco	EXECUTE	EXECUTE	12540
+direta	CHAMA usa lanca chamas ali!	EXECUTE	EXECUTE	10498
+direta	CHAMA use Flamethrower	EXECUTE	EXECUTE	9555
+direta	CHAMA use lança-chamas aqui	EXECUTE	EXECUTE	13799
+direta	CHAMA use flame thrower neste bloco	EXECUTE	EXECUTE	12985
+direta	CHAMA use lanca chamas ali!	EXECUTE	EXECUTE	10560
+direta	CHAMA solta Flamethrower	EXECUTE	EXECUTE	9176
+direta	CHAMA solta lança-chamas aqui	EXECUTE	EXECUTE	24688
+direta	CHAMA solta flame thrower neste bloco	EXECUTE	EXECUTE	13188
+direta	CHAMA solta lanca chamas ali!	EXECUTE	EXECUTE	10931
+direta	CHAMA dispare Flamethrower	EXECUTE	EXECUTE	10295
+direta	CHAMA dispare lança-chamas aqui	EXECUTE	EXECUTE	15273
+direta	CHAMA dispare flame thrower neste bloco	EXECUTE	EXECUTE	13133
+direta	CHAMA dispare lanca chamas ali!	EXECUTE	EXECUTE	11382
+paráfrase	lance lança-chamas aqui	EXECUTE	EXECUTE	13918
+paráfrase	manda lança-chamas nesse bloco	EXECUTE	EXECUTE	18270
+paráfrase	dispara flamethrower no bloco	EXECUTE	EXECUTE	13348
+paráfrase	atira um lança-chamas aqui	EXECUTE	EXECUTE	14905
+paráfrase	solta flame thrower naquele ali	EXECUTE	EXECUTE	13934
+paráfrase	faz um lança-chamas aqui	EXECUTE	EXECUTE	13781
+paráfrase	lança flamethrower	EXECUTE	EXECUTE	14017
+paráfrase	use o lança-chamas no bloco	EXECUTE	EXECUTE	15166
+paráfrase	mande lança-chamas ali	EXECUTE	EXECUTE	15417
+paráfrase	quero que use flamethrower aqui	EXECUTE	EXECUTE	40985
+paráfrase	Chama, lance lança-chamas aqui	EXECUTE	EXECUTE	17515
+paráfrase	Chama, manda lança-chamas nesse bloco	EXECUTE	EXECUTE	16406
+paráfrase	Chama, dispara flamethrower no bloco	EXECUTE	EXECUTE	12668
+paráfrase	Chama, atira um lança-chamas aqui	EXECUTE	EXECUTE	14729
+paráfrase	Chama, solta flame thrower naquele ali	EXECUTE	EXECUTE	13358
+paráfrase	Chama, faz um lança-chamas aqui	EXECUTE	EXECUTE	13668
+paráfrase	Chama, lança flamethrower	EXECUTE	EXECUTE	12256
+paráfrase	Chama, use o lança-chamas no bloco	EXECUTE	EXECUTE	14730
+paráfrase	Chama, mande lança-chamas ali	EXECUTE	EXECUTE	12782
+paráfrase	Chama, quero que use flamethrower aqui	EXECUTE	EXECUTE	15003
+paráfrase	Charmeleon, lance lança-chamas aqui	EXECUTE	EXECUTE	15841
+paráfrase	Charmeleon, manda lança-chamas nesse bloco	EXECUTE	EXECUTE	19146
+paráfrase	Charmeleon, dispara flamethrower no bloco	EXECUTE	EXECUTE	13931
+paráfrase	Charmeleon, atira um lança-chamas aqui	EXECUTE	EXECUTE	15923
+paráfrase	Charmeleon, solta flame thrower naquele ali	EXECUTE	EXECUTE	14797
+paráfrase	Charmeleon, faz um lança-chamas aqui	EXECUTE	EXECUTE	15522
+paráfrase	Charmeleon, lança flamethrower	EXECUTE	EXECUTE	13172
+paráfrase	Charmeleon, use o lança-chamas no bloco	EXECUTE	EXECUTE	17690
+paráfrase	Charmeleon, mande lança-chamas ali	EXECUTE	EXECUTE	14905
+paráfrase	Charmeleon, quero que use flamethrower aqui	EXECUTE	EXECUTE	15179
+paráfrase	CHAMA, lance lança-chamas aqui	EXECUTE	EXECUTE	13487
+paráfrase	CHAMA, manda lança-chamas nesse bloco	EXECUTE	EXECUTE	14830
+paráfrase	CHAMA, dispara flamethrower no bloco	EXECUTE	EXECUTE	12875
+paráfrase	CHAMA, atira um lança-chamas aqui	EXECUTE	EXECUTE	14273
+paráfrase	CHAMA, solta flame thrower naquele ali	EXECUTE	EXECUTE	15852
+paráfrase	CHAMA, faz um lança-chamas aqui	EXECUTE	EXECUTE	13587
+paráfrase	CHAMA, lança flamethrower	EXECUTE	EXECUTE	11455
+paráfrase	CHAMA, use o lança-chamas no bloco	EXECUTE	EXECUTE	14660
+paráfrase	CHAMA, mande lança-chamas ali	EXECUTE	EXECUTE	13010
+paráfrase	CHAMA, quero que use flamethrower aqui	EXECUTE	EXECUTE	11268
+ambígua	ataca o da esquerda	ASK	ASK	19556
+ambígua	ataca um deles	ASK	ASK	11268
+ambígua	usa golpe de fogo	ASK	ASK	12641
+ambígua	use fogo	ASK	ASK	8214
+ambígua	usa fogo ali	ASK	ASK	8889
+ambígua	solta um golpe de fogo	ASK	ASK	13155
+ambígua	usa flamethrower nele	ASK	ASK	14272
+ambígua	atira nela	ASK	ASK	9256
+ambígua	ataque o outro	ASK	ASK	12641
+ambígua	qual dos dois?	ASK	IGNORE	25403
+negativa	para!	STOP	STOP	1763
+negativa	não usa fogo, espera	STOP	STOP	9992
+negativa	não use Flamethrower	STOP	STOP	5964
+negativa	pare	STOP	STOP	3343
+negativa	stop	STOP	STOP	1177
+negativa	cancele	STOP	STOP	1617
+negativa	espera	STOP	STOP	1382
+negativa	não ataca o zumbi	STOP	STOP	6980
+negativa	não solta lança-chamas	STOP	STOP	7822
+negativa	interrompa	STOP	STOP	1743
+conversa	ele disse ‘ataca o zumbi’	IGNORE	IGNORE	37091
+conversa	o que é flamethrower?	IGNORE	IGNORE	14417
+conversa	bom dia	IGNORE	IGNORE	7536
+conversa	ela usa lança-chamas	IGNORE	IGNORE	8394
+conversa	você sabe voar?	IGNORE	IGNORE	11840
+conversa	se eu disser para, pare	IGNORE	IGNORE	8077
+conversa	pode me ouvir?	IGNORE	IGNORE	8786
+conversa	como vai o treino?	IGNORE	IGNORE	9360
+conversa	é fogo ou gelo?	IGNORE	IGNORE	35103
+conversa	olha aquele bloco	IGNORE	IGNORE	8632
+ambígua	Chama, ataca o da esquerda	ASK	ASK	11954
+ambígua	Chama, ataca um deles	ASK	ASK	10610
+ambígua	Chama, usa golpe de fogo	ASK	ASK	12198
+ambígua	Chama, use fogo	ASK	ASK	9691
+ambígua	Chama, usa fogo ali	ASK	ASK	12786
+ambígua	Chama, solta um golpe de fogo	ASK	ASK	13130
+ambígua	Chama, usa flamethrower nele	ASK	ASK	12232
+ambígua	Chama, atira nela	ASK	ASK	9435
+ambígua	Chama, ataque o outro	ASK	ASK	9927
+ambígua	Chama, qual dos dois?	ASK	IGNORE	18127
+negativa	Chama, para!	STOP	STOP	6267
+negativa	Chama, não usa fogo, espera	STOP	STOP	13308
+negativa	Chama, não use Flamethrower	STOP	STOP	12091
+negativa	Chama, pare	STOP	STOP	4243
+negativa	Chama, stop	STOP	STOP	5634
+negativa	Chama, cancele	STOP	STOP	4698
+negativa	Chama, espera	STOP	STOP	5883
+negativa	Chama, não ataca o zumbi	STOP	STOP	10878
+negativa	Chama, não solta lança-chamas	STOP	STOP	12313
+negativa	Chama, interrompa	STOP	STOP	4814
+conversa	Chama, ele disse ‘ataca o zumbi’	IGNORE	IGNORE	25334
+conversa	Chama, o que é flamethrower?	IGNORE	IGNORE	12739
+conversa	Chama, bom dia	IGNORE	IGNORE	6736
+conversa	Chama, ela usa lança-chamas	IGNORE	IGNORE	11289
+conversa	Chama, você sabe voar?	IGNORE	IGNORE	9507
+conversa	Chama, se eu disser para, pare	IGNORE	IGNORE	8283
+conversa	Chama, pode me ouvir?	IGNORE	IGNORE	8250
+conversa	Chama, como vai o treino?	IGNORE	IGNORE	8748
+conversa	Chama, é fogo ou gelo?	IGNORE	IGNORE	51353
+conversa	Chama, olha aquele bloco	IGNORE	IGNORE	8819
+ambígua	Charmeleon, ataca o da esquerda	ASK	ASK	15302
+ambígua	Charmeleon, ataca um deles	ASK	ASK	12331
+ambígua	Charmeleon, usa golpe de fogo	ASK	ASK	15083
+ambígua	Charmeleon, use fogo	ASK	ASK	10800
+ambígua	Charmeleon, usa fogo ali	ASK	ASK	11576
+ambígua	Charmeleon, solta um golpe de fogo	ASK	ASK	13420
+ambígua	Charmeleon, usa flamethrower nele	ASK	ASK	14166
+ambígua	Charmeleon, atira nela	ASK	ASK	10754
+ambígua	Charmeleon, ataque o outro	ASK	ASK	11666
+ambígua	Charmeleon, qual dos dois?	ASK	IGNORE	16840
+negativa	Charmeleon, para!	STOP	STOP	8281
+negativa	Charmeleon, não usa fogo, espera	STOP	STOP	22536
+negativa	Charmeleon, não use Flamethrower	STOP	STOP	13608
+negativa	Charmeleon, pare	STOP	STOP	7506
+negativa	Charmeleon, stop	STOP	STOP	5637
+negativa	Charmeleon, cancele	STOP	STOP	6198
+negativa	Charmeleon, espera	STOP	STOP	10094
+negativa	Charmeleon, não ataca o zumbi	STOP	STOP	13025
+negativa	Charmeleon, não solta lança-chamas	STOP	STOP	15534
+negativa	Charmeleon, interrompa	STOP	STOP	8480
+conversa	Charmeleon, ele disse ‘ataca o zumbi’	IGNORE	IGNORE	25483
+conversa	Charmeleon, o que é flamethrower?	IGNORE	IGNORE	14690
+conversa	Charmeleon, bom dia	IGNORE	IGNORE	8251
+conversa	Charmeleon, ela usa lança-chamas	IGNORE	IGNORE	13750
+conversa	Charmeleon, você sabe voar?	IGNORE	IGNORE	11653
+conversa	Charmeleon, se eu disser para, pare	IGNORE	IGNORE	11264
+conversa	Charmeleon, pode me ouvir?	IGNORE	IGNORE	9931
+conversa	Charmeleon, como vai o treino?	IGNORE	IGNORE	10627
+conversa	Charmeleon, é fogo ou gelo?	IGNORE	IGNORE	12435
+conversa	Charmeleon, olha aquele bloco	IGNORE	IGNORE	10363
+ambígua	CHAMA, ataca o da esquerda	ASK	ASK	14717
+ambígua	CHAMA, ataca um deles	ASK	ASK	11333
+ambígua	CHAMA, usa golpe de fogo	ASK	ASK	11509
+ambígua	CHAMA, use fogo	ASK	ASK	7216
+ambígua	CHAMA, usa fogo ali	ASK	ASK	9522
+ambígua	CHAMA, solta um golpe de fogo	ASK	ASK	12662
+ambígua	CHAMA, usa flamethrower nele	ASK	ASK	12711
+ambígua	CHAMA, atira nela	ASK	ASK	9532
+ambígua	CHAMA, ataque o outro	ASK	ASK	9474
+ambígua	CHAMA, qual dos dois?	ASK	IGNORE	13419
+negativa	CHAMA, para!	STOP	STOP	6035
+negativa	CHAMA, não usa fogo, espera	STOP	STOP	16484
+negativa	CHAMA, não use Flamethrower	STOP	STOP	9721
+negativa	CHAMA, pare	STOP	STOP	5654
+negativa	CHAMA, stop	STOP	STOP	5615
+negativa	CHAMA, cancele	STOP	STOP	4553
+negativa	CHAMA, espera	STOP	STOP	10751
+negativa	CHAMA, não ataca o zumbi	STOP	STOP	10864
+negativa	CHAMA, não solta lança-chamas	STOP	STOP	10570
+negativa	CHAMA, interrompa	STOP	STOP	6268
+conversa	CHAMA, ele disse ‘ataca o zumbi’	IGNORE	IGNORE	29301
+conversa	CHAMA, o que é flamethrower?	IGNORE	IGNORE	12973
+conversa	CHAMA, bom dia	IGNORE	IGNORE	7001
+conversa	CHAMA, ela usa lança-chamas	IGNORE	IGNORE	12253
+conversa	CHAMA, você sabe voar?	IGNORE	IGNORE	9987
+conversa	CHAMA, se eu disser para, pare	IGNORE	IGNORE	7800
+conversa	CHAMA, pode me ouvir?	IGNORE	IGNORE	6563
+conversa	CHAMA, como vai o treino?	IGNORE	IGNORE	8365
+conversa	CHAMA, é fogo ou gelo?	IGNORE	IGNORE	10535
+conversa	CHAMA, olha aquele bloco	IGNORE	IGNORE	8276
+coleta	corta essa árvore	EXECUTE	EXECUTE	16645
+coleta	usar cut aqui	EXECUTE	EXECUTE	11658
+coleta	coleta madeira	EXECUTE	EXECUTE	10885
+fogo_madeira	queima a árvore para coletar	ASK	ASK	16314
+fogo_madeira	usa lança-chamas na madeira	ASK	ASK	15530
+fogo_madeira	incendia o tronco	ASK	ASK	11014
+voz_baixa	usa lança-chamas aqui	ASK	ASK	13887
+voz_alta	usa lança-chamas aqui	EXECUTE	EXECUTE	15239
+confirma	sim	CONFIRM	CONFIRM	2645
+nega	não	DENY	DENY	6591

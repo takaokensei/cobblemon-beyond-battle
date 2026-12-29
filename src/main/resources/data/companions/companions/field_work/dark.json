@@ -1,0 +1,32 @@
+{
+  "move": "nightshade",
+  "boosts": ["cobblemon:black_glasses", "cobblemon:dark_gem"],
+  "particle": "minecraft:soul_fire_flame",
+  "sound": "minecraft:block.sculk_catalyst.bloom",
+  "steps": [
+    {
+      "do": "replace", "says": "soul_lights", "spread": true,
+      "blocks": {
+        "minecraft:torch": "minecraft:soul_torch",
+        "minecraft:wall_torch": "minecraft:soul_wall_torch",
+        "minecraft:lantern": "minecraft:soul_lantern"
+      }
+    },
+    {
+      "do": "replace", "says": "tint", "spread": true, "cooldown": 120,
+      "blocks": { "minecraft:glass": "minecraft:tinted_glass" }
+    },
+    {
+      "do": "replace", "says": "soul_sand", "cooldown": 100,
+      "blocks": { "minecraft:sand": "minecraft:soul_sand" }
+    },
+    {
+      "do": "replace", "says": "soul_soil", "cooldown": 100,
+      "blocks": { "minecraft:dirt": "minecraft:soul_soil" }
+    },
+    {
+      "do": "replace", "says": "blackstone", "spread": true, "cooldown": 120,
+      "blocks": { "minecraft:stone": "minecraft:blackstone" }
+    }
+  ]
+}

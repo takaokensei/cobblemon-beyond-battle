@@ -1,0 +1,172 @@
+name: Start an agent
+run-name: "${{ inputs.agent }}: ${{ inputs.task }}"
+on:
+  workflow_dispatch:
+    inputs:
+      agent:
+        description: Who does the work ("test" checks this pipeline without any AI or key)
+        type: choice
+        options: [claude, codex, antigravity, test]
+      task:
+        description: What to do, and how to know it is done
+        required: true
+      paths:
+        description: Files or folders it may change, separated by spaces (e.g. src/client docs/M2.md)
+        required: true
+permissions: {}
+jobs:
+  reserve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # One reservation at a time, so two agents cannot take the same files together.
+    concurrency: agent-reserve
+    permissions: {contents: read, issues: write, pull-requests: read}
+    outputs:
+      issue: ${{ steps.reserve.outputs.issue }}
+      paths: ${{ steps.reserve.outputs.paths }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the credential
+        env:
+          AGENT: ${{ inputs.agent }}
+          HAS_claude: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+          HAS_codex: ${{ secrets.OPENAI_API_KEY != '' }}
+          HAS_antigravity: ${{ secrets.GEMINI_API_KEY != '' }}
+          HAS_test: 'true'
+        run: |
+          has="HAS_$AGENT"
+          [ "${!has}" = true ] || { echo "::error::No secret for $AGENT. See docs/agents.md."; exit 1; }
+      - id: reserve
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AGENT: ${{ inputs.agent }}
+          TASK: ${{ inputs.task }}
+          PATHS: ${{ inputs.paths }}
+        run: python3 tools/agent_task.py reserve
+
+  # The agent's machine can only read the repository. It hands over a patch.
+  work:
+    needs: reserve
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions: {contents: read}
+    env:
+      ISSUE: ${{ needs.reserve.outputs.issue }}
+      PATHS: ${{ needs.reserve.outputs.paths }}
+      TASK: ${{ inputs.task }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21'}
+      - uses: actions/cache@v4
+        with:
+          path: local
+          key: local-${{ hashFiles('reference/test-deps.json') }}
+      - name: Prepare the build before the agent starts
+        if: inputs.agent != 'test'
+        run: python3 tools/lab.py prepare && bash gradlew --no-daemon -q build
+      - id: prompt
+        run: |
+          mkdir -p build && python3 tools/agent_task.py prompt > build/agent-prompt.md
+          mark="END_$(openssl rand -hex 16)"
+          { echo "text<<$mark"; cat build/agent-prompt.md; echo "$mark"; } >> "$GITHUB_OUTPUT"
+      - if: inputs.agent == 'claude'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          prompt: ${{ steps.prompt.outputs.text }}
+          claude_args: >-
+            --model ${{ vars.CLAUDE_MODEL || 'opus' }} --max-turns 80 --permission-mode acceptEdits
+            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(bash gradlew:*),Bash(./gradlew:*),Bash(python3 tools/lab.py:*),Bash(python3 tools/profiles.py:*),Bash(python3 -m unittest:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*)"
+      - if: inputs.agent == 'codex'
+        uses: openai/codex-action@v1
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          prompt-file: build/agent-prompt.md
+          model: ${{ vars.CODEX_MODEL }}
+          effort: ${{ vars.CODEX_EFFORT || 'high' }}
+          sandbox: workspace-write
+      - if: inputs.agent == 'antigravity'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AGY_MODEL: ${{ vars.ANTIGRAVITY_MODEL }}
+        run: |
+          # Note: pin version/checksum once Antigravity CLI publishes stable release tarballs.
+          curl -fsSL https://antigravity.google/cli/install.sh | env -u GEMINI_API_KEY bash
+          mkdir -p ~/.gemini/antigravity-cli
+          echo '{"modelProvider": "gemini"}' > ~/.gemini/antigravity-cli/settings.json
+          ~/.local/bin/agy -p "$(cat build/agent-prompt.md)" --print-timeout 30m ${AGY_MODEL:+--model "$AGY_MODEL"}
+      - if: inputs.agent == 'test'
+        run: |
+          first="${PATHS%% *}"
+          [ -d "$first" ] && first="$first/pipeline-test.md"
+          echo "Pipeline test for issue $ISSUE. Do not merge." >> "$first"
+      - run: git add -A && git diff --cached --binary --no-renames > "$RUNNER_TEMP/agent.patch"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent-patch
+          path: ${{ runner.temp }}/agent.patch
+          retention-days: 7
+
+  publish:
+    needs: [reserve, work]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {contents: write, pull-requests: write, actions: write}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE: ${{ needs.reserve.outputs.issue }}
+      PATHS: ${{ needs.reserve.outputs.paths }}
+      AGENT: ${{ inputs.agent }}
+      TASK: ${{ inputs.task }}
+      REPO: ${{ github.repository }}
+      BASE: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: agent-patch, path: '${{ runner.temp }}'}
+      - run: |
+          [ -s "$RUNNER_TEMP/agent.patch" ] || { echo "::error::The agent changed nothing. Read its log."; exit 1; }
+          # Copied first, so the patch cannot change its own check.
+          cp tools/agent_task.py "$RUNNER_TEMP/check.py"
+          git apply --index "$RUNNER_TEMP/agent.patch"
+          python3 "$RUNNER_TEMP/check.py" scope
+      - name: Push, open the PR and start its checks
+        run: |
+          branch="ai/issue-$ISSUE"
+          title="$(printf '%s' "$TASK" | head -n1 | cut -c1-80)"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$branch"
+          git commit -q -m "$title" -m "Agent: $AGENT. Task: #$ISSUE"
+          git push origin "$branch"
+          # Only trigger verify.yml on Actions when opted in (checks run locally to save free minutes).
+          if [ "${{ vars.RUN_CI_ON_AGENT_PR }}" = "true" ]; then
+            gh workflow run verify.yml --ref "$branch" -R "$REPO"
+            ci_note="The checks run on the branch and appear at the end of this PR."
+          else
+            ci_note="GitHub Actions verify.yml is disabled by default; run the checks locally per AGENTS.md."
+          fi
+          body="$(printf 'Closes #%s\n\nMade by **%s** from "Start an agent".\n\n%s\n\nPaths: `%s`\n\n%s Not tested manually in game.' "$ISSUE" "$AGENT" "$TASK" "$PATHS" "$ci_note")"
+          gh pr create -R "$REPO" --base "$BASE" --head "$branch" --title "$title" --body "$body" || {
+            echo "::error::Branch $branch is ready, but Actions may not open PRs. Enable it in Settings > Actions > General."; exit 1; }
+
+  # From here on the open PR keeps the files reserved.
+  release:
+    needs: [reserve, work, publish]
+    if: always() && needs.reserve.outputs.issue != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {issues: write}
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ needs.reserve.outputs.issue }}
+          RESULT: ${{ needs.publish.result }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh api -X DELETE "repos/$REPO/issues/$ISSUE/labels/ai-running"
+          [ "$RESULT" = success ] || gh issue close "$ISSUE" -R "$REPO" --reason "not planned" \
+            --comment "The run ended without a PR. The reason is in the run linked above."

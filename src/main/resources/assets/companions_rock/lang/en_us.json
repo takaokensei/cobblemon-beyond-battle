@@ -1,0 +1,4 @@
+{
+  "work.companions.done.tunnel": "%s dug a tunnel through %s blocks",
+  "work.companions.tunnel_blocked": "Tunnel blocked. Aim at a two-block-high stone wall on solid ground."
+}

@@ -1,0 +1,5 @@
+{
+  "duo.companions.turn": "%s takes a turn on %s",
+  "duo.companions.idle": "No duo fight active right now",
+  "duo.companions.status": "Duo turn: %s active (%s swaps)"
+}

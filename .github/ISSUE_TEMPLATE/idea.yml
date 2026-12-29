@@ -1,0 +1,13 @@
+name: Idea
+description: A move, a behavior or an improvement you would like
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should your partner do?
+      description: Describe what you would see and do in the game.
+    validations: {required: true}
+  - type: textarea
+    id: why
+    attributes: {label: "Why would it be fun or useful?"}

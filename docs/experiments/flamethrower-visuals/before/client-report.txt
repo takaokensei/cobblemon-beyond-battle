@@ -1,0 +1,14 @@
+PASS  client finished
+PASS  animation, mesh, particles and sounds loaded
+PASS  jet leaves the animated mouth
+PASS  mouth faces the target while firing
+PASS  sound order of the full cast
+PASS  nothing plays after cancel
+PASS  health and PP unchanged, no fire
+PASS  six screenshots
+PASS  partner picked up and delivered one diamond
+PASS  three fetch screenshots
+
+mouthDot while firing: [0.966, 1.0, 1.0, 1.0, 1.0, 1.0, 0.971, 1.0]
+sounds: ['charge', 'ignite', 'loop_start', 'impact', 'loop_stop', 'tail', 'charge', 'ignite', 'loop_start', 'impact', 'loop_stop', 'tail']
+server samples: [(26.0, 15, 'false')]

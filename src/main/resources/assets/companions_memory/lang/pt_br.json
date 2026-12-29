@@ -1,0 +1,13 @@
+{
+  "memory.companions.no_partner": "Envie um parceiro primeiro",
+  "memory.companions.saved_spot": "%s vai se lembrar deste lugar (%s, %s, %s)",
+  "memory.companions.none": "%s ainda não tem memórias salvas",
+  "memory.companions.header": "%s lembra (%s):",
+  "memory.companions.entry.first_met": "- Primeiro encontro em (%s, %s, %s) [%s]",
+  "memory.companions.entry.big_fight": "- Grande batalha em (%s, %s, %s) [%s]",
+  "memory.companions.entry.favorite_spot": "- Lugar favorito em (%s, %s, %s) [%s]",
+  "memory.companions.forgot": "%s esqueceu suas memórias salvas",
+  "memory.companions.recall.first_met": "%s lembra onde vocês se conheceram",
+  "memory.companions.recall.big_fight": "%s lembra da luta aqui",
+  "memory.companions.recall.favorite_spot": "%s parece feliz por voltar ao seu lugar favorito"
+}

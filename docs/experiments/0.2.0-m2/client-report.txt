@@ -1,0 +1,12 @@
+PASS  client finished
+PASS  animation, mesh, particles and sounds loaded
+PASS  jet leaves the animated mouth
+PASS  mouth faces the target while firing
+PASS  sound order of the full cast
+PASS  nothing plays after cancel
+PASS  health and PP unchanged, no fire
+PASS  six screenshots
+
+mouthDot while firing: [0.999, 0.988, 1.0, 1.0, 1.0, 1.0, 0.999, 0.999]
+sounds: ['charge', 'ignite', 'loop_start', 'impact', 'loop_stop', 'tail', 'charge', 'ignite', 'loop_start', 'impact', 'loop_stop', 'tail']
+server samples: [(25.0, 15, 'false')]

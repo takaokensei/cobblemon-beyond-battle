@@ -1,0 +1,21 @@
+[18:29:11] [main/INFO]: Loading Minecraft 1.21.1 with Fabric Loader 0.19.5
+[18:29:12] [main/INFO]: Loading 77 mods:
+	- cobblemon 1.8.4+1.21.1
+	   |-- fabric-language-kotlin 1.13.6+kotlin.2.2.20
+	- companions 0.1.1-m1
+	- fabric-api 0.116.18+1.21.1
+	- fabricloader 0.19.5
+	- java 21
+	- minecraft 1.21.1
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+Caused by: java.net.UnknownHostException: sessionserver.mojang.com
+[18:29:33] [Render thread/INFO]: Field Lab M1.1 ready. Damage disabled. Block-only guards: []
+[18:29:33] [Render thread/INFO]: Initializing Cobblemon client
+[18:29:34] [Render thread/ERROR]: Couldn't set icon
+[18:29:39] [Render thread/WARN]: Missing sound for event: minecraft:item.crossbow.loading_end
+[18:29:40] [Render thread/INFO]: Loaded 1111 particle effects
+[18:29:45] [Render thread/INFO]: Loaded 10288 animations from 1057 animation groups
+[18:29:47] [Render thread/INFO]: Loaded 1198 models.
+[18:29:47] [Render thread/INFO]: Loaded 1114 posers.
+[18:29:48] [Render thread/INFO]: Loaded assets
+[18:29:50] [Render thread/INFO]: FieldLab clip=ready mesh=true

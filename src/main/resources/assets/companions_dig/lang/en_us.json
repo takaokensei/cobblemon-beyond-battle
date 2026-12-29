@@ -1,0 +1,19 @@
+{
+  "dig.companions.wheel": "Dig",
+  "dig.companions.no_partner": "Send out a Ground type or good-nose partner first",
+  "dig.companions.not_eligible": "%s cannot sniff out treasure. Try a Ground type or a good nose",
+  "dig.companions.already_dug": "%s already dug up a find today. Try again tomorrow",
+  "dig.companions.too_far": "Your partner is too far away",
+  "dig.companions.busy": "Your partner is already digging for treasure",
+  "dig.companions.protected": "Protected area. Your partner cannot dig here",
+  "dig.companions.no_spot": "No soft ground to dig near you",
+  "dig.companions.started": "%s sniffed a spot and is heading there to dig",
+  "dig.companions.digging": "%s is digging with its paws",
+  "dig.companions.found": "%s found ×%s %s and is bringing it back",
+  "dig.companions.done": "%s dug up ×%s %s",
+  "dig.companions.inventory_full_dropped": "Inventory full. %s set ×%s %s at your feet",
+  "dig.companions.no_active": "No active treasure dig to cancel",
+  "dig.companions.canceled": "Treasure dig canceled",
+  "dig.companions.interrupted": "Treasure dig interrupted",
+  "dig.companions.interrupted_dropped": "Treasure dig interrupted. %s dropped ×%s %s safely"
+}

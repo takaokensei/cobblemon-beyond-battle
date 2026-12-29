@@ -1,0 +1,18 @@
+{
+  "wheel.companions.help_here": "Ajuda aqui",
+  "wheel.companions.helping": "Ajudando",
+  "wheel.companions.stop_help": "Parar",
+  "wheel.companions.field": "Trabalho",
+  "wheel.companions.enable": "Ativar",
+  "wheel.companions.disable": "Desativar",
+  "wheel.companions.short.fetch": "Trazer itens próximos",
+  "wheel.companions.short.follow": "Seguir você",
+  "wheel.companions.short.stay": "Esperar aqui",
+  "wheel.companions.short.come": "Vir até você uma vez",
+  "wheel.companions.missing.partner": "Solte um parceiro primeiro",
+  "wheel.companions.missing.move": "Nenhum golpe compatível equipado",
+  "wheel.companions.target.block": "Blocos",
+  "wheel.companions.target.entity": "Criaturas",
+  "wheel.companions.target.area": "Área",
+  "wheel.companions.target.gather": "Recursos"
+}

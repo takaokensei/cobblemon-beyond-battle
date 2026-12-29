@@ -1,0 +1,17 @@
+{
+  "move": "rockslide",
+  "boosts": ["cobblemon:hard_stone", "cobblemon:rock_gem"],
+  "particle": "minecraft:poof",
+  "sound": "minecraft:block.deepslate.break",
+  "steps": [
+    {
+      "do": "tunnel",
+      "depth": 5,
+      "blocks": [
+        "minecraft:stone", "minecraft:deepslate", "minecraft:tuff", "minecraft:calcite",
+        "minecraft:andesite", "minecraft:granite", "minecraft:diorite",
+        "minecraft:netherrack", "minecraft:basalt", "minecraft:blackstone"
+      ]
+    }
+  ]
+}

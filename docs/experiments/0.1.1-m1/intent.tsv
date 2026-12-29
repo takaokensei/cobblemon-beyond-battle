@@ -1,0 +1,241 @@
+grupo	frase	esperado	obtido	ns
+direta	Flamethrower	TRAIN	TRAIN	22854
+direta	lança-chamas aqui	TRAIN	TRAIN	220295
+direta	flame thrower neste bloco	TRAIN	TRAIN	69542
+direta	lanca chamas ali!	TRAIN	TRAIN	15043
+direta	usa Flamethrower	TRAIN	TRAIN	12639
+direta	usa lança-chamas aqui	TRAIN	TRAIN	32428
+direta	usa flame thrower neste bloco	TRAIN	TRAIN	16364
+direta	usa lanca chamas ali!	TRAIN	TRAIN	11647
+direta	use Flamethrower	TRAIN	TRAIN	11327
+direta	use lança-chamas aqui	TRAIN	TRAIN	19048
+direta	use flame thrower neste bloco	TRAIN	TRAIN	14271
+direta	use lanca chamas ali!	TRAIN	TRAIN	11497
+direta	solta Flamethrower	TRAIN	TRAIN	11397
+direta	solta lança-chamas aqui	TRAIN	TRAIN	23755
+direta	solta flame thrower neste bloco	TRAIN	TRAIN	14131
+direta	solta lanca chamas ali!	TRAIN	TRAIN	12769
+direta	dispare Flamethrower	TRAIN	TRAIN	12478
+direta	dispare lança-chamas aqui	TRAIN	TRAIN	21032
+direta	dispare flame thrower neste bloco	TRAIN	TRAIN	15613
+direta	dispare lanca chamas ali!	TRAIN	TRAIN	12869
+direta	Charmeleon, Flamethrower	TRAIN	TRAIN	35082
+direta	Charmeleon, lança-chamas aqui	TRAIN	TRAIN	33299
+direta	Charmeleon, flame thrower neste bloco	TRAIN	TRAIN	16024
+direta	Charmeleon, lanca chamas ali!	TRAIN	TRAIN	14942
+direta	Charmeleon, usa Flamethrower	TRAIN	TRAIN	13109
+direta	Charmeleon, usa lança-chamas aqui	TRAIN	TRAIN	25618
+direta	Charmeleon, usa flame thrower neste bloco	TRAIN	TRAIN	15303
+direta	Charmeleon, usa lanca chamas ali!	TRAIN	TRAIN	13900
+direta	Charmeleon, use Flamethrower	TRAIN	TRAIN	14000
+direta	Charmeleon, use lança-chamas aqui	TRAIN	TRAIN	33700
+direta	Charmeleon, use flame thrower neste bloco	TRAIN	TRAIN	13990
+direta	Charmeleon, use lanca chamas ali!	TRAIN	TRAIN	12288
+direta	Charmeleon, solta Flamethrower	TRAIN	TRAIN	13611
+direta	Charmeleon, solta lança-chamas aqui	TRAIN	TRAIN	19569
+direta	Charmeleon, solta flame thrower neste bloco	TRAIN	TRAIN	14001
+direta	Charmeleon, solta lanca chamas ali!	TRAIN	TRAIN	13460
+direta	Charmeleon, dispare Flamethrower	TRAIN	TRAIN	16444
+direta	Charmeleon, dispare lança-chamas aqui	TRAIN	TRAIN	25288
+direta	Charmeleon, dispare flame thrower neste bloco	TRAIN	TRAIN	16915
+direta	Charmeleon, dispare lanca chamas ali!	TRAIN	TRAIN	14171
+direta	Chama, Flamethrower	TRAIN	TRAIN	10826
+direta	Chama, lança-chamas aqui	TRAIN	TRAIN	50825
+direta	Chama, flame thrower neste bloco	TRAIN	TRAIN	12669
+direta	Chama, lanca chamas ali!	TRAIN	TRAIN	15332
+direta	Chama, usa Flamethrower	TRAIN	TRAIN	11126
+direta	Chama, usa lança-chamas aqui	TRAIN	TRAIN	25337
+direta	Chama, usa flame thrower neste bloco	TRAIN	TRAIN	14061
+direta	Chama, usa lanca chamas ali!	TRAIN	TRAIN	12408
+direta	Chama, use Flamethrower	TRAIN	TRAIN	10997
+direta	Chama, use lança-chamas aqui	TRAIN	TRAIN	22002
+direta	Chama, use flame thrower neste bloco	TRAIN	TRAIN	16544
+direta	Chama, use lanca chamas ali!	TRAIN	TRAIN	11877
+direta	Chama, solta Flamethrower	TRAIN	TRAIN	13520
+direta	Chama, solta lança-chamas aqui	TRAIN	TRAIN	24326
+direta	Chama, solta flame thrower neste bloco	TRAIN	TRAIN	14211
+direta	Chama, solta lanca chamas ali!	TRAIN	TRAIN	46679
+direta	Chama, dispare Flamethrower	TRAIN	TRAIN	18638
+direta	Chama, dispare lança-chamas aqui	TRAIN	TRAIN	27731
+direta	Chama, dispare flame thrower neste bloco	TRAIN	TRAIN	16334
+direta	Chama, dispare lanca chamas ali!	TRAIN	TRAIN	12959
+direta	CHAMA Flamethrower	TRAIN	TRAIN	20650
+direta	CHAMA lança-chamas aqui	TRAIN	TRAIN	22192
+direta	CHAMA flame thrower neste bloco	TRAIN	TRAIN	12107
+direta	CHAMA lanca chamas ali!	TRAIN	TRAIN	12368
+direta	CHAMA usa Flamethrower	TRAIN	TRAIN	11237
+direta	CHAMA usa lança-chamas aqui	TRAIN	TRAIN	17105
+direta	CHAMA usa flame thrower neste bloco	TRAIN	TRAIN	13290
+direta	CHAMA usa lanca chamas ali!	TRAIN	TRAIN	12288
+direta	CHAMA use Flamethrower	TRAIN	TRAIN	11026
+direta	CHAMA use lança-chamas aqui	TRAIN	TRAIN	19399
+direta	CHAMA use flame thrower neste bloco	TRAIN	TRAIN	17095
+direta	CHAMA use lanca chamas ali!	TRAIN	TRAIN	22853
+direta	CHAMA solta Flamethrower	TRAIN	TRAIN	12849
+direta	CHAMA solta lança-chamas aqui	TRAIN	TRAIN	25067
+direta	CHAMA solta flame thrower neste bloco	TRAIN	TRAIN	14461
+direta	CHAMA solta lanca chamas ali!	TRAIN	TRAIN	12668
+direta	CHAMA dispare Flamethrower	TRAIN	TRAIN	12328
+direta	CHAMA dispare lança-chamas aqui	TRAIN	TRAIN	42283
+direta	CHAMA dispare flame thrower neste bloco	TRAIN	TRAIN	14472
+direta	CHAMA dispare lanca chamas ali!	TRAIN	TRAIN	12308
+paráfrase	lance lança-chamas aqui	TRAIN	TRAIN	21642
+paráfrase	manda lança-chamas nesse bloco	TRAIN	IGNORE	87990
+paráfrase	dispara flamethrower no bloco	TRAIN	TRAIN	29874
+paráfrase	atira um lança-chamas aqui	TRAIN	IGNORE	21512
+paráfrase	solta flame thrower naquele ali	TRAIN	TRAIN	12288
+paráfrase	faz um lança-chamas aqui	TRAIN	IGNORE	16134
+paráfrase	lança flamethrower	TRAIN	TRAIN	15092
+paráfrase	use o lança-chamas no bloco	TRAIN	IGNORE	16654
+paráfrase	mande lança-chamas ali	TRAIN	TRAIN	15172
+paráfrase	quero que use flamethrower aqui	TRAIN	IGNORE	11837
+paráfrase	Chama, lance lança-chamas aqui	TRAIN	TRAIN	16325
+paráfrase	Chama, manda lança-chamas nesse bloco	TRAIN	IGNORE	16995
+paráfrase	Chama, dispara flamethrower no bloco	TRAIN	TRAIN	14411
+paráfrase	Chama, atira um lança-chamas aqui	TRAIN	IGNORE	16565
+paráfrase	Chama, solta flame thrower naquele ali	TRAIN	TRAIN	13901
+paráfrase	Chama, faz um lança-chamas aqui	TRAIN	IGNORE	16905
+paráfrase	Chama, lança flamethrower	TRAIN	TRAIN	16404
+paráfrase	Chama, use o lança-chamas no bloco	TRAIN	IGNORE	128710
+paráfrase	Chama, mande lança-chamas ali	TRAIN	TRAIN	46209
+paráfrase	Chama, quero que use flamethrower aqui	TRAIN	IGNORE	15604
+paráfrase	Charmeleon, lance lança-chamas aqui	TRAIN	TRAIN	23034
+paráfrase	Charmeleon, manda lança-chamas nesse bloco	TRAIN	IGNORE	20840
+paráfrase	Charmeleon, dispara flamethrower no bloco	TRAIN	TRAIN	24546
+paráfrase	Charmeleon, atira um lança-chamas aqui	TRAIN	IGNORE	22012
+paráfrase	Charmeleon, solta flame thrower naquele ali	TRAIN	TRAIN	14781
+paráfrase	Charmeleon, faz um lança-chamas aqui	TRAIN	IGNORE	19288
+paráfrase	Charmeleon, lança flamethrower	TRAIN	TRAIN	22894
+paráfrase	Charmeleon, use o lança-chamas no bloco	TRAIN	IGNORE	19529
+paráfrase	Charmeleon, mande lança-chamas ali	TRAIN	TRAIN	17636
+paráfrase	Charmeleon, quero que use flamethrower aqui	TRAIN	IGNORE	17155
+paráfrase	CHAMA, lance lança-chamas aqui	TRAIN	TRAIN	17466
+paráfrase	CHAMA, manda lança-chamas nesse bloco	TRAIN	IGNORE	17636
+paráfrase	CHAMA, dispara flamethrower no bloco	TRAIN	TRAIN	14902
+paráfrase	CHAMA, atira um lança-chamas aqui	TRAIN	IGNORE	16334
+paráfrase	CHAMA, solta flame thrower naquele ali	TRAIN	TRAIN	13330
+paráfrase	CHAMA, faz um lança-chamas aqui	TRAIN	IGNORE	16655
+paráfrase	CHAMA, lança flamethrower	TRAIN	TRAIN	16224
+paráfrase	CHAMA, use o lança-chamas no bloco	TRAIN	IGNORE	42973
+paráfrase	CHAMA, mande lança-chamas ali	TRAIN	TRAIN	17936
+paráfrase	CHAMA, quero que use flamethrower aqui	TRAIN	IGNORE	13720
+ambígua	ataca o da esquerda	ASK	ASK	11777
+ambígua	ataca um deles	ASK	ASK	9764
+ambígua	usa golpe de fogo	ASK	ASK	12659
+ambígua	use fogo	ASK	ASK	11177
+ambígua	usa fogo ali	ASK	ASK	11407
+ambígua	solta um golpe de fogo	ASK	ASK	14131
+ambígua	usa flamethrower nele	ASK	ASK	14361
+ambígua	atira nela	ASK	ASK	9875
+ambígua	ataque o outro	ASK	ASK	10015
+ambígua	qual dos dois?	ASK	IGNORE	10285
+negativa	para!	STOP	STOP	2393
+negativa	não usa fogo, espera	STOP	STOP	57064
+negativa	não use Flamethrower	STOP	STOP	11688
+negativa	pare	STOP	STOP	2264
+negativa	stop	STOP	STOP	3816
+negativa	cancele	STOP	STOP	3225
+negativa	espera	STOP	STOP	2864
+negativa	não ataca o zumbi	STOP	STOP	9614
+negativa	não solta lança-chamas	STOP	STOP	12709
+negativa	interrompa	STOP	STOP	3375
+conversa	ele disse ‘ataca o zumbi’	IGNORE	IGNORE	48832
+conversa	o que é flamethrower?	IGNORE	IGNORE	21803
+conversa	bom dia	IGNORE	IGNORE	12879
+conversa	ela usa lança-chamas	IGNORE	IGNORE	13780
+conversa	você sabe voar?	IGNORE	IGNORE	17225
+conversa	se eu disser para, pare	IGNORE	IGNORE	13120
+conversa	pode me ouvir?	IGNORE	IGNORE	12279
+conversa	como vai o treino?	IGNORE	IGNORE	11897
+conversa	é fogo ou gelo?	IGNORE	IGNORE	20200
+conversa	olha aquele bloco	IGNORE	IGNORE	11987
+ambígua	Chama, ataca o da esquerda	ASK	ASK	10996
+ambígua	Chama, ataca um deles	ASK	ASK	9794
+ambígua	Chama, usa golpe de fogo	ASK	ASK	12929
+ambígua	Chama, use fogo	ASK	ASK	12118
+ambígua	Chama, usa fogo ali	ASK	ASK	10926
+ambígua	Chama, solta um golpe de fogo	ASK	ASK	12708
+ambígua	Chama, usa flamethrower nele	ASK	ASK	14511
+ambígua	Chama, atira nela	ASK	ASK	9965
+ambígua	Chama, ataque o outro	ASK	ASK	9815
+ambígua	Chama, qual dos dois?	ASK	IGNORE	10445
+negativa	Chama, para!	STOP	STOP	7210
+negativa	Chama, não usa fogo, espera	STOP	STOP	18658
+negativa	Chama, não use Flamethrower	STOP	STOP	14932
+negativa	Chama, pare	STOP	STOP	6930
+negativa	Chama, stop	STOP	STOP	7160
+negativa	Chama, cancele	STOP	STOP	7652
+negativa	Chama, espera	STOP	STOP	7421
+negativa	Chama, não ataca o zumbi	STOP	STOP	14041
+negativa	Chama, não solta lança-chamas	STOP	STOP	16163
+negativa	Chama, interrompa	STOP	STOP	8202
+conversa	Chama, ele disse ‘ataca o zumbi’	IGNORE	IGNORE	41731
+conversa	Chama, o que é flamethrower?	IGNORE	IGNORE	47109
+conversa	Chama, bom dia	IGNORE	IGNORE	10195
+conversa	Chama, ela usa lança-chamas	IGNORE	IGNORE	15923
+conversa	Chama, você sabe voar?	IGNORE	IGNORE	13150
+conversa	Chama, se eu disser para, pare	IGNORE	IGNORE	11887
+conversa	Chama, pode me ouvir?	IGNORE	IGNORE	10756
+conversa	Chama, como vai o treino?	IGNORE	IGNORE	10546
+conversa	Chama, é fogo ou gelo?	IGNORE	IGNORE	14892
+conversa	Chama, olha aquele bloco	IGNORE	IGNORE	10536
+ambígua	Charmeleon, ataca o da esquerda	ASK	ASK	11717
+ambígua	Charmeleon, ataca um deles	ASK	ASK	11537
+ambígua	Charmeleon, usa golpe de fogo	ASK	ASK	12959
+ambígua	Charmeleon, use fogo	ASK	ASK	12178
+ambígua	Charmeleon, usa fogo ali	ASK	ASK	12468
+ambígua	Charmeleon, solta um golpe de fogo	ASK	ASK	13339
+ambígua	Charmeleon, usa flamethrower nele	ASK	ASK	18357
+ambígua	Charmeleon, atira nela	ASK	ASK	12168
+ambígua	Charmeleon, ataque o outro	ASK	ASK	11046
+ambígua	Charmeleon, qual dos dois?	ASK	IGNORE	13330
+negativa	Charmeleon, para!	STOP	STOP	9123
+negativa	Charmeleon, não usa fogo, espera	STOP	STOP	17586
+negativa	Charmeleon, não use Flamethrower	STOP	STOP	14842
+negativa	Charmeleon, pare	STOP	STOP	8112
+negativa	Charmeleon, stop	STOP	STOP	12478
+negativa	Charmeleon, cancele	STOP	STOP	9284
+negativa	Charmeleon, espera	STOP	STOP	9444
+negativa	Charmeleon, não ataca o zumbi	STOP	STOP	15963
+negativa	Charmeleon, não solta lança-chamas	STOP	STOP	16794
+negativa	Charmeleon, interrompa	STOP	STOP	10275
+conversa	Charmeleon, ele disse ‘ataca o zumbi’	IGNORE	IGNORE	41681
+conversa	Charmeleon, o que é flamethrower?	IGNORE	IGNORE	18858
+conversa	Charmeleon, bom dia	IGNORE	IGNORE	14041
+conversa	Charmeleon, ela usa lança-chamas	IGNORE	IGNORE	15964
+conversa	Charmeleon, você sabe voar?	IGNORE	IGNORE	15323
+conversa	Charmeleon, se eu disser para, pare	IGNORE	IGNORE	12919
+conversa	Charmeleon, pode me ouvir?	IGNORE	IGNORE	11677
+conversa	Charmeleon, como vai o treino?	IGNORE	IGNORE	13660
+conversa	Charmeleon, é fogo ou gelo?	IGNORE	IGNORE	20130
+conversa	Charmeleon, olha aquele bloco	IGNORE	IGNORE	12688
+ambígua	CHAMA, ataca o da esquerda	ASK	ASK	11046
+ambígua	CHAMA, ataca um deles	ASK	ASK	10996
+ambígua	CHAMA, usa golpe de fogo	ASK	ASK	14812
+ambígua	CHAMA, use fogo	ASK	ASK	10876
+ambígua	CHAMA, usa fogo ali	ASK	ASK	11547
+ambígua	CHAMA, solta um golpe de fogo	ASK	ASK	12338
+ambígua	CHAMA, usa flamethrower nele	ASK	ASK	15473
+ambígua	CHAMA, atira nela	ASK	ASK	12168
+ambígua	CHAMA, ataque o outro	ASK	ASK	10686
+ambígua	CHAMA, qual dos dois?	ASK	IGNORE	9814
+negativa	CHAMA, para!	STOP	STOP	8793
+negativa	CHAMA, não usa fogo, espera	STOP	STOP	40139
+negativa	CHAMA, não use Flamethrower	STOP	STOP	20881
+negativa	CHAMA, pare	STOP	STOP	9213
+negativa	CHAMA, stop	STOP	STOP	7871
+negativa	CHAMA, cancele	STOP	STOP	33199
+negativa	CHAMA, espera	STOP	STOP	17335
+negativa	CHAMA, não ataca o zumbi	STOP	STOP	16464
+negativa	CHAMA, não solta lança-chamas	STOP	STOP	15103
+negativa	CHAMA, interrompa	STOP	STOP	8843
+conversa	CHAMA, ele disse ‘ataca o zumbi’	IGNORE	IGNORE	43445
+conversa	CHAMA, o que é flamethrower?	IGNORE	IGNORE	17276
+conversa	CHAMA, bom dia	IGNORE	IGNORE	10165
+conversa	CHAMA, ela usa lança-chamas	IGNORE	IGNORE	16345
+conversa	CHAMA, você sabe voar?	IGNORE	IGNORE	14772
+conversa	CHAMA, se eu disser para, pare	IGNORE	IGNORE	11827
+conversa	CHAMA, pode me ouvir?	IGNORE	IGNORE	10866
+conversa	CHAMA, como vai o treino?	IGNORE	IGNORE	12528
+conversa	CHAMA, é fogo ou gelo?	IGNORE	IGNORE	13670
+conversa	CHAMA, olha aquele bloco	IGNORE	IGNORE	11046

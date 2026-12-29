@@ -1,0 +1,13 @@
+{
+  "move": "gust",
+  "boosts": ["cobblemon:sharp_beak", "cobblemon:flying_gem"],
+  "particle": "minecraft:small_gust",
+  "sound": "minecraft:block.azalea_leaves.hit",
+  "steps": [
+    { "do": "pick", "says": "sweet_berries", "spread": true, "blocks": ["minecraft:sweet_berry_bush"] },
+    { "do": "pick", "says": "cocoa", "spread": true, "blocks": ["minecraft:cocoa"] },
+    { "do": "pick", "says": "glow_berries", "spread": true, "blocks": ["minecraft:cave_vines", "minecraft:cave_vines_plant"] },
+    { "do": "shake", "says": "rustle", "spread": true, "cooldown": 400, "blocks": ["#minecraft:leaves"] },
+    { "do": "sweep", "spread": true, "blocks": ["minecraft:short_grass", "minecraft:fern", "minecraft:cobweb"] }
+  ]
+}

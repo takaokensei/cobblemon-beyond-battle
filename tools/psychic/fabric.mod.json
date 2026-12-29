@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "companions_psychic_probe",
+  "name": "Disposable Mewtwo Psychic probe",
+  "version": "1.0.0",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.companions.check.PsychicProbe"] },
+  "depends": { "companions": "*" }
+}

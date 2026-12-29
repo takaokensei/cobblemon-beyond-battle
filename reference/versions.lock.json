@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-26",
+  "mrpack": {
+    "local": "pack.zip",
+    "sha512": "0f0a5083ed9161aa04be6efb329b8e375c6315ecc17b8197bb922eeff28caaf1638b4cae7066a7aa4904612b98b2b2bb372a7164b41f7dc97ba7616ef4b1e295",
+    "url": "https://cdn.modrinth.com/data/Jkb29YJU/versions/3H4vNHWe/COBBLEVERSE%201.8.1.mrpack"
+  },
+  "minecraft": "1.21.1",
+  "java": 21,
+  "fabric_loader": {
+    "version": "0.19.5",
+    "sha512": "11b55302b9b4d7c438808d1fe47981785cf2b22ecba0e87887e107432d2162238ad0d9fe35630e2871043b515d95a611e3cd3f8dfd03b758c444537899b665b6",
+    "url": "https://maven.fabricmc.net/net/fabricmc/fabric-loader/0.19.5/fabric-loader-0.19.5.jar"
+  },
+  "build_proposed": {
+    "loom": "1.11.8",
+    "gradle": "8.14.3",
+    "kotlin": "2.2.20",
+    "mappings": "officialMojangMappings"
+  },
+  "cobblemon_commit": "b79dbcca802e10fb7eda89c568a874f7891a2d28",
+  "fof_commit": "715b1279e59a8d71230fe457910ddf0bdfeeb21c",
+  "baseline": [
+    {
+      "path": "mods/fabric-api-0.116.18+1.21.1.jar",
+      "hashes": {
+        "sha1": "584d303f646287ee6be059ecb2fc451255be9ee9",
+        "sha512": "9f721c253ae2e9823cb548e8ec132c9928f80a65184e9b8dcfc489a8d632df20cbfea1e65ff8a4333bdb295c41fbe2228b43e4d41c7355d42ed4637a785840a1"
+      },
+      "env": {
+        "client": "required",
+        "server": "required"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/P7dR8mSH/versions/5SwzqWUu/fabric-api-0.116.18%2B1.21.1.jar"
+      ],
+      "fileSize": 2453884
+    },
+    {
+      "path": "mods/Cobblemon-fabric-1.8.4+1.21.1.jar",
+      "hashes": {
+        "sha1": "587973321ae6d0762b38a2e19632f5cfdce7c2df",
+        "sha512": "8ba3bc7eb0bb6d52309ca339dfc9fb11adcffebe36d183e0a8df7c8e741edbcbc436c60cc877fd2b42aa224670825cf4f55946676b58ecf0e998f9feae2173c2"
+      },
+      "env": {
+        "server": "required",
+        "client": "required"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/MdwFAVRL/versions/PdOzYHKU/Cobblemon-fabric-1.8.4%2B1.21.1.jar"
+      ],
+      "fileSize": 139966403
+    }
+  ],
+  "comparators": [
+    {
+      "slug": "cobblemon-fight-or-flight-reborn",
+      "version": "0.12.0F",
+      "id": "US2tkBJw",
+      "local": "cobblemon-fight-or-flight-reborn.jar",
+      "sha512": "2715d09da276ca039514cb5d3a93391411d2d9d68462a9bbce2c30d4a71f656fab3f44f324f1b9810de63bd304d6ef547c40ca61eeb49eb3c577eb8b4d1c2a6d",
+      "url": "https://cdn.modrinth.com/data/cTdIg5HZ/versions/US2tkBJw/fightorflight-fabric-0.12.0.jar"
+    },
+    {
+      "slug": "cobblestrike",
+      "version": "0.6.3",
+      "id": "mCEDZfxe",
+      "local": "cobblestrike.jar",
+      "sha512": "58da15aa7e4155eed21455797b7c6810f4a1ee4597fe6942843fc3609a9e95ec3af1b9f50f2d311e4a989395d17b9dc132c0f87fb0ea7889cca8ab1f4199f021",
+      "url": "https://cdn.modrinth.com/data/76K6HCCc/versions/mCEDZfxe/cobblestrike-fabric-0.6.3.jar"
+    },
+    {
+      "slug": "crzcobblemonfieldmoves",
+      "version": "2.2.0",
+      "id": "kH1t3gMX",
+      "local": "crzcobblemonfieldmoves.jar",
+      "sha512": "9384293d3ae2042ccd8e296df158470d83277c9638d53499d11d37da889267c847f04010059fa40dd73d629b814f467b53bdc996ddb35575abc4a8ff864bd583",
+      "url": "https://cdn.modrinth.com/data/mMymctME/versions/kH1t3gMX/CobblemonFieldMoves-2.2.0.jar"
+    },
+    {
+      "slug": "cobbleguard",
+      "version": "1.0.4",
+      "id": "QEYa0xLp",
+      "local": "cobbleguard.jar",
+      "sha512": "8112aead633e7cf347d1fb1fbcf7a9f7c9f536fe1a5c384f6925454dd8577c5bd061f86a9c8790633353a550d627c4eb3179e52dd039749d159a08d81a12435b",
+      "url": "https://cdn.modrinth.com/data/hbvTAa0t/versions/QEYa0xLp/CobbleGuard-1.0.4.jar"
+    },
+    {
+      "slug": "cobblemon-synchro-machine",
+      "version": "1.9.2",
+      "id": "7sgQJiur",
+      "local": "cobblemon-synchro-machine.jar",
+      "sha512": "e11c639df58393a269743ed706165edbcd28c1746ae3d2919769b92a04363a1594dd8ef6ad821ef584eee76caa9623d77ba9fb9bdf33bed17a134e3534a394dd",
+      "url": "https://cdn.modrinth.com/data/vfc8281v/versions/7sgQJiur/synchromachine-fabric-1.9.2.jar"
+    }
+  ],
+  "kopperlib": {
+    "local": "kopper.jar",
+    "sha512": "e3c4429a07ebd118355816884a645bde3b88a69d5686fbd88ceb99ac540bce6ac0617e523160af5b473fdb9c4e4f759b9b2c43ff9c9452d0bed01e7e8ba0bfbc",
+    "url": "https://cdn.modrinth.com/data/7vhXFtXh/versions/K5L7tHDc/KopperLib-fabric-mc1.21.1-1.6.0.jar"
+  },
+  "cobbleguard_commit": "4309d42abb93b321a3b36f59463c00a6c3439a45",
+  "fabric_loom_pom": "https://maven.fabricmc.net/net/fabricmc/fabric-loom/1.11.8/fabric-loom-1.11.8.pom",
+  "cobblemon_pom": "https://maven.impactdev.net/repository/development/com/cobblemon/fabric/1.8.4+1.21.1/fabric-1.8.4+1.21.1.pom"
+}

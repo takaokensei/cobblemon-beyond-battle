@@ -1,0 +1,6 @@
+{
+  "timeline": [
+    { "type": "molang", "expressions": "q.pokemon.spawn_bedrock_particles('cobblemon:evo_sparklefetti', 'middle');" },
+    { "type": "animation", "entityCondition": "q.entity.is_user == false", "animation": ["companions_joy:animation.companions_joy.happy", "cry"], "delay": 0 }
+  ]
+}

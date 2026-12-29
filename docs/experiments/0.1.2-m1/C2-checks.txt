@@ -1,0 +1,44 @@
+Prism 12.0.0 / Minecraft 1.21.1 / Fabric Loader 0.19.5
+cobblemon 1.8.4+1.21.1  77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978  Cobblemon-fabric-1.8.4+1.21.1.jar
+architectury 13.0.11  ab17d5c7d8d8c93cc713437ed426f0ff0d6f802a48fff0c579a9bd3aaa833efd  architectury-13.0.11-fabric.jar
+cloth-config 15.0.140  33894e95da3af59014b39d126586d5241e07ea39f8618763e30dab637405f95f  cloth-config-15.0.140-fabric.jar
+companions 0.1.2-m1  b57a5f066cc60952f98829f7d85c7deb32b25c7b280912b7cf9124b489358254  companions-0.1.2-m1.jar
+fabric-api 0.116.18+1.21.1  1cb46442dda6d3be9979a2619610eb1c1f6641cd7ed7cb3eec058589ce9eed46  fabric-api-0.116.18+1.21.1.jar
+fightorflight 0.12.0  ebe362ca92cd9ebca031e12ea1c333575ebbc850bf29831ea4675c89a4b6ed01  fightorflight-fabric-0.12.0.jar
+
+cliente
+[20:22:48] [main/INFO]: Loading Minecraft 1.21.1 with Fabric Loader 0.19.5
+[20:22:48] [main/INFO]: Loading 81 mods:
+|-- fabric-language-kotlin 1.13.6+kotlin.2.2.20
+[20:23:04] [Render thread/INFO]: Field Lab ready. Damage disabled. Block-only guards: [fightorflight]
+[20:23:21] [Render thread/INFO]: Loaded 10288 animations from 1057 animation groups
+[20:23:24] [Render thread/INFO]: FieldLab clip=ready mesh=true
+
+servidor
+[20:20:34] [main/INFO]: Loading Minecraft 1.21.1 with Fabric Loader 0.19.5
+[20:20:35] [main/INFO]: Loading 71 mods:
+|-- fabric-language-kotlin 1.13.6+kotlin.2.2.20
+[20:20:50] [main/INFO]: Field Lab ready. Damage disabled. Block-only guards: [fightorflight]
+[20:21:14] [Server thread/INFO]: FieldLab fe5f17bd-0f25-4d4f-80d6-f76841c9715e event=begin age=0
+[20:21:14] [Server thread/INFO]: FieldLab fe5f17bd-0f25-4d4f-80d6-f76841c9715e event=end age=0 cancelado
+[20:21:14] [Server thread/INFO]: FieldLab c2e52c02-038a-47b9-a6b6-18296a1dbca1 event=begin age=0
+[20:21:14] [Server thread/INFO]: FieldLab c2e52c02-038a-47b9-a6b6-18296a1dbca1 event=end age=0 cancelado
+[20:21:14] [Server thread/INFO]: FieldLab 01cb72ad-987d-4010-968e-7b4765fcd255 event=begin age=0
+[20:21:14] [Server thread/INFO]: FieldLab 01cb72ad-987d-4010-968e-7b4765fcd255 event=end age=0 cancelado
+[20:21:15] [Server thread/INFO]: FieldLab 1ddb59fa-d8a2-4a4e-bed6-6153aee24f82 event=begin age=0
+[20:21:15] [Server thread/INFO]: FieldLab 1ddb59fa-d8a2-4a4e-bed6-6153aee24f82 event=CHARGE age=6
+[20:21:15] [Server thread/INFO]: FieldLab 1ddb59fa-d8a2-4a4e-bed6-6153aee24f82 event=FIRE age=11
+[20:21:15] [Server thread/INFO]: FieldLab 1ddb59fa-d8a2-4a4e-bed6-6153aee24f82 event=contact age=15 block
+[20:21:15] [Server thread/INFO]: FieldLab 1ddb59fa-d8a2-4a4e-bed6-6153aee24f82 event=REST age=28
+[20:21:15] [Server thread/INFO]: FieldLab 1ddb59fa-d8a2-4a4e-bed6-6153aee24f82 event=end age=36 fim
+[20:21:15] [Server thread/INFO]: FieldLab f785b068-d994-487e-92fb-48633a402511 event=begin age=0
+[20:21:15] [Server thread/INFO]: FieldLab f785b068-d994-487e-92fb-48633a402511 event=FIRE age=11
+[20:21:15] [Server thread/INFO]: FieldLab f785b068-d994-487e-92fb-48633a402511 event=end age=14 cancelado
+[20:21:15] [Server thread/INFO]: FieldLab ccaaa3d4-a231-4c07-a4b1-8e7de5e4c55c event=begin age=0
+[20:21:15] [Server thread/INFO]: FieldLab ccaaa3d4-a231-4c07-a4b1-8e7de5e4c55c event=CHARGE age=6
+[20:21:15] [Server thread/INFO]: FieldLab ccaaa3d4-a231-4c07-a4b1-8e7de5e4c55c event=FIRE age=11
+[20:21:15] [Server thread/INFO]: FieldLab ccaaa3d4-a231-4c07-a4b1-8e7de5e4c55c event=contact age=15 block
+[20:21:15] [Server thread/INFO]: FieldLab ccaaa3d4-a231-4c07-a4b1-8e7de5e4c55c event=REST age=28
+[20:21:15] [Server thread/INFO]: FieldLab ccaaa3d4-a231-4c07-a4b1-8e7de5e4c55c event=end age=36 fim
+[20:21:15] [Server thread/INFO]: ========= 6 GAME TESTS COMPLETE IN 3.740 s ======================
+[20:21:15] [Server thread/INFO]: All 6 required tests passed :)

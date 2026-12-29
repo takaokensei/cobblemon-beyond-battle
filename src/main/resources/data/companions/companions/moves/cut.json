@@ -1,0 +1,20 @@
+{
+  "id": "cut",
+  "displayNamePtBr": "Corte (simulação segura)",
+  "mechanism": "UTILITY",
+  "minRange": 0.75,
+  "maxRange": 3.5,
+  "sustainRange": 4.5,
+  "approachMaxRange": 18.0,
+  "supportedTargets": ["GATHER", "BLOCK"],
+  "allowedGatherKinds": ["WOOD", "FOLIAGE"],
+  "allowedBlockTags": ["minecraft:logs", "minecraft:leaves"],
+  "chargeTicks": 6,
+  "emitTicks": 12,
+  "contactDelayTicks": 3,
+  "restTicks": 6,
+  "cooldownTicks": 20,
+  "causesFireWhenEnabled": false,
+  "breaksBlocksWhenEnabled": true,
+  "cobblemonMoveNames": ["cut", "slash", "furycutter", "scratch"]
+}

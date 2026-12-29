@@ -1,0 +1,16 @@
+{
+  "move": "thunderbolt",
+  "boosts": ["cobblemon:magnet", "cobblemon:electric_gem"],
+  "particle": "minecraft:electric_spark",
+  "sound": "minecraft:block.copper_bulb.turn_on",
+  "steps": [
+    { "do": "strike" },
+    { "do": "toggle_bulb" },
+    { "do": "scrape", "spread": true },
+    {
+      "do": "replace", "says": "torch", "spread": true,
+      "blocks": { "minecraft:torch": "minecraft:redstone_torch", "minecraft:wall_torch": "minecraft:redstone_wall_torch" }
+    },
+    { "do": "convert", "says": "redstone", "from": "#minecraft:sand", "to": "minecraft:redstone", "per": 4, "cooldown": 100 }
+  ]
+}

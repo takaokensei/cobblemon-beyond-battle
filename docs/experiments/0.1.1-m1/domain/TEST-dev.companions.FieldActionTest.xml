@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.companions.FieldActionTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-26T21:31:36.853Z" hostname="fieldlab" time="0.111">
+  <properties/>
+  <testcase name="lateJoinNoReplay()" classname="dev.companions.FieldActionTest" time="0.032"/>
+  <testcase name="interruptionDuringImpact()" classname="dev.companions.FieldActionTest" time="0.003"/>
+  <testcase name="sequenceReplayStopAndExpiry()" classname="dev.companions.FieldActionTest" time="0.003"/>
+  <testcase name="phaseBoundaries()" classname="dev.companions.FieldActionTest" time="0.018"/>
+  <testcase name="missedWindowAndRollback()" classname="dev.companions.FieldActionTest" time="0.001"/>
+  <testcase name="targetDeathOrSwapCannotRedirect()" classname="dev.companions.FieldActionTest" time="0.001"/>
+  <testcase name="namesAreData()" classname="dev.companions.FieldActionTest" time="0.029"/>
+  <testcase name="particleEnvelope()" classname="dev.companions.FieldActionTest" time="0.003"/>
+  <testcase name="twoObserversWithThreeTickDelay()" classname="dev.companions.FieldActionTest" time="0.001"/>
+  <testcase name="cancellationAtEveryTick()" classname="dev.companions.FieldActionTest" time="0.006"/>
+  <testcase name="obstructionOnContactTick()" classname="dev.companions.FieldActionTest" time="0.001"/>
+  <testcase name="firstContactConsumedBeforeReentry()" classname="dev.companions.FieldActionTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

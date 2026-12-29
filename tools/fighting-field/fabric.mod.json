@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "companions_fighting_probe",
+  "name": "Disposable Fighting field work probe",
+  "version": "1.0.0",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.companions.check.FightingProbe"] },
+  "depends": { "companions": "*" }
+}

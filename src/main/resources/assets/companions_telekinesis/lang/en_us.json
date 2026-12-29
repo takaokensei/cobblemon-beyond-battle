@@ -1,0 +1,13 @@
+{
+  "telekinesis.companions.no_partner": "Send out a Psychic partner first",
+  "telekinesis.companions.not_psychic": "%s needs Psychic type to lift items from afar",
+  "telekinesis.companions.too_far": "Your partner is too far away",
+  "telekinesis.companions.busy": "Your partner is already lifting something",
+  "telekinesis.companions.no_item": "No reachable drop in sight",
+  "telekinesis.companions.inventory_full": "Your inventory is full",
+  "telekinesis.companions.started": "%s is lifting %s",
+  "telekinesis.companions.done": "%s brought ×%s %s",
+  "telekinesis.companions.no_active": "No active lift to cancel",
+  "telekinesis.companions.canceled": "Telekinesis canceled",
+  "telekinesis.companions.interrupted": "Telekinesis interrupted"
+}

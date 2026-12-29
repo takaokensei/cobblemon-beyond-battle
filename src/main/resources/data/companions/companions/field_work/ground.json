@@ -1,0 +1,27 @@
+{
+  "move": "bulldoze",
+  "boosts": ["cobblemon:soft_sand", "cobblemon:ground_gem"],
+  "particle": "minecraft:dust_plume",
+  "sound": "minecraft:block.rooted_dirt.break",
+  "steps": [
+    { "do": "convert", "says": "pack_sand", "from": "minecraft:sand", "to": "minecraft:sandstone" },
+    { "do": "convert", "says": "pack_red_sand", "from": "minecraft:red_sand", "to": "minecraft:red_sandstone" },
+    { "do": "convert", "says": "pack_mud", "from": "minecraft:mud", "to": "minecraft:packed_mud" },
+    {
+      "do": "replace", "says": "till", "spread": true, "reach": 1, "open_above": true,
+      "blocks": { "minecraft:dirt": "minecraft:farmland", "minecraft:grass_block": "minecraft:farmland" }
+    },
+    {
+      "do": "replace", "says": "pack_sand", "spread": true, "open_above": true,
+      "blocks": { "minecraft:sand": "minecraft:sandstone" }
+    },
+    {
+      "do": "replace", "says": "pack_red_sand", "spread": true, "open_above": true,
+      "blocks": { "minecraft:red_sand": "minecraft:red_sandstone" }
+    },
+    {
+      "do": "replace", "says": "pack_mud", "spread": true, "open_above": true,
+      "blocks": { "minecraft:mud": "minecraft:packed_mud" }
+    }
+  ]
+}

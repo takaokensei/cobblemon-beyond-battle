@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "companions_closecombat_probe",
+  "name": "Disposable Machamp Close Combat probe",
+  "version": "1.0.0",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.companions.check.CloseCombatProbe"] },
+  "depends": { "companions": "*" }
+}

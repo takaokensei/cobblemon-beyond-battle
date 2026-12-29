@@ -1,0 +1,36 @@
+{
+  "move": "razorleaf",
+  "boosts": ["cobblemon:miracle_seed", "cobblemon:grass_gem"],
+  "particle": "minecraft:happy_villager",
+  "sound": "minecraft:item.bone_meal.use",
+  "steps": [
+    { "do": "harvest", "spread": true },
+    {
+      "do": "grow", "spread": true,
+      "blocks": [
+        "#minecraft:crops", "#cobblemon:crops", "#cobblemon:berries", "#cobblemon:apricorns",
+        "minecraft:sweet_berry_bush", "minecraft:cocoa", "minecraft:cave_vines", "minecraft:cave_vines_plant"
+      ]
+    },
+    {
+      "do": "grow", "says": "tree", "times": 4,
+      "blocks": ["#minecraft:saplings", "minecraft:bamboo_sapling", "minecraft:bamboo", "minecraft:crimson_fungus", "minecraft:warped_fungus"]
+    },
+    {
+      "do": "replace", "says": "moss", "spread": true,
+      "blocks": {
+        "minecraft:cobblestone": "minecraft:mossy_cobblestone",
+        "minecraft:cobblestone_stairs": "minecraft:mossy_cobblestone_stairs",
+        "minecraft:cobblestone_slab": "minecraft:mossy_cobblestone_slab",
+        "minecraft:cobblestone_wall": "minecraft:mossy_cobblestone_wall",
+        "minecraft:stone_bricks": "minecraft:mossy_stone_bricks",
+        "minecraft:stone_brick_stairs": "minecraft:mossy_stone_brick_stairs",
+        "minecraft:stone_brick_slab": "minecraft:mossy_stone_brick_slab",
+        "minecraft:stone_brick_wall": "minecraft:mossy_stone_brick_wall",
+        "minecraft:infested_stone_bricks": "minecraft:infested_mossy_stone_bricks"
+      }
+    },
+    { "do": "replace", "says": "turf", "spread": true, "open_above": true, "blocks": { "minecraft:dirt": "minecraft:grass_block" } },
+    { "do": "vine" }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "move": "icebeam",
+  "boosts": ["cobblemon:never_melt_ice", "cobblemon:ice_gem"],
+  "particle": "minecraft:snowflake",
+  "sound": "minecraft:block.powder_snow.place",
+  "steps": [
+    {
+      "do": "replace", "says": "freeze_surface", "spread": true, "open_above": true, "cooldown": 100,
+      "blocks": { "minecraft:water": "minecraft:ice" }
+    },
+    {
+      "do": "replace", "says": "pack_ice", "spread": true, "cooldown": 180,
+      "blocks": { "minecraft:ice": "minecraft:packed_ice" }
+    },
+    {
+      "do": "replace", "says": "powder_cauldron", "cooldown": 120,
+      "blocks": { "minecraft:water_cauldron": "minecraft:powder_snow_cauldron" }
+    },
+    {
+      "do": "replace", "says": "pack_snow", "cooldown": 80,
+      "blocks": { "minecraft:powder_snow": "minecraft:snow_block" }
+    },
+    {
+      "do": "replace", "says": "soften_snow", "cooldown": 120,
+      "blocks": { "minecraft:snow_block": "minecraft:powder_snow" }
+    }
+  ]
+}

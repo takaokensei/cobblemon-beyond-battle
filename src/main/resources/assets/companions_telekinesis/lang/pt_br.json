@@ -1,0 +1,13 @@
+{
+  "telekinesis.companions.no_partner": "Envie um parceiro Psíquico primeiro",
+  "telekinesis.companions.not_psychic": "%s precisa ser do tipo Psíquico para levitar itens",
+  "telekinesis.companions.too_far": "Seu parceiro está longe demais",
+  "telekinesis.companions.busy": "Seu parceiro já está levitando um item",
+  "telekinesis.companions.no_item": "Nenhum item alcançável à vista",
+  "telekinesis.companions.inventory_full": "Seu inventário está cheio",
+  "telekinesis.companions.started": "%s está levitando %s",
+  "telekinesis.companions.done": "%s trouxe ×%s %s",
+  "telekinesis.companions.no_active": "Nenhuma levitação ativa para cancelar",
+  "telekinesis.companions.canceled": "Telecinese cancelada",
+  "telekinesis.companions.interrupted": "Telecinese interrompida"
+}

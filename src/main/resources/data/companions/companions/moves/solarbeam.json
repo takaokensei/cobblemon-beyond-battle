@@ -1,0 +1,20 @@
+{
+  "id": "solarbeam",
+  "displayNamePtBr": "Raio Solar",
+  "mechanism": "BEAM",
+  "minRange": 0.75,
+  "maxRange": 12.0,
+  "sustainRange": 14.0,
+  "approachMaxRange": 18.0,
+  "supportedTargets": ["BLOCK", "ENTITY"],
+  "allowedGatherKinds": [],
+  "allowedBlockTags": [],
+  "chargeTicks": 22,
+  "emitTicks": 15,
+  "contactDelayTicks": 3,
+  "restTicks": 11,
+  "cooldownTicks": 40,
+  "causesFireWhenEnabled": false,
+  "breaksBlocksWhenEnabled": false,
+  "cobblemonMoveNames": ["solarbeam"]
+}

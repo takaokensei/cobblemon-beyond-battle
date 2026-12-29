@@ -1,0 +1,7 @@
+'Light boost cue and cry clip when a sent-out partner levels up.';
+
+t.ent = q.pokemon.entity;
+q.pokemon.is_in_party && t.ent != 0 ? {
+    t.ent.spawn_bedrock_particles('cobblemon:statup_actor', 'middle');
+    t.ent.play_animation('cry');
+};

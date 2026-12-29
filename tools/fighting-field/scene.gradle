@@ -1,0 +1,25 @@
+gradle.projectsEvaluated {
+    def project = gradle.rootProject
+    if (!project.hasProperty('probeDir')) return
+    def lab = new File(project.property('probeDir').toString())
+    def compileFighting = project.tasks.register('compileFightingProbe', JavaCompile) {
+        source = project.fileTree('tools/fighting-field') { include '*.java' }
+        classpath = project.tasks.named('compileMotionProbe').get().classpath
+        options.compilerArgs.add('-proc:none')
+        destinationDirectory = new File(lab, 'fighting-classes')
+    }
+    def fightingJar = project.tasks.register('fightingProbeJar', Jar) {
+        from compileFighting
+        from 'tools/fighting-field/fabric.mod.json'
+        archiveFileName = 'fighting-probe.jar'
+        destinationDirectory = new File(lab, 'probe')
+    }
+    def runTaskClass = project.tasks.named('workClient').get().getClass()
+    project.tasks.register('fightingClient', runTaskClass) {
+        mods.setFrom(project.fileTree(new File(lab, 'mods')) { exclude 'fieldlabprobe.jar' }, fightingJar)
+        runDir = new File(lab, 'fighting-run')
+        jvmArgs.addAll('-Dfieldlab.disposableDemo=true', '-Dcompanions.trace=true', '-Xmx3g')
+        programArgs.add('--demo')
+        useXVFB = true
+    }
+}
