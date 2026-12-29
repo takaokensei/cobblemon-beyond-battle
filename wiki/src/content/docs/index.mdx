@@ -3,9 +3,6 @@ title: Cobblemon Beyond Battle
 description: Your Pokémon use their moves outside battle, defend you, gather and live beside you.
 template: splash
 hero:
-  image:
-    file: ../../assets/logo.png
-    alt: ''
   tagline: Point. Give the order. Watch them go.
   actions:
     - text: Install
@@ -21,7 +18,14 @@ import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
 import Clip from '../../components/Clip.astro';
 import { count } from '../../data/mod.mjs';
 
-<Clip name="flamethrower" caption="Charmander charges and fires Flamethrower." />
+## See it in the game
+
+<div class="clips">
+  <Clip name="flamethrower" caption="Charmander charges and fires Flamethrower." />
+  <Clip name="charizard" caption="Charizard blasts a group of zombies." />
+  <Clip name="surf" caption="Surf." />
+  <Clip name="family-photo" caption="A family photo." />
+</div>
 
 ## Where do you want to start?
 

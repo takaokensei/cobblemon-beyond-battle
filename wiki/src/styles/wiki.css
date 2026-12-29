@@ -33,5 +33,25 @@ tr[hidden] { display: none; }
 .sl-markdown-content table { display: table; width: 100%; }
 @media (max-width: 40rem) { .sl-markdown-content table:not(.moves) { display: block; overflow-x: auto; } }
 
-@media (min-width: 50rem) { .hero { padding-block: 2.5rem 1rem !important; } }
-.hero > img { width: min(60%, 16rem); height: auto; }
+
+.scene { position: relative; margin: 0 0 1.5rem; height: clamp(15rem, 38vw, 21rem); border-radius: 1rem; overflow: hidden; background: radial-gradient(circle at 50% 35%, #2b6a78, #14304a 55%, #0f2036); }
+
+.stage { display: grid; align-items: center; }
+.stage h1 { font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.08; font-weight: 700; color: var(--sl-color-white); text-wrap: balance; }
+.stage p { margin: 1rem 0 1.75rem; font-size: var(--sl-text-lg); color: var(--sl-color-gray-2); }
+.stage .actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+.stage .scene, :root[data-theme='light'] .stage .scene { height: clamp(20rem, 90vw, 27rem); margin: 0; border-radius: 0; background: radial-gradient(closest-side, #2f8ba355, transparent); }
+@media (min-width: 60rem) {
+  .stage { grid-template-columns: 5fr 7fr; }
+  .stage .scene, :root[data-theme='light'] .stage .scene { height: 35rem; }
+}
+:root[data-theme='light'] .scene { background: radial-gradient(circle at 50% 35%, #e9fbff, #a9dcec 60%, #7fc3dc); }
+.scene canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; opacity: 0; transition: opacity 0.6s; }
+.scene canvas:active { cursor: grabbing; }
+.scene.ready canvas { opacity: 1; }
+.scene.failed { display: none; }
+@media (prefers-reduced-motion: reduce) { .scene canvas { transition: none; } }
+
+.clips { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.5rem; }
+.clips .clip { margin: 0; }
+.notice { margin-top: 2rem; font-size: var(--sl-text-xs); color: var(--sl-color-gray-3); }
