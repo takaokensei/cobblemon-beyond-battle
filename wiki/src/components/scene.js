@@ -1,3 +1,4 @@
+import { worldDirector } from './world-director.js';
 import { bounds, frameCamera, orbit } from './framing.js';
 import { fastStage } from './fast-stage.js';
 import { props } from './props.js';
@@ -126,9 +127,6 @@ export async function show(figure, fail) {
     o.userData.p0 = top;
   });
 
-  const targets = model.children.filter((o) =>
-    /^(trunk|sway_leaves|sway_bough|ripple_pond|reeds)/.test(o.name),
-  );
   const drawPartners = await partners(
     model,
     url.href,
@@ -211,6 +209,7 @@ export async function show(figure, fail) {
     deep = new Color('#6398ca');
   let night = theme();
   const home = figure.classList.contains('wide');
+  const director = home && worldDirector(model, drawPartners.cast, drawPartners.trigger);
   let batch = home ? fastStage(scene, model, materials.toy) : null;
   if (home) {
     renderer.shadowMap.enabled = false;
@@ -246,7 +245,9 @@ export async function show(figure, fail) {
     materials.water.color.lerpColors(clear, deep, night);
     stage.rotation.y = turn;
     environment.sample(t);
+    if (director) director.approach(t);
     drawPartners(t);
+    if (director) director.draw(t, night);
     batch?.(night);
     renderer.render(scene, camera);
   };
@@ -277,7 +278,7 @@ export async function show(figure, fail) {
   
   const leaf = figure.querySelector('[data-leaf]');
   const trigger = () => {
-    if (!frozen()) drawPartners.trigger?.(clock);
+    if (!frozen() && director) director.cue('leaf',clock);
   };
   leaf?.addEventListener('click', trigger, { signal });
   const lighting = new MutationObserver(() => {
@@ -410,23 +411,28 @@ export async function show(figure, fail) {
     },
     { signal },
   );
+  function pick(e) {
+    if (!director) return;
+    const rect = canvas.getBoundingClientRect();
+    const x = 2*(e.clientX-rect.left)/rect.width-1;
+    ray.setFromCamera({x,y:1-2*(e.clientY-rect.top)/rect.height},camera);
+    return director.pick(ray,x);
+  }
+  canvas.addEventListener('pointermove', e => {
+    canvas.style.cursor = held?.drag ? 'grabbing' : !frozen() && pick(e) ? 'pointer' : 'grab';
+  }, {signal});
+  canvas.addEventListener('pointerleave', () => { canvas.style.cursor = ''; }, {signal});
   for (const event of ['pointerup', 'pointercancel', 'lostpointercapture'])
     canvas.addEventListener(
       event,
       (e) => {
         if (held?.id !== e.pointerId) return;
-        if (event === 'pointerup' && !held.drag && drawPartners.trigger) {
-          const rect = canvas.getBoundingClientRect();
-          ray.setFromCamera(
-            {
-              x: (2 * (e.clientX - rect.left)) / rect.width - 1,
-              y: 1 - (2 * (e.clientY - rect.top)) / rect.height,
-            },
-            camera,
-          );
-          if (ray.intersectObjects(targets).length) trigger();
+        if (event === 'pointerup' && !held.drag && !frozen()) {
+          const hit = pick(e);
+          if (hit) director.cue(hit,clock);
         }
         held = null;
+        canvas.style.cursor = '';
         if (event !== 'pointerup' || frozen() || e.timeStamp - prev > 80) push = 0;
       },
       { signal },
