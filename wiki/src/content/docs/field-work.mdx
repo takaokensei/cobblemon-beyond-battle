@@ -5,27 +5,31 @@ description: What each type can do for you, with every recipe.
 
 import Clip from '../../components/Clip.astro';
 import Recipes from '../../components/Recipes.astro';
+import Permissions from '../../components/Permissions.astro';
+import Finder from '../../components/Finder.astro';
 import Scene from '../../components/Scene.astro';
 
-<Scene name="field-work" label="Charmander next to a furnace, ore, logs and a tree." />
-
-Field work lets partners change the world: gather, farm, build and craft. **It is off by default.**
+Field work lets partners change the world: gather, farm, build and craft. **It is off by default.** [Find a recipe](#by-type)
 
 ## Turn it on
 
-1. **The world allows it.** The owner of the world, or a server operator, runs `/companions work allow` once.
-2. **You turn it on.** Press **Shift + G**, or run `/companions work on`. A badge beside the hotbar shows that it is on.
+<Permissions />
 
-Then aim at a block or at dropped items, up to 16 blocks away, and press **G**. If your active partner cannot help, another one that is out does it. It turns off when you leave the world or recall your last partner.
+1. **The world allows it.** The owner of the world, or a server operator, runs `/companions work allow` once.
+2. **You turn it on.** Press <kbd>Shift + G</kbd>, or run `/companions work on`. A badge beside the hotbar shows that it is on.
+
+Then aim at a block or at dropped items, up to 16 blocks away, and press <kbd>G</kbd>. If your active partner cannot help, another one that is out does it. It turns off when you leave the world or recall your last partner.
 
 It respects spawn protection and adventure mode, and what a partner makes comes back to you.
+
+<Scene name="field-work" label="Charmander next to a furnace, ore, logs and a tree." />
 
 ## Gather from far away
 
 You do not have to aim. Say *"get wood"*, *"mine stone"* or *"mine some iron"*, and your partner looks for it up to 160 blocks away, does the work and brings it back. Partners that cannot fly go up to 96 blocks. Ore counts only if it is in the open or in your sight.
 
-<Clip name="wood" caption="Charizard takes off to look for wood." />
-<Clip name="delivery" caption="And comes back over the cherry trees." />
+<Clip name="wood" caption="With work enabled, ask for wood. Watch the partner lift off to search." />
+<Clip name="delivery" caption="After a wood order, watch the partner return with its delivery." />
 
 **Any partner** can cut trees. The whole trunk falls, 16 to 128 logs at a time for stronger partners. Logs without natural leaves stay, so log houses are safe.
 
@@ -37,11 +41,19 @@ You do not have to aim. Say *"get wood"*, *"mine stone"* or *"mine some iron"*, 
 
 ## By type
 
+<Finder kind="recipes" />
+
+<section data-recipe-group="">
+
 ### Fire
 
 Lights campfires and candles, smelts dropped items with the furnace recipes, and melts or dries what you aim at.
 
 <Recipes type="fire" />
+
+</section>
+
+<section data-recipe-group="">
 
 ### Water
 
@@ -49,11 +61,19 @@ Puts out fire, waters whole fields, fills cauldrons, cools lava and hardens conc
 
 <Recipes type="water" />
 
+</section>
+
+<section data-recipe-group="">
+
 ### Grass
 
 Harvests ripe crops and replants them, and makes crops, saplings and vines grow.
 
 <Recipes type="grass" />
+
+</section>
+
+<section data-recipe-group="">
 
 ### Electric
 
@@ -61,11 +81,19 @@ Powers a lightning rod, switches copper bulbs and cleans copper one step at a ti
 
 <Recipes type="electric" />
 
+</section>
+
+<section data-recipe-group="">
+
 ### Ice
 
 Freezes the surface of water. Aim at the ice again to pack it. Be careful: powder snow gives way under your feet.
 
 <Recipes type="ice" />
+
+</section>
+
+<section data-recipe-group="">
 
 ### Rock
 
@@ -73,11 +101,19 @@ Digs a tunnel five blocks deep in the direction you look. It leaves ores in plac
 
 <Recipes type="rock" />
 
+</section>
+
+<section data-recipe-group="">
+
 ### Ground
 
 Tills soil, and packs sand and mud.
 
 <Recipes type="ground" />
+
+</section>
+
+<section data-recipe-group="">
 
 ### Steel
 
@@ -85,11 +121,19 @@ Repairs anvils, both placed and dropped.
 
 <Recipes type="steel" />
 
+</section>
+
+<section data-recipe-group="">
+
 ### Fighting
 
 Splits logs into planks and works stone with its fists.
 
 <Recipes type="fighting" />
+
+</section>
+
+<section data-recipe-group="">
 
 ### Poison
 
@@ -97,11 +141,19 @@ Bottles poison, tips arrows, grows mushrooms and harvests nether wart.
 
 <Recipes type="poison" />
 
+</section>
+
+<section data-recipe-group="">
+
 ### Fairy
 
 Enchants, bottles healing and grows flowers.
 
 <Recipes type="fairy" />
+
+</section>
+
+<section data-recipe-group="">
 
 ### Ghost
 
@@ -109,11 +161,19 @@ Grows sculk and turns amethyst into echo shards.
 
 <Recipes type="ghost" />
 
+</section>
+
+<section data-recipe-group="">
+
 ### Dark
 
 Turns lights blue, tints glass and darkens stone.
 
 <Recipes type="dark" />
+
+</section>
+
+<section data-recipe-group="">
 
 ### Dragon
 
@@ -121,11 +181,19 @@ Makes things that you would otherwise find in the End.
 
 <Recipes type="dragon" />
 
+</section>
+
+<section data-recipe-group="">
+
 ### Bug
 
 Spins cobwebs from string and turns plants into bone meal.
 
 <Recipes type="bug" />
+
+</section>
+
+<section data-recipe-group="">
 
 ### Flying
 
@@ -133,11 +201,17 @@ Picks sweet berries, cocoa and glow berries without breaking the plant, shakes l
 
 <Recipes type="flying" />
 
+</section>
+
+<section data-recipe-group="">
+
 ### Normal
 
 Cooks at a lit campfire. A stronger partner makes better meals.
 
 <Recipes type="normal" />
+
+</section>
 
 ### Psychic
 

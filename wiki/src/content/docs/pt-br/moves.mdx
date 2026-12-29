@@ -1,0 +1,42 @@
+---
+title: Golpes
+description: Busque golpes por nome, tipo e alcance.
+---
+
+import Clip from '../../../components/Clip.astro';
+import MoveTable from '../../../components/MoveTable.astro';
+import Scene from '../../../components/Scene.astro';
+
+[Consultar todos os golpes](#catalogo)
+
+O parceiro precisa conhecer o golpe. Com o trabalho desligado, mire e escolha uma diagonal na roda <kbd>Y</kbd>. Segurar <kbd>G</kbd> carrega o golpe padrão. Solte para disparar. A carga completa aumenta o dano em até 60%. Apenas monstros hostis podem sofrer dano. Muitos golpes de estado são apenas visuais.
+
+<Scene name="moves" label="Jato de fogo em direção ao alvo marcado." />
+
+### Surf
+
+Segure G para formar a onda. Solte para empurrar os monstros. Você pode surfar por mais tempo na água.
+
+<Clip name="surf" caption="Solte G para a onda arrastar o zumbi pelos degraus." />
+
+### Waterfall
+
+Cachoeira levanta o monstro e apaga fogo.
+
+<Clip name="waterfall" caption="Selecione Cachoeira na roda Y para levantar o alvo com uma coluna de água." />
+
+### Flamethrower
+
+Lança-chamas reage ao material atingido sem espalhar incêndios.
+
+<Clip name="charizard" caption="Escolha Lança-chamas na roda Y contra um grupo de monstros." />
+
+### Hyper Beam
+
+Escolha Hiper Raio na roda, deixe a linha de tiro livre e aguarde a recuperação mais longa antes de tentar de novo.
+
+<span id="catalogo"></span>
+
+## Todos os golpes
+
+<MoveTable />

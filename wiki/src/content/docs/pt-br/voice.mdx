@@ -1,0 +1,32 @@
+---
+title: Voz
+description: Fale em português ou inglês e entenda a privacidade.
+---
+
+import Scene from '../../../components/Scene.astro';
+
+Sem microfone, use a [roda](../orders/) ou digite `/companions order come here`. O áudio fica no computador. Só o texto reconhecido chega ao servidor.
+
+Em <kbd>Y</kbd>, escolha o idioma de voz nas configurações. Segure <kbd>V</kbd> por até oito segundos e solte ao terminar. O primeiro uso baixa cerca de 58 MB em português ou 67 MB em inglês. Depois, funciona offline.
+
+| Português | Inglês |
+|---|---|
+| vem, fica, segue | come here, stay, follow me |
+| busca os itens | fetch the items |
+| usa, solta ou manda + golpe | use + move |
+| pega madeira pra mim | get wood |
+| assa essa carne | cook the meat |
+| cuida da horta | farm this field |
+| mergulha comigo | dive with me |
+| cava aqui | dig here |
+| foto em família | family photo |
+| para, cancela | stop, cancel |
+| sim, não | yes, no |
+
+Se surgir uma interrogação, encurte a frase e confira o idioma. Use texto ou a roda para Water Shuriken e String Shot em português, ou Kinesis, Leafage e Water Shuriken em inglês. A busca da wiki aceita nomes que a voz pode não reconhecer.
+
+## Privacidade
+
+O microfone só grava enquanto você segura a tecla. O som não é salvo nem enviado. Para remover os modelos locais, apague `companions-voice` na pasta do jogo. Disponível em Windows x64, Linux x64 e macOS.
+
+<Scene variant="compact" name="voice" side={-0.7} label="Microfone com barras de volume." />

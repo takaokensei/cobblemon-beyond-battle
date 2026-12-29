@@ -1,0 +1,28 @@
+---
+title: Equipe agrícola
+description: Organize o terreno e distribua tarefas entre parceiros.
+---
+
+import Clip from '../../../components/Clip.astro';
+import Permissions from '../../../components/Permissions.astro';
+import Scene from '../../../components/Scene.astro';
+
+<Permissions />
+
+Envie os parceiros e mire em terra arada ou em uma plantação. Diga *cuida da horta* ou digite `/companions order cuida da horta`. Em inglês, use *farm this field*. Um tipo Água ou Planta basta. A roda mostra as funções.
+
+<Scene name="farm-team" side={-0.7} label="Dois parceiros em um campo de trigo." />
+
+## Prepare o terreno
+
+```text
+Baú → solo  solo  solo
+      solo  água  solo
+      solo  solo  solo
+```
+
+Mantenha água a até quatro blocos. Uma fileira seca a cinco blocos fica fora do limite. Deixe sementes e espaço livre no baú. `/companionsfarm size 4` define raio 4, ou 9×9 blocos. O raio vai de 1 a 8.
+
+Terra e Pedra aram, Planta semeia, Água rega, parceiros rápidos com lâminas colhem e quem tem mãos livres transporta. Para encerrar, pare a ajuda na roda.
+
+<Clip name="farm" caption="Após a ordem de cultivo, observe a colheita em velocidade acelerada." />

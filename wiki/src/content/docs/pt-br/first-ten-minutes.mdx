@@ -1,0 +1,36 @@
+---
+title: Primeiros dez minutos
+description: Chame o parceiro, teste uma ordem, use um golpe e trabalhe.
+---
+
+import Clip from '../../../components/Clip.astro';
+import Scene from '../../../components/Scene.astro';
+import Wheel from '../../../components/Wheel.astro';
+
+<span id="start"></span>
+
+## Chame o parceiro
+
+Em terreno aberto, envie um Pokémon com <kbd>R</kbd>. Toque em <kbd>Y</kbd> e pressione <kbd>3</kbd> para ficar. Afaste-se e use <kbd>Y</kbd> e <kbd>4</kbd> para chamá-lo. Ele deve se aproximar. Use <kbd>2</kbd> na roda para seguir.
+
+<Wheel />
+
+## Busque um item
+
+Jogue um item no chão, dê alguns passos e mire ao lado dele. Use <kbd>Y</kbd> e <kbd>1</kbd>. Deixe espaço no inventário para receber o item.
+
+## Experimente um golpe
+
+Com o trabalho desligado, mire em um bloco ou monstro próximo. Segure <kbd>G</kbd> e solte quando a barra encher. Deixe a linha de tiro livre. Se não houver golpes na roda, tente um parceiro que conheça um [golpe compatível](../moves/).
+
+<Clip name="order-wheel" caption="Mire e toque em Y para selecionar Lança-chamas em uma diagonal." />
+
+## Fale ou digite
+
+Escolha português no [menu de voz](../voice/). Segure <kbd>V</kbd>, diga *vem aqui* e solte. Aguarde o primeiro download. Sem microfone, use `/companions order come here`.
+
+## Teste o trabalho
+
+Com permissão do mundo, ative o [trabalho](../field-work/#turn-it-on) com <kbd>Shift + G</kbd>. Mire em uma fogueira seca apagada e toque em <kbd>G</kbd> com um parceiro de Fogo. O ícone ao lado da barra indica que o trabalho substitui o golpe. Repita o atalho para desligar.
+
+<Scene variant="compact" name="orders" side={-1.15} label="Ilustração da roda de ordens." />

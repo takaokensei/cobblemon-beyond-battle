@@ -1,0 +1,209 @@
+import { test, expect } from '@playwright/test';
+
+test.describe('Guides', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('island.static', 'true'));
+  });
+  test('installation on a phone and recovery', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('install/');
+    const link = page.locator('.compatibility .cta');
+    await expect(link).toBeInViewport();
+    await expect(link).toHaveAttribute('href', /modrinth.com\/project\/vYO2G23v/);
+    await page.goto('./');
+    await page.locator('.all-guides summary').click();
+    await expect(page.locator('.all-guides a')).toHaveCount(13);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.all-guides summary')).toBeFocused();
+    const res = await page.goto('nested/unknown/');
+    expect(res.status()).toBe(404);
+    await expect(page.locator('a[href$="/#guides"]').first()).toBeVisible();
+    await expect(page.locator('site-search button[data-open-modal]')).toBeEnabled();
+  });
+  test('moves filter, empty state, history, alias', async ({ page }) => {
+    await page.goto('moves/');
+    const input = page.locator('.finder input');
+    await input.fill('Thunderbolt');
+    await expect(page.locator('output')).toHaveText('1 move');
+    await page.locator('.finder select').selectOption('Fire');
+    await expect(page.locator('output')).toContainText('Try another');
+    await page.reload();
+    await expect(input).toHaveValue('Thunderbolt');
+    await page.locator('.finder button').click();
+    await expect(page).toHaveURL(/moves\/$/);
+    await input.fill(' Lança-chamas ');
+    await expect(page.locator('tr[data-row]:visible')).toHaveCount(1);
+    await page.locator('#move-flamethrower summary').click();
+    await page.locator('#move-flamethrower a[href*="species"]').first().click();
+    await expect(page.locator('tr:target')).toBeInViewport();
+    await page.goBack();
+    await expect(input).toHaveValue(' Lança-chamas ');
+  });
+  test('mobile species and filters', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 740 });
+    await page.goto('species/');
+    await page.locator('.finder input[type=search]').fill(' AMPHAROS ');
+    await page.locator('[name=charge]').check();
+    await expect(page.locator('#species-ampharos')).toBeVisible();
+    await expect(page.locator('#species-ampharos [data-label="Charge"]')).toHaveText('Yes');
+    expect(await page.locator('.catalog').evaluate((t) => t.scrollWidth <= t.clientWidth)).toBeTruthy();
+    await page.locator('[name=attack]').check();
+    await expect(page.locator('output')).toContainText('0 species');
+  });
+  test('global search in Portuguese', async ({ page }) => {
+    await page.goto('pt-br/');
+    await page.keyboard.press('Control+k');
+    const input = page.locator('site-search dialog input').first();
+    await expect(input).toBeFocused();
+    await input.fill('Lança-Chamas');
+    await expect(page.locator('.entities a')).toHaveCount(1);
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/pt-br\/moves\/#move-flamethrower/);
+    await expect(page.locator('tr:target')).toBeInViewport();
+    await page.keyboard.press('Control+k');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('site-search dialog')).not.toBeVisible();
+  });
+  test('Portuguese and English recipe names lead to the same result', async ({ page }) => {
+    await page.goto('pt-br/field-work/');
+    const input = page.locator('.finder input');
+    for (const term of ['teia de aranha', 'cobweb']) {
+      await input.fill(term);
+      await expect(page.locator('details[open] tr[data-row]:visible').first()).toContainText('teia de aranha');
+    }
+  });
+  test('recipe output and restore', async ({ page }) => {
+    await page.goto('field-work/');
+    const first = page.locator('[data-recipe]').first();
+    await first.locator('summary').click();
+    await page.locator('.finder input').fill('cobweb');
+    await expect(page.locator('details[open] tr[data-row]:visible').first()).toContainText('cobweb');
+    await page.locator('.finder button').click();
+    await expect(first).toHaveAttribute('open', '');
+  });
+  test('permissions & private diagnostics', async ({ page }) => {
+    for (const path of ['servers', 'field-work', 'farm-team', 'help']) {
+      await page.goto(path + '/');
+      await expect(page.locator('aside.panel')).toContainText('work.disabledTypes');
+    }
+    await expect(page.locator('main')).toContainText('Voice language');
+    await expect(page.locator('main')).toContainText('tokens');
+  });
+});
+test('poster is available without JavaScript', async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  await page.goto('http://localhost:4321/cobblemon-beyond-battle/');
+  expect(await page.locator('.scene img').evaluate((img) => img.naturalWidth)).toBe(960);
+  await expect(page.locator('.tools')).toBeHidden();
+  await page.close();
+});
+test('island failure, retry, WebGL recovery and fallback partner', async ({ page }) => {
+  await page.route('**/models/home.glb*', (r) => r.abort());
+  await page.goto('./');
+  await expect(page.locator('.scene.failed picture img')).toBeVisible();
+  const box = await page.locator('.scene').boundingBox();
+  await page.unroute('**/models/home.glb*');
+  await page.route('**/partners/squirtle.glb*', (r) => r.abort());
+  await page.locator('[data-load]').click();
+  await expect(page.locator('.scene.ready')).toBeVisible({ timeout: 18000 });
+  expect((await page.locator('.scene').boundingBox()).height).toBe(box.height);
+  await page
+    .locator('canvas')
+    .evaluate((c) => c.getContext('webgl2').getExtension('WEBGL_lose_context').loseContext());
+  await expect(page.locator('.scene.failed')).toBeVisible();
+  await page.locator('[data-load]').click();
+  await expect(page.locator('.scene.ready')).toBeVisible({ timeout: 18000 });
+});
+test('rotate, pause, reduced motion, reload', async ({ page }) => {
+  await page.goto('moves/');
+  await expect(page.locator('.scene.ready')).toBeVisible({ timeout: 18000 });
+  await page.locator('[data-turn="1"]').press('Enter');
+  await expect(page.locator('[data-pause]')).toBeHidden();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.locator('[data-pause]').click();
+  await page.reload();
+  await expect(page.locator('[data-pause]')).toHaveText('Resume', { timeout: 15000 });
+});
+for (const kind of ['bundle', 'WebGL'])
+  test('static recovery without ' + kind, async ({ page }) => {
+    if (kind === 'bundle') await page.route('**/_astro/scene.*.js', (r) => r.abort());
+    else
+      await page.addInitScript(() => {
+        const get = HTMLCanvasElement.prototype.getContext;
+        HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+          return type === 'webgl2' ? null : get.call(this, type, ...args);
+        };
+      });
+    await page.goto('./');
+    await expect(page.locator('.scene.failed [data-load]')).toBeVisible({ timeout: 12000 });
+    expect(await page.locator('.scene img').evaluate((img) => img.naturalWidth)).toBe(960);
+    if (kind === 'bundle') {
+      await page.unroute('**/_astro/scene.*.js');
+      await page.locator('[data-load]').click();
+      await expect(page.locator('.scene.ready')).toBeVisible({ timeout: 18000 });
+    }
+  });
+test('copy uses only executable commands', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('commands/');
+  await page.locator('.command-query input').fill('farm');
+  await page.locator('[data-copy]:visible').click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('/companionsfarm size 4');
+});
+test('native video pause survives scrolling and a motion change', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('island.static', 'true'));
+  await page.goto('./');
+  const clip = page.locator('video').first();
+  await clip.scrollIntoViewIfNeeded();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect.poll(() => clip.evaluate((v) => v.paused)).toBe(false);
+  await clip.evaluate((v) => v.pause());
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await clip.scrollIntoViewIfNeeded();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect.poll(() => clip.evaluate((v) => v.paused)).toBe(true);
+  expect(
+    await page.locator('video').evaluateAll((list) => list.filter((v) => !v.paused).length),
+  ).toBeLessThanOrEqual(1);
+});
+
+test('keyboard can switch between poster and 3D without accumulating WebGL contexts', async ({ page }) => {
+  test.setTimeout(90000);
+  await page.addInitScript(() => localStorage.setItem('island.static', 'true'));
+  await page.goto('pt-br/install/');
+  const load = page.getByRole('button', { name: 'Carregar 3D' });
+  for (let i = 0; i < 10; i++) {
+    await load.press('Enter');
+    await expect(page.locator('[data-turn="-1"]')).toBeFocused({ timeout: 15000 });
+    const previous = await page.locator('canvas').evaluateHandle((c) => c.getContext('webgl2'));
+    await page.locator('[data-save]').press('Enter');
+    await expect(load).toBeFocused();
+    await expect.poll(() => previous.evaluate((gl) => gl.isContextLost())).toBe(true);
+    await previous.dispose();
+  }
+});
+
+test('slow frames activate batching and keep the scene interactive', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (m) => {
+    if (m.type() === 'error' && /shader|webgl/i.test(m.text())) errors.push(m.text());
+  });
+  await page.addInitScript(() => {
+    const raf = window.requestAnimationFrame.bind(window);
+    window.requestAnimationFrame = (callback) => raf((time) => callback(time * 4));
+  });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('./');
+  const canvas = page.locator('.scene.ready canvas');
+  await expect(canvas).toHaveAttribute('data-stats', /"fast":true/, { timeout: 25000 });
+  const stats = JSON.parse(await canvas.getAttribute('data-stats'));
+  expect(stats.calls).toBeLessThan(50);
+  expect(stats.triangles).toBeGreaterThan(20000);
+  await page.locator('[data-pause]').click();
+  const before = await canvas.screenshot();
+  await page.locator('[data-turn="1"]').press('Enter');
+  expect(await canvas.screenshot()).not.toEqual(before);
+  expect(errors).toEqual([]);
+});

@@ -1,0 +1,27 @@
+---
+const pt = Astro.locals.starlightRoute.locale === 'pt-br';
+---
+
+<figure class="wheel">
+  <svg viewBox="-110 -110 220 220" width="220" aria-hidden="true">
+    <circle r="82" fill="none" stroke="var(--line)" stroke-width="40" />
+    {[1, 5, 2, 6, 3, 7, 4, 8].map((n, i) => (
+      <g transform={`translate(${82 * Math.sin((i * Math.PI) / 4)} ${-82 * Math.cos((i * Math.PI) / 4)})`}>
+        <circle r="18" fill={n < 5 ? 'var(--leaf)' : 'var(--paper)'} />
+        <text y="6" text-anchor="middle" fill={n < 5 ? 'var(--sl-color-bg)' : 'var(--heading)'}>
+          {n}
+        </text>
+      </g>
+    ))}
+    <text y="8" font-size="26" text-anchor="middle" fill="var(--heading)">
+      Y
+    </text>
+  </svg>
+  <figcaption>
+    {pt ? 'Do topo, em sentido horário' : 'Clockwise from the top'}
+    <br />
+    {pt ? '1 Buscar · 2 Seguir · 3 Ficar · 4 Vir' : '1 Fetch · 2 Follow · 3 Stay · 4 Come'}
+    <br />
+    {pt ? '5–8 Golpes nas diagonais. Role para ver mais.' : '5–8 Moves on diagonals. Scroll for more.'}
+  </figcaption>
+</figure>

@@ -5,6 +5,11 @@ on:
     branches: [main]
     paths: &paths
       - wiki/**
+      - NOTICE
+      - CHANGELOG.md
+      - gradle.properties
+      - src/main/resources/fabric.mod.json
+      - src/main/kotlin/dev/companions/action/MoveCatalog.kt
       - .github/workflows/wiki.yml
       - src/main/kotlin/dev/companions/action/OfficialMoveCatalog.kt
       - src/main/resources/data/companions/companions/**
@@ -31,6 +36,15 @@ jobs:
         working-directory: wiki
       - run: npm run build
         working-directory: wiki
+      - name: Validate catalog, credits, animations and internal links
+        run: node tests/integrity.mjs && node models/check-partners.mjs && python3 tests/links.py
+        working-directory: wiki
+      - name: Browser smoke tests
+        if: github.event_name == 'pull_request'
+        working-directory: wiki
+        run: |
+          npx playwright install --with-deps chromium
+          npx playwright test
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:

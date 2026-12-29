@@ -1,0 +1,59 @@
+---
+title: Ajuda
+description: Resolva problemas de instalação, voz, trabalho e ordens.
+---
+
+import Compatibility from '../../../components/Compatibility.astro';
+import Permissions from '../../../components/Permissions.astro';
+import Scene from '../../../components/Scene.astro';
+
+[Roda ausente](#wheel) · [Voz](#voz) · [Trabalho](#trabalho) · [Instalação](#arquivos) · [Falhas](#falhas)
+
+<span id="wheel"></span>
+
+## A roda não abre
+
+Confira o [perfil instalado](../install/) e os conflitos em **Opções → Controles → Teclas**. Envie um parceiro com <kbd>R</kbd> e toque em <kbd>Y</kbd>. Em terreno aberto, digite `/companions order come here`. Se nada acontecer, aproxime-se, selecione o parceiro com <kbd>H</kbd>, libere o caminho e espere o descanso terminar.
+
+## Voz
+
+Se o texto funciona, confira o microfone padrão e as permissões do sistema. Feche os menus e segure <kbd>V</kbd>. Se as barras se moverem e o parceiro não entender, escolha português nas configurações da roda e teste *vem aqui*. Se o download falhou, verifique a conexão e tente de novo. Consulte [voz](../voice/).
+
+| Mensagem em inglês | Como resolver |
+| --- | --- |
+| Getting voice, just once | Aguarde “Ready! Hold and speak” e segure <kbd>V</kbd> novamente. |
+| Download failed. Press again | Verifique a conexão e pressione <kbd>V</kbd> para repetir o download. |
+| Your microphone is silent | Tire o microfone do mudo e confira o medidor de entrada do sistema. |
+| Voice failed. Check your microphone | Autorize o acesso de aplicativos ao microfone. Se persistir, procure `Voice failed` em `logs/latest.log`. |
+| Voice does not run on this system | Use a roda ou digite uma [ordem](../orders/). |
+
+## O parceiro ignora a ordem
+
+| Sinal | Próximo passo |
+| --- | --- |
+| Nenhum parceiro disponível | Envie um com <kbd>R</kbd>, aproxime-se e confira o nome ativo com <kbd>H</kbd>. |
+| Parceiro recuperando o fôlego | Espere a recarga terminar. |
+| Caminho bloqueado | Fique do mesmo lado do obstáculo que o parceiro. |
+| Linha de tiro bloqueada | Saia da frente do parceiro e mire de novo. |
+
+## Trabalho
+
+<Permissions />
+
+Teste uma fogueira seca apagada com um tipo Fogo, a até 16 blocos. Evite áreas protegidas. Confira as [receitas](../field-work/). Para voltar aos golpes, use `/companions work off`.
+
+## Arquivos
+
+<Compatibility />
+
+## Falhas
+
+Antes de reiniciar, guarde uma cópia de `logs/latest.log`, do relatório correspondente em `crash-reports` e de `hs_err_pid*.log`, se houver.
+
+:::caution
+Remova tokens, endereços, nomes de usuário e caminhos privados dos arquivos antes de compartilhar.
+:::
+
+[Relate o problema](https://github.com/takaokensei/cobblemon-beyond-battle/issues/new/choose) com versão do mod, Fabric Loader, sistema, modo de jogo, passos, resultado esperado, resultado observado e arquivo relevante revisado.
+
+<Scene variant="compact" name="help" side={-1.1} label="Placa de orientação e lanterna ao lado do parceiro." />

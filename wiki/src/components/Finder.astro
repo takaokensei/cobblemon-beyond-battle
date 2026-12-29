@@ -1,0 +1,126 @@
+---
+import { labels } from '../data/types';
+import { moves } from '../data/mod.mjs';
+const { kind } = Astro.props;
+const pt = Astro.locals.starlightRoute.locale === 'pt-br';
+const move = kind === 'moves',
+  recipe = kind === 'recipes';
+const noun = move
+  ? pt
+    ? 'golpes'
+    : 'moves'
+  : recipe
+    ? pt
+      ? 'receitas'
+      : 'recipes'
+    : pt
+      ? 'espécies'
+      : 'species';
+const flags = pt ? ['Ataque', 'Carga', 'Hábito', 'Viagem'] : ['Attack', 'Charge', 'Habit', 'Travel'];
+---
+
+<form class="finder not-content" data-finder={kind} data-noun={noun} data-pt={pt ? 'yes' : 'no'} hidden>
+  <label>
+    {recipe
+      ? pt
+        ? 'Entrada, saída, tipo ou alvo'
+        : 'Input, output, type or target'
+      : move
+        ? pt
+          ? 'Golpe'
+          : 'Move'
+        : 'Pokémon'}
+    <input type="search" name="q" placeholder={recipe ? 'cobweb' : move ? 'Thunderbolt' : 'Ampharos'} />
+  </label>
+  {move && (
+    <label>
+      {pt ? 'Tipo' : 'Type'}
+      <select name="type">
+        <option value="">{pt ? 'Todos' : 'All types'}</option>
+        {[...new Set(moves.map((m) => m.type))].sort().map((type) => (
+          <option value={type}>{pt ? labels[type] : type}</option>
+        ))}
+      </select>
+    </label>
+  )}
+  {!move &&
+    !recipe &&
+    ['attack', 'charge', 'habit', 'travel'].map((name, i) => (
+      <label class="flag">
+        <input type="checkbox" name={name} />
+        {flags[i]}
+      </label>
+    ))}
+  <button type="reset">{pt ? 'Limpar filtros' : 'Clear filters'}</button>
+  <output aria-live="polite" aria-atomic="true" />
+</form>
+<script>
+  import { normalize } from '../data/normalize.js';
+  for (const form of document.querySelectorAll<HTMLFormElement>('form[data-finder]')) {
+    const { finder, noun, pt } = form.dataset;
+    const rows = [...document.querySelectorAll<HTMLElement>(`[data-row="${finder}"]`)];
+    const fields = [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input,select')];
+    const recipeGroups = [...document.querySelectorAll<HTMLElement>('[data-recipe-group]')];
+    const groups = [...document.querySelectorAll<HTMLDetailsElement>('details[data-recipe]')];
+    const prior = new Map<HTMLDetailsElement, boolean>();
+    function update(write = false) {
+      const data = new FormData(form);
+      const raw = String(data.get('q')).trim();
+      const query = normalize(raw);
+      const flags = fields.filter((el) => el.type === 'checkbox' && data.has(el.name));
+      let shown = 0;
+      for (const row of rows) {
+        row.hidden =
+          !normalize(row.dataset.name!).includes(query) ||
+          (!!data.get('type') && data.get('type') !== row.dataset.kind) ||
+          flags.some((el) => !row.dataset[el.name]);
+        if (!row.hidden) shown++;
+      }
+      if (finder === 'recipes')
+        for (const group of groups) {
+          if (query && !prior.has(group)) prior.set(group, group.open);
+          group.hidden = !group.querySelector('tr[data-row]:not([hidden])');
+          group.open = query ? !group.hidden : (prior.get(group) ?? group.open);
+          if (!query) prior.delete(group);
+        }
+      if (recipeGroups.length) {
+        for (const group of recipeGroups)
+          group.hidden = !!query && !group.querySelector('tr[data-row]:not([hidden])');
+      }
+      const empty =
+        pt === 'yes' ? 'Tente outra grafia ou limpe os filtros.' : 'Try another spelling or clear the filters.';
+      form.querySelector('output')!.textContent = shown
+        ? shown === 1 && finder === 'moves'
+          ? pt === 'yes'
+            ? '1 golpe'
+            : '1 move'
+          : shown + ' ' + noun
+        : `0 ${noun} “${raw}”. ${empty}`;
+      if (write) {
+        const url = new URL(location.href);
+        for (const field of fields) {
+          const value = data.get(field.name);
+          if (value) url.searchParams.set(field.name, String(value));
+          else url.searchParams.delete(field.name);
+        }
+        if (document.getElementById(url.hash.slice(1))?.hidden) url.hash = '';
+        history.replaceState(history.state, '', url);
+      }
+    }
+    function restore() {
+      const params = new URLSearchParams(location.search);
+      for (const field of fields) {
+        if (field instanceof HTMLInputElement && field.type === 'checkbox')
+          field.checked = params.has(field.name);
+        else field.value = params.get(field.name) ?? '';
+      }
+      update();
+    }
+    form.hidden = false;
+    form.oninput = () => update(true);
+    form.onreset = () => setTimeout(() => update(true), 0);
+    form.onsubmit = (e) => e.preventDefault();
+    window.addEventListener('popstate', restore);
+    restore();
+  }
+</script>

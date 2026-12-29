@@ -1,0 +1,54 @@
+---
+title: Servidores
+description: Limites, permissões e configurações padrão.
+---
+
+import Permissions from '../../../components/Permissions.astro';
+import Scene from '../../../components/Scene.astro';
+
+Confira `config/companions-server.json`. A restrição do servidor prevalece sobre a regra do mundo e a opção do jogador. Instale a mesma versão em todos os clientes e no servidor.
+
+<Permissions />
+
+O servidor cria o arquivo na primeira inicialização. O operador pode aplicar mudanças com `/reload`. Proteção de spawn e modo aventura continuam valendo. Ainda faltam testes com grupos de jogadores e mods de proteção de terrenos.
+
+## Padrões
+
+```json
+{
+  "_doc": "reach: trainerAimBlocks (2..64), partnerControlBlocks (4..96). cooldowns: moveScale & workScale (0..10), minTicks (0..1200). work: allowed (true/false), disabledTypes (list of work types to block). Invalid values fall back to defaults with one log warning.",
+  "reach": {
+    "trainerAimBlocks": 16.0,
+    "partnerControlBlocks": 22.0
+  },
+  "cooldowns": {
+    "moveScale": 1.0,
+    "workScale": 1.0,
+    "minTicks": 0
+  },
+  "work": {
+    "allowed": true,
+    "disabledTypes": []
+  }
+}
+```
+
+## Limites de cada opção
+
+| Opção | Valores aceitos | Efeito |
+| --- | --- | --- |
+| `reach.trainerAimBlocks` | 2 a 64 | Distância máxima da mira em blocos. |
+| `reach.partnerControlBlocks` | 4 a 96 | Distância máxima entre treinador e parceiro em blocos. |
+| `cooldowns.moveScale` | 0 a 10 | Multiplica a recarga dos golpes. |
+| `cooldowns.workScale` | 0 a 10 | Multiplica a recarga do trabalho. |
+| `cooldowns.minTicks` | 0 a 1.200 | Impõe um mínimo mesmo com multiplicador zero. A 20 ticks por segundo, 60 ticks equivalem a três segundos. |
+| `work.allowed` | `true` ou `false` | Com `false`, bloqueia o trabalho em todos os mundos. |
+| `work.disabledTypes` | Lista de nomes | Bloqueia só os trabalhos da lista. Por exemplo, `["chop", "mine"]` impede corte e mineração. |
+
+Use os nomes internos em inglês. As opções são `bug`, `chop`, `dark`, `dragon`, `electric`, `fairy`, `fighting`, `fire`, `flying`, `ghost`, `grass`, `ground`, `ice`, `mine`, `normal`, `poison`, `rock`, `steel`, `telekinesis` e `water`.
+
+## Recuperar a configuração
+
+Chaves ausentes usam o padrão sem aviso. Se houver um valor inválido, procure `companions/server-settings` no log. O servidor usa o padrão para a opção afetada e mantém as demais opções válidas. Se o JSON inteiro estiver ilegível, corrija a sintaxe antes de aplicar `/reload` novamente.
+
+<Scene variant="compact" name="servers" label="Ilhas conectadas por pontes." />

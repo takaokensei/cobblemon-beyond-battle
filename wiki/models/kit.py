@@ -187,7 +187,7 @@ def ember(at, turn=0, fire=False):
     p.box((-0.78, 0, 0.84), (0.22, 0.2, 0.32), d, rot=(0, 10, 0), bevel=0.06)
     p.done()
     r = math.radians(turn)
-    flames((at[0] - 0.8 * math.cos(r), at[1] - 0.8 * math.sin(r), at[2] + 0.98), 0.6, 4, 0.16)
+    flames((at[0] - 0.8 * math.cos(r), at[1] - 0.8 * math.sin(r), at[2] + 0.98), 0.6, 4, 0.16, name="flame_tail")
 
 
 def tide(at, turn=0, name="bob_tide"):
@@ -284,4 +284,10 @@ def export(path):
         o.data.color_attributes.render_color_index = 0
         for uv in list(o.data.uv_layers):
             o.data.uv_layers.remove(uv)
-    bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", export_animations=False, export_vertex_color="MATERIAL", export_yup=True)
+    from environment import animate_props
+    animated = animate_props()
+    bpy.ops.export_scene.gltf(
+        filepath=path, export_format="GLB", export_animations=animated,
+        export_animation_mode="SCENE", export_frame_range=True, export_force_sampling=True,
+        export_vertex_color="MATERIAL", export_yup=True,
+    )

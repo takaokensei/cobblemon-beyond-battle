@@ -1,0 +1,26 @@
+---
+const pt = Astro.locals.starlightRoute.locale === 'pt-br';
+---
+
+<aside class="panel">
+  <strong>{pt ? 'Quem pode liberar o trabalho?' : 'Who can enable field work?'}</strong>
+  <ol>
+    <li>
+      <b>{pt ? 'Servidor' : 'Server'}</b> · {pt ? 'O administrador confere' : 'The administrator checks'}{' '}
+      <code>work.allowed</code> = <code>true</code>.
+    </li>
+    <li>
+      <b>{pt ? 'Mundo' : 'World'}</b> · {pt ? 'Dono ou operador ativa' : 'Owner or operator enables'}{' '}
+      <code>companionsFieldWork</code> {pt ? 'com' : 'with'} <code>/companions work allow</code>.
+    </li>
+    <li>
+      <b>{pt ? 'Jogador' : 'Player'}</b> · {pt ? 'Ative com' : 'Enable with'} <kbd>Shift</kbd> + <kbd>G</kbd>{' '}
+      {pt ? 'e confira o indicador na barra.' : 'and check the badge beside the hotbar.'}
+    </li>
+    <li>
+      <b>{pt ? 'Tipo' : 'Type'}</b> ·{' '}
+      {pt ? 'Só o administrador remove bloqueios de' : 'Only the administrator can unblock types in'}{' '}
+      <code>work.disabledTypes</code>.
+    </li>
+  </ol>
+</aside>

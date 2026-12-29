@@ -1,0 +1,40 @@
+---
+title: Ordens e controles
+description: Atalhos padrão, posições na roda e modos de trabalho.
+---
+
+import Clip from '../../../components/Clip.astro';
+import Scene from '../../../components/Scene.astro';
+import Wheel from '../../../components/Wheel.astro';
+
+## Teclas padrão
+
+Altere os atalhos em **Opções → Controles → Teclas**.
+
+- <kbd>R</kbd> envia ou recolhe o Pokémon. <kbd>H</kbd> troca o parceiro ativo.
+- Toque em <kbd>Y</kbd> para abrir a roda. Clique, pressione o número ou segure <kbd>Y</kbd>, aponte e solte.
+- <kbd>G</kbd> usa Lança-chamas se o parceiro souber o golpe. Caso contrário, usa o primeiro compatível. Segure para carregar e solte para disparar.
+- <kbd>Shift + G</kbd> alterna o trabalho. Quando ativo, <kbd>G</kbd> trabalha no alvo, inclusive durante a montaria.
+- Segure <kbd>V</kbd> para falar e solte ao terminar. <kbd>Backspace</kbd> cancela a ordem.
+
+<Wheel />
+
+## Ordens
+
+Mire primeiro. Experimente *vem*, *fica*, *segue*, *busca os itens*, *usa lança-chamas*, *pega madeira pra mim*, *colhe o trigo* ou *para*. A roda também permite escolher tarefas e configurar voz e efeitos. Consulte [voz](../voice/) e [comandos](../commands/).
+
+## Ordens em português
+
+Depois de enviar seu parceiro, digite uma linha por vez no chat. Para o mergulho, entre na água com um parceiro do tipo Água. A escavação dá um pequeno tesouro por dia.
+
+| Objetivo | Comando |
+| --- | --- |
+| Nadar com ajuda | `/companions order mergulha comigo` |
+| Procurar um tesouro | `/companions order cava aqui` |
+| Reunir os parceiros para uma foto | `/companions order foto em família` |
+| Iniciar a [equipe agrícola](../farm-team/) | `/companions order cuida da horta` |
+| Desativar a defesa automática | `/companions order para de me defender` |
+
+<Clip name="saddle" caption="Com trabalho desligado, toque em G durante a montaria para atacar à frente." />
+
+<Scene variant="compact" name="orders" side={-1.15} label="Parceiro no centro da roda." />

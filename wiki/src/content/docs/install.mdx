@@ -3,21 +3,14 @@ title: Install
 description: What you need and how to add the mod.
 ---
 
+import Compatibility from '../../components/Compatibility.astro';
 import Scene from '../../components/Scene.astro';
 
-<Scene name="install" side={-1.15} label="Squirtle beside an open chest with a gift floating above it." />
+<Compatibility download />
 
-| You need | Version |
-|---|---|
-| Minecraft | 1.21.1 |
-| Fabric Loader | 0.19.5 or newer |
-| [Fabric API](https://modrinth.com/mod/fabric-api) | 0.116.18 or newer, for 1.21.1 |
-| [Cobblemon](https://modrinth.com/mod/cobblemon) | 1.8.4 for Fabric |
-| Java | A recent Java 21. Version 21.0.7 crashed twice on Windows with an older version of the mod |
-
-1. Create a Fabric profile for Minecraft 1.21.1.
+1. Create a Fabric profile for the Minecraft version above.
 2. Put Fabric API, Cobblemon and Beyond Battle in the `mods` folder. Cobblemon already includes Fabric Language Kotlin.
-3. Start the game and send out a Pokémon with **R**.
+3. Start the game and send out a Pokémon with <kbd>R</kbd>.
 
 [Mod Menu](https://modrinth.com/mod/modmenu) is optional. It opens the settings, which are also on the order wheel.
 
@@ -25,9 +18,15 @@ import Scene from '../../components/Scene.astro';
 Back up your world before you turn on [field work](../field-work/), because it changes blocks and items.
 :::
 
+## Check the wheel
+
+Tap <kbd>Y</kbd> with a partner out. Look for Fetch, Stay and Follow. If nothing opens, check **Options → Controls → Key Binds** for conflicts and confirm Beyond Battle is in this profile. [Wheel missing?](../help/#wheel) · [First order](../first-ten-minutes/#start)
+
 ## Playing with others
 
 Install the same version on the server and on every client. Tests with two simulated players pass, but no group of people has played it on a server yet. Reports are welcome.
+
+<span id="limits"></span>
 
 ## What was not tested
 
@@ -36,3 +35,5 @@ Install the same version on the server and on every client. Tests with two simul
 - Mods that replace the light engine, such as ScalableLux or Starlight, are not recommended.
 
 The mod is for Fabric only for now.
+
+<Scene variant="compact" name="install" side={-1.15} label="Squirtle beside an open chest with a gift floating above it." />

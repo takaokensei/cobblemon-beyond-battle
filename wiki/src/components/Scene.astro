@@ -1,29 +1,142 @@
 ---
 import Landscape from './Landscape.astro';
-// A 3D scene made in Blender (see wiki/models). `wide` is the big one of the home page.
-const { name, label, wide = false, side = -0.5 } = Astro.props;
+import { manifest } from '../data/assets.mjs';
+const { name, label, variant = 'feature', side = -0.5 } = Astro.props;
+const wide = variant === 'hero';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { file, rev, actors } = variant === 'none' ? {} : manifest(name);
+const pt = Astro.locals.starlightRoute.locale === 'pt-br';
 ---
-<figure class:list={['scene', { wide }]} data-scene={`${base}/models/${name}.glb`} data-side={side}>
-  {!wide && <Landscape />}
-  <canvas role="img" aria-label={label}></canvas>
-  <button type="button" class="rotate" title="Rotate the scene or drag the island">
-    <svg aria-hidden="true" width="17" height="16" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M20 12a9 8 0 1 1-2-7l2 2M20 1v6h-6"/>
-    </svg> Rotate
-  </button>
-  <noscript>{label}</noscript>
-</figure>
+
+{variant !== 'none' && (
+  <figure
+    class:list={['scene', variant, { wide }]}
+    data-scene={`${base}/${file}?v=${rev}`}
+    data-side={side}
+    data-actors={JSON.stringify(actors)}
+  >
+    <div class="viewport">
+      {!wide && <Landscape />}
+      <picture>
+        <img
+          src={`${base}/posters/${name}.webp`}
+          width="960"
+          height="720"
+          alt={label}
+          loading={wide ? 'eager' : 'lazy'}
+          fetchpriority={wide ? 'high' : 'auto'}
+        />
+      </picture>
+      <canvas aria-hidden="true"></canvas>
+    </div>
+    <div
+      class="tools not-content"
+      role="group"
+      aria-label={pt ? 'Controles da ilha 3D' : '3D island controls'}
+      hidden
+    >
+      <button data-load>{pt ? 'Carregar 3D' : 'Load 3D'}</button>
+      <button data-turn="-1" aria-label={pt ? 'Girar à esquerda' : 'Rotate left'}>
+        ↶
+      </button>
+      <button data-turn="1" aria-label={pt ? 'Girar à direita' : 'Rotate right'}>
+        ↷
+      </button>
+      <button data-turn="0">{pt ? 'Início' : 'Reset'}</button>
+      <button data-pause data-play={pt ? 'Retomar' : 'Resume'}>
+        {pt ? 'Pausar' : 'Pause'}
+      </button>
+      <button data-save aria-label={pt ? 'Usar apenas imagens' : 'Use static images'}>
+        2D
+      </button>
+    </div>
+  </figure>
+)}
 <script>
-  const figures = document.querySelectorAll<HTMLElement>('[data-scene]');
-  const near = new IntersectionObserver((entries) => {
-    for (const { target, isIntersecting } of entries) {
-      if (!isIntersecting) continue;
-      near.unobserve(target);
-      import('./scene.js')
-        .then(({ show }) => show(target as HTMLElement))
-        .catch(() => target.classList.add('failed'));
+  for (const figure of document.querySelectorAll<HTMLElement>('[data-scene]')) {
+    const tools = figure.querySelector<HTMLElement>('.tools')!;
+    const load = figure.querySelector<HTMLButtonElement>('[data-load]')!;
+    const text = load.textContent;
+    let cleanup: (() => void) | undefined;
+    let attempt = 0;
+    const save = (on: boolean) => {
+      try {
+        localStorage.setItem('island.static', String(on));
+      } catch {}
+    };
+    function stop() {
+      attempt++;
+      cleanup?.();
+      cleanup = undefined;
+      figure.classList.remove('ready');
+      load.disabled = false;
+      load.textContent = text;
     }
-  }, { rootMargin: '200px' });
-  figures.forEach((figure) => near.observe(figure));
+    let bundleFailed = false;
+    async function start(manual = false) {
+      if (bundleFailed) {
+        location.reload();
+        return;
+      }
+      const id = ++attempt;
+      load.disabled = true;
+      load.textContent = '3D…';
+      figure.classList.remove('failed');
+      try {
+        const { show } = await import('./scene.js').catch((error) => {
+          bundleFailed = true;
+          throw error;
+        });
+        if (id !== attempt) return;
+        const dispose = await show(figure, fail);
+        if (id !== attempt) dispose();
+        else {
+          cleanup = dispose;
+          if (manual && document.activeElement === document.body)
+            figure.querySelector<HTMLButtonElement>('[data-turn]')!.focus({ preventScroll: true });
+        }
+      } catch {
+        if (id === attempt) {
+          fail();
+          if (manual && document.activeElement === document.body) load.focus({ preventScroll: true });
+        }
+      }
+    }
+    function fail() {
+      stop();
+      figure.classList.add('failed');
+      load.textContent = document.documentElement.lang.startsWith('pt') ? 'Tentar 3D novamente' : 'Retry 3D';
+    }
+    const near = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      near.disconnect();
+      start();
+    });
+    load.onclick = () => {
+      near.disconnect();
+      save(false);
+      start(true);
+    };
+    figure.querySelector<HTMLButtonElement>('[data-save]')!.onclick = () => {
+      save(true);
+      stop();
+      load.focus();
+    };
+    let economy = (navigator as any).connection?.saveData;
+    try {
+      economy ||= localStorage.getItem('island.static') === 'true';
+    } catch {}
+    tools.hidden = false;
+    if (!economy) near.observe(figure);
+    window.addEventListener(
+      'pagehide',
+      (e) => {
+        if (!e.persisted) {
+          near.disconnect();
+          stop();
+        }
+      },
+      { once: false },
+    );
+  }
 </script>

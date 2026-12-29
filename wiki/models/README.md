@@ -1,13 +1,17 @@
 # 3D scenes
 
-Made with code in Blender (`bpy` 5.3). The islands and fallback creatures are original. Keep raw game models and source textures out of the repository.
+Made with code in Blender (`bpy` 5.3.1). The islands and fallback creatures are original. Keep raw game models and source textures out of the repository.
 
 ```sh
 python wiki/models/build.py OUT_DIR            # or only some scenes: ... OUT_DIR moves life
-npx gltfpack -i OUT_DIR/moves.glb -o wiki/public/models/moves.glb -cc -kn -km -kv -vc 10 -vp 14
+npx gltfpack -i OUT_DIR/moves.glb -o wiki/public/models/moves.glb -cc -kn -km -kv -vc 10 -vp 14 -af 30
 ```
 
 Keep the `-kn` and `-km` options: the page moves objects by their names and picks materials by theirs (see `src/components/scene.js`).
+
+The home, install, field-work, farm-team, life and voice islands use four-second
+prop loops from `environment.py`. Export frames 0 through 120 at 30 fps.
+The browser samples these clips on the same clock as the existing performers.
 
 ## Animated partners
 
@@ -18,6 +22,9 @@ does not require Blender or the game.
 
 ```sh
 python wiki/models/partners.py local/cobblemon.jar
+cp -R wiki/public/partners OUT_DIR/unpacked
+GLTFPACK=/path/to/gltfpack node wiki/models/pack-partners.mjs OUT_DIR/unpacked wiki/public/partners
+node wiki/tests/decode.mjs OUT_DIR/unpacked wiki/public/partners
 node wiki/models/check-partners.mjs
 ```
 
@@ -43,3 +50,18 @@ The web meshes, animations and renders adapt assets from
 and contributors. Each of these four model folders includes the same
 [CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/) terms.
 The adaptations retain those terms.
+
+## Scene contract and attribution
+
+Use the node names `flame_tail_*` for fallback tail embers, `flame_jet_*` for fallback jet geometry, `flame_impact_*` for arrival effects and `target_flame` for the impact point. The articulated model already supplies `locator_fire`. Leave the target empty in the Blender export and retain named nodes during optimization. Use gltfpack 1.3.0 with the options above. Rebuild the wiki so the asset manifest and content revisions follow the new GLBs.
+
+The public inventory comes from [credits.json](credits.json) at the wiki's `credits.json` endpoint. The four model directory licenses match the noncommercial terms in NOTICE. The pinned JAR and supplied GLB metadata credit the Cobblemon team collectively. Individual artists were not independently identified. Do not infer commercial clearance or a blanket license for third-party game footage. Review attribution with the upstream team before redistributing outside this context.
+
+The current `wiki-preview.jpg` and `interaction.jpg` were captured with Chromium at 1440 × 940, DPR 1 and reduced motion, from the wiki audit branch based on 36f8f64. The homepage shows light and dark themes. The interaction sheet uses dark mode. Keep `review.jpg` solely for comparison with the historical sprite implementation. It is not a deployed resource.
+
+Run `python wiki/models/check-winding.py` in the same bpy environment to check
+12 synthetic flat, thin, mirrored and reversed faces. This test needs no JAR.
+The projection checks in `check-partners.mjs` share the production camera and
+orbit. They test the eight corners of actor bounds, the flame envelope and
+the target at eight angles and five aspect ratios. Buttons occupy a separate
+strip below the viewport.

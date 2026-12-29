@@ -1,0 +1,49 @@
+---
+title: Pacotes de dados
+description: Substitua uma receita e teste a recarga com segurança.
+---
+
+import Scene from '../../../components/Scene.astro';
+
+Use um mundo descartável de Minecraft 1.21.1. Crie os arquivos abaixo na pasta do mundo.
+
+```text
+datapacks/teste/
+├── pack.mcmeta
+└── data/companions/companions/field_work/bug.json
+```
+
+Em `pack.mcmeta`, salve `{"pack":{"pack_format":48,"description":"Teste"}}`. Para limitar o tipo Inseto à produção de teias, use este `bug.json`.
+
+```json
+{
+  "move": "stringshot",
+  "boosts": ["cobblemon:silver_powder"],
+  "particle": "minecraft:happy_villager",
+  "sound": "minecraft:block.cobweb.place",
+  "steps": [
+    { "do": "convert", "says": "web", "from": "minecraft:string", "to": "minecraft:cobweb", "per": 4, "cooldown": 100 }
+  ]
+}
+```
+
+Como operador, execute `/reload` e confira `/datapack list enabled` e `logs/latest.log`. Ative o [trabalho](../field-work/), mire em quatro linhas jogadas no chão e toque em G com um parceiro Inseto. Espere uma teia. Para reverter, remova a pasta de teste e recarregue. Os itens já convertidos não voltam.
+
+## Etapas mais usadas
+
+| Etapa | Ação | Campos específicos |
+|---|---|---|
+| `replace` | Troca blocos | `blocks`, `open_above` |
+| `convert` | Transforma itens no chão | `from`, `to`, `per`, `limit` |
+| `smelt` | Aplica receitas da fornalha, inclusive de outros mods | — |
+| `grow` | Age como farinha de osso | `blocks`, `times` |
+| `pick` | Colhe frutos e mantém a planta | `blocks` |
+| `shake` | Sacode a folhagem para soltar itens | `blocks` |
+| `sweep` | Limpa plantas e recolhe itens | `blocks` |
+| `fell` | Derruba uma árvore | `blocks`, `leaves` |
+
+As etapas são tentadas em ordem. Cada etapa aceita `spread` para incluir blocos conectados, `reach` para estender o alcance, `cooldown` para definir a recarga em ticks e `says` para indicar a chave da mensagem.
+
+Confira os [arquivos originais](https://github.com/takaokensei/cobblemon-beyond-battle/tree/main/src/main/resources/data/companions/companions/field_work) para outros tipos.
+
+<Scene variant="compact" name="data-packs" side={-1.05} label="Caixas empilhadas." />

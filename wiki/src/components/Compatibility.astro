@@ -1,0 +1,62 @@
+---
+import { deps, docs, project, release } from '../data/site.mjs';
+const pt = Astro.locals.starlightRoute.locale === 'pt-br';
+const { download = false } = Astro.props;
+---
+
+<section class="panel compatibility">
+  <strong>
+    Beyond Battle {release.version} ·{' '}
+    {release.pending
+      ? pt
+        ? 'Em análise no Modrinth'
+        : 'Under review on Modrinth'
+      : pt
+        ? 'Publicado'
+        : 'Published'}
+  </strong>
+  {download && (
+    <p>
+      <a class="cta" href={project}>
+        {release.pending
+          ? pt
+            ? 'Consultar Beyond Battle no Modrinth'
+            : 'Check Beyond Battle on Modrinth'
+          : 'Download Beyond Battle'}{' '}
+        ↗
+      </a>
+    </p>
+  )}
+  {release.pending && (
+    <p>
+      {pt
+        ? 'A página pode ficar indisponível até a aprovação.'
+        : 'The project page may be unavailable until approval.'}
+    </p>
+  )}
+  <p>
+    {pt ? 'Guia para' : 'Docs for'} {docs} ·{' '}
+    {pt
+      ? 'Instale no cliente e servidor. Somente Fabric, incompatível com NeoForge.'
+      : 'Install on client and server. Fabric only. Incompatible with NeoForge.'}
+  </p>
+  <strong>{pt ? 'Obrigatórios' : 'Required'}</strong>
+  <ul>
+    <li>
+      Minecraft {deps.minecraft} · Java {deps.java} ·{' '}
+      <a href="https://fabricmc.net/use/installer/">Fabric Loader</a> {deps.fabricloader}
+    </li>
+    <li>
+      <a href="https://modrinth.com/mod/fabric-api">Fabric API</a> {deps['fabric-api']}
+    </li>
+    <li>
+      <a href="https://modrinth.com/mod/cobblemon">Cobblemon</a> {deps.cobblemon} (Fabric)
+    </li>
+  </ul>
+  <p>
+    <strong>{pt ? 'Incluído no Cobblemon' : 'Bundled with Cobblemon'}</strong> · Fabric Language Kotlin{' '}
+    {deps['fabric-language-kotlin']}
+    <br />
+    <strong>{pt ? 'Opcional' : 'Optional'}</strong> · <a href="https://modrinth.com/mod/modmenu">Mod Menu</a>
+  </p>
+</section>
