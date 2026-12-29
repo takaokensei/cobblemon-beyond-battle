@@ -25,21 +25,25 @@
   padding: 0.45rem 0.85rem;
   text-decoration: none;
 }
+@media (hover:hover) {
 :is(.scene, .finder, .commands) button:hover,
 .cta:hover,
 .all-guides summary:hover {
   border-color: var(--leaf);
   color: var(--leaf);
-}
+}}
+
 .cta:not(.alt) {
   background: var(--leaf);
   color: var(--sl-color-bg);
   border-color: transparent;
-  box-shadow: 0 3px 0 #044d41;
+  box-shadow: 0 3px 0 var(--button-depth);
 }
+@media (hover:hover) {
 .cta:not(.alt):hover {
   filter: brightness(1.08);
-}
+}}
+
 .skip-guides,
 .copy-status:empty {
   position: absolute;
@@ -148,9 +152,9 @@
 }
 .panel {
   padding: 1rem 1.25rem;
-  border-inline-start: 4px solid var(--leaf);
+  border: 1px solid var(--line);
   background: var(--paper);
-  border-radius: 0.3rem 0.85rem 0.85rem 0.3rem;
+  border-radius: 0.85rem;
 }
 .wheel {
   display: flex;
@@ -170,7 +174,7 @@ kbd:not(site-search kbd) {
   background: var(--paper);
   color: var(--heading);
   border-radius: 0.3rem;
-  font: 600 0.9em monospace;
+  font: 600 0.9em var(--sl-font-mono);
 }
 @media (max-width: 70rem) {
   .sl-markdown-content table.species,

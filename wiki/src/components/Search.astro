@@ -39,7 +39,7 @@ const records = [
     for (const [name, alias, path] of matches.slice(0, 5)) {
       const a = document.createElement('a');
       a.href = source.dataset.base + path;
-      a.textContent = name + (alias ? ' · ' + alias : '') + ' →';
+      a.textContent = name + (alias ? ' · ' + alias : '');
       a.onclick = () => document.querySelector('site-search dialog')?.closest('dialog')?.close();
       results.append(a);
     }

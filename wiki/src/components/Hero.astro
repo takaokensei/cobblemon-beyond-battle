@@ -1,4 +1,5 @@
 ---
+import Arrow from './Arrow.astro';
 import Landscape from './Landscape.astro';
 import Scene from './Scene.astro';
 import { deps, cobble, docs, repo, project, release } from '../data/site.mjs';
@@ -10,13 +11,12 @@ const pt = locale === 'pt-br';
   {pt ? 'Pular para guias' : 'Skip to guides'}
 </a>
 <div class="stage">
-  <div class="horizon">
+  <div class="horizon" aria-hidden="true">
     <Landscape />
   </div>
   <div class="words">
     <div class="edition">
-      Fabric ◆ Minecraft {deps.minecraft}
-      <br />
+      Fabric ◆ Minecraft {deps.minecraft}{' · '}
       Cobblemon {cobble} ◆ Java {deps.java.replace('>=', '')}+
     </div>
     <h1 id="_top" data-page-title>
@@ -25,10 +25,10 @@ const pt = locale === 'pt-br';
     <p>{entry.data.hero?.tagline}</p>
     <div class="actions">
       <a class="cta" href={release.pending ? repo + '/releases/latest' : project}>
-        {pt ? 'Baixar no' : 'Download on'} {release.pending ? 'GitHub' : 'Modrinth'} ↗︎
+        {pt ? 'Baixar no' : 'Download on'} {release.pending ? 'GitHub' : 'Modrinth'} <Arrow />
       </a>
       <a class="cta alt" href="install/">
-        {pt ? 'Guia de instalação' : 'Installation guide'} →
+        {pt ? 'Guia de instalação' : 'Installation guide'} <Arrow />
       </a>
     </div>
     <nav class="shortcuts" aria-label={pt ? 'Referência rápida' : 'Quick reference'}>
@@ -39,10 +39,9 @@ const pt = locale === 'pt-br';
     </nav>
     <div class="revision">
       {pt ? 'Guia' : 'Docs for'} {docs} ·{' '}
-      <a href={repo + '/blob/main/CHANGELOG.md#' + docs.replaceAll('.', '')}>
+      <a href="#new">
         {pt ? 'Novidades' : 'What changed'}
-      </a>{' '}
-      · <a href="install/#limits">{pt ? 'Limitações' : 'Known limitations'}</a>
+      </a>{' '}{' · '}<a href="install/#limits">{pt ? 'Limitações' : 'Known limitations'}</a>
       <span class="locale-shortcut">
         {' '}
         ·{' '}

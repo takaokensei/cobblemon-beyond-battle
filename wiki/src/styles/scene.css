@@ -53,19 +53,21 @@
 .scene .tools button {
   font-size: 0.81rem;
   min-width: 44px;
+  min-height: 44px;
   padding-inline: 0.5rem;
   line-height: 1;
 }
 .scene .tools [data-turn]:not([data-turn='0']) {
   font-size: 1.3rem;
 }
-@media (max-width: 360px) {
-  .scene .tools button {
-    min-width: 36px;
-    padding-inline: 0.3rem;
-  }
-}
-@media (max-width: 440px) {
-  .scene.wide .tools button { min-width: 36px; font-size:.76rem; padding-inline:.3rem; }
-  .scene.wide .tools { gap:2px; }
+
+.scene .tools > button:not([data-load]) {width:44px;border-radius:50%;background:color-mix(in srgb,var(--paper) 88%,transparent);border-color:var(--line)}
+.tools svg {width:21px;fill:none;stroke:currentColor;stroke-width:2}
+[data-pause][aria-pressed=true] path:first-child,[data-pause]:not([aria-pressed=true]) path:last-child {display:none}
+.options {margin:auto;padding:.75rem;background:var(--paper);border:1px solid var(--line);border-radius:1rem}
+.options:popover-open {display:grid;gap:.5rem}
+.scene canvas:focus-visible {outline-offset:-4px}
+.scene:not(.ready) canvas {pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+  .scene :is(canvas,picture) {transition:opacity var(--reveal) ease}
 }

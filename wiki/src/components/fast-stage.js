@@ -15,6 +15,8 @@ export function fastStage(scene, model, material) {
     )
       meshes.push(o);
   });
+  // Keep the jaw, tail and impact independent when the full material is replaced.
+  const lights = model.children.filter(o => o.isPointLight).slice(0, 3);
   const batches = [];
   // WebGL 2 guarantees 256 vertex uniform vectors. Reserve space for the camera.
   while (meshes.length) {
@@ -51,13 +53,13 @@ export function fastStage(scene, model, material) {
       uniforms: {
         night: { value: 0 },
         pieces: { value: transforms },
-        fire: { value: new Vector3() },
-        brightness: { value: 0 },
+        fire: { value: Array.from({length:3}, () => new Vector3()) },
+        brightness: { value: new Float32Array(3) },
       },
       vertexShader: `
         uniform mat4 pieces[${parts.length}];
-        uniform vec3 fire;
-        uniform float brightness;
+        uniform vec3 fire[3];
+        uniform float brightness[3];
         uniform float night;
         attribute vec3 paint;
         attribute float slot;
@@ -69,8 +71,11 @@ export function fastStage(scene, model, material) {
           vec3 sky=mix(vec3(.095,.069,.11),vec3(.48,.54,.6),n.y*.5+.5);
           float sun=max(0.,dot(n,normalize(vec3(1.1,2.2,1.3))));
           float rim=max(0.,dot(n,normalize(vec3(-2.,1.,-2.))));
-          vec3 delta=fire-world.xyz;
-          float heat=brightness*max(0.,dot(n,delta))/(.3+dot(delta,delta));
+          float heat=0.;
+          for (int i=0; i<3; ++i) {
+            vec3 delta=fire[i]-world.xyz;
+            heat+=brightness[i]*max(0.,dot(n,delta))/(.3+dot(delta,delta));
+          }
           vec3 daylight=sky+sun*vec3(1.,.88,.68)+rim*vec3(.09,.26,.37);
           tint=paint*(daylight*mix(vec3(1.),vec3(.4,.57,.86),night)+heat*vec3(.48,.15,.02));
           gl_Position=projectionMatrix*viewMatrix*world;
@@ -79,6 +84,7 @@ export function fastStage(scene, model, material) {
         varying vec3 tint;
         void main(){
           gl_FragColor=vec4(tint,1.);
+          #include <tonemapping_fragment>
           #include <colorspace_fragment>
         }`,
     });
@@ -87,16 +93,15 @@ export function fastStage(scene, model, material) {
     scene.add(batch);
     batches.push({ parts, transforms, shader });
   }
-  const light = model.children.find((o) => o.isPointLight);
   return (night) => {
     model.updateWorldMatrix(true, true);
     for (const { parts, transforms, shader } of batches) {
       for (let i = 0; i < parts.length; i++) transforms[i].copy(parts[i].matrixWorld);
       shader.uniforms.night.value = night;
-      if (light) {
-        shader.uniforms.fire.value.setFromMatrixPosition(light.matrixWorld);
-        shader.uniforms.brightness.value = light.intensity;
-      }
+      lights.forEach((light, i) => {
+        shader.uniforms.fire.value[i].setFromMatrixPosition(light.matrixWorld);
+        shader.uniforms.brightness.value[i] = light.intensity;
+      });
     }
   };
 }

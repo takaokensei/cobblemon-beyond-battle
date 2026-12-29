@@ -35,3 +35,10 @@ assert.throws(() => validate([{ ...sample, range: -1 }], types), /fields/);
 assert.throws(() => validate([sample], {}), /type/);
 assert.throws(() => validate([], types), /Orphan/);
 console.log(files.length, 'credited assets,', moves.length, 'moves,', species.length, 'species');
+
+assert.ok(fs.statSync('src/assets/logo.webp').size <= 12000, 'Navigation logo exceeds 12 KB');
+if (fs.existsSync('dist/_astro')) {
+  for (const chunk of fs.readdirSync('dist/_astro').filter(name => name.endsWith('.js'))) {
+    assert.ok(fs.statSync('dist/_astro/' + chunk).size <= 450000, chunk + ' exceeds 450 KB');
+  }
+}

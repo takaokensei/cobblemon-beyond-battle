@@ -46,6 +46,8 @@ function fire(model, partner, actor, attack) {
   }
   const light = new PointLight(0xff8532, 1, 2.5);
   model.add(light);
+  const strike = new PointLight(0xff8532, 0, 2.5);
+  if (attack) model.add(strike);
   const origin = new Vector3(),
     bottom = new Vector3(),
     end = new Vector3();
@@ -68,9 +70,9 @@ function fire(model, partner, actor, attack) {
     if (!attack) return upload();
     const { power, reach, impact, back } = phase(time);
     model.worldToLocal(target.getWorldPosition(end));
-    light.position.copy(end);
-    light.position.y += 0.35;
-    light.intensity = impact * (2 + 0.3 * Math.sin(time * 12));
+    strike.position.copy(end);
+    strike.position.y += 0.35;
+    strike.intensity = impact * (2 + 0.3 * Math.sin(time * 12));
     for (const ember of embers) {
       ember.visible = impact > 0;
       ember.scale.y = (0.85 + 0.15 * Math.sin(time * 13 + ember.id)) * impact;
@@ -93,7 +95,10 @@ function fire(model, partner, actor, attack) {
       const pulse = Math.sin(time * 15 - i * 1.35);
       const width = (0.09 + 0.023 * i) * (1 + 0.2 * pulse);
       block.position.lerpVectors(origin, end, (a + b) / 2);
-      block.scale.set(width, width, length * (b - a) + 0.02);
+      const billow = i === 0 || i === stream.length - 1 ? 0 : Math.sin(Math.PI*(a+b)/2);
+      block.position.y += billow*(.12+.06*pulse);
+      block.position.x += billow*.06*Math.sin(time*11-i);
+      block.scale.set(width, width*(1+.27*billow), length * (b - a) + 0.02);
       block.quaternion.setFromUnitVectors(axis, direction);
       block.rotateZ(i * 0.8 + time * 2);
     });
@@ -165,7 +170,9 @@ function water(model, partner, pose) {
         }
         drop.position.lerpVectors(origin, hit, u);
         drop.position.y += 3.6 * u * (1 - u);
-        drop.scale.setScalar(0.102 + 0.016 * Math.sin(i));
+        const radius = (.115 + .016*Math.sin(i))*(1-.52*u);
+        drop.scale.set(radius,radius*(1.6-u),radius);
+        drop.position.x += .13*Math.sin(i*5)*u*(1-u);
         drop.rotation.z = i + time * 3;
       }
       const age = time - launch - 0.74;
@@ -187,6 +194,8 @@ function water(model, partner, pose) {
 export async function partners(model, url, loader, material, versions = {}) {
   url = url.split('?')[0];
   const performers = [];
+  const mixers = [];
+  const castModels = new Map();
   const draw = (time) => performers.forEach((fn) => fn(time));
   await Promise.all(
     Object.entries(cast).map(async ([name, [species, size]]) => {
@@ -205,9 +214,11 @@ export async function partners(model, url, loader, material, versions = {}) {
         node.castShadow = node.receiveShadow = true;
       });
       const mixer = new AnimationMixer(partner);
+      mixers.push(mixer);
       mixer.clipAction(asset.animations[0]).play();
       partner.scale.setScalar(size);
       model.add(partner);
+      castModels.set(species,partner);
       actor.visible = false;
       if (url.endsWith('/home.glb')) {
         if (species === 'squirtle') actor.userData.r = -2.31;
@@ -271,5 +282,12 @@ export async function partners(model, url, loader, material, versions = {}) {
       });
     }),
   );
+  draw.cast = castModels;
+  draw.dispose = () => {
+    for (const mixer of mixers) {
+      mixer.stopAllAction();
+      mixer.uncacheRoot(mixer.getRoot());
+    }
+  };
   return draw;
 }

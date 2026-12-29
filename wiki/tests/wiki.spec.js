@@ -9,7 +9,7 @@ test.describe('Guides', () => {
     await page.goto('install/');
     const link = page.locator('.compatibility .cta');
     await expect(link).toBeInViewport();
-    await expect(link).toHaveAttribute('href', /modrinth.com\/project\/vYO2G23v/);
+    await expect(link).toHaveAttribute('href', /github.com.*releases\/latest/);
     await page.goto('./');
     await page.locator('.all-guides summary').click();
     await expect(page.locator('.all-guides a')).toHaveCount(13);
@@ -17,7 +17,7 @@ test.describe('Guides', () => {
     await expect(page.locator('.all-guides summary')).toBeFocused();
     const res = await page.goto('nested/unknown/');
     expect(res.status()).toBe(404);
-    await expect(page.locator('a[href$="/#guides"]').first()).toBeVisible();
+    await expect(page.locator('main a[href$="/#guides"]').first()).toBeVisible();
     await expect(page.locator('site-search button[data-open-modal]')).toBeEnabled();
   });
   test('moves filter, empty state, history, alias', async ({ page }) => {
@@ -119,12 +119,12 @@ test('island failure, retry, WebGL recovery and fallback partner', async ({ page
 test('rotate, pause, reduced motion, reload', async ({ page }) => {
   await page.goto('moves/');
   await expect(page.locator('.scene.ready')).toBeVisible({ timeout: 18000 });
-  await page.locator('[data-turn="1"]').press('Enter');
+  await page.locator('canvas').press('ArrowRight');
   await expect(page.locator('[data-pause]')).toBeHidden();
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.locator('[data-pause]').click();
   await page.reload();
-  await expect(page.locator('[data-pause]')).toHaveText('Resume', { timeout: 15000 });
+  await expect(page.locator('[data-pause]')).toHaveAccessibleName('Resume', { timeout: 15000 });
 });
 for (const kind of ['bundle', 'WebGL'])
   test('static recovery without ' + kind, async ({ page }) => {
@@ -179,6 +179,7 @@ test('keyboard can switch between poster and 3D without accumulating WebGL conte
     await load.press('Enter');
     await expect(page.locator('[data-turn="-1"]')).toBeFocused({ timeout: 15000 });
     const previous = await page.locator('canvas').evaluateHandle((c) => c.getContext('webgl2'));
+    await page.locator('.tools [popovertarget]').click();
     await page.locator('[data-save]').press('Enter');
     await expect(load).toBeFocused();
     await expect.poll(() => previous.evaluate((gl) => gl.isContextLost())).toBe(true);
@@ -201,11 +202,12 @@ test('slow frames activate batching and keep the scene interactive', async ({ pa
   const canvas = page.locator('.scene.ready canvas');
   await expect(canvas).toHaveAttribute('data-stats', /"fast":true/, { timeout: 25000 });
   const stats = JSON.parse(await canvas.getAttribute('data-stats'));
-  expect(stats.calls).toBeLessThan(50);
+  expect(await canvas.evaluate(c => c.width / c.clientWidth)).toBeGreaterThanOrEqual(1);
+  expect(stats.calls).toBeLessThanOrEqual(25);
   expect(stats.triangles).toBeGreaterThan(20000);
   await page.locator('[data-pause]').click();
   const before = await canvas.screenshot();
-  await page.locator('[data-turn="1"]').press('Enter');
+  await page.locator('canvas').press('ArrowRight');
   expect(await canvas.screenshot()).not.toEqual(before);
   expect(errors).toEqual([]);
 });
@@ -215,6 +217,7 @@ test('Portuguese species preview reuses a single player', async ({ page }) => {
   await page.locator('#species-lapras .preview-link').click();
   const video = page.locator('dialog.preview video');
   await expect(video).toHaveAttribute('src', /clips\/surf.mp4$/);
+  expect(await video.evaluate(v => v.paused)).toBe(true);
   await page.locator('[data-replay]').click();
   await page.keyboard.press('Escape');
   await expect.poll(() => video.evaluate((v) => v.paused)).toBe(true);
@@ -225,7 +228,67 @@ test('leaf control follows motion and pause settings', async ({ page }) => {
   const leaf = page.locator('[data-leaf]');
   await expect(leaf).toBeHidden();
   await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.locator('.tools [popovertarget]').click();
   await leaf.press('Enter');
   await page.locator('[data-pause]').click();
   await expect(leaf).toBeHidden();
+});
+
+test('landing menu, theme persistence and localized first orders', async ({ page }) => {
+  await page.setViewportSize({width:320,height:568});
+  await page.goto('pt-br/');
+  await page.locator('#day').click();
+  const theme = await page.locator('html').getAttribute('data-theme');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme',theme);
+  await page.locator('[popovertarget="atlas-menu"]').click();
+  await expect(page.locator('#atlas-menu')).toContainText('Todos os guias');
+  await page.keyboard.press('Escape');
+  for (const [i,name] of ['flamethrower','farm','family-photo','wood'].entries()) {
+    await page.locator('.choices a').nth(i).click();
+    const clip = page.locator('.demo video');
+    await expect(clip).toHaveAttribute('src',new RegExp(name+'\\.mp4$'));
+    expect(await clip.evaluate(v => v.paused)).toBe(true);
+  }
+});
+
+test('reference pages wait for an explicit 3D request', async ({page}) => {
+  const requests = [];
+  page.on('request', r => { if (r.url().includes('.glb')) requests.push(r.url()); });
+  for (const route of ['install','commands','species','help','servers','data-packs']) {
+    await page.goto(route+'/');
+    await expect(page.locator('[data-load]')).toBeVisible();
+  }
+  expect(requests).toEqual([]);
+});
+
+test('island stays sharp and fits the first screen across orientations', async ({ browser, baseURL }) => {
+  test.setTimeout(90000);
+  for (const deviceScaleFactor of [1, 2]) {
+    const page = await browser.newPage({ deviceScaleFactor, reducedMotion: 'reduce' });
+    await page.goto(baseURL);
+    const canvas = page.locator('.scene.ready canvas');
+    await expect(canvas).toBeVisible({ timeout: 15000 });
+    for (const [width, height] of [
+      [320, 568], [844, 390], [390, 844], [320, 740], [768, 1024],
+      [820, 1000], [1024, 768], [1440, 900], [1920, 1080], [3440, 1440],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await expect.poll(() => canvas.evaluate(c =>
+        Math.min(c.width / c.clientWidth, c.height / c.clientHeight),
+      )).toBeGreaterThanOrEqual(deviceScaleFactor === 2 ? 1.8 : 1);
+      expect(JSON.parse(await canvas.getAttribute('data-stats')).calls).toBeLessThanOrEqual(25);
+      if (height <= 568) {
+        await expect(page.locator('h1')).toBeInViewport({ratio: 1});
+        await expect(page.locator('.stage .cta').first()).toBeInViewport({ratio: 1});
+        await expect(page.locator('.scene')).toBeInViewport({ratio: .5});
+      }
+      const ratio = await page.locator('.horizon svg svg').evaluate(svg => {
+        const m = svg.getScreenCTM();
+        return m.a / m.d;
+      });
+      expect(ratio).toBeCloseTo(1, 1);
+    }
+    await page.close();
+  }
 });

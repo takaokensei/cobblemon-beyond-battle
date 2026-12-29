@@ -1,7 +1,7 @@
 ---
 import Landscape from './Landscape.astro';
 import { manifest } from '../data/assets.mjs';
-const { name, label, variant = 'feature', side = -0.5 } = Astro.props;
+const { autoplay = true, name, label, variant = 'feature', side = -0.5 } = Astro.props;
 const wide = variant === 'hero';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const { file, rev, actors } = variant === 'none' ? {} : manifest(name);
@@ -12,12 +12,14 @@ const pt = Astro.locals.starlightRoute.locale === 'pt-br';
   <figure
     class:list={['scene', variant, { wide }]}
     data-scene={`${base}/${file}?v=${rev}`}
+    data-autoplay={String(autoplay)}
     data-side={side}
     data-actors={JSON.stringify(actors)}
   >
     <div class="viewport">
       {!wide && <Landscape />}
       <picture>
+        <source srcset={base+'/posters/'+name+'-night.webp'} media="(prefers-color-scheme: dark)" />
         <img
           src={`${base}/posters/${name}.webp`}
           width="960"
@@ -37,24 +39,33 @@ const pt = Astro.locals.starlightRoute.locale === 'pt-br';
     >
       <button data-load>{pt ? 'Carregar 3D' : 'Load 3D'}</button>
       <button data-turn="-1" aria-label={pt ? 'Girar à esquerda' : 'Rotate left'}>
-        ↶
+        <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 3 6M4 5v7h7"/></svg>
       </button>
-      <button data-turn="1" aria-label={pt ? 'Girar à direita' : 'Rotate right'}>
-        ↷
+      <button data-pause data-play={pt ? 'Retomar' : 'Resume'} aria-label={pt ? 'Pausar' : 'Pause'}>
+        <svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/><path d="M6 4v16l13-8z"/></svg>
       </button>
-      <button data-turn="0">{pt ? 'Início' : 'Reset'}</button>
-      <button data-pause data-play={pt ? 'Retomar' : 'Resume'}>
-        {pt ? 'Pausar' : 'Pause'}
+      <button popovertarget={'options-'+name} aria-label={pt?'Opções da ilha':'Island options'}>
+        <svg viewBox="0 0 24 24"><path stroke-width="4" d="M3 12h4m3 0h4m3 0h4"/></svg>
       </button>
-      {wide && <button data-leaf hidden>{pt ? 'Soprar' : 'Stir leaves'}</button>}
-      <button data-save aria-label={pt ? 'Usar apenas imagens' : 'Use static images'}>
-        2D
-      </button>
+      <div popover id={'options-'+name} class="options">
+        <button data-turn="1">{pt?'Girar à direita':'Rotate right'}</button>
+        <button data-turn="0">{pt ? 'Início' : 'Reset'}</button>
+        {wide && <button data-leaf hidden>{pt ? 'Soprar' : 'Stir leaves'}</button>}
+        <button data-save>{pt ? 'Usar apenas imagens' : 'Use static images'}</button>
+      </div>
     </div>
   </figure>
 )}
 <script>
   for (const figure of document.querySelectorAll<HTMLElement>('[data-scene]')) {
+    const poster = figure.querySelector('source')!;
+    const sync = () => poster.media = document.documentElement.dataset.theme === 'dark' ? 'all' : 'not all';
+    sync();
+    new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+    const options = figure.querySelector<HTMLElement>('.options')!;
+    options.addEventListener('click', e => {
+      if (e.target instanceof HTMLButtonElement) options.hidePopover();
+    });
     const tools = figure.querySelector<HTMLElement>('.tools')!;
     const load = figure.querySelector<HTMLButtonElement>('[data-load]')!;
     const text = load.textContent;
@@ -128,7 +139,7 @@ const pt = Astro.locals.starlightRoute.locale === 'pt-br';
       economy ||= localStorage.getItem('island.static') === 'true';
     } catch {}
     tools.hidden = false;
-    if (!economy) near.observe(figure);
+    if (!economy && figure.dataset.autoplay === 'true') near.observe(figure);
     window.addEventListener(
       'pagehide',
       (e) => {

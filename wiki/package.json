@@ -9,6 +9,9 @@
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.4",
+    "@fontsource-variable/bricolage-grotesque": "^6.0.2",
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
+    "@fontsource-variable/plus-jakarta-sans": "^6.0.1",
     "astro": "^7.5.4",
     "sharp": "^0.35.6",
     "three": "^0.188.0"

@@ -110,7 +110,6 @@ export function pond(model, partner) {
   let applied = false;
   let seed = 37,
     start,
-    next,
     fall;
   const random = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
   function sway(t) {
@@ -122,14 +121,12 @@ export function pond(model, partner) {
   }
   function begin(time, shed) {
     start = time;
-    next = start + 20 + random() * 13;
     sway(release);
     const origin = anchor.position.clone().applyQuaternion(branch.quaternion).add(branch.position);
     fall = shed && flight(start, origin, (random() - 0.5) * 0.12);
   }
   begin(0, true);
   function draw(time) {
-    if (time >= next) begin(next, random() > 0.35);
     const t = time - start;
     sway(t);
     const age = fall ? t - fall.contact : -1;

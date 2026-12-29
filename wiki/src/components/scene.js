@@ -1,10 +1,11 @@
+import { worldDirector } from './world-director.js';
 import { bounds, frameCamera, orbit } from './framing.js';
 import { fastStage } from './fast-stage.js';
 import { props } from './props.js';
 import { partners } from './partners.js';
 import {
   ACESFilmicToneMapping,
-  Color,
+  Color, CircleGeometry, Mesh,
   Raycaster,
   DirectionalLight,
   Group,
@@ -126,9 +127,6 @@ export async function show(figure, fail) {
     o.userData.p0 = top;
   });
 
-  const targets = model.children.filter((o) =>
-    /^(trunk|sway_leaves|sway_bough|ripple_pond|reeds)/.test(o.name),
-  );
   const drawPartners = await partners(
     model,
     url.href,
@@ -186,11 +184,12 @@ export async function show(figure, fail) {
   let push = 0;
   let held = null;
 
-  let pixelBudget = 800000;
+  const MIN_DPR = 1.0;
+  let economical = false;
   const place = () => {
     const { clientWidth: w, clientHeight: h } = viewport;
     if (!w || !h) return;
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2, Math.sqrt(pixelBudget / (w * h))));
+    renderer.setPixelRatio(Math.max(MIN_DPR, Math.min(devicePixelRatio, economical ? 1.82 : 2)));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     frameCamera(camera, size, radius, figure.classList.contains('wide'));
@@ -209,7 +208,23 @@ export async function show(figure, fail) {
   const clear = new Color('#ffffff'),
     deep = new Color('#6398ca');
   let night = theme();
-  let batch;
+  const home = figure.classList.contains('wide');
+  const director = home && worldDirector(model, drawPartners.cast, drawPartners.trigger);
+  let batch = home ? fastStage(scene, model, materials.toy) : null;
+  if (home) {
+    renderer.shadowMap.enabled = false;
+    const shape = new CircleGeometry(1, 24);
+    const shade = new MeshBasicMaterial({color:0x132c34, transparent:true, opacity:.28, depthWrite:false});
+    for (const name of ['bob_ember','bob_moss','bob_tide']) {
+      const actor = model.getObjectByName(name);
+      const shadow = new Mesh(shape, shade);
+      shadow.rotation.x = -Math.PI / 2;
+      shadow.position.copy(actor.position);
+      shadow.position.y = name === 'bob_tide' ? -.14 : .015;
+      shadow.scale.set(.61,.43,1);
+      model.add(shadow);
+    }
+  }
   const draw = (t) => {
     for (const [i, [move, o]] of actors.entries()) move(o, t, i);
     spray.forEach((mist, i) => {
@@ -230,32 +245,46 @@ export async function show(figure, fail) {
     materials.water.color.lerpColors(clear, deep, night);
     stage.rotation.y = turn;
     environment.sample(t);
+    if (director) director.approach(t);
     drawPartners(t);
+    if (director) director.draw(t, night);
     batch?.(night);
     renderer.render(scene, camera);
   };
 
-  const home = figure.classList.contains('wide');
   let clock = home ? 0 : url.pathname.endsWith('/moves.glb') ? 1.1 : 1.6,
     last = 0,
     visible = false,
     paused = false;
   const pause = figure.querySelector('[data-pause]');
-  const pauseText = pause.textContent;
+  const pauseText = pause.ariaLabel;
+  canvas.removeAttribute('aria-hidden');
+  canvas.tabIndex = 0;
+  canvas.role = 'group';
+  canvas.ariaLabel = figure.querySelector('img').alt + (document.documentElement.lang.startsWith('pt')
+    ? ' Use as setas para girar, Home para voltar e espaço para pausar.'
+    : ' Use arrows to rotate, Home to reset and space to pause.');
+  canvas.addEventListener('keydown', e => {
+    const direction = {ArrowLeft:-1, ArrowRight:1, Home:0}[e.key];
+    if (direction !== undefined) figure.querySelector('[data-turn="'+direction+'"]').click();
+    else if (e.key === ' ' && !still.matches) pause.click();
+    else return;
+    e.preventDefault();
+  }, {signal});
   try {
     paused = localStorage.getItem('island.pause') === 'true';
   } catch {}
   const frozen = () => paused || still.matches;
-  if (home && frozen()) clock = 2.18;
+
   const leaf = figure.querySelector('[data-leaf]');
   const trigger = () => {
-    if (!frozen()) drawPartners.trigger?.(clock);
+    if (!frozen() && director) director.cue('leaf',clock);
   };
   leaf?.addEventListener('click', trigger, { signal });
   const lighting = new MutationObserver(() => {
     if (frozen() || !visible) {
       night = theme();
-      draw(clock);
+      if (visible && !document.hidden) draw(clock);
     }
   });
   lighting.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
@@ -267,30 +296,26 @@ export async function show(figure, fail) {
       fast: !!batch,
     });
   }
-  let samples = 0,
-    slow = 0;
+  let samples = 0, slow = 0, fast = 0;
   const frame = (now) => {
     const dt = last ? (now - last) / 1000 : 0;
     last = now;
     clock += Math.min(0.25, dt);
-    night += Math.sign(theme() - night) * Math.min(Math.abs(theme() - night), dt / 0.6);
+    night += Math.sign(theme() - night) * Math.min(Math.abs(theme() - night), dt / 0.26);
     // Avoid degrading a scene because of a single shader compilation or background tab.
-    if (dt > 0 && samples < 32) {
-      samples++;
-      if (dt > 0.034) slow++;
-      if (samples === 16 && slow >= 10) {
+    if (dt > 0 && ++samples > 20) {
+      slow = dt > .034 ? slow + 1 : Math.max(0, slow - 1);
+      fast = dt < .021 ? fast + 1 : 0;
+      if (!economical && slow >= 12) {
+        economical = true;
         renderer.shadowMap.enabled = false;
-        fires.forEach((light) => (light.visible = false));
-        batch = fastStage(scene, model, materials.toy);
-        model.children.filter((o) => o.isPointLight).forEach((o) => (o.visible = false));
-        pixelBudget = 180000;
+        batch ??= fastStage(scene, model, materials.toy);
+        place();
+      } else if (economical && fast >= 90) {
+        economical = false;
         slow = 0;
         place();
       }
-    }
-    if (samples === 32 && batch && slow >= 10 && pixelBudget > 120000) {
-      pixelBudget = 120000;
-      place();
     }
     const step = Math.min(dt, 0.08);
     if (held === null && target !== null) {
@@ -305,14 +330,14 @@ export async function show(figure, fail) {
       push *= decay;
     }
     draw(clock);
-    if (samples === 16 || samples === 32) report();
-    if (samples === 32) samples++;
+    if (samples % 20 === 0) report();
   };
   function update() {
     last = 0;
     if (leaf) leaf.hidden = frozen() || !drawPartners.trigger;
     pause.hidden = still.matches;
-    pause.textContent = paused ? pause.dataset.play : pauseText;
+    pause.setAttribute("aria-pressed", String(paused));
+    pause.ariaLabel = paused ? pause.dataset.play : pauseText;
     if (frozen()) {
       push = 0;
       target = null;
@@ -386,23 +411,28 @@ export async function show(figure, fail) {
     },
     { signal },
   );
+  function pick(e) {
+    if (!director) return;
+    const rect = canvas.getBoundingClientRect();
+    const x = 2*(e.clientX-rect.left)/rect.width-1;
+    ray.setFromCamera({x,y:1-2*(e.clientY-rect.top)/rect.height},camera);
+    return director.pick(ray,x);
+  }
+  canvas.addEventListener('pointermove', e => {
+    canvas.style.cursor = held?.drag ? 'grabbing' : !frozen() && pick(e) ? 'pointer' : 'grab';
+  }, {signal});
+  canvas.addEventListener('pointerleave', () => { canvas.style.cursor = ''; }, {signal});
   for (const event of ['pointerup', 'pointercancel', 'lostpointercapture'])
     canvas.addEventListener(
       event,
       (e) => {
         if (held?.id !== e.pointerId) return;
-        if (event === 'pointerup' && !held.drag && drawPartners.trigger) {
-          const rect = canvas.getBoundingClientRect();
-          ray.setFromCamera(
-            {
-              x: (2 * (e.clientX - rect.left)) / rect.width - 1,
-              y: 1 - (2 * (e.clientY - rect.top)) / rect.height,
-            },
-            camera,
-          );
-          if (ray.intersectObjects(targets).length) trigger();
+        if (event === 'pointerup' && !held.drag && !frozen()) {
+          const hit = pick(e);
+          if (hit) director.cue(hit,clock);
         }
         held = null;
+        canvas.style.cursor = '';
         if (event !== 'pointerup' || frozen() || e.timeStamp - prev > 80) push = 0;
       },
       { signal },
@@ -417,15 +447,17 @@ export async function show(figure, fail) {
   );
   const resize = new ResizeObserver(() => {
     place();
-    draw(clock);
+    if (visible && !document.hidden) draw(clock);
   });
   const view = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
+    if (visible && frozen() && !document.hidden) draw(clock);
     update();
   });
   function dispose() {
     lighting.disconnect();
     controller.abort();
+    drawPartners.dispose();
     environment.dispose();
     resize.disconnect();
     view.disconnect();
@@ -440,7 +472,10 @@ export async function show(figure, fail) {
     resources.forEach((r) => r.dispose());
     renderer.dispose();
     if (!renderer.getContext().isContextLost()) renderer.forceContextLoss();
-    canvas.replaceWith(canvas.cloneNode(false));
+    const replacement = canvas.cloneNode(false);
+    replacement.removeAttribute('tabindex');
+    replacement.setAttribute('aria-hidden','true');
+    canvas.replaceWith(replacement);
   }
   try {
     place();
