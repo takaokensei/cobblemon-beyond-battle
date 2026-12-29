@@ -9,13 +9,13 @@ const pt = Astro.locals.starlightRoute.locale === 'pt-br';
   {pt
     ? 'Projeto de fãs sem afiliação ou apoio oficial de'
     : 'Unofficial fan project, unaffiliated with and not endorsed by'}{' '}
-  Cobblemon, Mojang, Microsoft, Nintendo, Game Freak, Creatures {pt ? 'ou' : 'or'} The Pokémon Company.
+  Cobblemon, Mojang, Microsoft, Nintendo, Game Freak, Creatures {pt ? 'ou' : 'or'} The Pokémon Company.{' '}
   {pt
     ? 'Modelos, imagens e animações adaptados de'
     : 'Character meshes, renders and animations adapted from'}{' '}
   <a href="https://modrinth.com/mod/cobblemon/version/PdOzYHKU">Cobblemon {cobble}</a>{' '}
   {pt ? 'pela equipe Cobblemon e colaboradores' : 'by the Cobblemon team and contributors'} (
-  <a href="https://creativecommons.org/licenses/by-nc/3.0/">CC BY-NC 3.0</a>).
+  <a href="https://creativecommons.org/licenses/by-nc/3.0/">CC BY-NC 3.0</a>).{' '}
   <a href={import.meta.env.BASE_URL.replace(/\/$/, '') + '/credits.json'}>
     {pt ? 'Créditos por arquivo' : 'Asset credits'}
   </a>

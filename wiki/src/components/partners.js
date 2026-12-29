@@ -46,6 +46,8 @@ function fire(model, partner, actor, attack) {
   }
   const light = new PointLight(0xff8532, 1, 2.5);
   model.add(light);
+  const strike = new PointLight(0xff8532, 0, 2.5);
+  if (attack) model.add(strike);
   const origin = new Vector3(),
     bottom = new Vector3(),
     end = new Vector3();
@@ -68,9 +70,9 @@ function fire(model, partner, actor, attack) {
     if (!attack) return upload();
     const { power, reach, impact, back } = phase(time);
     model.worldToLocal(target.getWorldPosition(end));
-    light.position.copy(end);
-    light.position.y += 0.35;
-    light.intensity = impact * (2 + 0.3 * Math.sin(time * 12));
+    strike.position.copy(end);
+    strike.position.y += 0.35;
+    strike.intensity = impact * (2 + 0.3 * Math.sin(time * 12));
     for (const ember of embers) {
       ember.visible = impact > 0;
       ember.scale.y = (0.85 + 0.15 * Math.sin(time * 13 + ember.id)) * impact;
@@ -187,6 +189,7 @@ function water(model, partner, pose) {
 export async function partners(model, url, loader, material, versions = {}) {
   url = url.split('?')[0];
   const performers = [];
+  const mixers = [];
   const draw = (time) => performers.forEach((fn) => fn(time));
   await Promise.all(
     Object.entries(cast).map(async ([name, [species, size]]) => {
@@ -205,6 +208,7 @@ export async function partners(model, url, loader, material, versions = {}) {
         node.castShadow = node.receiveShadow = true;
       });
       const mixer = new AnimationMixer(partner);
+      mixers.push(mixer);
       mixer.clipAction(asset.animations[0]).play();
       partner.scale.setScalar(size);
       model.add(partner);
@@ -271,5 +275,11 @@ export async function partners(model, url, loader, material, versions = {}) {
       });
     }),
   );
+  draw.dispose = () => {
+    for (const mixer of mixers) {
+      mixer.stopAllAction();
+      mixer.uncacheRoot(mixer.getRoot());
+    }
+  };
   return draw;
 }

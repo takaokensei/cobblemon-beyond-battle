@@ -27,7 +27,7 @@ export function particles(model, palette, count) {
       batch.setMatrixAt(batch.count++, node.matrix);
     }
     batch.instanceMatrix.needsUpdate = true;
-    batch.instanceColor.needsUpdate = true;
+    if (batch.instanceColor) batch.instanceColor.needsUpdate = true;
   }
   return { allocate, upload };
 }

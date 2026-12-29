@@ -2,8 +2,8 @@
 const pt = Astro.locals.starlightRoute.locale === 'pt-br';
 ---
 
-<aside class="panel">
-  <strong>{pt ? 'Quem pode liberar o trabalho?' : 'Who can enable field work?'}</strong>
+<aside aria-labelledby="work-permissions" class="panel">
+  <strong id="work-permissions">{pt ? 'Quem pode liberar o trabalho?' : 'Who can enable field work?'}</strong>
   <ol>
     <li>
       <b>{pt ? 'Servidor' : 'Server'}</b> · {pt ? 'O administrador confere' : 'The administrator checks'}{' '}

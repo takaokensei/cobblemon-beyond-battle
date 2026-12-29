@@ -26,24 +26,18 @@ const commands = [
   {pt ? 'Buscar comando ou função' : 'Search commands or roles'} <input type="search" placeholder="work" />
 </label>
 <span role="status" class="copy-status"></span>
+{[false, true].map(admin => (
+<section>
+  <h2>{admin ? (pt ? 'Dono ou operador' : 'Owner or operator') : (pt ? 'Jogador, se permitido' : 'Player, where allowed')}</h2>
 <div class="commands">
-  {commands.map(([cmd, en, br]) => {
+  {commands.filter(([cmd]) => / (allow|deny)$/.test(cmd) === admin).map(([cmd, en, br]) => {
     const full = '/companions' + (cmd.startsWith('farm') ? '' : ' ') + cmd;
     return (
       <div>
         <div>
           <code>{full}</code>
           <br />
-          {pt ? br : en} ·{' '}
-          <small>
-            {/ (allow|deny)$/.test(cmd)
-              ? pt
-                ? 'Dono ou operador'
-                : 'Owner or operator'
-              : pt
-                ? 'Jogador, se permitido'
-                : 'Player, where allowed'}
-          </small>
+          {pt ? br : en}
         </div>
         <button hidden data-copy={full} aria-label={(pt ? 'Copiar ' : 'Copy ') + full}>
           {pt ? 'Copiar' : 'Copy'}
@@ -52,6 +46,7 @@ const commands = [
     );
   })}
 </div>
+</section>))}
 <script>
   import { normalize } from '../data/normalize.js';
   const input = document.querySelector<HTMLInputElement>('.command-query input')!;
@@ -60,7 +55,7 @@ const commands = [
     const q = normalize(input.value);
     let count = 0;
     for (const row of document.querySelectorAll<HTMLElement>('.commands>div')) {
-      row.hidden = !normalize(row.firstElementChild!.textContent!).includes(q);
+      row.hidden = !normalize(row.parentElement!.previousElementSibling!.textContent! + ' ' + row.firstElementChild!.textContent!).includes(q);
       if (!row.hidden) count++;
     }
     document.querySelector('.copy-status')!.textContent = count
@@ -72,6 +67,7 @@ const commands = [
   const pt = document.documentElement.lang.startsWith('pt');
   for (const b of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
     b.hidden = false;
+    let timer: number;
     b.onclick = async () => {
       let status = '';
       try {
@@ -82,7 +78,8 @@ const commands = [
       }
       document.querySelector('.copy-status')!.textContent = status + ' ' + b.dataset.copy;
       b.textContent = status;
-      setTimeout(() => (b.textContent = pt ? 'Copiar' : 'Copy'), 2200);
+      clearTimeout(timer);
+      timer = window.setTimeout(() => (b.textContent = pt ? 'Copiar' : 'Copy'), 2200);
     };
   }
 </script>

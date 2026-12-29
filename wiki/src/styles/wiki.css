@@ -574,3 +574,7 @@ h3 {
 .preview form { float:right; }
 .preview video { width:100%; display:block; padding-block:.75rem; }
 .preview-link { display:block; padding:.65rem 0; min-height:44px; }
+
+.notice a { color: var(--leaf); text-decoration: underline; text-underline-offset: .2em; }
+starlight-lang-select select { min-width: 8rem; }
+.commands:not(:has(> div:not([hidden]))) { display: none; }

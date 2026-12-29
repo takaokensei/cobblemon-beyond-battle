@@ -9,7 +9,7 @@ test.describe('Guides', () => {
     await page.goto('install/');
     const link = page.locator('.compatibility .cta');
     await expect(link).toBeInViewport();
-    await expect(link).toHaveAttribute('href', /modrinth.com\/project\/vYO2G23v/);
+    await expect(link).toHaveAttribute('href', /github.com.*releases\/latest/);
     await page.goto('./');
     await page.locator('.all-guides summary').click();
     await expect(page.locator('.all-guides a')).toHaveCount(13);

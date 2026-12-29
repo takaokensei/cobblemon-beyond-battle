@@ -426,6 +426,7 @@ export async function show(figure, fail) {
   function dispose() {
     lighting.disconnect();
     controller.abort();
+    drawPartners.dispose();
     environment.dispose();
     resize.disconnect();
     view.disconnect();

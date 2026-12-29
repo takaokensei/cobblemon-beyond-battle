@@ -79,6 +79,7 @@ export function fastStage(scene, model, material) {
         varying vec3 tint;
         void main(){
           gl_FragColor=vec4(tint,1.);
+          #include <tonemapping_fragment>
           #include <colorspace_fragment>
         }`,
     });

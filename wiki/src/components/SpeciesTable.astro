@@ -24,7 +24,7 @@ const aliases = new Map(moves.map((m) => [m.name, m.alias]));
 <table class="catalog species" data-pagefind-ignore>
   <caption>
     {species.length}
-    {pt ? 'espécies' : 'listed'}·{count.attacks}
+    {pt ? 'espécies' : 'listed'} · {count.attacks}
     {pt ? 'com ataques próprios' : 'with custom attacks'}
   </caption>
   <thead>
@@ -84,10 +84,14 @@ const aliases = new Map(moves.map((m) => [m.name, m.alias]));
       dialog.querySelector('strong')!.textContent = link.closest('tr')!.querySelector('th')!.textContent + ' · ' + link.textContent;
       video.src = link.href;
       dialog.showModal();
-      play();
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) play();
     });
   }
   dialog.querySelector('[data-replay]')!.addEventListener('click',play);
+  dialog.addEventListener('click', e => {
+    const r = dialog.getBoundingClientRect();
+    if (e.target === dialog && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) dialog.close();
+  });
   dialog.addEventListener('close',() => video.pause());
   matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',() => video.pause());
 </script>
