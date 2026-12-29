@@ -4,6 +4,8 @@ import { props } from './props.js';
 import { partners } from './partners.js';
 import {
   ACESFilmicToneMapping,
+  Color,
+  Raycaster,
   DirectionalLight,
   Group,
   HemisphereLight,
@@ -66,7 +68,12 @@ export async function show(figure, fail) {
   const materials = {
     toy: new MeshStandardMaterial({ vertexColors: true, roughness: 0.62 }),
     glow: new MeshBasicMaterial({ vertexColors: true, toneMapped: false }),
-    water: new MeshStandardMaterial({ vertexColors: true, roughness: 0.12, transparent: true, opacity: 0.82 }),
+    water: new MeshStandardMaterial({
+      vertexColors: true,
+      roughness: 0.12,
+      transparent: true,
+      opacity: 0.82,
+    }),
   };
 
   const canvas = figure.querySelector('canvas');
@@ -119,6 +126,9 @@ export async function show(figure, fail) {
     o.userData.p0 = top;
   });
 
+  const targets = model.children.filter((o) =>
+    /^(trunk|sway_leaves|sway_bough|ripple_pond|reeds)/.test(o.name),
+  );
   const drawPartners = await partners(
     model,
     url.href,
@@ -133,7 +143,8 @@ export async function show(figure, fail) {
   stage.add(model);
 
   const scene = new Scene();
-  scene.add(stage, new HemisphereLight('#dff1ff', '#6b5a72', 1.7));
+  const sky = new HemisphereLight('#dff1ff', '#6b5a72', 1.7);
+  scene.add(stage, sky);
   const sun = new DirectionalLight('#fff0d6', 3.1);
   sun.position.set(radius * 1.1, radius * 2.2, radius * 1.3);
   sun.castShadow = true;
@@ -192,6 +203,12 @@ export async function show(figure, fail) {
     model.add(mist);
     return mist;
   });
+  const theme = () => Number(document.documentElement.dataset.theme === 'dark');
+  const day = new Color('#fff0d6'),
+    moon = new Color('#9ccaff');
+  const clear = new Color('#ffffff'),
+    deep = new Color('#6398ca');
+  let night = theme();
   let batch;
   const draw = (t) => {
     for (const [i, [move, o]] of actors.entries()) move(o, t, i);
@@ -204,16 +221,22 @@ export async function show(figure, fail) {
       mist.scale.setScalar(0.48 * Math.sin(Math.PI * u));
     });
     fires.forEach((light, i) => {
-      light.intensity = 5 + Math.sin(t * 11 + i) + Math.sin(t * 7.3);
+      light.intensity = 4 + 6 * night + Math.sin(t * 11 + i) + Math.sin(t * 7.3);
     });
+    sun.color.lerpColors(day, moon, night);
+    sun.intensity = 3.05 - night * 1.55;
+    sky.intensity = 1.72 - night * 0.68;
+    rim.intensity = 1 + night * 0.58;
+    materials.water.color.lerpColors(clear, deep, night);
     stage.rotation.y = turn;
     environment.sample(t);
     drawPartners(t);
-    batch?.();
+    batch?.(night);
     renderer.render(scene, camera);
   };
 
-  let clock = 1.6,
+  const home = figure.classList.contains('wide');
+  let clock = home ? 0 : url.pathname.endsWith('/moves.glb') ? 1.1 : 1.6,
     last = 0,
     visible = false,
     paused = false;
@@ -223,6 +246,19 @@ export async function show(figure, fail) {
     paused = localStorage.getItem('island.pause') === 'true';
   } catch {}
   const frozen = () => paused || still.matches;
+  if (home && frozen()) clock = 2.18;
+  const leaf = figure.querySelector('[data-leaf]');
+  const trigger = () => {
+    if (!frozen()) drawPartners.trigger?.(clock);
+  };
+  leaf?.addEventListener('click', trigger, { signal });
+  const lighting = new MutationObserver(() => {
+    if (frozen() || !visible) {
+      night = theme();
+      draw(clock);
+    }
+  });
+  lighting.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   function report() {
     canvas.dataset.stats = JSON.stringify({
       calls: renderer.info.render.calls,
@@ -236,7 +272,8 @@ export async function show(figure, fail) {
   const frame = (now) => {
     const dt = last ? (now - last) / 1000 : 0;
     last = now;
-    clock += dt;
+    clock += Math.min(0.25, dt);
+    night += Math.sign(theme() - night) * Math.min(Math.abs(theme() - night), dt / 0.6);
     // Avoid degrading a scene because of a single shader compilation or background tab.
     if (dt > 0 && samples < 32) {
       samples++;
@@ -273,6 +310,7 @@ export async function show(figure, fail) {
   };
   function update() {
     last = 0;
+    if (leaf) leaf.hidden = frozen() || !drawPartners.trigger;
     pause.hidden = still.matches;
     pause.textContent = paused ? pause.dataset.play : pauseText;
     if (frozen()) {
@@ -308,27 +346,42 @@ export async function show(figure, fail) {
       },
       { signal },
     );
+  const ray = new Raycaster();
   let prev = 0;
   canvas.addEventListener(
     'pointerdown',
     (e) => {
-      held = e.clientX;
+      if (!e.isPrimary || e.button !== 0) {
+        held = null;
+        return;
+      }
+      held = { id: e.pointerId, x: e.clientX, y: e.clientY, drag: false };
       prev = e.timeStamp;
       push = 0;
       target = null;
-      if (e.isTrusted) canvas.setPointerCapture(e.pointerId);
     },
     { signal },
   );
   canvas.addEventListener(
     'pointermove',
     (e) => {
-      if (held === null) return;
-      const delta = (e.clientX - held) * 0.008;
+      if (held?.id !== e.pointerId) return;
+      const dx = e.clientX - held.x,
+        dy = e.clientY - held.y;
+      if (!held.drag) {
+        if (Math.hypot(dx, dy) < 7) return;
+        if (Math.abs(dy) >= Math.abs(dx)) {
+          held = null;
+          return;
+        }
+        held.drag = true;
+        if (e.isTrusted) canvas.setPointerCapture(e.pointerId);
+      }
+      const delta = dx * 0.008;
       turn += delta;
       push = Math.max(-4, Math.min(4, (delta * 1000) / Math.max(8, e.timeStamp - prev)));
       prev = e.timeStamp;
-      held = e.clientX;
+      held.x = e.clientX;
       if (frozen()) draw(clock);
     },
     { signal },
@@ -337,8 +390,20 @@ export async function show(figure, fail) {
     canvas.addEventListener(
       event,
       (e) => {
+        if (held?.id !== e.pointerId) return;
+        if (event === 'pointerup' && !held.drag && drawPartners.trigger) {
+          const rect = canvas.getBoundingClientRect();
+          ray.setFromCamera(
+            {
+              x: (2 * (e.clientX - rect.left)) / rect.width - 1,
+              y: 1 - (2 * (e.clientY - rect.top)) / rect.height,
+            },
+            camera,
+          );
+          if (ray.intersectObjects(targets).length) trigger();
+        }
         held = null;
-        if (frozen() || e.timeStamp - prev > 80) push = 0;
+        if (event !== 'pointerup' || frozen() || e.timeStamp - prev > 80) push = 0;
       },
       { signal },
     );
@@ -359,6 +424,7 @@ export async function show(figure, fail) {
     update();
   });
   function dispose() {
+    lighting.disconnect();
     controller.abort();
     environment.dispose();
     resize.disconnect();

@@ -20,17 +20,23 @@ const pt = locale === 'pt-br';
       Cobblemon {cobble} ◆ Java {deps.java.replace('>=', '')}+
     </div>
     <h1 id="_top" data-page-title>
-      Beyond <em>Battle</em>
+      <span class="sr-only">Cobblemon </span>Beyond <em>Battle</em>
     </h1>
     <p>{entry.data.hero?.tagline}</p>
     <div class="actions">
-      <a class="cta" href="install/">
+      <a class="cta" href={release.pending ? repo + '/releases/latest' : project}>
+        {pt ? 'Baixar no' : 'Download on'} {release.pending ? 'GitHub' : 'Modrinth'} ↗︎
+      </a>
+      <a class="cta alt" href="install/">
         {pt ? 'Guia de instalação' : 'Installation guide'} →
       </a>
-      <a class="cta alt" href={project}>
-        {release.pending ? (pt ? 'Modrinth · em análise' : 'Modrinth · in review') : 'Download on Modrinth'} ↗
-      </a>
     </div>
+    <nav class="shortcuts" aria-label={pt ? 'Referência rápida' : 'Quick reference'}>
+      <a href="commands/">{pt ? 'Comandos' : 'Commands'}</a>
+      <a href={pt ? 'moves/#catalogo' : 'moves/#all-moves'}>{pt ? 'Golpes' : 'Moves'}</a>
+      <a href="species/">{pt ? 'Espécies' : 'Species'}</a>
+      <a href="help/">{pt ? 'Ajuda' : 'Help'}</a>
+    </nav>
     <div class="revision">
       {pt ? 'Guia' : 'Docs for'} {docs} ·{' '}
       <a href={repo + '/blob/main/CHANGELOG.md#' + docs.replaceAll('.', '')}>
@@ -48,12 +54,12 @@ const pt = locale === 'pt-br';
   </div>
   <Scene
     name="home"
-    side={-0.22}
+    side={0.19}
     variant="hero"
     label={
       pt
-        ? 'Ilha ilustrativa com uma fogueira, lago e quatro parceiros.'
-        : 'Illustration of four partners around a campfire and a pond.'
+        ? 'Squirtle observa uma folha cair no lago perto da fogueira.'
+        : 'Squirtle watches a leaf fall into the pond beside the campfire.'
     }
   />
 </div>
