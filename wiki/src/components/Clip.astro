@@ -1,0 +1,21 @@
+---
+const { name, caption } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<figure class="clip">
+  <video src={`${base}/clips/${name}.mp4`} poster={`${base}/clips/${name}.jpg`} muted loop playsinline controls preload="none" aria-label={caption}></video>
+  <figcaption>{caption}</figcaption>
+</figure>
+<script>
+  // Clips play only while they are on screen, and never for people who prefer less motion.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const seen = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        const video = target as HTMLVideoElement;
+        if (isIntersecting) video.play().catch(() => {});
+        else video.pause();
+      }
+    }, { threshold: 0.4 });
+    document.querySelectorAll('.clip video').forEach((video) => seen.observe(video));
+  }
+</script>
