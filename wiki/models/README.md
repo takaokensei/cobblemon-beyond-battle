@@ -1,6 +1,6 @@
 # 3D scenes
 
-Made with code in Blender (`bpy` 5.3). The islands and fallback creatures are original. Keep game models and source textures out of the repository.
+Made with code in Blender (`bpy` 5.3). The islands and fallback creatures are original. Keep raw game models and source textures out of the repository.
 
 ```sh
 python wiki/models/build.py OUT_DIR            # or only some scenes: ... OUT_DIR moves life
@@ -11,34 +11,35 @@ Keep the `-kn` and `-km` options: the page moves objects by their names and pick
 
 ## Animated partners
 
-Run from the repository root with the wiki dependencies installed, Node.js and
-Python 3.13 with bpy 5.3.1. Supply the local Fabric 1.8.4 JAR matching
-`reference/test-deps.json`. No game files are needed for a normal Astro build.
+Use Python 3.13 with bpy 5.3.1 and a local Fabric 1.8.4 JAR matching
+`reference/test-deps.json`. Run from the repository root with the wiki
+dependencies installed. Building the website uses the committed GLBs and
+does not require Blender or the game.
 
 ```sh
-~/bpy/bin/python wiki/models/partners.py local/cobblemon.jar /tmp/partner-preview --preview
-~/bpy/bin/python wiki/models/partners.py local/cobblemon.jar
+python wiki/models/partners.py local/cobblemon.jar
+node wiki/models/check-partners.mjs
 ```
 
-The first command previews four angles. The second renders all angles, packs
-transparent WebP sheets with Sharp, and refreshes the Charmander logo and favicon.
-The older `logo.py` renders only the fallback mascot.
+Blender samples opaque colors from the local texture, merges adjacent
+same-color pixels into painted strips and exports a hierarchy of rigid parts.
+The GLBs contain no texture images. Three.js interpolates the baked transforms
+each frame, using the same lights, shadows and material as the island.
+The GLB anchors keep the original actors as a fallback if loading fails.
 
 | Island anchor | Partner | Motion |
 | --- | --- | --- |
-| bob_ember | Charmander | Look around, tail sweep and four emissive flame frames |
-| bob_tide | Squirtle | Head tilt and tail sway |
+| bob_ember | Charmander | Tail flame and a dedicated open-jaw attack on Moves |
+| bob_tide | Squirtle | Pond ripple on Home and water droplets aimed at the crops on Farm team |
 | bob_moss | Bulbasaur | Nod, ear flick and bulb movement |
-| fly_gust | Pidgey | Open-wing flight along the island orbit |
+| fly_gust | Pidgey | Wingbeats and banking along the island orbit |
 
-Each sheet has 16 columns of views and 16 rows of poses. The camera tilt matches
-the Three.js scene. To add a species, set its folder and framing in `CAST`,
-check its poser and animation names, then map the GLB anchor in
-`src/components/partners.js`. Verify that all frames have transparent margins
-and that the feet meet the ground when rotating the scene.
+Keep the locator nodes used by `src/components/partners.js`. The test samples
+a full turn of the island while tracking both jaws and the start of the jet.
+To refresh the static logo and favicon, run `python wiki/models/portrait.py local/cobblemon.jar`.
 
-The renders adapt the models, textures and animation poses in
+The web meshes, animations and renders adapt assets from
 [Cobblemon 1.8.4](https://modrinth.com/mod/cobblemon) by the Cobblemon team
 and contributors. Each of these four model folders includes the same
 [CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/) terms.
-The rendered adaptations retain those terms. Only the rendered images are shipped.
+The adaptations retain those terms.

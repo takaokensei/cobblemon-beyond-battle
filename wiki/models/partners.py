@@ -1,89 +1,135 @@
-"""Render directional character loops with Blender 5.3.1. See README.md."""
+"""Bake the wiki's articulated, vertex-painted partners with Blender 5.3.1."""
 import math
-import subprocess
 import sys
-import tempfile
-import zipfile
+from collections import defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "tools/blender"))
 from pokemon import FPS, Pokemon, Vector, bpy
 
-# Folder, camera diameter and camera target height in blocks.
-CAST = {
-    "0004_charmander": (2.55, .48),
-    "0007_squirtle": (1.85, .47),
-    "0001_bulbasaur": (1.75, .4),
-    "0016_pidgey": (2.25, .45),
-}
-STEPS = 16
+CAST = ("0004_charmander", "0007_squirtle", "0001_bulbasaur", "0016_pidgey")
+SOCKETS = {"locator_jaw_lower", "locator_jaw_upper", "locator_fire", "locator_mouth"}
 
 
-def render(jar, folder, diameter, height, out, preview):
-    flying = folder.endswith("pidgey")
-    p = Pokemon(jar, folder, "air_fly" if flying else "ground_idle",
-                model="bulbasaur_male" if folder.endswith("bulbasaur") else None)
-    p.stage(width=128, height=128)
+def paint(p):
+    """Turn opaque texel runs into flat painted faces, grouped by moving part."""
+    image = p.material.node_tree.nodes["Image Texture"].image
+    width, height = image.size
+    pixels = image.pixels[:]
+    parts = defaultdict(list)
+    for obj in list(p.scene.objects):
+        if obj.type != "MESH":
+            continue
+        if all(abs(s) > .001 for s in obj.matrix_world.to_scale()) and obj.parent.name not in ("fire", "fire2"):
+            parts[obj.parent].append(obj.data)
+        bpy.data.objects.remove(obj, do_unlink=True)
+
+    for bone, meshes in parts.items():
+        points, faces, colors = [], [], []
+        for mesh in meshes:
+            center = sum((v.co for v in mesh.vertices), Vector()) / len(mesh.vertices)
+            for face in mesh.polygons:
+                if face.area < 1e-6:
+                    continue
+                a, b, _, d = [mesh.vertices[i].co for i in face.vertices]
+                inward = (b - a).cross(d - a).dot(face.center - center) < 0
+                uv = [mesh.uv_layers.active.data[i].uv for i in face.loop_indices]
+                u, v = uv[0]
+                du, dv = uv[1].x - u, uv[3].y - v
+                nx, ny = max(1, round(abs(du) * width)), max(1, round(abs(dv) * height))
+                right, down = (b - a) / nx, (d - a) / ny
+                for y in range(ny):
+                    row = []
+                    for x in range(nx):
+                        px = int((u + du * (x + .5) / nx) * width) % width
+                        py = int((v + dv * (y + .5) / ny) * height) % height
+                        i = 4 * (py * width + px)
+                        row.append(pixels[i:i+3] if pixels[i+3] > .5 else None)
+                    x = 0
+                    while x < nx:
+                        end = x + 1
+                        while end < nx and row[end] == row[x]:
+                            end += 1
+                        if row[x]:
+                            start = a + down * y + right * x
+                            edge = right * (end - x)
+                            indices = tuple(range(len(points), len(points) + 4))
+                            faces.append(indices[::-1] if inward else indices)
+                            points.extend((start, start + edge, start + edge + down, start + down))
+                            colors.extend([(*row[x], 1)] * 4)
+                        x = end
+        if not faces:
+            continue
+        mesh = bpy.data.meshes.new(bone.name + "_paint")
+        mesh.from_pydata(points, [], faces)
+        attr = mesh.color_attributes.new(name="Color", type="BYTE_COLOR", domain="POINT")
+        for item, color in zip(attr.data, colors):
+            item.color_srgb = color
+        part = bpy.data.objects.new(mesh.name, mesh)
+        p.scene.collection.objects.link(part)
+        part.parent = bone
+
+
+def animate(p, flight, attack):
     scene = p.scene
-    scene.cycles.samples = 16
-    scene.render.film_transparent = True
-    scene.render.use_persistent_data = True
-    scene.camera.data.type = "ORTHO"
-    scene.camera.data.ortho_scale = diameter
-    scene.objects["sun"].data.energy = 2.6
-    # The flight poser hides the folded wings. Other forms use separate accessories.
+    scene.render.fps = 30
+    scene.frame_start = 0
+    scene.frame_end = 40 if flight else 120
+    # Sample first so Blender's action evaluation cannot overwrite later poses.
+    samples = []
+    for f in range(scene.frame_end + 1):
+        phase = math.tau * f / scene.frame_end
+        p.pose(FPS * f / 30)
+        head = p.bones["head"]
+        if attack:
+            head.rotation_euler.x += math.radians(12 + 3 * math.sin(phase * 2))
+            p.bones["jaw"].rotation_euler.x += math.radians(43 + 5 * math.sin(phase * 2))
+            p.bones["torso2"].rotation_euler.x += math.radians(5 * math.sin(phase))
+        elif not flight:
+            head.rotation_euler.y += math.radians(18 * math.sin(phase))
+            head.rotation_euler.x += math.radians(7 * math.sin(phase * 2))
+        if "tail" in p.bones and not flight:
+            p.bones["tail"].rotation_euler.y += math.radians(14 * math.sin(phase - .7))
+        if "bulb" in p.bones:
+            p.bones["bulb"].rotation_euler.z += math.radians(5 * math.sin(phase - .5))
+            p.bones["ear_left"].rotation_euler.x += math.radians(22 * max(0, math.sin(phase)) ** 6)
+        samples.append({b: (b.location.copy(), b.rotation_euler.copy()) for b in p.bones.values()})
+    samples[-1] = samples[0]
+    for bone in samples[0]:
+        for i, prop in enumerate(("location", "rotation_euler")):
+            values = [sample[bone][i] for sample in samples]
+            if all(v == values[0] for v in values):
+                continue
+            for f, value in enumerate(values):
+                setattr(bone, prop, value)
+                bone.keyframe_insert(data_path=prop, frame=f)
+    scene.frame_set(0)
+
+
+def build(jar, folder, attack=False):
+    flight = folder.endswith("pidgey")
+    p = Pokemon(jar, folder, "air_fly" if flight else "ground_idle",
+                model="bulbasaur_male" if folder.endswith("bulbasaur") else None)
     for name in ("wings_closed", "face_ditto", "glasses", "vines"):
         if name in p.bones:
             p.idle.setdefault(name, {})["scale"] = 0
-    if p.name == "charmander":
-        with zipfile.ZipFile(jar) as pack:
-            flames = [p._material(pack.read(f"assets/cobblemon/textures/pokemon/{folder}/charmander_flame{i}.png"))
-                      for i in range(1, 5)]
-        for mat in flames:
-            nodes = mat.node_tree.nodes
-            shader = nodes["Principled BSDF"]
-            shader.inputs["Emission Strength"].default_value = 1.2
-            mat.node_tree.links.new(nodes["Image Texture"].outputs["Color"], shader.inputs["Emission Color"])
-    for row in range(1 if preview else STEPS):
-        if p.name == "charmander":
-            for obj in scene.objects:
-                if obj.type == "MESH" and obj.parent.name in ("fire", "fire2"):
-                    obj.data.materials[0] = flames[row % 4]
-        phase = math.tau * row / STEPS
-        p.pose(FPS * row / STEPS * (2 / 3 if flying else 4))
-        if not flying:
-            # Look around, with a nod on the return and a delayed tail or ear accent.
-            p.bones["head"].rotation_euler.y += math.radians(18 * math.sin(phase))
-            p.bones["head"].rotation_euler.x += math.radians(7 * math.sin(phase * 2))
-            if "tail" in p.bones:
-                p.bones["tail"].rotation_euler.y += math.radians(14 * math.sin(phase - .7))
-            if "bulb" in p.bones:
-                p.bones["bulb"].rotation_euler.z += math.radians(5 * math.sin(phase - .5))
-                p.bones["ear_left"].rotation_euler.x += math.radians(22 * max(0, math.sin(phase)) ** 6)
-        for col in range(0, STEPS, 4 if preview else 1):
-            angle = math.tau * col / STEPS
-            eye = Vector((math.sin(angle), math.cos(angle), math.tan(.44)))
-            scene.camera.location = Vector((0, 0, height)) + eye * 5
-            scene.camera.rotation_euler = (-eye).to_track_quat("-Z", "Y").to_euler()
-            scene.render.filepath = str(out / f"{p.name}-{row}-{col}.png")
-            bpy.ops.render.render(write_still=True)
-            if not preview and p.name == "charmander" and row == 0 and col == 2:
-                scene.render.resolution_x = scene.render.resolution_y = 384
-                scene.cycles.samples = 64
-                scene.render.filepath = str(out / "logo.png")
-                bpy.ops.render.render(write_still=True)
-                scene.render.resolution_x = scene.render.resolution_y = 128
-                scene.cycles.samples = 16
+    p.pose(0)
+    paint(p)
+    animate(p, flight, attack)
+    for bone in reversed(list(p.bones.values())):
+        if not bone.children and bone.name not in SOCKETS:
+            bpy.data.objects.remove(bone, do_unlink=True)
+    name = p.name + ("-jet" if attack else "")
+    bpy.ops.export_scene.gltf(
+        filepath=str(HERE.parent / "public/partners" / (name + ".glb")),
+        export_format="GLB", export_materials="NONE", export_active_vertex_color_when_no_material=True,
+        export_animation_mode="SCENE", export_anim_scene_split_object=False, export_frame_range=True, export_force_sampling=True,
+        export_copyright="Adapted from Cobblemon 1.8.4 contributors, CC BY-NC 3.0 https://creativecommons.org/licenses/by-nc/3.0/",
+    )
 
 
 if __name__ == "__main__":
-    jar = Path(sys.argv[1]).resolve()
-    preview = "--preview" in sys.argv
-    with tempfile.TemporaryDirectory() as tmp:
-        out = Path(sys.argv[2]).resolve() if preview else Path(tmp)
-        out.mkdir(exist_ok=True)
-        for folder, dims in CAST.items():
-            render(jar, folder, *dims, out, preview)
-            if not preview:
-                subprocess.run(["node", HERE / "pack.mjs", out, folder.split("_")[1], str(STEPS)], check=True)
+    for folder in CAST:
+        build(sys.argv[1], folder)
+    build(sys.argv[1], CAST[0], attack=True)
