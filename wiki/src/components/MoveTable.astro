@@ -1,0 +1,47 @@
+---
+import { moves } from '../data/mod.mjs';
+import Type from './Type.astro';
+const types = [...new Set(moves.map((move) => move.type))].sort();
+---
+<div class="finder not-content" data-finder>
+  <label>Move <input type="search" placeholder="Thunderbolt" data-text /></label>
+  <label>Type
+    <select data-type>
+      <option value="">All types</option>
+      {types.map((type) => <option>{type}</option>)}
+    </select>
+  </label>
+  <output data-count aria-live="polite">{moves.length} moves</output>
+</div>
+<table class="moves">
+  <thead><tr><th>Move</th><th>Type</th><th>Reach</th></tr></thead>
+  <tbody>
+    {moves.map((move) => (
+      <tr data-name={move.name.toLowerCase()} data-kind={move.type}>
+        <td>{move.name}</td>
+        <td><Type name={move.type} /></td>
+        <td>{move.contact ? 'Close' : `${move.range} blocks`}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+<script>
+  for (const finder of document.querySelectorAll<HTMLElement>('[data-finder]')) {
+    const rows = [...finder.parentElement!.querySelectorAll<HTMLElement>('table.moves tbody tr')];
+    const text = finder.querySelector<HTMLInputElement>('[data-text]')!;
+    const type = finder.querySelector<HTMLSelectElement>('[data-type]')!;
+    const count = finder.querySelector('[data-count]')!;
+    const update = () => {
+      let shown = 0;
+      for (const row of rows) {
+        const fits = row.dataset.name!.includes(text.value.trim().toLowerCase()) && (!type.value || row.dataset.kind === type.value);
+        row.hidden = !fits;
+        if (fits) shown++;
+      }
+      count.textContent = shown === 1 ? '1 move' : `${shown} moves`;
+    };
+    text.addEventListener('input', update);
+    type.addEventListener('change', update);
+    update();
+  }
+</script>
