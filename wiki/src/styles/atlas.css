@@ -72,3 +72,14 @@ h1,h2,h3,.brand,.guides strong {font-family:var(--display);font-weight:800}
  .stage p {font-size:.85rem}
  .stage .shortcuts,.stage .revision,.stage .edition {grid-column:1/-1}
 }
+
+@media (hover:hover) {
+  .mast :is(button,a):hover {color:var(--leaf)}
+  .guides a:hover,.cta:hover {transform:translateY(-2px)}
+}
+@media(prefers-reduced-motion:no-preference){
+  @view-transition {navigation:auto}
+  :root,.atlas,header.header,.horizon,.stage,.panel {transition:background-color var(--theme), color var(--theme)}
+  :is(button,.cta,summary,.guides a) {transition:transform var(--press),border-color var(--press),color var(--press)}
+}
+:is(button,.cta,summary,.guides a):active {transform:translateY(2px)}

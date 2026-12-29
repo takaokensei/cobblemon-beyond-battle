@@ -119,12 +119,12 @@ test('island failure, retry, WebGL recovery and fallback partner', async ({ page
 test('rotate, pause, reduced motion, reload', async ({ page }) => {
   await page.goto('moves/');
   await expect(page.locator('.scene.ready')).toBeVisible({ timeout: 18000 });
-  await page.locator('[data-turn="1"]').press('Enter');
+  await page.locator('canvas').press('ArrowRight');
   await expect(page.locator('[data-pause]')).toBeHidden();
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.locator('[data-pause]').click();
   await page.reload();
-  await expect(page.locator('[data-pause]')).toHaveText('Resume', { timeout: 15000 });
+  await expect(page.locator('[data-pause]')).toHaveAccessibleName('Resume', { timeout: 15000 });
 });
 for (const kind of ['bundle', 'WebGL'])
   test('static recovery without ' + kind, async ({ page }) => {
@@ -179,6 +179,7 @@ test('keyboard can switch between poster and 3D without accumulating WebGL conte
     await load.press('Enter');
     await expect(page.locator('[data-turn="-1"]')).toBeFocused({ timeout: 15000 });
     const previous = await page.locator('canvas').evaluateHandle((c) => c.getContext('webgl2'));
+    await page.locator('.tools [popovertarget]').click();
     await page.locator('[data-save]').press('Enter');
     await expect(load).toBeFocused();
     await expect.poll(() => previous.evaluate((gl) => gl.isContextLost())).toBe(true);
@@ -206,7 +207,7 @@ test('slow frames activate batching and keep the scene interactive', async ({ pa
   expect(stats.triangles).toBeGreaterThan(20000);
   await page.locator('[data-pause]').click();
   const before = await canvas.screenshot();
-  await page.locator('[data-turn="1"]').press('Enter');
+  await page.locator('canvas').press('ArrowRight');
   expect(await canvas.screenshot()).not.toEqual(before);
   expect(errors).toEqual([]);
 });
@@ -227,6 +228,7 @@ test('leaf control follows motion and pause settings', async ({ page }) => {
   const leaf = page.locator('[data-leaf]');
   await expect(leaf).toBeHidden();
   await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.locator('.tools [popovertarget]').click();
   await leaf.press('Enter');
   await page.locator('[data-pause]').click();
   await expect(leaf).toBeHidden();

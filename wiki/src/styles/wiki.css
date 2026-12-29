@@ -180,9 +180,11 @@ h3 {
   background: var(--sl-color-bg-sidebar);
   color: var(--heading);
 }
+@media (hover:hover) {
 .sl-markdown-content tbody tr:hover {
   background: color-mix(in srgb, var(--leaf) 7%, transparent);
-}
+}}
+
 .finder {
   border: 1px solid var(--line);
   background: var(--paper);
@@ -243,11 +245,13 @@ h3 {
   text-decoration: none;
   color: var(--heading);
 }
+@media (hover:hover) {
 .guides a:hover,
 .guides a:focus-visible {
   border-color: var(--ink);
   box-shadow: 0 3px 0 var(--ink);
-}
+}}
+
 .guides svg {
   width: 2rem;
   filter: drop-shadow(0 2px 0 var(--swatch-21));

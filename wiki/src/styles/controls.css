@@ -25,21 +25,25 @@
   padding: 0.45rem 0.85rem;
   text-decoration: none;
 }
+@media (hover:hover) {
 :is(.scene, .finder, .commands) button:hover,
 .cta:hover,
 .all-guides summary:hover {
   border-color: var(--leaf);
   color: var(--leaf);
-}
+}}
+
 .cta:not(.alt) {
   background: var(--leaf);
   color: var(--sl-color-bg);
   border-color: transparent;
   box-shadow: 0 3px 0 var(--swatch-24);
 }
+@media (hover:hover) {
 .cta:not(.alt):hover {
   filter: brightness(1.08);
-}
+}}
+
 .skip-guides,
 .copy-status:empty {
   position: absolute;

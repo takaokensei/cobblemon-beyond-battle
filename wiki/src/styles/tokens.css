@@ -42,6 +42,9 @@
   --sl-color-accent-high: var(--leaf);
 }
 :root {
+  --reveal: 320ms;
+  --theme: 260ms;
+  --press: 120ms;
   --focus: var(--leaf);
   --gap: 0.8rem;
   --anchor: calc(var(--sl-nav-height) + 3.5rem);

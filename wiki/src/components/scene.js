@@ -241,12 +241,25 @@ export async function show(figure, fail) {
     visible = false,
     paused = false;
   const pause = figure.querySelector('[data-pause]');
-  const pauseText = pause.textContent;
+  const pauseText = pause.ariaLabel;
+  canvas.removeAttribute('aria-hidden');
+  canvas.tabIndex = 0;
+  canvas.role = 'group';
+  canvas.ariaLabel = figure.querySelector('img').alt + (document.documentElement.lang.startsWith('pt')
+    ? ' Use as setas para girar, Home para voltar e espaço para pausar.'
+    : ' Use arrows to rotate, Home to reset and space to pause.');
+  canvas.addEventListener('keydown', e => {
+    const direction = {ArrowLeft:-1, ArrowRight:1, Home:0}[e.key];
+    if (direction !== undefined) figure.querySelector('[data-turn="'+direction+'"]').click();
+    else if (e.key === ' ' && !still.matches) pause.click();
+    else return;
+    e.preventDefault();
+  }, {signal});
   try {
     paused = localStorage.getItem('island.pause') === 'true';
   } catch {}
   const frozen = () => paused || still.matches;
-  if (home && frozen()) clock = 2.18;
+  
   const leaf = figure.querySelector('[data-leaf]');
   const trigger = () => {
     if (!frozen()) drawPartners.trigger?.(clock);
@@ -273,7 +286,7 @@ export async function show(figure, fail) {
     const dt = last ? (now - last) / 1000 : 0;
     last = now;
     clock += Math.min(0.25, dt);
-    night += Math.sign(theme() - night) * Math.min(Math.abs(theme() - night), dt / 0.6);
+    night += Math.sign(theme() - night) * Math.min(Math.abs(theme() - night), dt / 0.26);
     // Avoid degrading a scene because of a single shader compilation or background tab.
     if (dt > 0 && samples < 32) {
       samples++;
@@ -312,7 +325,8 @@ export async function show(figure, fail) {
     last = 0;
     if (leaf) leaf.hidden = frozen() || !drawPartners.trigger;
     pause.hidden = still.matches;
-    pause.textContent = paused ? pause.dataset.play : pauseText;
+    pause.setAttribute("aria-pressed", String(paused));
+    pause.ariaLabel = paused ? pause.dataset.play : pauseText;
     if (frozen()) {
       push = 0;
       target = null;
@@ -441,7 +455,10 @@ export async function show(figure, fail) {
     resources.forEach((r) => r.dispose());
     renderer.dispose();
     if (!renderer.getContext().isContextLost()) renderer.forceContextLoss();
-    canvas.replaceWith(canvas.cloneNode(false));
+    const replacement = canvas.cloneNode(false);
+    replacement.removeAttribute('tabindex');
+    replacement.setAttribute('aria-hidden','true');
+    canvas.replaceWith(replacement);
   }
   try {
     place();

@@ -16,8 +16,7 @@ const pt = locale === 'pt-br';
   </div>
   <div class="words">
     <div class="edition">
-      Fabric ◆ Minecraft {deps.minecraft}
-      · 
+      Fabric ◆ Minecraft {deps.minecraft}{' · '}
       Cobblemon {cobble} ◆ Java {deps.java.replace('>=', '')}+
     </div>
     <h1 id="_top" data-page-title>
@@ -42,8 +41,7 @@ const pt = locale === 'pt-br';
       {pt ? 'Guia' : 'Docs for'} {docs} ·{' '}
       <a href={repo + '/blob/main/CHANGELOG.md#' + docs.replaceAll('.', '')}>
         {pt ? 'Novidades' : 'What changed'}
-      </a>{' '}
-      · <a href="install/#limits">{pt ? 'Limitações' : 'Known limitations'}</a>
+      </a>{' '}{' · '}<a href="install/#limits">{pt ? 'Limitações' : 'Known limitations'}</a>
       <span class="locale-shortcut">
         {' '}
         ·{' '}
