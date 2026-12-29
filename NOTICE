@@ -9,6 +9,16 @@ are used at runtime and are not included in this repository. Screenshots and
 animation previews in the documentation show Cobblemon's models; those models
 belong to their authors and are not covered by this repository's license.
 
+The wiki has renders adapted from the Charmander, Squirtle, Bulbasaur and Pidgey
+models, textures and animations of Cobblemon 1.8.4, by the Cobblemon team and
+contributors. They are licensed under CC BY-NC 3.0
+(https://creativecommons.org/licenses/by-nc/3.0/), not under the Apache License,
+and may not be used commercially. These files are:
+  wiki/public/partners/*.webp
+  wiki/public/favicon.png
+  wiki/src/assets/logo.png
+  wiki/models/review.jpg
+
 The speech recognition library and voice models by Vosk
 (https://alphacephei.com/vosk/) keep their own licenses.
 
