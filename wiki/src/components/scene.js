@@ -126,6 +126,12 @@ export async function show(figure) {
     renderer.render(scene, camera);
   };
 
+  figure.querySelector('.rotate').addEventListener('click', () => {
+    push = 0;
+    dragged += Math.PI / 4;
+    turn += Math.PI / 4;
+    draw(clock || 0.6);
+  });
   canvas.addEventListener('pointerdown', (e) => { held = e.clientX; canvas.setPointerCapture(e.pointerId); });
   canvas.addEventListener('pointermove', (e) => {
     if (held === null) return;
