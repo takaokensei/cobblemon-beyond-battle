@@ -1,0 +1,22 @@
+---
+// A 3D scene made in Blender (see wiki/models). `wide` is the big one of the home page.
+const { name, label, wide = false, side = -0.5 } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<figure class:list={['scene', { wide }]} data-scene={`${base}/models/${name}.glb`} data-side={side}>
+  <canvas role="img" aria-label={label}></canvas>
+  <noscript>{label}</noscript>
+</figure>
+<script>
+  const figures = document.querySelectorAll<HTMLElement>('[data-scene]');
+  const near = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      near.unobserve(target);
+      import('./scene.js')
+        .then(({ show }) => show(target as HTMLElement))
+        .catch(() => target.classList.add('failed'));
+    }
+  }, { rootMargin: '200px' });
+  figures.forEach((figure) => near.observe(figure));
+</script>
