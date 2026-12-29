@@ -1,0 +1,15 @@
+---
+import Hero from './Hero.astro';
+import GuideLinks from './GuideLinks.astro';
+import Footer from './Footer.astro';
+import Clip from './Clip.astro';
+const pt = Astro.locals.starlightRoute.locale === 'pt-br';
+---
+<main data-pagefind-body>
+  <Hero/>
+  <div class="atlas-body">
+    <Clip name="flamethrower" caption={pt ? 'Segure G e solte para disparar.' : 'Hold G and release to fire.'}/>
+    <GuideLinks/>
+  </div>
+</main>
+<footer class="atlas-body"><Footer landing/></footer>

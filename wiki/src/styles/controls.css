@@ -35,7 +35,7 @@
   background: var(--leaf);
   color: var(--sl-color-bg);
   border-color: transparent;
-  box-shadow: 0 3px 0 #044d41;
+  box-shadow: 0 3px 0 var(--swatch-24);
 }
 .cta:not(.alt):hover {
   filter: brightness(1.08);
@@ -148,9 +148,9 @@
 }
 .panel {
   padding: 1rem 1.25rem;
-  border-inline-start: 4px solid var(--leaf);
+  border: 1px solid var(--line);
   background: var(--paper);
-  border-radius: 0.3rem 0.85rem 0.85rem 0.3rem;
+  border-radius: 0.85rem;
 }
 .wheel {
   display: flex;

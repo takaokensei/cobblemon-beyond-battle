@@ -10,7 +10,7 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     starlight({
-      title: 'Beyond Battle Wiki',
+      title: 'Beyond Battle',
       description: 'How to play Cobblemon Beyond Battle: orders, moves, field work, partners and servers.',
       logo: { src: './src/assets/logo.png', alt: '' },
       favicon: '/favicon.png',
@@ -19,7 +19,8 @@ export default defineConfig({
       components: {
         Head: './src/components/Head.astro',
         Search: './src/components/Search.astro',
-        Hero: './src/components/Hero.astro',
+        Header: './src/components/SiteHeader.astro',
+        PageFrame: './src/components/Frame.astro',
         Footer: './src/components/Footer.astro',
       },
       expressiveCode: { defaultProps: { wrap: true } },

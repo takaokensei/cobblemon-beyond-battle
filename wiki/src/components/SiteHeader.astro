@@ -1,0 +1,33 @@
+---
+import Search from './Search.astro';
+import { labels } from '../data/site.mjs';
+import logo from '../assets/logo.png';
+const pt = Astro.locals.starlightRoute.locale === 'pt-br';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+const root = base + (pt ? 'pt-br/' : '');
+const alternate = (pt ? base : base + 'pt-br/') + Astro.url.pathname.slice(root.length);
+const links = ['install','orders','moves','species','help'];
+---
+<div class="mast">
+  <a href={root} class="brand" aria-label="Beyond Battle"><img src={logo.src} width="42" height="42" alt=""/><span>Beyond Battle</span></a>
+  <nav aria-label={pt?'Guias':'Guides'}>
+    {links.map(slug => <a href={root+slug+'/'}>{pt? labels[slug] : slug[0].toUpperCase()+slug.slice(1)}</a>)}
+  </nav>
+  <Search/>
+  <button id="day" aria-label={pt?'Alternar tema':'Toggle theme'}><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+  <a class="language" href={alternate} hreflang={pt?'en':'pt-BR'}>{pt?'English':'Português'}</a>
+  <button popovertarget="atlas-menu" aria-label="Menu"><svg width="22" height="22" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 5h20M1 11h20M1 17h20"/></svg></button>
+  <div popover id="atlas-menu">
+    <a href={root+'#guides'}>{pt?'Todos os guias':'All guides'}</a>
+    {links.map(slug => <a href={root+slug+'/'}>{pt? labels[slug] : slug[0].toUpperCase()+slug.slice(1)}</a>)}
+    <a href={alternate}>{pt?'English':'Português'}</a>
+  </div>
+</div>
+<script>
+  document.querySelector('#day')?.addEventListener('click', () => {
+    const root = document.documentElement;
+    const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = theme;
+    try { localStorage.setItem('starlight-theme', theme); } catch {}
+  });
+</script>

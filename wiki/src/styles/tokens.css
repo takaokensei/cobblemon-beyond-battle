@@ -1,15 +1,13 @@
+@layer starlight, atlas;
+@layer atlas {
 :root {
   --sl-color-accent-low: #10313a;
-  --sl-color-accent: #267880;
-  --sl-color-accent-high: #a9f0e4;
   --sl-color-bg: #101c24;
   --sl-color-bg-nav: #0d1820;
   --sl-color-bg-sidebar: #0d1820;
 }
 :root[data-theme='light'] {
   --sl-color-accent-low: #d3f1ee;
-  --sl-color-accent: #1b6a72;
-  --sl-color-accent-high: #0f3f45;
   --sl-color-bg: #fbfcf8;
   --sl-color-bg-nav: #f4f7f2;
   --sl-color-bg-sidebar: #f4f7f2;
@@ -47,4 +45,44 @@
   --focus: var(--leaf);
   --gap: 0.8rem;
   --anchor: calc(var(--sl-nav-height) + 3.5rem);
+}
+
+:root {
+  --sl-font: "Plus Jakarta Sans Variable", sans-serif;
+  --sl-font-mono: "JetBrains Mono Variable", monospace;
+  --display: "Bricolage Grotesque Variable", sans-serif;
+  --sl-nav-height: 4rem;
+}
+:root {
+  --swatch-1: #0d1820;
+  --swatch-2: #10151f;
+  --swatch-3: #b9bfca;
+  --swatch-4: #ff9a52;
+  --swatch-5: #7bb6ff;
+  --swatch-6: #82d173;
+  --swatch-7: #ffd84d;
+  --swatch-8: #9be4e6;
+  --swatch-9: #f0928a;
+  --swatch-10: #d09af0;
+  --swatch-11: #e2b877;
+  --swatch-12: #b3c6ff;
+  --swatch-13: #ff9dbd;
+  --swatch-14: #bccb4e;
+  --swatch-15: #d0c08a;
+  --swatch-16: #b7a3e0;
+  --swatch-17: #9da5ff;
+  --swatch-18: #b5a79c;
+  --swatch-19: #aebfcf;
+  --swatch-20: #ffb3e2;
+  --swatch-21: #0002;
+  --swatch-22: #081c2512;
+  --swatch-23: #081c25b5;
+  --swatch-24: #044d41;
+  --swatch-25: #ecaa4c;
+  --swatch-26: #f37645;
+  --swatch-27: #70afff;
+  --swatch-28: #65bd70;
+  --swatch-29: #f28894;
+  --swatch-30: #ac99ff;
+}
 }

@@ -11,13 +11,13 @@ const pt = locale === 'pt-br';
   {pt ? 'Pular para guias' : 'Skip to guides'}
 </a>
 <div class="stage">
-  <div class="horizon">
+  <div class="horizon" aria-hidden="true">
     <Landscape />
   </div>
   <div class="words">
     <div class="edition">
       Fabric ◆ Minecraft {deps.minecraft}
-      <br />
+      · 
       Cobblemon {cobble} ◆ Java {deps.java.replace('>=', '')}+
     </div>
     <h1 id="_top" data-page-title>

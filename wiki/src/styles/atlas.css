@@ -1,0 +1,74 @@
+h1,h2,h3,.brand,.guides strong {font-family:var(--display);font-weight:800}
+.mast,.mast nav,.mast a,.mast button,.actions,.shortcuts {display:flex;align-items:center;gap:.7rem}
+.mast,.atlas-body {max-width:80rem;margin:auto}
+.mast {height:100%;padding-inline:.5rem;gap:.25rem}
+.mast a,.mast button {color:var(--heading);text-decoration:none;font-weight:650;min-height:44px;justify-content:center}
+.mast button {cursor:pointer;background:none;border:none;min-width:44px}
+.mast .brand {margin-right:auto;font-size:1.3rem;letter-spacing:-.025em}
+.mast nav,.mast .language {display:none}
+.mast site-search button[data-open-modal] {width:44px;padding:0}
+.mast site-search button :is(kbd,span) {display:none}
+#atlas-menu {margin:0 0 auto auto;padding:1rem;width:min(20rem,90vw);height:100%;background:var(--paper);border:0}
+#atlas-menu::backdrop {background:rgb(0 0 0 / .45)}
+#atlas-menu a {justify-content:start;border-bottom:1px solid var(--line)}
+.atlas {height:var(--sl-nav-height);background:var(--paper);border-bottom:1px solid var(--line)}
+.atlas-body {padding:1.5rem clamp(1rem,4vw,3rem)}
+.stage {display:grid;position:relative;isolation:isolate;padding:1rem max(4%, (100% - 76rem)/2);align-items:center;text-align:center}
+.horizon,.landscape {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.horizon {z-index:-1;background:linear-gradient(var(--sky),var(--mist));overflow:clip}
+@media(max-width:56.99rem) and (min-height:31rem), (max-width:42rem){.stage .horizon {height:clamp(19rem,88vw,31rem)} .stage .horizon::after {background:linear-gradient(0deg,var(--sl-color-bg),transparent 50%,var(--sl-color-bg))}}
+.horizon::after {content:'';position:absolute;inset:0;background:linear-gradient(0deg,var(--sl-color-bg),transparent 30%),linear-gradient(180deg,var(--sl-color-bg),transparent 75%)}
+[data-theme=light] .stars,.locale-shortcut {display:none}
+.stage .words {display:contents}
+.stage h1 {font-size:clamp(2rem,10vw,4.8rem);line-height:1;letter-spacing:-.025em}
+.stage em {color:var(--leaf);font-style:normal}
+.stage .wide {margin:0;height:clamp(14rem,70vw,26rem);background:none;grid-row:2}
+.stage p {font-size:1.08rem;max-width:34rem;margin:1rem auto;color:var(--heading)}
+.edition,.revision {font:600 .78rem/1.6 var(--sl-font-mono);color:var(--heading)}
+.edition {order:2;margin-top:1rem}
+.revision {order:3}
+.actions,.shortcuts {justify-content:center;flex-wrap:wrap;gap:.6rem}
+.actions {grid-row:3}
+.cta {gap:.45rem}
+.shortcuts a,.revision a {color:var(--heading);text-underline-offset:.25em;display:inline-block;min-height:24px}
+.shortcuts a {padding-block:.55rem;font-weight:700}
+.guides a {background:linear-gradient(125deg,color-mix(in srgb,var(--ink) 12%,var(--paper)),var(--paper))}
+@media(max-width:49.99rem){
+  [data-has-sidebar] .mast {padding-right:2.5rem}
+}
+@media(max-width:32rem){
+  .mast .brand span {display:none}
+  .stage .cta {font-size:.85rem}
+  .stage .alt {grid-row:4}
+  .stage .words p {font-size:.95rem}
+}
+@media(max-width:40rem){.atlas-body .guides {grid-template-columns:1fr}}
+@media(min-width:40rem){
+  .atlas-body .guides {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .guides a:is(:first-child,:last-child) {grid-column:span 2}
+}
+@media(min-width:57rem),(min-width:42rem) and (max-height:31rem){
+  .stage {grid-template-columns:44% 56%;text-align:left;padding-block:clamp(1rem,4vw,4rem)}
+  .stage .words {display:block}
+  .stage h1 {font-size:clamp(4rem,7.7vw,7rem);line-height:.95;margin-top:1rem}
+  .stage em {display:block}
+  .stage .wide {grid-row:auto;height:clamp(26rem,43vw,38rem)}
+  .horizon::after {background:linear-gradient(0deg,var(--sl-color-bg),transparent 24%),linear-gradient(90deg,var(--sl-color-bg) 6%,color-mix(in srgb,var(--sl-color-bg) 95%,transparent) 38%,transparent 80%)}
+  .actions,.shortcuts {justify-content:start}
+  .shortcuts {margin-block:.8rem;gap:1rem}
+}
+@media(min-width:64rem){
+ .mast nav,.mast .language {display:flex;font-size:.94rem;gap:1.3rem;margin-right:1rem}
+ .mast [popovertarget] {display:none}
+}
+@media(min-width:42rem) and (max-height:31rem){
+ .stage {padding-block:0}
+ .stage h1 {font-size:2.4rem}
+ .stage em {display:inline}
+ .stage .wide {height:78vh}
+ .stage .words {display:contents}
+ .stage .wide {grid-area:1/2/4/3}
+ .stage .actions {grid-row:2}
+ .stage p {font-size:.85rem}
+ .stage .shortcuts,.stage .revision,.stage .edition {grid-column:1/-1}
+}

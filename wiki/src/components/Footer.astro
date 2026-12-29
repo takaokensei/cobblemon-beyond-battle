@@ -4,7 +4,7 @@ import { cobble } from '../data/site.mjs';
 const pt = Astro.locals.starlightRoute.locale === 'pt-br';
 ---
 
-<Default />
+{!Astro.props.landing && <Default />}
 <p class="notice">
   {pt
     ? 'Projeto de fãs sem afiliação ou apoio oficial de'

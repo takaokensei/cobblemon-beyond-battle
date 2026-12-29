@@ -1,30 +1,13 @@
 ---
-// A stepped skyline, drawn on the same grid at every viewport size.
-const ridge = (level: number, offset: number) => {
-  const points = Array.from({length: 121}, (_, i) => {
-    const wave = Math.sin(i * .17 + offset) * 4 + Math.cos(i * .42) * 1.8 + Math.sin(i * .71 + offset);
-    return 'H' + i * 4 + 'V' + (level + Math.round(wave) * 2);
-  });
-  return 'M0 150' + points.join('') + 'V150Z';
-};
-const trees = Array.from({length: 64}, (_, i) => ({
-  x: i * 8, y: 143 + Math.round(4 * Math.sin(i * .42)), size: .65 + (i * 7 % 13) / 18,
-}));
+let seed = 731;
+const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+const stars = Array.from({length:160}, () => [random()*99,random()*77,random()*1.4+.7,random()*.6+.3]);
+const woods = Array.from({length:54}, (_,i) => [i*64, 115 + Math.floor(48*Math.sin(i*.38)+random()*36)]);
 ---
-<svg class="landscape" aria-hidden="true" viewBox="0 0 480 150" preserveAspectRatio="none" shape-rendering="crispEdges">
-  <defs>
-    <path id="pine" d="M-1 0v-5h-5v-3h2v-3h-1v-2h2v-3h-1v-2h2v-4h1v-3h2v3h1v4h2v2h-1v3h2v2H4v3h2v3H1v5Z"/>
-    <path id="cloud" d="M0 0h54v-3h-6v-4H37v-4h-5v-3H19v3h-4v5H5v3H0Z"/>
-  </defs>
-  <g fill="var(--cloud)">
-    <use href="#cloud" x="12" y="39"/><use href="#cloud" transform="translate(199 22) scale(.66)"/>
-    <use href="#cloud" x="396" y="42"/><use href="#cloud" transform="translate(255 68) scale(.55)"/>
-    <use href="#cloud" transform="translate(454 76) scale(.84)"/>
-  </g>
-  <path d={ridge(101, 1)} fill="var(--far)"/>
-  <path d={ridge(117, 4)} fill="var(--near)"/>
-  <g fill="var(--forest)">
-    {trees.map(({x,y,size}) => <use href="#pine" transform={`translate(${x} ${y}) scale(${size})`} />)}
-    <path d={ridge(142, 2)}/>
-  </g>
+<svg class="landscape" aria-hidden="true" width="100%" height="100%">
+  <g class="stars">{stars.map(([x,y,r,o])=><circle cx={x+'%'} cy={y+'%'} r={r} opacity={o} fill="currentColor"/>)}</g>
+  <svg y="30%" height="70%" width="100%" viewBox="0 0 3456 360" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges">
+    <path fill="var(--far)" d="M0 220L600 60 910 245 1400 100 1640 200 1900 130 2130 240 2400 65 3100 230 3456 150V360H0Z"/>
+    {woods.map(([x,y])=><path transform={`translate(${x} ${y}) scale(5)`} fill="var(--near)" d="M6 0h2v4h2v4h2v3h-2v2h3v4h-2v2h3v4H0v-4h3v-2H1v-4h3v-2H2V8h2V4h2zM6 22h2v8H6zM0 27h14v55H0z"/>)}
+  </svg>
 </svg>
