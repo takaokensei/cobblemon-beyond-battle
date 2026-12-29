@@ -1,0 +1,46 @@
+---
+title: Cobblemon Beyond Battle
+description: Your Pokémon use their moves outside battle, defend you, gather and live beside you.
+template: splash
+hero:
+  image:
+    file: ../../assets/logo.png
+    alt: ''
+  tagline: Point. Give the order. Watch them go.
+  actions:
+    - text: Install
+      link: install/
+      icon: right-arrow
+    - text: Modrinth
+      link: https://modrinth.com/project/vYO2G23v
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import Clip from '../../components/Clip.astro';
+import { count } from '../../data/mod.mjs';
+
+<Clip name="flamethrower" caption="Charmander charges and fires Flamethrower." />
+
+## Where do you want to start?
+
+<CardGrid>
+  <LinkCard title="Your first ten minutes" description="Send out a partner, open the wheel and give your first orders." href="first-ten-minutes/" />
+  <LinkCard title="Moves" description={`All ${count.moves} moves that work outside battle, by type.`} href="moves/" />
+  <LinkCard title="Species" description={`${count.attacks} species with their own attack, ${count.habits} with a habit.`} href="species/" />
+  <LinkCard title="Field work" description="What each type can do for your base." href="field-work/" />
+  <LinkCard title="Life with partners" description="Petting, photos, swimming, treasure and what they do on their own." href="life/" />
+  <LinkCard title="Help" description="Something does not work? Start here." href="help/" />
+</CardGrid>
+
+## What the mod adds
+
+- **Moves in the world.** Aim at a block or a monster and press **G**. Hold it to charge.
+- **A partner that fights with you.** It hits back when a monster attacks you.
+- **Work.** Ask for wood, stone or ore, or let a team run your farm. This is off until you allow it.
+- **Company.** Partners react to the weather, to danger, to music and to you.
+
+Moves never hurt players, villagers, animals or other Pokémon, and fire does not spread.
+
+This wiki covers only Beyond Battle. For catching, evolution and battles, see the [Cobblemon wiki](https://wiki.cobblemon.com/index.php/Main_Page).

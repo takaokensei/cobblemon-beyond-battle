@@ -1,0 +1,16 @@
+---
+import { boosts, recipes } from '../data/mod.mjs';
+const { type } = Astro.props;
+const rows = recipes(type);
+const helped = boosts(type);
+---
+{helped.length > 0 && <p><strong>Held items that help:</strong> {helped.join(', ')}</p>}
+{rows.length > 0 && (
+  <details>
+    <summary>Recipes ({rows.length})</summary>
+    <table>
+      <thead><tr><th>From</th><th>To</th><th>Aim at</th></tr></thead>
+      <tbody>{rows.map((row) => <tr><td>{row.from}</td><td>{row.to}{row.note && ` (${row.note})`}</td><td>{row.on}</td></tr>)}</tbody>
+    </table>
+  </details>
+)}

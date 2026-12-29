@@ -1,0 +1,54 @@
+name: Wiki
+
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - wiki/**
+      - .github/workflows/wiki.yml
+      - src/main/kotlin/dev/companions/action/OfficialMoveCatalog.kt
+      - src/main/resources/data/companions/companions/**
+      - src/main/resources/assets/companions/bedrock/animations/**
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: wiki/package-lock.json
+      - run: npm ci
+        working-directory: wiki
+      - run: npm run build
+        working-directory: wiki
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: wiki/dist
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
