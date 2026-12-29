@@ -6,26 +6,28 @@ export function particles(model, palette, count) {
   batch.frustumCulled = false;
   batch.instanceMatrix.setUsage(DynamicDrawUsage);
   model.add(batch);
-  let index = 0;
+
   const nodes = [];
   function allocate(n) {
     return Array.from({ length: n }, (_, i) => {
       const node = new Object3D();
-      batch.setColorAt(index++, new Color(palette[Math.floor((i * palette.length) / n)]));
+      node.userData.tint = new Color(palette[Math.floor((i * palette.length) / n)]);
       model.add(node);
       nodes.push(node);
       return node;
     });
   }
   function upload() {
-    // Allocation order is tail, stream, sparks. The last two turn on together.
+    // Compact visible instances as the front and trailing edge travel.
     batch.count = 0;
     for (const node of nodes) {
-      if (!node.visible) break;
+      if (!node.visible) continue;
+      batch.setColorAt(batch.count, node.userData.tint);
       node.updateMatrix();
       batch.setMatrixAt(batch.count++, node.matrix);
     }
     batch.instanceMatrix.needsUpdate = true;
+    batch.instanceColor.needsUpdate = true;
   }
   return { allocate, upload };
 }

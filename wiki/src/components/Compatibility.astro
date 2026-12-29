@@ -1,5 +1,5 @@
 ---
-import { deps, docs, project, release } from '../data/site.mjs';
+import { repo, deps, docs, project, release } from '../data/site.mjs';
 const pt = Astro.locals.starlightRoute.locale === 'pt-br';
 const { download = false } = Astro.props;
 ---
@@ -17,6 +17,7 @@ const { download = false } = Astro.props;
   </strong>
   {download && (
     <p>
+      {release.pending && <a href={repo + '/releases/latest'}>{pt ? 'Baixar no GitHub' : 'Download on GitHub'}</a>}{' '}
       <a class="cta" href={project}>
         {release.pending
           ? pt
