@@ -12,8 +12,8 @@ from pokemon import FPS, Pokemon, Vector, bpy
 
 # Folder, camera diameter and camera target height in blocks.
 CAST = {
-    "0004_charmander": (2.1, .48),
-    "0007_squirtle": (1.65, .36),
+    "0004_charmander": (2.55, .48),
+    "0007_squirtle": (1.85, .47),
     "0001_bulbasaur": (1.75, .4),
     "0016_pidgey": (2.25, .45),
 }
@@ -68,6 +68,13 @@ def render(jar, folder, diameter, height, out, preview):
             scene.camera.rotation_euler = (-eye).to_track_quat("-Z", "Y").to_euler()
             scene.render.filepath = str(out / f"{p.name}-{row}-{col}.png")
             bpy.ops.render.render(write_still=True)
+            if not preview and p.name == "charmander" and row == 0 and col == 2:
+                scene.render.resolution_x = scene.render.resolution_y = 384
+                scene.cycles.samples = 64
+                scene.render.filepath = str(out / "logo.png")
+                bpy.ops.render.render(write_still=True)
+                scene.render.resolution_x = scene.render.resolution_y = 128
+                scene.cycles.samples = 16
 
 
 if __name__ == "__main__":
