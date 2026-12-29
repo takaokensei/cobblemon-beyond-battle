@@ -1,10 +1,17 @@
 ---
+import Landscape from './Landscape.astro';
 // A 3D scene made in Blender (see wiki/models). `wide` is the big one of the home page.
 const { name, label, wide = false, side = -0.5 } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <figure class:list={['scene', { wide }]} data-scene={`${base}/models/${name}.glb`} data-side={side}>
+  {!wide && <Landscape />}
   <canvas role="img" aria-label={label}></canvas>
+  <button type="button" class="rotate" title="Rotate the scene or drag the island">
+    <svg aria-hidden="true" width="17" height="16" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M20 12a9 8 0 1 1-2-7l2 2M20 1v6h-6"/>
+    </svg> Rotate
+  </button>
   <noscript>{label}</noscript>
 </figure>
 <script>
