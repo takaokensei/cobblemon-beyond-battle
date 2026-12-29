@@ -19,7 +19,7 @@
     "version": "1.0.0",
     "license": "Apache-2.0",
     "source": "https://github.com/takaokensei/cobblemon-beyond-battle/tree/main/wiki/models",
-    "changes": "Procedural island scenery and original placeholder shapes, baked contact shadows, Meshopt compression."
+    "changes": "Procedural island scenery and original placeholder shapes, Blender prop animation, baked contact shadows, Meshopt compression."
   },
   {
     "files": [
@@ -33,7 +33,7 @@
     "version": "Cobblemon 1.8.4",
     "license": "CC BY-NC 3.0 https://creativecommons.org/licenses/by-nc/3.0/",
     "source": "https://modrinth.com/mod/cobblemon/version/PdOzYHKU",
-    "changes": "Rigid parts with sampled vertex paint and baked poses. Includes a separate open-jaw clip. Model folder licenses in assets/cobblemon/bedrock/pokemon/models/{0001_bulbasaur,0004_charmander,0007_squirtle,0016_pidgey}/license."
+    "changes": "Rigid parts with sampled vertex paint and baked poses. Meshopt-compressed for web delivery. Includes a separate open-jaw clip. Model folder licenses in assets/cobblemon/bedrock/pokemon/models/{0001_bulbasaur,0004_charmander,0007_squirtle,0016_pidgey}/license."
   },
   {
     "files": [

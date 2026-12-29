@@ -2,7 +2,21 @@
 import { boosts, recipes } from '../data/mod.mjs';
 const pt = Astro.locals.starlightRoute.locale === 'pt-br';
 const { type } = Astro.props;
-const rows = recipes(type);
+import items from '../data/items-pt.json';
+function translate(text: string) {
+  return text.replace(/^(\d+ × )?(.+)$/, (_, quantity, name) => {
+    const value = items[name as keyof typeof items];
+    if (!value) throw new Error('Missing field work translation for ' + name);
+    return (quantity || '') + value;
+  });
+}
+const rows = recipes(type).map((row) => ({ ...row, fromPt: translate(row.from), toPt: translate(row.to) }));
+const note = (text: string) =>
+  pt
+    ? text
+        .replace(/up to (\d+) at a time/, 'até $1 por vez')
+        .replace('needs a strong partner', 'requer um parceiro forte')
+    : text;
 import { labels } from '../data/types';
 const typePt = labels[type[0].toUpperCase() + type.slice(1)];
 const target = (on: string) => (on === 'Blocks' ? 'Blocos' : 'Itens no chão');
@@ -11,7 +25,8 @@ const helped = boosts(type);
 
 {helped.length > 0 && (
   <p>
-    <strong>{pt ? 'Itens equipados que ajudam' : 'Held items that help'}</strong> {helped.join(', ')}
+    <strong>{pt ? 'Itens equipados que ajudam' : 'Held items that help'}</strong>{' '}
+    {(pt ? helped.map(translate) : helped).join(', ')}
   </p>
 )}
 {rows.length > 0 && (
@@ -30,11 +45,14 @@ const helped = boosts(type);
       </thead>
       <tbody>
         {rows.map((row) => (
-          <tr data-row="recipes" data-name={[type, typePt, row.from, row.to, row.on, target(row.on)].join(' ')}>
-            <td>{row.from}</td>
+          <tr
+            data-row="recipes"
+            data-name={[type, typePt, row.from, row.to, row.fromPt, row.toPt, row.on, target(row.on)].join(' ')}
+          >
+            <td>{pt ? row.fromPt : row.from}</td>
             <td>
-              {row.to}
-              {row.note && ` (${row.note})`}
+              {pt ? row.toPt : row.to}
+              {row.note && ` (${note(row.note)})`}
             </td>
             <td>{pt ? target(row.on) : row.on}</td>
           </tr>

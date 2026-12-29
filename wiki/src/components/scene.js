@@ -1,7 +1,9 @@
+import { bounds, frameCamera, orbit } from './framing.js';
+import { fastStage } from './fast-stage.js';
+import { props } from './props.js';
 import { partners } from './partners.js';
 import {
   ACESFilmicToneMapping,
-  Box3,
   DirectionalLight,
   Group,
   HemisphereLight,
@@ -11,7 +13,6 @@ import {
   PerspectiveCamera,
   PointLight,
   Scene,
-  Vector3,
   WebGLRenderer,
 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -31,11 +32,7 @@ const moves = {
     o.scale.y = o.userData.s.y * (1 + 0.022 * b);
     o.rotation.y = o.userData.r + 0.07 * Math.sin(t * 0.7 + p);
   },
-  fly: (o, t, p) => {
-    const a = t * 0.45 + p;
-    o.position.set(Math.cos(a) * 3.1, o.userData.p.y + 0.25 * Math.sin(t * 1.7), Math.sin(a) * 3.1);
-    o.rotation.set(0.18, -a - Math.PI / 2, 0);
-  },
+  fly: orbit,
   hover: (o, t, p) => {
     o.position.y = o.userData.p.y + 0.12 * Math.sin(t * 1.6 + p);
   },
@@ -89,7 +86,9 @@ export async function show(figure, fail) {
   for (const [actor, rev] of Object.entries(JSON.parse(figure.dataset.actors))) {
     fetchAsset(new URL('../partners/' + actor + '.glb?v=' + rev, url).href);
   }
-  const { scene: model } = await fetchAsset(url.href);
+  const { scene: model, animations } = await fetchAsset(url.href);
+  const environment = props(model, animations);
+  environment.sample(1.6);
 
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });
 
@@ -111,6 +110,7 @@ export async function show(figure, fail) {
     const kind = o.name.split('_')[0];
     if (!moves[kind]) return;
     o.userData = { s: o.scale.clone(), p: o.position.clone(), r: o.rotation.y };
+    if (environment.animated.has(o)) return;
     if (kind === 'drop') drops.push(o);
     actors.push([moves[kind], o]);
   });
@@ -127,16 +127,7 @@ export async function show(figure, fail) {
     JSON.parse(figure.dataset.actors),
   );
   drawPartners(1.6);
-  // Things that fly or fall should not push the camera away.
-  const box = new Box3();
-  const loose = (o) => o && (/^(drop|fly)/.test(o.name) || loose(o.parent));
-  model.updateMatrixWorld(true);
-  model.traverseVisible((o) => {
-    if (o.isMesh && !loose(o) && !o.name.startsWith('jet-')) box.expandByObject(o);
-  });
-  const size = box.getSize(new Vector3());
-  const middle = box.getCenter(new Vector3());
-  const radius = Math.max(size.x, size.z) / 2;
+  const { size, middle, radius } = bounds(model);
   const stage = new Group();
   model.position.sub(middle);
   stage.add(model);
@@ -176,7 +167,7 @@ export async function show(figure, fail) {
   });
 
   const camera = new PerspectiveCamera(26, 1, 0.1, 200);
-  const tilt = 0.44;
+
   // The scene swings around its best side, so that signs and faces stay in view.
   const side = Number(figure.dataset.side);
   let turn = side;
@@ -191,15 +182,7 @@ export async function show(figure, fail) {
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2, Math.sqrt(pixelBudget / (w * h))));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    const half = Math.tan((camera.fov * Math.PI) / 360);
-    const tall = size.y * Math.cos(tilt) + radius * 2 * Math.sin(tilt);
-    const far =
-      (figure.classList.contains('wide') ? 0.96 : 1) *
-        Math.max((radius * 1.2) / (half * camera.aspect), (tall * 0.5) / half) +
-      radius * 0.35;
-    camera.position.set(0, Math.sin(tilt) * far, Math.cos(tilt) * far);
-    camera.lookAt(0, 0, 0);
-    camera.updateProjectionMatrix();
+    frameCamera(camera, size, radius, figure.classList.contains('wide'));
   };
 
   // A short fading spray breaks up the lower edge of the waterfall.
@@ -209,6 +192,7 @@ export async function show(figure, fail) {
     model.add(mist);
     return mist;
   });
+  let batch;
   const draw = (t) => {
     for (const [i, [move, o]] of actors.entries()) move(o, t, i);
     spray.forEach((mist, i) => {
@@ -223,7 +207,9 @@ export async function show(figure, fail) {
       light.intensity = 5 + Math.sin(t * 11 + i) + Math.sin(t * 7.3);
     });
     stage.rotation.y = turn;
+    environment.sample(t);
     drawPartners(t);
+    batch?.();
     renderer.render(scene, camera);
   };
 
@@ -237,6 +223,14 @@ export async function show(figure, fail) {
     paused = localStorage.getItem('island.pause') === 'true';
   } catch {}
   const frozen = () => paused || still.matches;
+  function report() {
+    canvas.dataset.stats = JSON.stringify({
+      calls: renderer.info.render.calls,
+      triangles: renderer.info.render.triangles,
+      textures: renderer.info.memory.textures,
+      fast: !!batch,
+    });
+  }
   let samples = 0,
     slow = 0;
   const frame = (now) => {
@@ -244,15 +238,22 @@ export async function show(figure, fail) {
     last = now;
     clock += dt;
     // Avoid degrading a scene because of a single shader compilation or background tab.
-    if (dt > 0 && samples < 16) {
+    if (dt > 0 && samples < 32) {
       samples++;
-      if (dt > 0.05) slow++;
-      if (samples === 16 && slow >= 12) {
+      if (dt > 0.034) slow++;
+      if (samples === 16 && slow >= 10) {
         renderer.shadowMap.enabled = false;
         fires.forEach((light) => (light.visible = false));
+        batch = fastStage(scene, model, materials.toy);
+        model.children.filter((o) => o.isPointLight).forEach((o) => (o.visible = false));
         pixelBudget = 180000;
+        slow = 0;
         place();
       }
+    }
+    if (samples === 32 && batch && slow >= 10 && pixelBudget > 120000) {
+      pixelBudget = 120000;
+      place();
     }
     const step = Math.min(dt, 0.08);
     if (held === null && target !== null) {
@@ -267,6 +268,8 @@ export async function show(figure, fail) {
       push *= decay;
     }
     draw(clock);
+    if (samples === 16 || samples === 32) report();
+    if (samples === 32) samples++;
   };
   function update() {
     last = 0;
@@ -357,28 +360,27 @@ export async function show(figure, fail) {
   });
   function dispose() {
     controller.abort();
+    environment.dispose();
     resize.disconnect();
     view.disconnect();
     renderer.setAnimationLoop(null);
     const resources = new Set();
     scene.traverse((o) => {
+      if (o.isInstancedMesh) o.dispose();
       if (o.geometry) resources.add(o.geometry);
       if (o.material) resources.add(o.material);
       o.shadow?.dispose();
     });
     resources.forEach((r) => r.dispose());
     renderer.dispose();
+    if (!renderer.getContext().isContextLost()) renderer.forceContextLoss();
     canvas.replaceWith(canvas.cloneNode(false));
   }
   try {
     place();
     draw(clock);
     if (renderer.getContext().isContextLost()) throw Error('WebGL unavailable');
-    canvas.dataset.stats = JSON.stringify({
-      calls: renderer.info.render.calls,
-      triangles: renderer.info.render.triangles,
-      textures: renderer.info.memory.textures,
-    });
+    report();
     figure.classList.add('ready');
     resize.observe(viewport);
     view.observe(figure);

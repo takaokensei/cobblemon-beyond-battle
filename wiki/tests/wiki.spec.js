@@ -64,6 +64,14 @@ test.describe('Guides', () => {
     await page.keyboard.press('Escape');
     await expect(page.locator('site-search dialog')).not.toBeVisible();
   });
+  test('Portuguese and English recipe names lead to the same result', async ({ page }) => {
+    await page.goto('pt-br/field-work/');
+    const input = page.locator('.finder input');
+    for (const term of ['teia de aranha', 'cobweb']) {
+      await input.fill(term);
+      await expect(page.locator('details[open] tr[data-row]:visible').first()).toContainText('teia de aranha');
+    }
+  });
   test('recipe output and restore', async ({ page }) => {
     await page.goto('field-work/');
     const first = page.locator('[data-recipe]').first();
@@ -129,6 +137,11 @@ for (const kind of ['bundle', 'WebGL'])
     await page.goto('./');
     await expect(page.locator('.scene.failed [data-load]')).toBeVisible({ timeout: 12000 });
     expect(await page.locator('.scene img').evaluate((img) => img.naturalWidth)).toBe(960);
+    if (kind === 'bundle') {
+      await page.unroute('**/_astro/scene.*.js');
+      await page.locator('[data-load]').click();
+      await expect(page.locator('.scene.ready')).toBeVisible({ timeout: 18000 });
+    }
   });
 test('copy uses only executable commands', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
@@ -153,4 +166,44 @@ test('native video pause survives scrolling and a motion change', async ({ page 
   expect(
     await page.locator('video').evaluateAll((list) => list.filter((v) => !v.paused).length),
   ).toBeLessThanOrEqual(1);
+});
+
+test('keyboard can switch between poster and 3D without accumulating WebGL contexts', async ({ page }) => {
+  test.setTimeout(90000);
+  await page.addInitScript(() => localStorage.setItem('island.static', 'true'));
+  await page.goto('pt-br/install/');
+  const load = page.getByRole('button', { name: 'Carregar 3D' });
+  for (let i = 0; i < 10; i++) {
+    await load.press('Enter');
+    await expect(page.locator('[data-turn="-1"]')).toBeFocused({ timeout: 15000 });
+    const previous = await page.locator('canvas').evaluateHandle((c) => c.getContext('webgl2'));
+    await page.locator('[data-save]').press('Enter');
+    await expect(load).toBeFocused();
+    await expect.poll(() => previous.evaluate((gl) => gl.isContextLost())).toBe(true);
+    await previous.dispose();
+  }
+});
+
+test('slow frames activate batching and keep the scene interactive', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (m) => {
+    if (m.type() === 'error' && /shader|webgl/i.test(m.text())) errors.push(m.text());
+  });
+  await page.addInitScript(() => {
+    const raf = window.requestAnimationFrame.bind(window);
+    window.requestAnimationFrame = (callback) => raf((time) => callback(time * 4));
+  });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('./');
+  const canvas = page.locator('.scene.ready canvas');
+  await expect(canvas).toHaveAttribute('data-stats', /"fast":true/, { timeout: 25000 });
+  const stats = JSON.parse(await canvas.getAttribute('data-stats'));
+  expect(stats.calls).toBeLessThan(50);
+  expect(stats.triangles).toBeGreaterThan(20000);
+  await page.locator('[data-pause]').click();
+  const before = await canvas.screenshot();
+  await page.locator('[data-turn="1"]').press('Enter');
+  expect(await canvas.screenshot()).not.toEqual(before);
+  expect(errors).toEqual([]);
 });

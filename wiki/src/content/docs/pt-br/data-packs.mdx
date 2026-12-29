@@ -29,6 +29,21 @@ Em `pack.mcmeta`, salve `{"pack":{"pack_format":48,"description":"Teste"}}`. Par
 
 Como operador, execute `/reload` e confira `/datapack list enabled` e `logs/latest.log`. Ative o [trabalho](../field-work/), mire em quatro linhas jogadas no chão e toque em G com um parceiro Inseto. Espere uma teia. Para reverter, remova a pasta de teste e recarregue. Os itens já convertidos não voltam.
 
-As etapas são tentadas em ordem. Confira os [arquivos originais](https://github.com/takaokensei/cobblemon-beyond-battle/tree/main/src/main/resources/data/companions/companions/field_work) para outros tipos.
+## Etapas mais usadas
+
+| Etapa | Ação | Campos específicos |
+|---|---|---|
+| `replace` | Troca blocos | `blocks`, `open_above` |
+| `convert` | Transforma itens no chão | `from`, `to`, `per`, `limit` |
+| `smelt` | Aplica receitas da fornalha, inclusive de outros mods | — |
+| `grow` | Age como farinha de osso | `blocks`, `times` |
+| `pick` | Colhe frutos e mantém a planta | `blocks` |
+| `shake` | Sacode a folhagem para soltar itens | `blocks` |
+| `sweep` | Limpa plantas e recolhe itens | `blocks` |
+| `fell` | Derruba uma árvore | `blocks`, `leaves` |
+
+As etapas são tentadas em ordem. Cada etapa aceita `spread` para incluir blocos conectados, `reach` para estender o alcance, `cooldown` para definir a recarga em ticks e `says` para indicar a chave da mensagem.
+
+Confira os [arquivos originais](https://github.com/takaokensei/cobblemon-beyond-battle/tree/main/src/main/resources/data/companions/companions/field_work) para outros tipos.
 
 <Scene variant="compact" name="data-packs" side={-1.05} label="Caixas empilhadas." />

@@ -21,6 +21,11 @@ const special = files.flatMap((file) => {
   const key = names.find((key) => key.replaceAll('_', '').toLowerCase() === id);
   if (!key || file !== id + '.json' || !registry.includes('id = "' + id + '"'))
     throw Error('Orphan move ' + file);
+  const defaults = registry.split('id = "' + id + '"')[1].split('id = "')[0];
+  if (!defaults.includes('displayNamePtBr = "' + alias + '"'))
+    throw Error('Move alias differs from MoveCatalog for ' + id);
+  const expected = defaults.match(/mechanism = MoveMechanism\.(\w+)/)?.[1];
+  if (expected && expected !== mechanism) throw Error('Move mechanism differs from MoveCatalog for ' + id);
   const name = key
     .toLowerCase()
     .split('_')
@@ -69,6 +74,7 @@ export const moves = validate([...special, ...official('RANGED', false), ...offi
   .map((move) => ({ ...move, type: types[move.id], status: status.has(move.id) }))
   .sort((a, b) => a.name.localeCompare(b.name));
 
+for (const id of status) if (!moves.some((move) => move.id === id)) throw Error('Orphan status move ' + id);
 const moveNames = Object.fromEntries(moves.map((move) => [move.id, move.name]));
 const title = (name) => name[0].toUpperCase() + name.slice(1);
 
