@@ -1,13 +1,16 @@
 ---
 // The home page's title, with the 3D scene beside it instead of a picture.
 import { LinkButton } from '@astrojs/starlight/components';
+import Landscape from './Landscape.astro';
 import Scene from './Scene.astro';
 const { data } = Astro.locals.starlightRoute.entry;
 const { title = data.title, tagline, actions = [] } = data.hero ?? {};
 ---
 <div class="stage">
+  <div class="horizon"><Landscape /></div>
   <div class="words">
-    <h1 id="_top" data-page-title>{title}</h1>
+    <div class="edition">Fabric <span>◆</span> Minecraft 1.21.1</div>
+    <h1 id="_top" data-page-title>{title === 'Cobblemon Beyond Battle' ? <>Cobblemon <em>Beyond Battle</em></> : title}</h1>
     <p>{tagline}</p>
     <div class="actions">
       {actions.map(({ text, link, variant, icon }) => <LinkButton href={link} variant={variant} icon={icon?.name}>{text}</LinkButton>)}
