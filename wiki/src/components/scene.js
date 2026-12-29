@@ -1,3 +1,4 @@
+import { partners } from './partners.js';
 import {
   ACESFilmicToneMapping, Box3, DirectionalLight, Group, HemisphereLight, MeshBasicMaterial, MeshStandardMaterial,
   PCFSoftShadowMap, PerspectiveCamera, PointLight, Scene, Vector3, WebGLRenderer,
@@ -73,6 +74,7 @@ export async function show(figure) {
   model.position.sub(middle);
   stage.add(model);
 
+  const drawPartners = await partners(model, figure.dataset.scene);
   const scene = new Scene();
   scene.add(stage, new HemisphereLight('#dff1ff', '#6b5a72', 1.7));
   const sun = new DirectionalLight('#fff0d6', 3.1);
@@ -87,7 +89,7 @@ export async function show(figure) {
   scene.add(sun, rim);
   const fires = [];
   model.traverse((o) => {
-    if (!/^flame.*_0$/.test(o.name) || fires.length > 1) return;
+    if (!o.visible || !/^flame.*_0$/.test(o.name) || fires.length > 1) return;
     const light = new PointLight('#ff8a3c', 5, 5);
     light.position.copy(o.position).y += 0.6;
     model.add(light);
@@ -120,6 +122,7 @@ export async function show(figure) {
     for (const [i, [move, o]] of actors.entries()) move(o, t, i);
     fires.forEach((light, i) => { light.intensity = 5 + Math.sin(t * 11 + i) + Math.sin(t * 7.3); });
     stage.rotation.y = turn;
+    drawPartners(t, turn);
     renderer.render(scene, camera);
   };
 
