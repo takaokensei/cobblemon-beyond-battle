@@ -1,6 +1,7 @@
 ---
 import Search from './Search.astro';
-import { labels } from '../data/site.mjs';
+import { Icon } from '@astrojs/starlight/components';
+import { labels, repo } from '../data/site.mjs';
 import logo from '../assets/logo.webp';
 const pt = Astro.locals.starlightRoute.locale === 'pt-br';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
@@ -14,7 +15,11 @@ const links = ['install','orders','moves','species','help'];
     {links.map(slug => <a href={root+slug+'/'}>{pt? labels[slug] : slug[0].toUpperCase()+slug.slice(1)}</a>)}
   </nav>
   <Search/>
-  <button id="day" aria-label={pt?'Alternar tema':'Toggle theme'}><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+  <a class="github" href={repo} aria-label="GitHub"><Icon name="github" size="22px" /></a>
+  <button id="day" aria-label={pt?'Modo escuro':'Dark mode'} aria-pressed="false">
+    <Icon name="sun" class="sun" size="22px" />
+    <Icon name="moon" class="moon" size="22px" />
+  </button>
   <a class="language" href={alternate} hreflang={pt?'en':'pt-BR'} aria-label={pt?'English':'Português'}>
     <span>{pt?'English':'Português'}</span><b>{pt?'EN':'PT'}</b>
   </a>
@@ -22,12 +27,17 @@ const links = ['install','orders','moves','species','help'];
   <div popover id="atlas-menu">
     <a href={root+'#guides'}>{pt?'Todos os guias':'All guides'}</a>
     {links.map(slug => <a href={root+slug+'/'}>{pt? labels[slug] : slug[0].toUpperCase()+slug.slice(1)}</a>)}
+    <a class="github" href={repo} aria-label="GitHub"><Icon name="github" size="22px" /></a>
     <a href={alternate}>{pt?'English':'Português'}</a>
   </div>
 </div>
 <script>
-  document.querySelector('#day')?.addEventListener('click', () => {
-    const root = document.documentElement;
+  const root = document.documentElement;
+  const toggle = document.querySelector('#day')!;
+  const syncTheme = () => toggle.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+  syncTheme();
+  new MutationObserver(syncTheme).observe(root, { attributeFilter: ['data-theme'] });
+  toggle.addEventListener('click', () => {
     const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     root.dataset.theme = theme;
     try { localStorage.setItem('starlight-theme', theme); } catch {}

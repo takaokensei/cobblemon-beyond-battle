@@ -27,8 +27,8 @@ const commands = [
 </label>
 <span role="status" class="copy-status"></span>
 {[false, true].map(admin => (
-<section>
-  <h2>{admin ? (pt ? 'Dono ou operador' : 'Owner or operator') : (pt ? 'Jogador, se permitido' : 'Player, where allowed')}</h2>
+<section class="command-group">
+  <h2><span>{admin ? (pt ? 'Dono ou operador' : 'Owner or operator') : (pt ? 'Jogador' : 'Player')}</span>{!admin && (pt ? ', se permitido' : ', where allowed')}</h2>
 <div class="commands">
   {commands.filter(([cmd]) => / (allow|deny)$/.test(cmd) === admin).map(([cmd, en, br]) => {
     const full = '/companions' + (cmd.startsWith('farm') ? '' : ' ') + cmd;
@@ -54,9 +54,15 @@ const commands = [
   input.oninput = () => {
     const q = normalize(input.value);
     let count = 0;
-    for (const row of document.querySelectorAll<HTMLElement>('.commands>div')) {
-      row.hidden = !normalize(row.parentElement!.previousElementSibling!.textContent! + ' ' + row.firstElementChild!.textContent!).includes(q);
-      if (!row.hidden) count++;
+    for (const section of document.querySelectorAll<HTMLElement>('.command-group')) {
+      const roleMatches = normalize(section.querySelector('h2 span')!.textContent!).includes(q);
+      let matches = 0;
+      for (const row of section.querySelectorAll<HTMLElement>('.commands > div')) {
+        row.hidden = !roleMatches && !normalize(row.firstElementChild!.textContent!).includes(q);
+        if (!row.hidden) matches++;
+      }
+      section.hidden = matches === 0;
+      count += matches;
     }
     document.querySelector('.copy-status')!.textContent = count
       ? count + (pt ? ' comandos' : ' commands')

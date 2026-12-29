@@ -323,4 +323,3 @@ h3 {
 
 .notice a { color: var(--leaf); text-decoration: underline; text-underline-offset: .2em; }
 starlight-lang-select select { min-width: 8rem; }
-.commands:not(:has(> div:not([hidden]))) { display: none; }

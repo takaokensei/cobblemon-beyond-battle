@@ -4,13 +4,16 @@ h1,h2,h3,.brand,.guides strong {font-family:var(--display);font-weight:800}
 .mast {container-type:inline-size;height:100%;padding-inline:.5rem;gap:.25rem}
 .mast a,.mast button {color:var(--heading);text-decoration:none;font-weight:650;min-height:44px;justify-content:center}
 .mast button {cursor:pointer;background:none;border:none;min-width:44px}
+.mast .github {flex:none;width:44px;height:44px}
+#day .sun,[data-theme=dark] #day .moon {display:none}
+[data-theme=dark] #day .sun {display:block}
 .mast .brand {line-height:1.05;margin-right:auto;font-size:1.3rem;letter-spacing:-.025em}
 .mast nav,.mast .language {display:none}
 .mast site-search button[data-open-modal] {width:44px;padding:0}
 .mast site-search button :is(kbd,span) {display:none}
 #atlas-menu {margin:0 0 auto auto;padding:1rem;width:min(20rem,90vw);height:100%;background:var(--paper);border:0}
 #atlas-menu::backdrop {background:rgb(0 0 0 / .45)}
-#atlas-menu a {justify-content:start;border-bottom:1px solid var(--line)}
+#atlas-menu a:not(.github) {justify-content:start;border-bottom:1px solid var(--line)}
 .atlas {height:var(--sl-nav-height);background:var(--paper);border-bottom:1px solid var(--line)}
 .atlas-body {padding:1.5rem clamp(1rem,4vw,3rem)}
 .stage {display:grid;position:relative;isolation:isolate;padding:1rem max(4%, (100% - 76rem)/2);align-items:center;text-align:center}
@@ -35,6 +38,9 @@ h1,h2,h3,.brand,.guides strong {font-family:var(--display);font-weight:800}
 .guides a {background:linear-gradient(125deg,color-mix(in srgb,var(--ink) 12%,var(--paper)),var(--paper))}
 @media(max-width:49.99rem){
   [data-has-sidebar] .mast {padding-right:2.5rem}
+}
+@media(max-width:22rem){
+  [data-has-sidebar] .mast {padding-inline:0;gap:2px}
 }
 @media(max-width:32rem){
   .mast .brand span {display:none}
@@ -96,6 +102,8 @@ h1,h2,h3,.brand,.guides strong {font-family:var(--display);font-weight:800}
 :is(.sl-markdown-content,.notice,.panel) a:not(.cta,.sl-anchor-link) {
   display:inline-block;min-height:24px;max-width:100%;overflow-wrap:anywhere;
 }
+.sl-markdown-content p a:not(.cta,.sl-anchor-link) {display:inline}
+.panel a:not(.cta) {color:var(--leaf);text-underline-offset:.25em}
 button[data-code],.sl-menu-button {min-height:44px;min-width:44px}
 #new {margin-bottom:2rem}
 #new p {margin-block:.65rem}
@@ -111,4 +119,11 @@ button[data-code],.sl-menu-button {min-height:44px;min-width:44px}
 }
 @container (max-width: 29rem) {
   .mast .brand span {display:none}
+}
+
+@media(max-width:63.99rem) {
+  .mast > .github {display:none}
+}
+@media(max-width:49.99rem) {
+  [data-has-sidebar] .mast > .github {display:flex}
 }
