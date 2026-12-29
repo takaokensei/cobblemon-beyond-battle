@@ -15,6 +15,7 @@ export default defineConfig({
       favicon: '/favicon.png',
       social: [{ icon: 'github', label: 'GitHub', href: repo }],
       editLink: { baseUrl: `${repo}/edit/main/wiki/` },
+      components: { Hero: './src/components/Hero.astro', Footer: './src/components/Footer.astro' },
       customCss: ['./src/styles/wiki.css'],
       lastUpdated: false,
       sidebar: [
