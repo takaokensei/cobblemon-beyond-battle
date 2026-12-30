@@ -345,8 +345,8 @@ for (const locale of ['', 'pt-br/']) {
     page.on('request', r => {if (/\.glb|three-(core|renderer|loaders)/.test(r.url())) requests.push(r.url())});
     const dialog = page.locator('dialog.preview');
     const canvas = dialog.locator('canvas');
-    const invite = locale ? 'Não gostou da animação? Me ajude a fazer mais delas :)'
-      : "Didn't like the animation? Help me to get more of these done :)";
+    const invite = locale ? 'Muitas animações ainda precisam melhorar bastante. Se você trabalha com animação ou quer ajudar como voluntário, vou adorar contar com você!'
+      : "Many animations still need a lot of work. If you’re a professional animator or a volunteer, I’d love your help improving them!";
     async function open(trigger,track) {
       await trigger.click();
       await expect(canvas).toHaveAttribute('data-track',track,{timeout:18000});
@@ -497,6 +497,12 @@ test('lake stops rendering away from the viewport and honors reduced motion',asy
   await expect(lake.locator('canvas')).toHaveCount(0);
   await lake.scrollIntoViewIfNeeded();
   await expect(page.locator('.lake.swimming canvas')).toBeVisible({timeout:15000});
+  const water=lake.locator('[data-lake]');
+  await expect(water).toHaveCSS('opacity','1');
+  await page.evaluate(()=>scrollTo(0,0));
+  await expect(lake.locator('canvas')).toHaveCount(0);
+  await lake.scrollIntoViewIfNeeded();
+  await expect(page.locator('.lake.swimming canvas')).toBeVisible({timeout:15000});
   const context=await lake.locator('canvas').evaluateHandle(c=>c.getContext('webgl2'));
   await page.emulateMedia({reducedMotion:'reduce'});
   await expect(lake.locator('img')).toBeVisible();
@@ -597,7 +603,7 @@ async function pinArchive(page){
   });
   return requests;
 }
-test('sound follows explicit consent, clip changes, mute, visibility, pause and close',async({page})=>{
+test('sound defaults on and follows playback, clip changes, mute, visibility, pause and close',async({page})=>{
   const requests=await pinArchive(page);
   await page.addInitScript(()=>{
     window.voices=new Set();
@@ -611,12 +617,11 @@ test('sound follows explicit consent, clip changes, mute, visibility, pause and 
   const open=()=>page.locator('#species-charizard [data-track=flamethrower]').click();
   await open();
   const sound=page.locator('dialog [data-move-sound]'), play=page.locator('dialog [data-play]');
-  await expect(sound).toHaveAttribute('aria-pressed','false');
+  await expect(sound).toHaveAttribute('aria-pressed','true');
   const cue=()=>page.locator('dialog [data-seek]').fill('0.1');
   await cue();
   await play.click();
-  expect(requests).toEqual([]);
-  await sound.click();
+  await expect.poll(()=>requests.length).toBe(2);
   await expect.poll(voices).toBeGreaterThan(0);
   await page.locator('dialog [data-effects]').click();
   await expect(page.locator('dialog canvas')).toHaveAttribute('data-particles','0');
@@ -645,6 +650,10 @@ test('sound follows explicit consent, clip changes, mute, visibility, pause and 
   await expect.poll(voices).toBeGreaterThan(0);
   await page.click('dialog .dismiss');
   await expect.poll(voices).toBe(0);
+  await open();
+  await expect(sound).toHaveAttribute('aria-pressed','true');
+  await sound.click();
+  await page.reload();
   await open();
   await expect(sound).toHaveAttribute('aria-pressed','false');
   expect(requests).toHaveLength(2);
@@ -718,7 +727,7 @@ test('verified entries survive a reload and a CDN outage',async({page})=>{
     await page.goto('species/');
     await page.locator('#species-charizard [data-track=flamethrower]').click();
     await expect(page.locator('dialog canvas')).toHaveAttribute('data-textures','ready');
-    await page.locator('dialog [data-move-sound]').click();
+    await page.locator('dialog [data-play]').click();
   };
   await open();
   await expect.poll(()=>page.evaluate(async()=>{
@@ -729,7 +738,6 @@ test('verified entries survive a reload and a CDN outage',async({page})=>{
   let retries=0;
   await page.route('https://cdn.modrinth.com/**',r=>{ retries++; return r.abort() });
   await open();
-  await page.locator('dialog [data-play]').click();
   await expect(page.locator('dialog canvas')).toHaveAttribute('data-particles',/^[1-9]/);
   await expect(page.locator('dialog [data-move-sound]')).toHaveAttribute('aria-pressed','true');
   expect(retries).toBe(0);
