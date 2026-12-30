@@ -57,24 +57,52 @@
   padding-inline: 0.5rem;
   line-height: 1;
 }
-.scene .tools [data-turn]:not([data-turn='0']) {
-  font-size: 1.3rem;
-}
-
 .scene .tools > button:not([data-load]) {width:44px;border-radius:50%;background:color-mix(in srgb,var(--paper) 88%,transparent);border-color:var(--line)}
 .tools svg {width:21px;fill:none;stroke:currentColor;stroke-width:2}
 [data-pause][aria-pressed=true] path:first-child,[data-pause]:not([aria-pressed=true]) path:last-child {display:none}
-.options {margin:auto;padding:.75rem;background:var(--paper);border:1px solid var(--line);border-radius:1rem}
-.options:popover-open {display:grid;gap:.5rem}
 .scene canvas:focus-visible {outline-offset:-4px}
 .scene:not(.ready) canvas {pointer-events:none}
 @media(prefers-reduced-motion:no-preference){
   .scene :is(canvas,picture) {transition:opacity var(--reveal) ease}
 }
-.scene .tools > button[data-effects] {width:auto;border-radius:.75rem;max-width:52%;line-height:1.15}
-@media(max-width:420px) {
-  .scene:has([data-effects]) .tools {gap:1px}
-  .scene .tools > button[data-effects] {max-width:calc(100% - 136px);padding-inline:3px;font-size:.77rem}
-}
 [data-audio][aria-pressed=true] path:last-child,[data-audio][aria-pressed=false] path:nth-child(2) {display:none}
 [data-audio][aria-pressed=true] {color:var(--leaf)}
+
+.preview button svg,.tools svg {width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:is(.preview,.scene) .sr-only {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+[data-move-sound][aria-pressed=true] path:last-child,[data-move-sound][aria-pressed=false] path:nth-child(2) {display:none}
+:is(dialog.preview,.scene) .buttons button:is([data-effects],[data-move-sound])[aria-pressed=true],.scene .tools > button:is([data-effects],[data-move-sound])[aria-pressed=true],
+.scene .tools > button[aria-expanded=true] {color:var(--leaf);background:color-mix(in srgb,var(--leaf) 12%,var(--paper));border-color:var(--leaf)}
+.surface {
+  position:fixed;inset:auto;margin:0;width:min(15rem,100vw - 16px);padding:6px;
+  border:1px solid var(--line);border-radius:18px;color:var(--heading);
+  background:var(--paper);box-shadow:0 3px 9px #07162020,0 14px 38px #07162036;
+  overflow:auto;overscroll-behavior:contain;
+}
+@supports (backdrop-filter:blur(12px)) {
+  .surface {background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(12px)}
+}
+#tracks {width:min(19rem,100vw - 16px)}
+.surface .category {font-size:.78rem;font-weight:700;color:var(--leaf);padding:.4rem .7rem}
+.scene .tools .options button,.preview #tracks button {
+  display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;margin:0;
+  font-family:inherit;font-weight:550;font-size:.9rem;line-height:1.25;color:inherit;border:0;box-shadow:none;padding:0 10px;
+  border-radius:11px;min-height:44px;background:transparent;text-align:left;cursor:pointer;
+}
+.scene .options svg {width:18px;height:18px;flex:none}
+.options :is([data-leaf],[data-save])::before {content:'';position:absolute;inset:-3px 8px auto;border-top:1px solid var(--line)}
+.scene .tools .options :is([data-leaf],[data-save]) {position:relative;margin-top:5px}
+#tracks button svg {width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#tracks button {white-space:normal;overflow-wrap:anywhere;text-align:start}
+#tracks button svg,#tracks button::after {flex-shrink:0}
+#tracks button[aria-selected=true]::after {content:'';margin-left:auto;width:6px;height:12px;transform:rotate(45deg);border:solid currentColor;border-width:0 2px 2px 0}
+.preview #tracks [aria-selected=true],.surface button:focus-visible {color:var(--leaf);background:color-mix(in srgb,var(--leaf) 12%,transparent);outline-offset:-3px}
+@media(hover:hover){
+  .scene .tools .options button:hover,.preview #tracks button:hover,.preview .buttons button:hover,.preview .dismiss:hover {background:color-mix(in srgb,var(--leaf) 15%,var(--paper));color:var(--leaf)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .surface {opacity:0;transform:translateY(5px) scale(.98);transition:opacity 140ms,transform 140ms,display 140ms allow-discrete,overlay 140ms allow-discrete}
+  .surface:popover-open {opacity:1;transform:none;transition-duration:200ms}
+  @starting-style {.surface:popover-open {opacity:0;transform:translateY(5px) scale(.98)}}
+  [data-note] {animation:enter-guide 180ms ease-out}
+}

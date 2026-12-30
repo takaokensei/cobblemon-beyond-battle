@@ -44,6 +44,8 @@ if (fs.existsSync('dist/_astro')) {
 }
 
 const { previews } = await import('../src/data/mod.mjs');
+const battle=JSON.parse(fs.readFileSync('src/data/battle.json'));
+const extra=Object.entries(battle).map(([track,b])=>({path:'previews/'+b.id+'.glb',track}));
 const expected = species.map(c => 'public/previews/' + c.id + '.glb');
 assert.deepEqual(files.filter(f => f.startsWith('public/previews/')).sort(), expected.sort());
 let total = 0;
@@ -70,8 +72,31 @@ for (const locale of ['', 'pt-br/']) {
     const html = fs.readFileSync(page,'utf8');
     const links = [...html.matchAll(/href="[^"]*\/(previews\/[^"]+\.glb)"[^>]*data-track="([^"]+)"/g)].map(m => m[1]+'#'+m[2]);
     const required = previews.filter(c => route === 'species' || c.kind === 'attack');
+    if(route==='moves')required.push(...extra);
     assert.deepEqual(links.sort(), required.map(c => c.path+'#'+c.track).sort(), page);
     assert.equal((html.match(/data-preview="game"/g) ?? []).length, route === 'species' ? 3 : 0);
     assert.ok(!/src="[^"]*\/previews\//.test(html), page);
   }
+}
+
+import { observations } from '../src/data/habits.mjs';
+const habits = previews.filter(p => p.kind === 'habit');
+assert.deepEqual(Object.keys(observations).sort(), habits.map(p => p.id).sort());
+for (const locale of [0,1]) {
+  const seen = new Set();
+  for (const {id,track} of habits) {
+    assert.deepEqual(Object.keys(observations[id]), [track]);
+    const line = observations[id][track][locale]?.trim();
+    assert.ok(line && !/placeholder|TODO|TBD|lorem ipsum/.test(line) && !seen.has(line), id);
+    seen.add(line);
+  }
+}
+console.log(habits.length, 'habits in both languages');
+
+import effects from '../src/data/moves-index.json' with {type:'json'};
+assert.deepEqual(Object.keys(effects).sort(),moves.map(m=>m.id).sort());
+for(const locale of ['','pt-br/']){
+  const html=fs.readFileSync('dist/'+locale+'moves/index.html','utf8');
+  const keys=[...html.matchAll(/data-preview="study" data-track="([^"]+)"/g)].map(m=>m[1]);
+  assert.deepEqual(keys.sort(),Object.keys(effects).filter(name=>effects[name].effectOnly).sort());
 }

@@ -291,12 +291,17 @@ export async function show(figure, fail) {
 
   if (home) ambience(figure.querySelector("[data-audio]"), signal);
   const effects = figure.querySelector('[data-effects]');
+  let sound;
   if (effects) {
+    const {moveAudio} = await import('./move-audio.js');
+    sound = moveAudio(figure.querySelector('[data-move-sound]'), signal);
+    sound.set((await import('../../effects/generated/flame.json')).default.sounds);
+    model.userData.redraw=()=>{if(!signal.aborted && frozen() && visible)draw(clock)};
     model.userData.hideEffects = effects.ariaPressed === 'false';
     effects.addEventListener('click', () => {
       const hidden = model.userData.hideEffects = !model.userData.hideEffects;
       effects.ariaPressed = String(!hidden);
-      effects.textContent = hidden ? effects.dataset.off : effects.dataset.on;
+      effects.querySelector("span").textContent = hidden ? effects.dataset.off : effects.dataset.on;
       draw(clock);
     }, {signal});
   }
@@ -325,6 +330,7 @@ export async function show(figure, fail) {
     const dt = last ? (now - last) / 1000 : 0;
     last = now;
     clock += Math.min(0.25, dt);
+    sound?.tick(clock%4);
     night += Math.sign(theme() - night) * Math.min(Math.abs(theme() - night), dt / (home ? 1 : .26));
     // Avoid degrading a scene because of a single shader compilation or background tab.
     if (dt > 0 && ++samples > 20) {
@@ -366,6 +372,7 @@ export async function show(figure, fail) {
       push = 0;
       target = null;
     }
+    sound?.run(visible && !document.hidden && !frozen());
     renderer.setAnimationLoop(visible && !document.hidden && !frozen() ? frame : null);
   }
   pause.addEventListener(

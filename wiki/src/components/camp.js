@@ -1,3 +1,4 @@
+import {flame} from '../../effects/renderers/flame.js';
 import { MathUtils, PointLight, Vector3 } from 'three';
 import { particles } from './particles.js';
 import { waterY } from './pond.js';
@@ -21,9 +22,7 @@ export function camp(model, cast, light) {
   }
   const glow = new PointLight(0xffab52, 0, 2);
   model.add(glow);
-  const jet = particles(model, [0xfffac3, 0xffcd39, 0xff8423, 0xff5922], 14);
-  const stream = jet.allocate(14);
-  stream[0].name = "camp-jet";
+  const jet=flame(model,.39,undefined,true);
   const reflections = particles(model, [0xffc471, 0xa9efff], 8);
   const streaks = reflections.allocate(8);
   const origin = new Vector3(), end = fire.position.clone(), bottom = new Vector3();
@@ -96,16 +95,7 @@ export function camp(model, cast, light) {
         glow.position.copy(origin);
         glow.intensity = 1.35*(ease(age,1.6,1.73)-ease(age,2.24,2.55));
       }
-      stream.forEach((part,i) => {
-        const u = i / stream.length;
-        part.visible = active && age >= 1.6 + .28*u && age < 2.3 + .28*u;
-        if (!part.visible) return;
-        part.position.lerpVectors(origin,end,u);
-        part.position.y += Math.sin(Math.PI*u)*(.11+.05*Math.sin(15*t-i));
-        part.scale.setScalar(.115+.14*u+.025*Math.sin(t*22-i));
-        part.rotation.y = i + t*3;
-      });
-      jet.upload();
+      jet(origin,end,age-1.2,active);
       // Keep the broken reflection within the pond's stepped shoreline.
       streaks.forEach((part, i) => {
         const warm = i < 4;

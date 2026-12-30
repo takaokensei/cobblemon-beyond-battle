@@ -9,22 +9,13 @@ const cast = {
   fly_gust: ['pidgey', 1.08],
 };
 
-// Flamethrower uses 8 charge ticks, 24 emission ticks and a 4-tick flight.
-export function phase(time) {
-  const t = time % 4;
-  return {
-    open: t > 0.2 && t < 56 / 30,
-    power: t > 0.4 && t <= 1.6,
-    reach: MathUtils.clamp((t - 0.4) / 0.2, 0, 1),
-    back: MathUtils.clamp((t - 1.6) / 0.2, 0, 1),
-    impact: t >= 0.6 && t < 1.8,
-  };
-}
-function fire(model, partner, actor, attack) {
+import { phase } from './phase.js';
+export { phase };
+function fire(model, partner, actor, attack, flame) {
   const { allocate: blocks, upload } = particles(
     model,
     [0xfff5b5, 0xffd441, 0xff9922, 0xff5b15],
-    attack ? 29 : 5,
+    5,
   );
   const tip = partner.getObjectByName('locator_fire');
   const upper = partner.getObjectByName('locator_jaw_upper');
@@ -38,12 +29,7 @@ function fire(model, partner, actor, attack) {
   const ignition = new PointLight(0xffb545, 0, 1.8);
   if (attack) model.add(ignition);
   const tail = blocks(5);
-  const stream = blocks(attack ? 15 : 0);
-  const sparks = blocks(attack ? 9 : 0);
-  if (attack) {
-    stream[0].name = 'jet-start';
-    stream.at(-1).name = 'jet-end';
-  }
+  const jet = attack ? flame(model,.72,()=>model.userData.redraw?.()) : null;
   const light = new PointLight(0xff8532, 1, 2.5);
   model.add(light);
   const strike = new PointLight(0xff8532, 0, 2.5);
@@ -51,9 +37,6 @@ function fire(model, partner, actor, attack) {
   const origin = new Vector3(),
     bottom = new Vector3(),
     end = new Vector3();
-  const axis = new Vector3(0, 0, 1),
-    direction = new Vector3();
-
   return (time) => {
     // All effects live in the island's coordinate system, even during a drag.
     model.worldToLocal(tip.getWorldPosition(origin));
@@ -68,10 +51,11 @@ function fire(model, partner, actor, attack) {
       block.rotation.y = time + i;
     });
     if (!attack) return upload();
-    const { power, reach, impact, back } = phase(time);
+    const { power, impact } = phase(time);
     if (model.userData.hideEffects) {
       ignition.intensity = strike.intensity = 0;
-      for (const part of [...stream, ...sparks, ...embers]) part.visible = false;
+      jet(origin,end,0,false);
+      for (const part of embers) part.visible = false;
       return upload();
     }
     model.worldToLocal(target.getWorldPosition(end));
@@ -87,37 +71,7 @@ function fire(model, partner, actor, attack) {
     lower.getWorldPosition(bottom);
     model.worldToLocal(origin.lerp(bottom, 0.5));
     ignition.position.lerpVectors(origin, end, 0.08);
-    const front = reach;
-    const t = time % 4;
-    direction.subVectors(end, origin);
-    const length = direction.length();
-    direction.normalize();
-    stream.forEach((block, i) => {
-      const a = Math.max(back, i / stream.length),
-        b = Math.min(front, (i + 1) / stream.length);
-      block.visible = b > a;
-      if (!block.visible) return;
-      const pulse = Math.sin(time * 15 - i * 1.35);
-      const width = (0.09 + 0.023 * i) * (1 + 0.2 * pulse);
-      block.position.lerpVectors(origin, end, (a + b) / 2);
-      const billow = i === 0 || i === stream.length - 1 ? 0 : Math.sin(Math.PI*(a+b)/2);
-      block.position.y += billow*(.12+.06*pulse);
-      block.position.x += billow*.06*Math.sin(time*11-i);
-      block.scale.set(width, width*(1+.27*billow), length * (b - a) + 0.02);
-      block.quaternion.setFromUnitVectors(axis, direction);
-      block.rotateZ(i * 0.8 + time * 2);
-    });
-    sparks.forEach((spark, i) => {
-      const elapsed = t - 0.6 - i * 0.042;
-      spark.visible = elapsed >= 0 && elapsed < 1.32;
-      const u = (elapsed % 0.44) / 0.44;
-      spark.position.copy(end);
-      spark.position.y += 2.7 * u * (1 - u);
-      spark.position.x += u * 0.8 * Math.sin(i * 4);
-      spark.position.z += u * 0.8 * Math.cos(i * 4);
-      spark.scale.setScalar(0.11 * Math.max(0, Math.sin(Math.PI * u)));
-      spark.rotation.z = time * 7 + i;
-    });
+    jet(origin,end,time%4,true);
     upload();
   };
 }
@@ -247,7 +201,7 @@ export async function partners(model, url, loader, material, versions = {}) {
         mixer.setTime(sample);
       };
       let effect;
-      if (species === 'charmander') effect = fire(model, partner, actor, attack);
+      if (species === 'charmander') effect = fire(model, partner, actor, attack, attack && (await import('../../effects/renderers/flame.js')).flame);
       if (species === 'squirtle' && url.endsWith('/home.glb')) {
         effect = pond(model, partner);
         draw.trigger = effect.trigger;

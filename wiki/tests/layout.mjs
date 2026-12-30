@@ -11,7 +11,7 @@ page.on('pageerror', (e) => {
 await page.addInitScript(() => localStorage.setItem('island.static', 'true'));
 for (const [width, height] of [
   [1440, 900], [320, 568], [844, 390], [1920, 1080], [3440, 1440],
-  [320, 740],
+  [320, 740], [360,800], [430,932],
   [390, 844],
   [768, 1024],
   [820, 1000],
