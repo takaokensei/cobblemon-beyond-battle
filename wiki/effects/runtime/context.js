@@ -31,6 +31,10 @@ export function stageContext(pivot,model,shade,camera){
     else return null;
     return origin;
   }
+  const tailTip=node('tail_tip')||node('tail')||bones.get('tail3')||bones.get('tail2')||bones.get('tail');
+  function tail(point){
+    if(tailTip)position(tailTip,point).z+=.2;
+  }
   function frame(move,extent){
     // Stable envelope across playback. Reserve space below the actor too.
     height=Math.min(2.4,Math.max(1,move?.framing?.[0]||1));
@@ -38,6 +42,8 @@ export function stageContext(pivot,model,shade,camera){
     close=short.has(move?.family);
     offset=move?.effectOnly ? .84 : move?.family?(close?.12:.52):0;
     range=move?.effectOnly ? .84 : move?.family?(close?.69:1.36):0;
+    // The rear swipe uses the opposite side of the stage from a projectile.
+    if(move?.emitters?.some(e=>e[1]==='tailwhip_actor'))offset=-.22;
     model.position.z+=offset;
     floor.constant=extent.y/2;
     shade.position.set(0,-floor.constant,offset);
@@ -63,5 +69,5 @@ export function stageContext(pivot,model,shade,camera){
     pivot.position.y=-(height-1)*.5;
     if(camera.zoom!==zoom){camera.zoom=zoom;camera.updateProjectionMatrix()}
   }
-  return {get offset(){return offset},frame,aim,compose,locate,position,cannons,launch,origin,target,box,normal,floor};
+  return {get offset(){return offset},frame,aim,compose,tail,locate,position,cannons,launch,origin,target,box,normal,floor};
 }

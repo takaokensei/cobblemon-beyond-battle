@@ -49,6 +49,8 @@ for (const [name,move] of Object.entries(moves)) {
   }
   const eye=move.emitters.find(e=>e[2].includes('eye'));
   if(eye)move.still=eye[0]+.12;
+  if(name==='tailwhip')move.still=1.39;
+  if(name==='frustration')move.still=1.39;
   controller.abort();
   if(!best) throw Error('No visible frame: '+name);
 }

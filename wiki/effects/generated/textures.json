@@ -114,6 +114,12 @@
       8,
       "b35152fd741081f49f01f736a45d7a14476b48323b7f19feec27ab3cf045eaa3"
     ],
+    "textures/particle/generic/fire/wisp": [
+      92844944,
+      92845317,
+      8,
+      "8cb865e75e1d67d3d515a775ad4da67003ffbe9f39848ca0598b27801e4fb7fa"
+    ],
     "textures/particle/generic/flying_bugs": [
       92846273,
       92846401,
@@ -179,6 +185,12 @@
       92852115,
       8,
       "08d6dbde0c8df0bbced9aceda29356e702b888a7dd8f60571f01bed72d12b100"
+    ],
+    "textures/particle/generic/grass/sprout": [
+      92852630,
+      92853074,
+      8,
+      "be88e7f19c78f58bd7f04bf9c684fa07d79ff0d8a8ba8118621a6e0b4db08aab"
     ],
     "textures/particle/generic/grass/xsseed": [
       92853619,
@@ -510,6 +522,12 @@
       8,
       "b62699331db83395495a7b20f49bd3fd85dd7024ff59fdf90aee77bfecf23094"
     ],
+    "textures/particle/generic/sparkle/bigsparkle": [
+      92891478,
+      92891776,
+      8,
+      "aff7e7476fed060e0a13e99c9c9052cfede8992e9b7b3eb40408f4f40e5a0935"
+    ],
     "textures/particle/generic/sparkle/glowingsparkle": [
       92891892,
       92892024,
@@ -600,6 +618,12 @@
       8,
       "d50f408a3a4e659327554438d46e332f59b50b62d61be348e9afef79c0fd646b"
     ],
+    "textures/particle/generic/tinydust": [
+      92902080,
+      92902243,
+      8,
+      "847094b62497d75486c26dc071d55af826da4c2a4d66b42e66fbed487276aeab"
+    ],
     "textures/particle/generic/water/fishsplash": [
       92902450,
       92902634,
@@ -647,6 +671,12 @@
       92907604,
       8,
       "4f1f367232a9a3e3ba26a67771281d65db77c32e57f6771174d24a17fb993d1b"
+    ],
+    "textures/particle/moves/eggbomb_eggshards": [
+      92907713,
+      92907819,
+      8,
+      "78d8689783541d8a491256b70f69a71f4b4196a2a04eca707e4f77814a019aef"
     ],
     "textures/particle/moves/gigadrain_orb": [
       92907924,
@@ -737,6 +767,18 @@
       92928824,
       8,
       "1bc04c3089cf2ca5f8e9844c1cbd08db4490e70729fd428bccef46f37171fe04"
+    ],
+    "textures/particle/moves/thunder_actorbolt": [
+      92928933,
+      92929722,
+      8,
+      "5cd35dbfc5de093bb8e3397dcd01d5446cb88d94e91f9f75c719be2887ca3e9c"
+    ],
+    "textures/particle/moves/thunder_bigbolt": [
+      92929829,
+      92931667,
+      8,
+      "f0c4d11846a93051add3e9e478d4de0eeb6eb639d549dd084b8e1571620d46b9"
     ],
     "textures/particle/moves/watershuriken": [
       92932870,

@@ -31,10 +31,28 @@ for entry in z.namelist():
 sprites={}
 def texture(path):
     path=path.replace('textures/particles/','textures/particle/')
+    # The two Thunder bolts in 1.8.4 point to textures/textures/moves.
+    if path in ('textures/textures/moves/thunder_actorbolt','textures/textures/moves/thunder_bigbolt'):
+        path=path.replace('textures/textures/', 'textures/particle/')
     key='assets/cobblemon/'+path+'.png'
     if key in z.NameToInfo:
         sprites[path]=asset(key)
         return path
+
+def repair(key, obj):
+    # Only these pinned definitions have a surplus final parenthesis. Keep the
+    # runtime grammar strict. Powder has the bounds of a missing outer clamp.
+    if isinstance(obj, dict): return {k: repair(key, v) for k,v in obj.items()}
+    if isinstance(obj, list): return [repair(key, v) for v in obj]
+    if not isinstance(obj, str) or not obj.endswith(')') or obj.count(')') != obj.count('(')+1:
+        return obj
+    if key == 'powder_cloud' and obj.endswith(',0.75,1.35)'):
+        return 'math.clamp('+obj
+    if key in {'dragonrage_targetcover', 'flamecharge_actor', 'flamecharge_actorcharge',
+               'flamecharge_actorspiral', 'flamecharge_targetcover', 'flamewheel_actoraura',
+               'flamewheel_targetcover', 'sandattack_actor', 'sandattack_impactresidual', 'sandattack_residual'}:
+        return obj[:-1]
+    return obj
 
 def particle(key, at):
     if key in definitions or key not in particles: return
@@ -42,15 +60,21 @@ def particle(key, at):
     params=obj['description']['basic_render_parameters']
     components={k.split(':')[-1]:v for k,v in obj['components'].items()}
     events=obj.get('events',{})
-    definitions[key]=dict(source=entry,texture=texture(params['texture']),components=components,
+    definitions[key]=dict(source=entry,texture=texture(params['texture']),components=repair(key,components),
                           curves=obj.get('curves',{}),events=events)
+    # Index descendants even when the birth time depends on a simulated particle.
+    # Such descendants cannot schedule a fixed sound cue during extraction.
     timeline=components.get('emitter_lifetime_events',{})
     for delay,event in [(0,timeline.get('creation_event')),*timeline.get('timeline',{}).items()]:
         for event_id in event if isinstance(event,list) else [event]:
             if not isinstance(event_id,str): continue
             child=events.get(event_id,{})
-            if 'sound_effect' in child: cue(at+float(delay),child['sound_effect']['event_name'])
-            if 'particle_effect' in child: particle(child['particle_effect']['effect'].split(':')[-1],at+float(delay))
+            if at is not None and 'sound_effect' in child: cue(at+float(delay),child['sound_effect']['event_name'])
+            if 'particle_effect' in child: particle(child['particle_effect']['effect'].split(':')[-1],None if at is None else at+float(delay))
+
+    for event in events.values():
+        if 'particle_effect' in event:
+            particle(event['particle_effect']['effect'].split(':')[-1], None)
 
 def cue(at, key):
     key = key.removeprefix('cobblemon:')
@@ -149,6 +173,10 @@ for move in catalog:
         if name=='growl':
             motion=[[float(k),v[0]] for k,v in anim['bones']['root_part']['position'].items()]
         end=release+anim['animation_length']
+    # Keep the timeline open through the last seed's delayed sprout.
+    if name=='leechseed': release,hit,end=1.25,1.85,3.05
+    if name=='thunder': hit=3.3
+    if name=='doubleteam': end=1.75
     family=next((k for k,ids in {
         'flame':'flamethrower','leaves':'razorleaf magicalleaf','pressure':'hydropump','frost':'icebeam',
         'bolt':'thunderbolt thundershock','rings':'psychic hypnosis confusion disarmingvoice','wave':'surf','column':'waterfall',
@@ -205,6 +233,6 @@ print(len(catalog),'moves,',len(active),'attacks,',sum(bool(i['family']) for i i
 
 sources=[*root.glob('*.kt'),*Path('../src/main/resources/data/companions/companions/moves').glob('*.json'),
     *Path('../src/main/kotlin/dev/companions/action').glob('*MoveCatalog.kt'),Path('../src/main/kotlin/dev/companions/OfficialEffect.kt'),
-    Path('../src/client/kotlin/dev/companions/FieldSoundController.kt'),Path('../reference/test-deps.json'),Path('models/move-index.py'),Path('models/sample-effects.mjs'),Path('src/data/battle.json'),Path('src/data/battle-index.json'),Path('models/battle.py'),Path('effects/runtime/expression.js'),Path('effects/runtime/context.js'),Path('effects/renderers/snowstorm.js'),
+    Path('../src/client/kotlin/dev/companions/FieldSoundController.kt'),Path('../reference/test-deps.json'),Path('models/move-index.py'),Path('models/sample-effects.mjs'),Path('src/data/battle.json'),Path('src/data/battle-index.json'),Path('models/battle.py'),Path('effects/runtime/sprites.js'),Path('effects/runtime/expression.js'),Path('effects/runtime/context.js'),Path('effects/renderers/snowstorm.js'),
     Path('src/data/moves-index.json'),Path('src/data/audio-index.json'),Path('models/move-coverage.md'),*Path('effects/generated').rglob('*.json')]
 Path('effects/provenance.json').write_text(json.dumps({str(f):hashlib.sha256(f.read_bytes()).hexdigest() for f in sources},sort_keys=True,indent=2)+'\n')

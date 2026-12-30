@@ -64,3 +64,33 @@ for(const [name,m] of studies){
   for(const [,key] of m.sounds)assert.ok(sounds.assets[key],name);
 }
 console.log(studies.length,'effect-only timelines checked');
+
+// The last seed has expired by 2.55s. Only children at the landing site
+// should remain, even if playback jumps straight there from the start.
+const {snowstorm}=await import('../effects/renderers/snowstorm.js');
+const pivot=new Group(),actor=new Group(),abort=new AbortController();
+actor.name='locator_mouth';
+pivot.add(actor);
+const world=stageContext(pivot,actor,new Group());
+world.frame(moves.leechseed,new Vector3(1,1,1));
+world.aim(moves.leechseed);
+const seeds=snowstorm(pivot,world,()=>{},abort.signal,{
+  '../../effects/generated/particles/leechseed.json':async()=>JSON.parse(await readFile('effects/generated/particles/leechseed.json'))
+});
+await seeds.load('leechseed',moves.leechseed);
+function sprouts(){
+  const {count}=seeds.draw('leechseed',2.55,true);
+  assert.ok(count>0 && count<=320);
+  const positions=pivot.children.filter(o=>o.isMesh && o.visible).flatMap(({geometry:g})=>
+    Array.from({length:g.instanceCount},(_,i)=>new Vector3().fromBufferAttribute(g.attributes.centerTurn,i)));
+  assert.ok(positions.some(p=>p.distanceTo(world.target)<.25));
+  return positions;
+}
+const landed=sprouts();
+assert.equal(seeds.draw('leechseed',1,true).count,0);
+assert.deepEqual(sprouts(),landed);
+assert.equal(seeds.draw('leechseed',2.55,false).count,0);
+abort.abort();
+assert.deepEqual(pivot.children,[actor]);
+for(const bolt of ['actorbolt','bigbolt'])assert.ok(textures.assets['textures/particle/moves/thunder_'+bolt]);
+console.log('Seed expiration, reverse seeking, cleanup and both Thunder sheets passed');
