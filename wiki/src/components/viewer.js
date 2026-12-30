@@ -74,7 +74,9 @@ export async function viewer(dialog, link, signal) {
   function draw() {
     // Reserve a few pixels for particle fringes on short phone canvases.
     // Precomputed actor envelopes already include a safety margin.
-    world.compose(move && Math.min(canvas.width,canvas.height)<320 ? .94 : 1);
+    const compact=move && Math.min(canvas.width,canvas.height)<320;
+    const margin=track==='waterfall' ? .86 : .94;
+    world.compose(compact ? margin : 1);
     marks?.(move,time,enabled);
     if(!standalone) mixer.setTime(Math.min(time,bodyDuration-.00001));
     seek.value=String(time);
