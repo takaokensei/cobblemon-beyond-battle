@@ -75,3 +75,17 @@ for (const locale of ['', 'pt-br/']) {
     assert.ok(!/src="[^"]*\/previews\//.test(html), page);
   }
 }
+
+import { observations } from '../src/data/habits.mjs';
+const habits = previews.filter(p => p.kind === 'habit');
+assert.deepEqual(Object.keys(observations).sort(), habits.map(p => p.id).sort());
+for (const locale of [0,1]) {
+  const seen = new Set();
+  for (const {id,track} of habits) {
+    assert.deepEqual(Object.keys(observations[id]), [track]);
+    const line = observations[id][track][locale]?.trim();
+    assert.ok(line && !/placeholder|TODO|TBD|lorem ipsum/.test(line) && !seen.has(line), id);
+    seen.add(line);
+  }
+}
+console.log(habits.length, 'habits in both languages');
