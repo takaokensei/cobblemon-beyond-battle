@@ -74,10 +74,10 @@ export function fastStage(scene, model, material) {
           float heat=0.;
           for (int i=0; i<3; ++i) {
             vec3 delta=fire[i]-world.xyz;
-            heat+=brightness[i]*max(0.,dot(n,delta))/(.3+dot(delta,delta));
+            heat+=brightness[i]*max(0.,dot(n,delta))/(.55+dot(delta,delta)*length(delta));
           }
           vec3 daylight=sky+sun*vec3(1.,.88,.68)+rim*vec3(.09,.26,.37);
-          tint=paint*(daylight*mix(vec3(1.),vec3(.4,.57,.86),night)+heat*vec3(.48,.15,.02));
+          tint=paint*(daylight*mix(vec3(1.),vec3(.24,.39,.78),night)+heat*vec3(.87,.32,.065));
           gl_Position=projectionMatrix*viewMatrix*world;
         }`,
       fragmentShader: `

@@ -193,10 +193,6 @@ export async function show(figure, fail) {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     frameCamera(camera, size, radius, figure.classList.contains('wide'));
-    if (figure.classList.contains('wide') && w < 500) {
-      camera.position.multiplyScalar(.92);
-      camera.updateMatrixWorld();
-    }
   };
 
   // A short fading spray breaks up the lower edge of the waterfall.
@@ -213,14 +209,15 @@ export async function show(figure, fail) {
     deep = new Color('#6398ca');
   let night = theme();
   const home = figure.classList.contains('wide');
-  const director = home && worldDirector(model, drawPartners.cast, drawPartners.trigger);
+  const director = home && worldDirector(model, drawPartners.cast, drawPartners.trigger, fires[0]);
+  if (director) drawPartners.direct = director.pose;
   let batch = home ? fastStage(scene, model, materials.toy) : null;
   if (home) {
     renderer.shadowMap.enabled = false;
     const shape = new CircleGeometry(1, 24);
     // Feather the contact patch from the centre vertex to the rim without another texture.
     const colors = [];
-    for (let i = 0; i < shape.attributes.position.count; i++) colors.push(1,1,1,i === 0 ? .62 : 0);
+    for (let i = 0; i < shape.attributes.position.count; i++) colors.push(1,1,1,i === 0 ? .83 : 0);
     shape.setAttribute('color', new Float32BufferAttribute(colors, 4));
     const shade = new MeshBasicMaterial({color:0x132c34, vertexColors:true, transparent:true, depthWrite:false});
     for (const name of ['bob_ember','bob_moss','bob_tide']) {
@@ -244,7 +241,7 @@ export async function show(figure, fail) {
       mist.scale.setScalar(0.48 * Math.sin(Math.PI * u));
     });
     fires.forEach((light, i) => {
-      light.intensity = 4 + 6 * night + Math.sin(t * 11 + i) + Math.sin(t * 7.3);
+      light.intensity = (home ? 1.6 + 2.8 * night : 4 + 6 * night) + (home ? .5 : 1) * (Math.sin(t * 11 + i) + Math.sin(t * 7.3));
     });
     sun.color.lerpColors(day, moon, night);
     sun.intensity = 3.05 - night * 1.55;

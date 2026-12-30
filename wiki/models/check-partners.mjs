@@ -1,3 +1,4 @@
+import { camp } from '../src/components/camp.js';
 import { inside, waterY } from '../src/components/pond.js';
 import { props } from '../src/components/props.js';
 // Exercise the production mixer and effect anchors without a browser or game install.
@@ -210,6 +211,33 @@ for (const name of [
     draw.trigger(18);
     draw(21);
     assert.ok(ring.visible);
+
+    // Test the same socket after turning the island and re-sampling a paused frame.
+    const light = { intensity: 1 };
+    const story = camp(scene, draw.cast, light);
+    draw.direct = (name, actor, t) => story.pose(name, actor, 'fire', t);
+    const sample = t => {
+      story.restore();
+      draw(t);
+      light.intensity = 1;
+      story.draw(t, t);
+    };
+    sample(1.4);
+    assert.ok(light.intensity < .5);
+    for (const angle of [0, .75, 2.5]) {
+      stage.rotation.y = angle;
+      sample(2.1);
+      assert.ok(light.intensity > 1.5);
+      const socket = id => draw.cast.get('charmander').getObjectByName(id).getWorldPosition(new Vector3());
+      const jaw = socket('locator_jaw_upper').lerp(socket('locator_jaw_lower'), .5);
+      assert.ok(point('camp-jet').distanceTo(jaw) < 1e-5);
+    }
+    sample(3);
+    assert.ok(!scene.getObjectByName('camp-jet').visible);
+    assert.ok(scene.getObjectByName('startle').visible);
+    sample(4.5);
+    assert.ok(!scene.getObjectByName('startle').visible);
+    assert.equal(light.intensity, 1);
   }
   if (name === 'farm-team') {
     const drop = scene.getObjectByName('water-0');

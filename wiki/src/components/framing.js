@@ -28,6 +28,7 @@ export function frameCamera(camera, size, radius, wide) {
     (wide ? 1.01 : 1) * Math.max((radius * 1.2) / (half * camera.aspect), (tall * 0.5) / half) +
     radius * 0.35;
   camera.position.set(0, Math.sin(tilt) * far, Math.cos(tilt) * far);
+  if (wide) camera.position.multiplyScalar(.90);
   camera.lookAt(0, 0, 0);
   camera.updateProjectionMatrix();
 

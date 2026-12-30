@@ -278,6 +278,7 @@ export async function partners(model, url, loader, material, versions = {}) {
           partner.rotation.y += Math.atan2(Math.sin(delta), Math.cos(delta)) * (0.35 + 0.65 * pulse);
         }
 
+        draw.direct?.(species, partner, time);
         effect?.(time);
       });
     }),
