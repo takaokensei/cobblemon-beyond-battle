@@ -61,7 +61,7 @@ export function stageContext(pivot,model,shade,camera){
     ray.direction.subVectors(target,launch).normalize();
     ray.intersectBox(box,target);
   }
-  function compose(){
+  function compose(padding=1){
     if(cast){
       // Each direction lies between two sampled support planes. Blend
       // their distances with sine weights to enclose the intermediate
@@ -85,7 +85,7 @@ export function stageContext(pivot,model,shade,camera){
     const side=Math.sin(pivot.rotation.y);
     const shift=Math.max(0,(radius-1.55)*.38);
     pivot.position.x=shift*side;
-    const zoom=Math.min(1,camera.right/Math.max(extent,radius*1.04-shift*Math.abs(side)),camera.top*2/(height+1));
+    const zoom=padding*Math.min(1,camera.right/Math.max(extent,radius*1.04-shift*Math.abs(side)),camera.top*2/(height+1));
     pivot.position.y=-(height-1)*.5;
     if(camera.zoom!==zoom){camera.zoom=zoom;camera.updateProjectionMatrix()}
   }

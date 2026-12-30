@@ -72,7 +72,9 @@ export async function viewer(dialog, link, signal) {
   reset();
   let paused = motion.matches, enabled = true, time = 0, previous = 0, duration, bodyDuration;
   function draw() {
-    world.compose();
+    // Reserve a few pixels for particle fringes on short phone canvases.
+    // Precomputed actor envelopes already include a safety margin.
+    world.compose(move && Math.min(canvas.width,canvas.height)<320 ? .94 : 1);
     marks?.(move,time,enabled);
     if(!standalone) mixer.setTime(Math.min(time,bodyDuration-.00001));
     seek.value=String(time);

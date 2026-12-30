@@ -506,6 +506,8 @@ test('lake stops rendering away from the viewport and honors reduced motion',asy
   const context=await lake.locator('canvas').evaluateHandle(c=>c.getContext('webgl2'));
   await page.emulateMedia({reducedMotion:'reduce'});
   await expect(lake.locator('img')).toBeVisible();
+  const poster=await lake.locator('img').boundingBox();
+  expect(poster.y).toBeGreaterThanOrEqual((await lake.boundingBox()).y-1);
   await expect.poll(()=>context.evaluate(c=>c.isContextLost())).toBe(true);
   await context.dispose();
 });
@@ -763,4 +765,36 @@ test('effect-only studies render without fetching a species rig',async({page})=>
     await page.keyboard.press('Escape');
   }
   expect(rigs).toEqual([]);
+});
+
+test('verified move sounds start on five consecutive repeats across effect families',async({page})=>{
+  test.setTimeout(240000);
+  await pinArchive(page);
+  await page.addInitScript(()=>{
+    window.starts=[];
+    const start=AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start=function(...args){
+      const seek=document.querySelector('dialog[open] [data-seek]');
+      if(seek)window.starts.push(seek.valueAsNumber);
+      return start.apply(this,args);
+    };
+  });
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('species/');
+  for(const [id,track] of [['charizard','flamethrower'],['pikachu','thunderbolt'],['blastoise','hydropump']]){
+    await page.locator('#species-'+id+' [data-track='+track+']').first().click();
+    await page.locator('dialog [data-seek]').fill('0');
+    await page.evaluate(()=>{window.starts=[]});
+    await page.locator('dialog [data-play]').click();
+    // The cold decoder may miss an opening cue. Measure five full warm cycles.
+    await page.waitForFunction(()=>window.starts.filter((time,i,a)=>i && time<a[i-1]).length>=6,null,{timeout:75000});
+    const starts=await page.evaluate(()=>window.starts);
+    const cycles=starts.reduce((list,time,i)=>{
+      if(i && time<starts[i-1])list.push([]);
+      list.at(-1).push(time);
+      return list;
+    },[[]]);
+    expect(cycles.slice(1,6).map(c=>c.length)).toEqual([2,2,2,2,2]);
+    await page.keyboard.press('Escape');
+  }
 });
