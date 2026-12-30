@@ -12,10 +12,10 @@ const colors={Fire:0xff7224,Water:0x41beff,Ice:0xb8fff8,Electric:0xffdc37,Grass:
   Dragon:0x9480ff,Psychic:0xfa80d6,Poison:0xae60dc,Rock:0xbf9269,Ground:0xb68350,
   Dark:0xb7a0d8,Ghost:0x995bd2,Fairy:0xffa6cb,Steel:0xc8e6fa};
 // All dimensions here are in the normalized turntable space. Source times are seconds.
-export function stageEffects(pivot,world,redraw,signal,solarStudy){
+export function stageEffects(pivot,world,redraw,signal,solarStudy,sources){
   const {origin,target:end}=world;
   const snow=snowstorm(pivot,world,redraw,signal,
-    import.meta.glob('../../effects/generated/particles/*.json',{import:'default'}));
+    sources ?? import.meta.glob('../../effects/generated/particles/*.json',{import:'default'}));
   let waterJet,wave;
   const capacity=solarStudy?320:180;
   const pool=particles(pivot,[0xffffff],capacity,false), bits=pool.allocate(capacity);

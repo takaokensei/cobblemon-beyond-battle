@@ -41,10 +41,17 @@ function emitter(parent,def,world,at,target,loc,draw){
   // Literal author defaults only. Live aim below overrides example target deltas.
   for(const [,key,n] of (c.emitter_initialization?.creation_expression||'').matchAll(/v\.(entity_\w+)=(\d+(?:\.\d+)?);/g))v[key]=Number(n);
   v.emitter_random_1=chance(at+1,7);
-  const size=.28;
+  // Weather fields span an arena in the source. Keep their drift local to
+  // the turntable so a single distant flake cannot dwarf the actor.
+  const weather=def.source.includes('/blizzard/') || def.source.includes('/haze/');
+  const groundDust=def.source.includes('/bulldoze/');
+  const cloud=def.source.endsWith('/thunder_actorcloud.particle.json');
+  const discharge=/\/(thunderbolt|thundershock)_actorbolts\.particle/.test(def.source);
+  const tether=/\/(stringshot|thunderbolt|thundershock)_actor\.particle/.test(def.source);
+  const size=weather ? .12 : groundDust ? .17 : .28;
   const velocity=new Vector3();
   const isTail=def.source.includes('/tailwhip/');
-  const scale=isTail?2.6:eye?2.55:def.source.includes('/frustration/')?2.6:
+  const scale=weather ? .28/size : isTail?2.6:eye?2.55:def.source.includes('/frustration/')?2.6:
     def.source.includes('/leechseed/')?1.45:def.source.includes('/doubleteam/')?1.7:1;
   const events=[];
   const grad=c.particle_appearance_tinting?.color;
@@ -72,7 +79,7 @@ function emitter(parent,def,world,at,target,loc,draw){
       dir.normalize();
     }
     if(Array.isArray(shape.plane_normal))dir.applyAxisAngle(new Vector3(1,0,0),Math.atan2(shape.plane_normal[2],shape.plane_normal[1]));
-    if(shape.radius)p.addScaledVector(dir,value(shape.radius,v)*(shape.surface_only?1:c.emitter_shape_disc?Math.sqrt(v.particle_random_3):Math.cbrt(v.particle_random_3)));
+    if(shape.radius)p.addScaledVector(dir,(cloud ? .21 : 1)*value(shape.radius,v)*(shape.surface_only?1:c.emitter_shape_disc?Math.sqrt(v.particle_random_3):Math.cbrt(v.particle_random_3)));
     if(Array.isArray(shape.direction))vector(dir,shape.direction,v).normalize();
     if(shape.direction==='inwards')dir.negate();
     if(param?.relative_position){
@@ -146,6 +153,7 @@ function emitter(parent,def,world,at,target,loc,draw){
         }
         if(age>=life || invisible)continue;
         place(age,inherited);
+        if(groundDust && p.y < -world.floor.constant)continue;
         const collision=c.particle_motion_collision;
         if(collision && motion && p.y<-world.floor.constant && origin.y>=-world.floor.constant){
           if(collision.expire_on_contact)continue;
@@ -153,14 +161,16 @@ function emitter(parent,def,world,at,target,loc,draw){
         }
         v.emitter_age=elapsed;
         let w=value(bill.size?.[0],v,.12)*size,h=value(bill.size?.[1],v,.12)*size;
-        if(def.texture.endsWith('/smallbeam') && bill.facing_camera_mode==='lookat_direction'){
-          // Original sheet extends from its midpoint. Anchor the active half
-          // between the two stage markers and follow the send curve.
+        // Lay the active strip between its launch point and the current
+        // front instead of extending a centered quad past both endpoints.
+        if(tether || (def.texture.endsWith('/smallbeam') && bill.facing_camera_mode==='lookat_direction')){
           const f=clamp(v.send??1);
           p.lerpVectors(origin,dest,f*.5);
           velocity.subVectors(dest,origin);
-          w=origin.distanceTo(dest)*f*.5;
+          w=velocity.length()*f*.5;
         }
+        // Short radial arcs stay near the caster, separate from the main bolt.
+        if(discharge)w*=.48;
         const [red,green,blue,alpha=1]=rgba(grad,v);
         const rgb=(Math.round(red*255)<<16)|(Math.round(green*255)<<8)|Math.round(blue*255);
         const n=Math.max(1,value(flip?.max_frame,v,1));

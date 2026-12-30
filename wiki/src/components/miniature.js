@@ -19,7 +19,7 @@ export async function miniature(host, url, signal) {
   const scene = new Scene(), pivot = new Group();
   const material = url && new MeshStandardMaterial({vertexColors:true,roughness:.88});
   const camera = new OrthographicCamera(-1,1,1,-1,.01,30);
-  camera.position.set(0,1.25,6);
+  camera.position.set(0,cameraHeight,cameraDistance);
   camera.lookAt(0,0,0);
   const sky = new HemisphereLight(0xe6f8ff,0xe4a392,1.9);
   const sun = new DirectionalLight(0xffeed5,2.3);
@@ -67,13 +67,17 @@ export async function miniature(host, url, signal) {
     renderer.setSize(w,h,false);
   }
   size();
-  function frame(box = new Box3().setFromObject(model), diameter=1.48) {
-    const center = box.getCenter(new Vector3());
-    const extent = box.getSize(new Vector3());
-    const scale = diameter / Math.max(extent.y,Math.hypot(extent.x,extent.z),.001);
-    model.scale.setScalar(scale);
-    model.position.copy(center).multiplyScalar(-scale);
-    return extent.multiplyScalar(scale);
-  }
+  const frame=(box,diameter)=>frameModel(model,box,diameter);
   return {scene,pivot,model,clips:asset.animations,camera,renderer,canvas,size,frame,sun,sky};
+}
+
+// The offline cast sampler uses the same camera and actor normalization.
+export const cameraHeight=1.25, cameraDistance=6;
+export function frameModel(model,box=new Box3().setFromObject(model),diameter=1.48){
+  const center=box.getCenter(new Vector3());
+  const extent=box.getSize(new Vector3());
+  const scale=diameter/Math.max(extent.y,Math.hypot(extent.x,extent.z),.001);
+  model.scale.setScalar(scale);
+  model.position.copy(center).multiplyScalar(-scale);
+  return extent.multiplyScalar(scale);
 }

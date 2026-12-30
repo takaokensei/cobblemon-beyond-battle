@@ -5,6 +5,7 @@ import { AnimationMixer, Box3, CircleGeometry, Float32BufferAttribute, Mesh, Mes
 import { miniature } from './miniature.js';
 import { picker } from './popover.js';
 import { observations } from '../data/habits.mjs';
+import castBounds from '../data/cast-bounds.json';
 import moves from '../data/moves-index.json';
 import { stageEffects } from './move-effects.js';
 import { moveAudio } from './move-audio.js';
@@ -128,7 +129,7 @@ export async function viewer(dialog, link, signal) {
     mixer.stopAllAction();
     const clip = clips.find(c=>c.name===name);
     const extent = standalone ? {x:1,y:1,z:1} : frame(bounds.get(name),move?.family?1.96:1.8);
-    world.frame(move,extent);
+    world.frame(move,extent,standalone ? null : castBounds[name+'/'+link.dataset.id]);
     previous=0;
     if(!canvas.dataset.track) reset();
     bodyDuration=clip?.duration || 0;

@@ -415,8 +415,8 @@
     "web": "Snowstorm",
     "still": 2.367,
     "framing": [
-      2.723,
-      4.707
+      0.896,
+      1.846
     ]
   },
   "bodyslam": {
@@ -2115,8 +2115,8 @@
     "web": "Snowstorm",
     "still": 2.067,
     "framing": [
-      0.977,
-      1.755
+      0.458,
+      1.186
     ]
   },
   "hiddenpower": {
@@ -5823,7 +5823,7 @@
     "still": 3.367,
     "framing": [
       2.699,
-      4.645
+      2.021
     ]
   },
   "thunderbolt": {

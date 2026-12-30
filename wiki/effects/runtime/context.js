@@ -11,7 +11,7 @@ export function stageContext(pivot,model,shade,camera){
   const origin=new Vector3(),target=new Vector3(),other=new Vector3(),launch=new Vector3();
   const floor=new Plane(new Vector3(0,1,0)),normal=new Vector3(0,0,1);
   const box=new Box3(),ray=new Ray(),half=new Vector3(.25,.3,.09);
-  let height=1,radius=0;
+  let height=1,radius=0,cast;
   let close=false,range=0,offset=0;
   function locate(move){
     const family=move.family;
@@ -35,7 +35,8 @@ export function stageContext(pivot,model,shade,camera){
   function tail(point){
     if(tailTip)position(tailTip,point).z+=.2;
   }
-  function frame(move,extent){
+  function frame(move,extent,envelope){
+    cast=envelope;
     // Stable envelope across playback. Reserve space below the actor too.
     height=Math.min(2.4,Math.max(1,move?.framing?.[0]||1));
     radius=Math.min(2.7,(move?.framing?.[1]||0)+(move?.framing && !move.effectOnly ? .52 : 0));
@@ -61,6 +62,25 @@ export function stageContext(pivot,model,shade,camera){
     ray.intersectBox(box,target);
   }
   function compose(){
+    if(cast){
+      // Each direction lies between two sampled support planes. Blend
+      // their distances with sine weights to enclose the intermediate
+      // view too. Only rotation and viewport changes affect composition.
+      const yaw=pivot.rotation.y, step=Math.PI/6;
+      const t=yaw/step, i=Math.floor(t), f=t-i;
+      const a=Math.sin((1-f)*step)/Math.sin(step), b=Math.sin(f*step)/Math.sin(step);
+      const reach=(band,turn=0)=>{
+        const n=((i+turn)%12+12)%12;
+        return (cast[band+n]*a+cast[band+(n+1)%12]*b)/100;
+      };
+      const left=reach(0,6),right=reach(0),top=reach(12),bottom=reach(24);
+      pivot.position.x=(left-right)/2;
+      pivot.position.y=(bottom-top)/(2*Math.cos(camera.rotation.x));
+      const usable=2*.945; // Leave a small margin for motion between samples.
+      const zoom=Math.min(1,usable*camera.right/(left+right),usable*camera.top/(top+bottom));
+      if(camera.zoom!==zoom){camera.zoom=zoom;camera.updateProjectionMatrix()}
+      return;
+    }
     const extent=range?Math.max(1,Math.abs(Math.sin(pivot.rotation.y))*range+(close?.18:.41)):1;
     const side=Math.sin(pivot.rotation.y);
     const shift=Math.max(0,(radius-1.55)*.38);

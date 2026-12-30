@@ -228,11 +228,15 @@ for filename,data in [('textures',dict(url=pin['url'],assets=sprites)),('flame',
 for path,data in [('moves',index),('audio',dict(url=pin['url'],assets=assets))]:
     Path('src/data/'+path+'-index.json').write_text(json.dumps(data,ensure_ascii=False,sort_keys=True,indent=2)+'\n')
 subprocess.run(['node','models/sample-effects.mjs'],check=True)
+subprocess.run(['node','models/sample-framing.mjs'],check=True)
 Path('models/move-coverage.md').write_text('\n'.join(report)+'\n')
 print(len(catalog),'moves,',len(active),'attacks,',sum(bool(i['family']) for i in index.values()),'partial,',len(assets),'audio ranges')
 
 sources=[*root.glob('*.kt'),*Path('../src/main/resources/data/companions/companions/moves').glob('*.json'),
     *Path('../src/main/kotlin/dev/companions/action').glob('*MoveCatalog.kt'),Path('../src/main/kotlin/dev/companions/OfficialEffect.kt'),
-    Path('../src/client/kotlin/dev/companions/FieldSoundController.kt'),Path('../reference/test-deps.json'),Path('models/move-index.py'),Path('models/sample-effects.mjs'),Path('src/data/battle.json'),Path('src/data/battle-index.json'),Path('models/battle.py'),Path('effects/runtime/sprites.js'),Path('effects/runtime/expression.js'),Path('effects/runtime/context.js'),Path('effects/renderers/snowstorm.js'),
+    Path('../src/client/kotlin/dev/companions/FieldSoundController.kt'),Path('../reference/test-deps.json'),Path('models/move-index.py'),Path('models/sample-effects.mjs'),Path('src/data/battle.json'),Path('src/data/battle-index.json'),Path('models/battle.py'),Path('effects/runtime/sprites.js'),Path('effects/runtime/expression.js'),Path('effects/runtime/context.js'),Path('src/components/miniature.js'),
+    *(Path('public/previews')/(key.split('/')[1]+'.glb') for key in json.loads(Path('src/data/cast-bounds.json').read_text())),
+    Path('src/data/cast-bounds.json'),Path('models/sample-framing.mjs'),Path('src/components/battle.js'),
+    Path('src/components/move-effects.js'),Path('src/components/particles.js'),*Path('effects/renderers').glob('*.js'),
     Path('src/data/moves-index.json'),Path('src/data/audio-index.json'),Path('models/move-coverage.md'),*Path('effects/generated').rglob('*.json')]
 Path('effects/provenance.json').write_text(json.dumps({str(f):hashlib.sha256(f.read_bytes()).hexdigest() for f in sources},sort_keys=True,indent=2)+'\n')
