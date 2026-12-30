@@ -69,6 +69,11 @@ function fire(model, partner, actor, attack) {
     });
     if (!attack) return upload();
     const { power, reach, impact, back } = phase(time);
+    if (model.userData.hideEffects) {
+      ignition.intensity = strike.intensity = 0;
+      for (const part of [...stream, ...sparks, ...embers]) part.visible = false;
+      return upload();
+    }
     model.worldToLocal(target.getWorldPosition(end));
     strike.position.copy(end);
     strike.position.y += 0.35;

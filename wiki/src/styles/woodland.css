@@ -1,0 +1,74 @@
+:root {--bank:#13323b}
+:root[data-theme=light] {--bank:#226b5b}
+.skyline,.treeline,.fringe {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.treeline {z-index:1;opacity:.76}
+.fringe {z-index:1;mask-image:linear-gradient(transparent 38%,black 68%,transparent 99%);overflow:hidden}
+.bracken {position:absolute;bottom:0;right:0;width:100%;height:43%;filter:blur(2px)}
+.stage .horizon::after {z-index:3}
+.stage .haze {z-index:2;background:radial-gradient(ellipse 55% 19% at 72% 71%,#a8efe447,transparent),linear-gradient(transparent 40%,#83cefd1c 62%,transparent 82%)}
+.stage .wide {z-index:2}
+.stage .wide .viewport {mask-image:linear-gradient(black 75%,#000b 87%,transparent 99%)}
+.clouds {opacity:.08}
+[data-theme=light] .clouds {opacity:.94}
+.stage .horizon .stars {color:#e9ffff}
+.stage .words {z-index:3}
+.stage .edition {letter-spacing:.025em;font-weight:650}
+.stage .edition,.stage .shortcuts {text-wrap:balance}
+.stage .words p {max-width:30rem}
+@media(min-width:57rem) and (min-height:31.01rem) {
+  .stage .horizon::after {background:linear-gradient(0deg,var(--sl-color-bg),transparent 22%),linear-gradient(90deg,var(--sl-color-bg) 7%,color-mix(in srgb,var(--sl-color-bg) 94%,transparent) 32%,transparent 69%)}
+  .fringe {left:38%;width:62%;mask-image:linear-gradient(transparent 40%,#0009 75%,transparent)}
+  .bracken {mask-image:linear-gradient(90deg,transparent,black 25%)}
+}
+@media(max-width:56.99rem) and (min-height:31rem),(max-width:42rem) {
+  .stage .horizon,.fringe {height:clamp(23rem,114vw,36rem)}
+  .stage .horizon::after {background:linear-gradient(var(--sl-color-bg),transparent 33%,transparent 67%,var(--sl-color-bg) 96%)}
+  .bracken {bottom:7%;height:40%}
+  .stage h1,.stage .actions {position:relative;z-index:3}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .stage .horizon::before,.clouds,.treeline path,.bracken path,.stage .landscape path {transition:opacity 1s,fill 1s}
+  .stage .horizon::before {background:linear-gradient(var(--sky-day),var(--mist-day))}
+  .haze::before {content:'';position:absolute;inset:0;background:linear-gradient(#6b377a,#ff9048 60%,#ffc75a);opacity:0}
+  .dusk .haze::before {animation:sunset 1s ease-in-out}
+  @keyframes sunset {50% {opacity:.78}}
+  [data-theme=dark] .meteor {position:absolute;top:7%;right:8%;width:5rem;height:2px;opacity:0;transform:rotate(-28deg);background:linear-gradient(90deg,#fff,transparent);animation:meteor 31s linear infinite 5s}
+  @keyframes meteor {0% {opacity:0} 1% {opacity:.9} 3%,100% {translate:-19vw 11vh;opacity:0}}
+  .stage:has([data-pause][aria-pressed=true]) .meteor {animation-play-state:paused}
+}
+
+/* Keep the document flow native. Gradients meet behind the trail and clearing. */
+main:has(.trail) {overflow:clip}
+.trail {isolation:isolate;position:relative}
+.trail::before,.trail::after {content:'';position:absolute;z-index:-1;pointer-events:none}
+.trail::before {inset:-2rem calc(50% - 50vw) 0;
+  background:radial-gradient(ellipse at 22% 19%,#e7b24d12,transparent 28%),
+    radial-gradient(ellipse 70% 28% at 86% 56%,#39bfce26,transparent),
+    radial-gradient(ellipse 60% 25% at 21% 86%,#54b9731c,transparent)}
+.trail::after {width:13px;height:24px;right:2%;top:8%;border-radius:90% 0;background:#7db44f88;rotate:26deg;box-shadow:-34px 69px #ffac5244,16px 105px #77aa533d}
+@media(prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:scroll()) {
+    .trail::after {animation:drift linear both;animation-timeline:scroll()}
+    @keyframes drift {to {transform:translate(60px,230px) rotate(170deg)}}
+  }
+}
+.trail .guides a {grid-template-columns:4.1rem 1fr;grid-template-rows:auto auto;gap:.65rem;padding:1.15rem}
+.trail .guides svg {width:4.1rem;max-width:100%;height:auto}
+.trail .guides strong {line-height:1.16;text-wrap:balance}
+.trail .guides a::after {top:.28rem;right:.5rem}
+.trail .guide-title h2 {font-size:clamp(1.25rem,3vw,2rem)}
+@media(min-width:40rem) and (max-width:68rem){
+  .trail .guides {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .trail .guides a:is(:first-child,:last-child) {grid-column:auto}
+}
+@media(min-width:68.01rem){
+  .trail .guides {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .trail .guides a:is(:first-child,:last-child) {grid-column:auto}
+}
+.mast nav a {font-weight:720;letter-spacing:.005em}
+h1,h2,h3,.sl-markdown-content :is(h2,h3) {text-wrap:balance;line-height:1.16}
+.sl-markdown-content .command-query {margin-bottom:1.65rem}
+.sl-markdown-content .command-group {margin-block:1.65rem}
+.trail-end {width:min(100%,52rem);height:4.5rem;display:block;margin:-1.25rem 0 0 auto;pointer-events:none}
+footer.atlas-body {background:radial-gradient(ellipse at 75% 22%,#ef884427,transparent 55%);border-radius:1rem}
+footer.atlas-body .notice {margin:1rem 0;line-height:1.7;color:var(--sl-color-gray-2)}

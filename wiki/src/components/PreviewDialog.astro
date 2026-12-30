@@ -1,51 +1,118 @@
 ---
+import { moves } from '../data/mod.mjs';
+import Invite from './Invite.astro';
+import Effects from './Effects.astro';
 const pt = Astro.locals.starlightRoute.locale === 'pt-br';
+const labels = Object.fromEntries(moves.map(m=>[m.id,[pt?m.alias:m.name,m.type,m.contact]]));
+const phases = pt ? {
+  hold:'Carga',hold_flying:'Carga em voo',release:'Disparo',release_flying:'Disparo em voo',
+  habit:'Hábito',takeoff:'Decolar',landing:'Pousar',boost:'Impulso',gallop:'Galope',start:'Partida',brake:'Frear'
+} : {
+  hold:'Charge',hold_flying:'Airborne charge',release:'Release',release_flying:'Airborne release',
+  habit:'Habit',takeoff:'Takeoff',landing:'Landing',boost:'Boost',gallop:'Gallop',start:'Start',brake:'Brake'
+};
 ---
-<dialog class="preview not-content" aria-labelledby="preview-name" aria-describedby="preview-note">
-  <form method="dialog"><button autofocus class="cta alt">{pt ? 'Fechar' : 'Close'}</button></form>
+<dialog class="preview not-content" aria-labelledby="preview-name" data-labels={JSON.stringify(labels)} data-phases={JSON.stringify(phases)}>
+  <form method="dialog"><button autofocus class="cta alt">{pt?'Fechar':'Close'}</button></form>
   <strong id="preview-name"></strong>
-  <video muted controls playsinline preload="none" aria-labelledby="preview-name"></video>
-  <p id="preview-note">
-    <span data-body>{pt ? 'Animação corporal · A prévia não inclui os efeitos do jogo.' : 'Body animation · Game effects are omitted.'}</span>
-    <span data-game>{pt ? 'Cena no jogo' : 'In-game clip'}</span>
-  </p>
-  <p role="status" hidden>{pt ? 'Vídeo indisponível. Use Repetir para tentar novamente.' : 'Video unavailable. Use Replay to retry.'}</p>
-  <button class="cta alt" data-replay>{pt ? 'Repetir' : 'Replay'}</button>
+  <div data-body hidden>
+    <select aria-label={pt?'Animação':'Animation'}></select>
+    <div class="stage3d"></div>
+    <div class="buttons">
+      <button class="cta alt" data-play>{pt?'Reproduzir':'Play'}</button>
+      <button class="cta alt" data-reset>{pt?'Redefinir':'Reset'}</button>
+      <Effects/>
+    </div>
+    <small>{pt?'Arraste ou use as setas para girar. Efeitos ilustrativos.':'Drag or use arrow keys to rotate. Effects are illustrative.'}</small>
+    <p role="status" hidden>{pt?'3D indisponível. Confira o guia ou tente novamente com WebGL ativado.':'3D unavailable. Browse the guide or try again with WebGL enabled.'}</p>
+  </div>
+  <div data-game hidden>
+    <p role="status" hidden>{pt?'Vídeo indisponível.':'Video unavailable.'}</p>
+    <button class="cta alt" data-replay>{pt?'Repetir':'Replay'}</button>
+  </div>
   <a data-related></a>
+  <div data-contribute><Invite/></div>
 </dialog>
 <script>
   const dialog = document.querySelector<HTMLDialogElement>('dialog.preview')!;
-  const video = dialog.querySelector('video')!;
+  const body = dialog.querySelector<HTMLElement>('[data-body]')!;
+  const game = dialog.querySelector<HTMLElement>('[data-game]')!;
   const related = dialog.querySelector<HTMLAnchorElement>('[data-related]')!;
-  const error = dialog.querySelector<HTMLElement>('[role=status]')!;
+  const stage = body.querySelector<HTMLElement>('.stage3d')!;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let trigger: HTMLAnchorElement | undefined;
-  const play = () => {
-    error.hidden = true;
-    if (video.error) video.load();
-    video.currentTime = 0;
-    video.play().catch(() => {}); // Native controls remain available if autoplay is blocked.
-  };
-  document.addEventListener('click', e => {
+  const pt = document.documentElement.lang.startsWith('pt');
+  let cleanup: (() => void) | undefined;
+  function stop() {
+    cleanup?.();
+    cleanup = undefined;
+    stage.replaceChildren();
+  }
+  document.addEventListener('click', async e => {
     const link = (e.target as Element).closest<HTMLAnchorElement>('a[data-preview]');
     if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !dialog.showModal) return;
     e.preventDefault();
-    trigger = link;
-    const body = link.dataset.preview === 'body';
-    dialog.querySelector('strong')!.textContent = link.dataset.title!;
-    dialog.querySelector<HTMLElement>('[data-body]')!.hidden = !body;
-    dialog.querySelector<HTMLElement>('[data-game]')!.hidden = body;
-    related.hidden = !link.dataset.related;
-    related.textContent = link.dataset.label ?? '';
-    related.href = link.dataset.related ?? '';
+    stop();
+    const opener = document.activeElement instanceof HTMLButtonElement && document.activeElement.matches('.open-species')
+      ? document.activeElement : link;
+    const controller = new AbortController();
+    const {signal} = controller;
+    cleanup = () => {
+      controller.abort();
+      opener.focus({preventScroll:true});
+    };
+    const isBody = link.dataset.preview === 'body';
+    body.hidden = !isBody;
+    game.hidden = isBody;
+    dialog.querySelector<HTMLElement>('[data-contribute]')!.hidden = !isBody;
+    dialog.querySelector('strong')!.textContent = isBody ? link.dataset.name! : link.dataset.title!;
+    related.hidden = !isBody;
+    related.textContent = link.dataset.label ?? (pt?'Ver espécie':'View species');
+    related.href = link.dataset.related ?? '#species-'+link.dataset.id;
+    const error = (isBody ? body : game).querySelector<HTMLElement>('[role=status]')!;
     error.hidden = true;
-    video.loop = body;
-    video.src = link.href;
     dialog.showModal();
-    if (!motion.matches) play();
+    if (!isBody) {
+      const video = document.createElement('video');
+      video.controls = video.muted = video.playsInline = true;
+      video.setAttribute('aria-labelledby','preview-name');
+      game.prepend(video);
+      video.src = link.href;
+      video.onerror = () => error.hidden = false;
+      const play = () => {
+        error.hidden = true;
+        if (video.error) video.load();
+        video.currentTime = 0;
+        video.play().catch(()=>{});
+      };
+      game.querySelector('[data-replay]')!.addEventListener('click',play,{signal});
+      motion.addEventListener('change',()=>video.pause(),{signal});
+      signal.addEventListener('abort',()=>{
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+        video.remove();
+      });
+      if (!motion.matches) play();
+      return;
+    }
+    stage.textContent = pt?'Carregando 3D…':'Loading 3D…';
+    body.querySelectorAll('select,.buttons,small').forEach(el=>(el as HTMLElement).hidden=true);
+    function unavailable() {
+      if (signal.aborted) return;
+      controller.abort();
+      stage.replaceChildren();
+      body.querySelectorAll('select,.buttons,small').forEach(el=>(el as HTMLElement).hidden=true);
+      error.hidden = false;
+    }
+    stage.addEventListener('webglcontextlost',unavailable,{capture:true,signal});
+    try {
+      const {viewer} = await import('./viewer.js');
+      if (!signal.aborted) await viewer(dialog, link, signal);
+    } catch {
+      unavailable();
+    }
   });
-  video.addEventListener('error', () => { if (dialog.open && video.error) error.hidden = false; });
-  dialog.querySelector('[data-replay]')!.addEventListener('click', play);
+  related.addEventListener('click',()=>dialog.close());
   const outside = (e: MouseEvent) => {
     const r = dialog.getBoundingClientRect();
     return e.target === dialog && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom);
@@ -53,20 +120,21 @@ const pt = Astro.locals.starlightRoute.locale === 'pt-br';
   let backdrop = false;
   dialog.addEventListener('pointerdown', e => { backdrop = outside(e); });
   dialog.addEventListener('click', e => { if (backdrop && outside(e)) dialog.close(); });
-  dialog.addEventListener('close', () => {
-    if (dialog.open) return;
-    video.pause();
-    video.removeAttribute('src');
-    video.load();
-    trigger?.focus({ preventScroll: true });
-    trigger = undefined;
-  });
-  motion.addEventListener('change', () => video.pause());
-  window.addEventListener('pagehide', () => { if (dialog.open) dialog.close(); });
+  dialog.addEventListener('close', () => { if (!dialog.open) stop(); });
+  window.addEventListener('pagehide', () => {dialog.close();stop()});
 </script>
 <style>
-  .preview video[loop] {max-width: min(100%, 22rem, 48dvh); margin: auto; aspect-ratio: 1}
-  .preview [data-related] {margin-inline-start: .75rem}
-  .preview strong {display:block; padding-block:.55rem}
-  .preview p {margin: .25rem 0 1rem}
+  dialog.preview {width:min(95vw,38rem);max-height:94dvh;padding:clamp(.75rem,2vw,1.4rem)}
+  .preview form {float:right}
+  .preview strong {display:block;font:800 1.45rem/1.3 var(--display);padding:.35rem 0 .8rem}
+  select {width:100%;min-height:44px;color:var(--heading);background:var(--paper);border:1px solid var(--line);border-radius:.65rem;padding:.4rem;font:inherit}
+  .stage3d:not(:empty) {display:grid;place-items:center;height:clamp(10rem,43dvh,24rem);margin-block:.65rem;border-radius:1rem;background:radial-gradient(ellipse at 50% 65%,#507f84,#203949 72%);color:white}
+  .stage3d :global(canvas) {display:block;width:100%;height:100%;min-height:0;cursor:grab;touch-action:none}
+  .stage3d :global(canvas:active) {cursor:grabbing}
+  .buttons {display:flex;flex-wrap:wrap;gap:.45rem}
+  .buttons button {font-size:.84rem;min-height:44px;padding-inline:.7rem}
+  .preview small,.preview [data-related] {display:block;margin-top:.6rem}
+  .preview [data-related] {color:var(--leaf);min-height:24px}
+  .preview [data-contribute] {margin-top:.4rem;border-top:1px solid var(--line)}
+  @media(max-height:640px){.stage3d:not(:empty){height:32dvh}}
 </style>

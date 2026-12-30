@@ -1,3 +1,4 @@
+import { ambience } from './ambience.js';
 import { worldDirector } from './world-director.js';
 import { bounds, frameCamera, orbit } from './framing.js';
 import { fastStage } from './fast-stage.js';
@@ -203,7 +204,8 @@ export async function show(figure, fail) {
     return mist;
   });
   const theme = () => Number(document.documentElement.dataset.theme === 'dark');
-  const day = new Color('#fff0d6'),
+  const sunset = new Color('#ff9648');
+  const day = new Color('#ffdf9b'),
     moon = new Color('#9ccaff');
   const clear = new Color('#ffffff'),
     deep = new Color('#6398ca');
@@ -220,13 +222,18 @@ export async function show(figure, fail) {
     for (let i = 0; i < shape.attributes.position.count; i++) colors.push(1,1,1,i === 0 ? .83 : 0);
     shape.setAttribute('color', new Float32BufferAttribute(colors, 4));
     const shade = new MeshBasicMaterial({color:0x132c34, vertexColors:true, transparent:true, depthWrite:false});
-    for (const name of ['bob_ember','bob_moss','bob_tide']) {
-      const actor = model.getObjectByName(name);
+    for (const actor of model.children.filter(o=>/^(bob_|trunk)/.test(o.name))) {
+      const name = actor.name;
       const shadow = new Mesh(shape, shade);
       shadow.rotation.x = -Math.PI / 2;
       shadow.position.copy(actor.position);
       shadow.position.y = name === 'bob_tide' ? -.14 : .015;
       shadow.scale.set(.88,.68,1);
+      if (name.startsWith('trunk')) {
+        shadow.position.x -= .32;
+        shadow.position.z += .3;
+        shadow.scale.set(1.52,1.24,1);
+      }
       model.add(shadow);
     }
   }
@@ -240,17 +247,18 @@ export async function show(figure, fail) {
       mist.position.y = top - 2.8 - u * 0.72;
       mist.scale.setScalar(0.48 * Math.sin(Math.PI * u));
     });
+    const dusk = 4 * night * (1-night);
     fires.forEach((light, i) => {
-      light.intensity = (home ? 1.6 + 2.8 * night : 4 + 6 * night) + (home ? .5 : 1) * (Math.sin(t * 11 + i) + Math.sin(t * 7.3));
+      light.intensity = (home ? 1.4 + 3.4 * night + dusk : 4 + 6 * night) + (home ? .5 : 1) * (Math.sin(t * 11 + i) + Math.sin(t * 7.3));
     });
-    sun.color.lerpColors(day, moon, night);
+    sun.color.lerpColors(day, moon, night).lerp(sunset,dusk);
     sun.intensity = 3.05 - night * 1.55;
     sky.intensity = 1.72 - night * 0.68;
     rim.intensity = 1 + night * 0.58;
     materials.water.color.lerpColors(clear, deep, night);
     stage.rotation.y = turn;
     environment.sample(t);
-    if (director) director.approach(t);
+    if (director) director.approach(t,night);
     drawPartners(t);
     if (director) director.draw(t, night);
     batch?.(night);
@@ -281,6 +289,17 @@ export async function show(figure, fail) {
   } catch {}
   const frozen = () => paused || still.matches;
 
+  if (home) ambience(figure.querySelector("[data-audio]"), signal);
+  const effects = figure.querySelector('[data-effects]');
+  if (effects) {
+    model.userData.hideEffects = effects.ariaPressed === 'false';
+    effects.addEventListener('click', () => {
+      const hidden = model.userData.hideEffects = !model.userData.hideEffects;
+      effects.ariaPressed = String(!hidden);
+      effects.textContent = hidden ? effects.dataset.off : effects.dataset.on;
+      draw(clock);
+    }, {signal});
+  }
   const leaf = figure.querySelector('[data-leaf]');
   const trigger = () => {
     if (!frozen() && director) director.cue('leaf',clock);
@@ -306,7 +325,7 @@ export async function show(figure, fail) {
     const dt = last ? (now - last) / 1000 : 0;
     last = now;
     clock += Math.min(0.25, dt);
-    night += Math.sign(theme() - night) * Math.min(Math.abs(theme() - night), dt / 0.26);
+    night += Math.sign(theme() - night) * Math.min(Math.abs(theme() - night), dt / (home ? 1 : .26));
     // Avoid degrading a scene because of a single shader compilation or background tab.
     if (dt > 0 && ++samples > 20) {
       slow = dt > .034 ? slow + 1 : Math.max(0, slow - 1);

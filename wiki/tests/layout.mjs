@@ -1,3 +1,4 @@
+const port = Number(process.env.WIKI_PORT || 4321);
 import { groups } from '../src/data/site.mjs';
 import { chromium } from '@playwright/test';
 let failed = false;
@@ -23,7 +24,7 @@ for (const [width, height] of [
     const routes = ['', ...groups.flatMap(group => group.items)];
     const paths = [...routes, ...routes.map(path => path ? 'pt-br/' + path : 'pt-br')];
     for (const path of [...paths, '404.html', 'pt-br/404']) {
-      await page.goto('http://localhost:4321/cobblemon-beyond-battle/' + (path && path !== '404.html' ? path + '/' : path));
+      await page.goto(`http://localhost:${port}/cobblemon-beyond-battle/` + (path && path !== '404.html' ? path + '/' : path));
       const overflow = await page.evaluate(() =>
         [document.documentElement, ...document.querySelectorAll('table,.stage,.horizon,.scene,header.header,.finder')]
           .filter((e) => e.scrollWidth > e.clientWidth)

@@ -10,17 +10,17 @@ if (!deps.cobblemon.endsWith('+' + deps.minecraft) || !read('CHANGELOG.md').incl
 export const groups = [
   {
     label: 'Start here',
-    translations: { 'pt-br': 'Comece aqui' },
+    translations: { 'pt-BR': 'Comece aqui' },
     items: ['install', 'first-ten-minutes', 'orders'],
   },
   {
     label: 'In the world',
-    translations: { 'pt-br': 'No mundo' },
+    translations: { 'pt-BR': 'No mundo' },
     items: ['moves', 'species', 'field-work', 'farm-team', 'life'],
   },
   {
     label: 'Reference',
-    translations: { 'pt-br': 'Referência' },
+    translations: { 'pt-BR': 'Referência' },
     items: ['commands', 'voice', 'servers', 'data-packs', 'help'],
   },
 ];

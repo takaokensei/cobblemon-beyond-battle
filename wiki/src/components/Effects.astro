@@ -1,0 +1,12 @@
+---
+const pt = Astro.locals.starlightRoute.locale === 'pt-br';
+---
+<button type="button" class="cta alt" data-effects aria-pressed="true"
+  data-on={pt?'Efeitos de golpe: Ligado':'Move effects: On'}
+  data-off={pt?'Efeitos de golpe: Desligado':'Move effects: Off'}>
+  {pt?'Efeitos de golpe: Ligado':'Move effects: On'}
+</button>
+<style>
+  button[data-effects] {font-size:.85rem;min-height:44px}
+  button[data-effects][aria-pressed=true] {border-color:var(--leaf);color:var(--leaf)}
+</style>

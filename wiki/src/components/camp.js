@@ -28,6 +28,7 @@ export function camp(model, cast, light) {
   const streaks = reflections.allocate(8);
   const origin = new Vector3(), end = fire.position.clone(), bottom = new Vector3();
   end.y += .43;
+  const wings = ['left','right'].map(side=>cast.get('pidgey')?.getObjectByName('wing_open_'+side)).filter(Boolean);
   const rest = new Map();
   const poses = new WeakMap();
   function bend(node, angle) {
@@ -38,10 +39,21 @@ export function camp(model, cast, light) {
   }
   return {
     restore() {
+      for (const wing of wings) wing.scale.x=1;
       for (const [node, rotation] of rest) node.quaternion.copy(rotation);
       rest.clear();
     },
-    pose(name, actor, beat, age) {
+    pose(name, actor, beat, age, night) {
+      if (beat==='rest' && name!=='pidgey') {
+        const nod = night*(ease(age,0,1.5)-ease(age,3.35,4.6));
+        bend(actor.getObjectByName('head'),(.45+.06*Math.sin(age*3))*nod);
+        bend(actor.getObjectByName('torso'),.1*nod);
+      }
+      if (beat==='perch' && name==='pidgey') {
+        const fold=ease(age,.9,1.3)-ease(age,2.5,2.92);
+        actor.rotation.z*=1-fold;
+        for (const wing of wings) wing.scale.x=1-.76*fold;
+      }
       if (beat === 'leaf' && name === 'bulbasaur' && leaf?.visible) {
         const follow = ease(age, 1, 1.7) * (1 - ease(age, 3, 4));
         actor.rotation.y -= .56 * follow;

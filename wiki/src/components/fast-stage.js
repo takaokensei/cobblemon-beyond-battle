@@ -69,15 +69,19 @@ export function fastStage(scene, model, material) {
           vec4 world=piece*vec4(position,1.);
           vec3 n=normalize(mat3(piece)*normal);
           vec3 sky=mix(vec3(.095,.069,.11),vec3(.48,.54,.6),n.y*.5+.5);
-          float sun=max(0.,dot(n,normalize(vec3(1.1,2.2,1.3))));
+          float sun=max(0.,dot(n,normalize(mix(vec3(1.6,2.1,1.),vec3(-2.,1.1,.65),night))));
           float rim=max(0.,dot(n,normalize(vec3(-2.,1.,-2.))));
           float heat=0.;
           for (int i=0; i<3; ++i) {
             vec3 delta=fire[i]-world.xyz;
             heat+=brightness[i]*max(0.,dot(n,delta))/(.55+dot(delta,delta)*length(delta));
           }
-          vec3 daylight=sky+sun*vec3(1.,.88,.68)+rim*vec3(.09,.26,.37);
-          tint=paint*(daylight*mix(vec3(1.),vec3(.24,.39,.78),night)+heat*vec3(.87,.32,.065));
+          float dusk=4.*night*(1.-night);
+          vec3 key=mix(vec3(1.13,.92,.65),vec3(.18,.41,1.),night);
+          vec3 daylight=sky*mix(vec3(.84,.94,1.),vec3(.23,.35,.64),night)
+            +sun*mix(key,vec3(1.55,.52,.16),dusk)+rim*vec3(.08,.25,.46);
+          vec3 bounce=heat*vec3(1.22,.31,.04);
+          tint=paint*(daylight+bounce);
           gl_Position=projectionMatrix*viewMatrix*world;
         }`,
       fragmentShader: `

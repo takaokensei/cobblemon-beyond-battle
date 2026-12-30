@@ -1,0 +1,9 @@
+---
+const pt = Astro.locals.starlightRoute.locale === 'pt-br';
+---
+<a class="invite" href="https://github.com/takaokensei/cobblemon-beyond-battle/issues/new/choose">
+  {pt ? 'Não gostou da animação? Me ajude a fazer mais delas :)' : "Didn't like the animation? Help me to get more of these done :)"}
+</a>
+<style>
+  a.invite {display:inline-flex;align-items:center;min-height:32px;color:var(--leaf);font-size:.88rem;text-underline-offset:.2em;margin-block:.6rem}
+</style>

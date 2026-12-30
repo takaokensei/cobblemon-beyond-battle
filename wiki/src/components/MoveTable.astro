@@ -1,4 +1,5 @@
 ---
+import Invite from './Invite.astro';
 import PreviewDialog from './PreviewDialog.astro';
 import BodyPreview from './BodyPreview.astro';
 import { moves, species, previews } from '../data/mod.mjs';
@@ -7,6 +8,7 @@ import Finder from './Finder.astro';
 const pt = Astro.locals.starlightRoute.locale === 'pt-br';
 ---
 
+<Invite/>
 <Finder kind="moves" />
 <table class="catalog moves" data-pagefind-ignore>
   <caption>

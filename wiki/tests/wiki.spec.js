@@ -98,6 +98,9 @@ test('poster is available without JavaScript', async ({ browser, baseURL }) => {
   await page.goto(baseURL);
   expect(await page.locator('.scene img').evaluate((img) => img.naturalWidth)).toBe(960);
   await expect(page.locator('.tools')).toBeHidden();
+  await expect(page.locator('.lake img')).toBeVisible();
+  await page.goto(baseURL+'species/');
+  await expect(page.locator('#species-ampharos [data-track=hold]')).toHaveAttribute('href',/ampharos.glb$/);
   await page.close();
 });
 test('island failure, retry, WebGL recovery and fallback partner', async ({ page }) => {
@@ -119,12 +122,20 @@ test('island failure, retry, WebGL recovery and fallback partner', async ({ page
 });
 test('rotate, pause, reduced motion, reload', async ({ page }) => {
   await page.goto('moves/');
+  await page.locator('[data-load]').click();
   await expect(page.locator('.scene.ready')).toBeVisible({ timeout: 18000 });
-  await page.locator('canvas').press('ArrowRight');
+  const vfx=page.locator('.scene [data-effects]');
+  const before=await page.locator('.scene canvas').screenshot();
+  await vfx.click();
+  await expect(vfx).toHaveText('Move effects: Off');
+  expect(await page.locator('.scene canvas').screenshot()).not.toEqual(before);
+  await vfx.click();
+  await page.locator('.scene canvas').press('ArrowRight');
   await expect(page.locator('[data-pause]')).toBeHidden();
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.locator('[data-pause]').click();
   await page.reload();
+  await page.locator('[data-load]').click();
   await expect(page.locator('[data-pause]')).toHaveAccessibleName('Resume', { timeout: 15000 });
 });
 for (const kind of ['bundle', 'WebGL'])
@@ -221,7 +232,7 @@ test('Portuguese species preview reuses a single player', async ({ page }) => {
   expect(await video.evaluate(v => v.paused)).toBe(true);
   await page.locator('[data-replay]').click();
   await page.keyboard.press('Escape');
-  await expect.poll(() => video.evaluate((v) => v.paused)).toBe(true);
+  await expect(video).toHaveCount(0);
 });
 test('leaf control follows motion and pause settings', async ({ page }) => {
   await page.goto('./');
@@ -295,40 +306,109 @@ test('island stays sharp and fits the first screen across orientations', async (
 });
 
 for (const locale of ['', 'pt-br/']) {
-  test('exact on-demand body previews and focus recovery ' + locale, async ({page}) => {
+  test('interactive species viewer and WebGL cleanup ' + locale, async ({page}) => {
+    test.setTimeout(90000);
     const requests = [];
-    page.on('request', r => { if (r.url().includes('/previews/')) requests.push(r.url()); });
+    page.on('request', r => {if (/\.glb|three-(core|renderer|loaders)/.test(r.url())) requests.push(r.url())});
+    const dialog = page.locator('dialog.preview');
+    const canvas = dialog.locator('canvas');
+    const invite = locale ? 'Não gostou da animação? Me ajude a fazer mais delas :)'
+      : "Didn't like the animation? Help me to get more of these done :)";
+    async function open(trigger,track) {
+      await trigger.click();
+      await expect(canvas).toHaveAttribute('data-track',track,{timeout:18000});
+      await expect(dialog.locator('video')).toHaveCount(0);
+      await expect(dialog.locator('.invite')).toHaveText(invite);
+      await expect(dialog.locator('[data-play]')).toHaveText(locale?'Reproduzir':'Play');
+    }
+    async function close(trigger) {
+      const gl = await canvas.evaluateHandle(c=>c.getContext('webgl2'));
+      await page.keyboard.press('Escape');
+      await expect(trigger).toBeFocused();
+      await expect(canvas).toHaveCount(0);
+      await expect.poll(()=>gl.evaluate(ctx=>ctx.isContextLost())).toBe(true);
+      await gl.dispose();
+    }
     await page.goto(locale+'moves/');
     await page.locator('#move-flamethrower summary').click();
-    const trigger = page.locator('#move-flamethrower [href$="/charizard/flamethrower.mp4"]');
-    await trigger.focus();
+    const trigger=page.locator('#move-flamethrower [data-id=charizard]');
+    await trigger.hover();
+    await expect(trigger).toHaveAttribute('data-astro-prefetch','false');
+    await expect(page.locator('main > .invite,.sl-markdown-content > .invite').first()).toHaveText(invite);
     expect(requests).toHaveLength(0);
-    const player = page.locator('dialog.preview video');
-    await trigger.press('Enter');
-    await expect(player).toHaveAttribute('src', /charizard\/flamethrower.mp4$/);
-    await expect(page.locator('dialog.preview [data-related]')).toHaveAttribute('href', /species\/#species-charizard$/);
-    await page.keyboard.press('Escape');
-    await expect(trigger).toBeFocused();
-    await expect(player).not.toHaveAttribute('src', /.+/);
-    requests.length = 0;
+    await open(trigger,'flamethrower');
+    await expect(dialog.locator('[data-related]')).toHaveAttribute('href',/species\/#species-charizard$/);
+    const effects=dialog.locator('[data-effects]');
+    await expect(effects).toHaveText(locale?'Efeitos de golpe: Ligado':'Move effects: On');
+    const before=await canvas.screenshot();
+    await effects.click();
+    await expect(effects).toHaveAttribute('aria-pressed','false');
+    expect(await canvas.screenshot()).not.toEqual(before);
+    await effects.click();
+    await dialog.locator('select').selectOption('takeoff');
+    await expect(effects).toBeHidden();
+    await canvas.press('ArrowLeft');
+    await dialog.locator('[data-reset]').click();
+    expect(requests.filter(s=>s.includes('/previews/'))).toHaveLength(1);
+    await close(trigger);
+    requests.length=0;
     await page.goto(locale+'species/');
-    await expect(page.locator('dialog.preview')).toHaveCount(1);
     expect(requests).toHaveLength(0);
-    for (const key of ['ampharos/hold','pikachu/habit','arcanine/gallop','charizard/takeoff','gyarados/hydropump']) {
-      const target = page.locator('[data-preview][href$="/'+key+'.mp4"]');
-      await target.click();
-      await expect(player).toHaveAttribute('src', new RegExp(key+'\\.mp4$'));
-      expect(await player.evaluate(v => v.paused)).toBe(true);
-      await page.locator('[data-replay]').click();
-      await expect.poll(() => player.evaluate(v => v.readyState)).toBeGreaterThan(1);
-      await page.keyboard.press('Escape');
-      await expect(target).toBeFocused();
+    for (const [id,track] of [['ampharos','hold'],['pikachu','habit'],['arcanine','gallop'],['gyarados','hydropump']]) {
+      const target=page.locator('#species-'+id+' [data-track="'+track+'"]');
+      await open(target,track);
+      await dialog.locator('[data-play]').click();
+      await expect(dialog.locator('[data-play]')).toHaveText(locale?'Pausar':'Pause');
+      await close(target);
     }
-    await expect(page.locator('.brand .still')).toBeVisible();
-    await expect(page.locator('.brand object')).toBeHidden();
   });
 }
 
+test('body fallback and suppressed motion',async ({page})=>{
+  await page.addInitScript(()=>{
+    const get=HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext=function(type,...args){
+      return type==='webgl2'?null:get.call(this,type,...args);
+    };
+  });
+  await page.goto('species/');
+  await page.locator('#species-ampharos [data-track=hold]').click();
+  await expect(page.locator('dialog.preview [data-body] [role=status]')).toContainText('3D unavailable');
+  await page.keyboard.press('Escape');
+  await page.goto('./');
+  await page.locator('#new').scrollIntoViewIfNeeded();
+  await expect(page.locator('.lake img')).toBeVisible();
+  await expect(page.locator('.lake canvas')).toHaveCount(0);
+});
+
+test('open preview accessibility across themes and dimensions',async({page})=>{
+  test.setTimeout(120000);
+  for(const [width,height] of [[320,568],[390,844],[1440,900],[1920,1080],[3440,1440]]){
+    await page.setViewportSize({width,height});
+    await page.goto('pt-br/species/');
+    await page.locator('#species-pikachu [data-track=thunderbolt]').click();
+    await expect(page.locator('dialog.preview canvas')).toBeVisible({timeout:15000});
+    await page.addScriptTag({path:'node_modules/axe-core/axe.min.js'});
+    for(const theme of ['light','dark']){
+      await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
+      const d=page.locator('dialog.preview');
+      expect(await d.evaluate(o=>o.scrollWidth<=o.clientWidth)).toBe(true);
+      const violations=await d.evaluate(async o=>(await window.axe.run(o,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}})).violations.map(v=>[v.id,v.nodes[0].target]));
+      expect(violations).toEqual([]);
+    }
+    await page.keyboard.press('Escape');
+  }
+});
+
+test('ambient sound requires a gesture and stops on pagehide',async({page})=>{
+  await page.goto('./');
+  const sound=page.locator('.scene.ready [data-audio]');
+  await expect(sound).toHaveAttribute('aria-pressed','false',{timeout:15000});
+  await sound.click();
+  await expect(sound).toHaveAttribute('aria-pressed','true');
+  await page.evaluate(()=>dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true})));
+  await expect(sound).toHaveAttribute('aria-pressed','false');
+});
 test('a late poster cannot overwrite a newer demo', async ({page}) => {
   await page.addInitScript(() => localStorage.setItem('island.static','true'));
   await page.emulateMedia({reducedMotion:'no-preference'});
@@ -360,4 +440,53 @@ test('the header still has a portrait if the animation strip fails', async ({pag
   const fallback = page.locator('.brand object img');
   await expect(fallback).toBeVisible();
   await expect.poll(() => fallback.evaluate(img => img.naturalWidth)).toBe(96);
+});
+
+test('species names launch the viewer and release a lost context',async({page})=>{
+  await page.goto('species/');
+  const trigger=page.locator('#species-pikachu .open-species');
+  await trigger.click();
+  const canvas=page.locator('dialog.preview canvas');
+  await expect(canvas).toHaveAttribute('data-track','thunderbolt',{timeout:15000});
+  await canvas.evaluate(c=>c.getContext('webgl2').getExtension('WEBGL_lose_context').loseContext());
+  await expect(page.locator('dialog.preview [data-body] [role=status]')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
+});
+
+test('lake stops rendering away from the viewport and honors reduced motion',async({page})=>{
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.goto('./');
+  const lake=page.locator('.lake');
+  await expect(lake.locator('canvas')).toHaveCount(0);
+  await lake.scrollIntoViewIfNeeded();
+  await expect(page.locator('.lake.swimming canvas')).toBeVisible({timeout:15000});
+  const context=await lake.locator('canvas').evaluateHandle(c=>c.getContext('webgl2'));
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await expect(lake.locator('img')).toBeVisible();
+  await expect.poll(()=>context.evaluate(c=>c.isContextLost())).toBe(true);
+  await context.dispose();
+});
+
+test('catalog fallbacks keep mobile and wide layouts without JavaScript or WebGL',async({browser,baseURL})=>{
+  test.setTimeout(90000);
+  for(const javaScriptEnabled of [false,true]){
+    const page=await browser.newPage({javaScriptEnabled});
+    if (javaScriptEnabled) await page.addInitScript(()=>{
+      const get=HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext=function(type,...args){
+        return type==='webgl2'?null:get.call(this,type,...args);
+      };
+    });
+    await page.goto(baseURL+'species/');
+    for(const [width,height] of [[320,568],[390,844],[1440,900],[1920,1080],[3440,1440]]){
+      await page.setViewportSize({width,height});
+      for(const colorScheme of ['dark','light']){
+        await page.emulateMedia({colorScheme});
+        await expect(page.locator('#species-pikachu')).toBeVisible();
+        expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+      }
+    }
+    await page.close();
+  }
 });

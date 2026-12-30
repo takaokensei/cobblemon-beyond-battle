@@ -84,18 +84,30 @@ These changes reuse the credited partners and retain the CC BY-NC 3.0 terms abov
 
 ### On-demand track library
 
-Run from the repository root with bpy 5.3.1, Pillow 13, numpy, moderngl 5.13, EGL and ffmpeg with libx264.
-Use the pinned local JAR. Only the adapted, credited outputs belong in Git.
+Use Blender's Python API 5.3.1 with ctypes support, Node, the pinned local
+Cobblemon 1.8.4 JAR and gltfpack 1.3.0 on PATH (or set GLTFPACK to its binary).
+The Blender environment, JAR, intermediate exports and textures stay local.
+Only the adapted GLBs and credits belong in Git.
 
 ```sh
-~/bpy/bin/python wiki/models/portrait.py local/cobblemon.jar --strip
-~/bpy/bin/python wiki/models/render-previews.py --dry-run
-~/bpy/bin/python wiki/models/render-previews.py
-(cd wiki && ~/bpy/bin/python models/verify-previews.py && node tests/integrity.mjs)
+python3 tools/lab.py prepare
+~/bpy/bin/python wiki/models/build-previews.py
+(cd wiki && npm run build && node tests/integrity.mjs && node models/check-previews.mjs)
 ```
 
-Use --species pikachu lapras or --track hold for targeted renders. Remove local/wiki-preview-cache to force a full bake.
-The renderer samples Blender bone transforms over the whole clip, then draws the resulting textured triangles in a headless OpenGL framebuffer at twice output resolution. The camera never tracks individual frames. Release clips are independent of named moves. Update credits.json when adding or removing active paths. Inspect the decoded results before publishing.
+Pass `--species pikachu lapras` for a partial bake. The exporter samples the
+shared importer and active Bedrock tracks at 30 Hz, converts local rotations
+to glTF axes, and packs one vertex-painted rig per species with the same
+compression settings as the home partners. Keep named locators and update
+credits.json when changing the species list. The decoder test samples every
+clip and checks the world transforms of painted geometry.
+
+The preview dialog fetches one species on demand. It frames the envelope
+of the clips, switches actions in place, and releases the renderer on close.
+The three gameplay recordings are separate. Effects are illustrative and
+can be hidden. A hold without a named attack uses a representative element.
+The lake shares the Lapras GLB and retains the poster for reduced motion,
+static mode, data saving and unavailable WebGL.
 
 ### Campfire sequence
 
@@ -107,7 +119,7 @@ water. Restore additive poses before sampling again, including on paused turns.
 Run `node models/check-partners.mjs` from the wiki directory to check the jet
 against both jaw locators and the wake against the landing time.
 
-The Lapras cutout uses the first frame of the existing credited Surf preview.
+The Lapras cutout was derived from the historical credited Surf preview.
 Refresh the home posters after rebuilding with `node tests/posters.mjs home`
 against the production preview. The Surf gameplay still comes from 0.16 s in
 `public/clips/surf.mp4`.

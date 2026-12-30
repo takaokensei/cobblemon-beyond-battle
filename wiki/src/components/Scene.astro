@@ -1,4 +1,5 @@
 ---
+import Effects from './Effects.astro';
 import Landscape from './Landscape.astro';
 import { manifest } from '../data/assets.mjs';
 const { autoplay = true, name, label, variant = 'feature', side = -0.5 } = Astro.props;
@@ -38,12 +39,14 @@ const pt = Astro.locals.starlightRoute.locale === 'pt-br';
       hidden
     >
       <button data-load>{pt ? 'Carregar 3D' : 'Load 3D'}</button>
+      {name === "moves" && <Effects/>}
       <button data-turn="-1" aria-label={pt ? 'Girar à esquerda' : 'Rotate left'}>
         <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 3 6M4 5v7h7"/></svg>
       </button>
       <button data-pause data-play={pt ? 'Retomar' : 'Resume'} aria-label={pt ? 'Pausar' : 'Pause'}>
         <svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/><path d="M6 4v16l13-8z"/></svg>
       </button>
+      {wide && <button data-audio aria-pressed="false" aria-label={pt?"Som ambiente":"Ambient sound"}><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Z"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path d="M16 9l6 6m-6 0 6-6"/></svg></button>}
       <button popovertarget={'options-'+name} aria-label={pt?'Opções da ilha':'Island options'}>
         <svg viewBox="0 0 24 24"><path stroke-width="4" d="M3 12h4m3 0h4m3 0h4"/></svg>
       </button>

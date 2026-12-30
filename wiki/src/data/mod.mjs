@@ -182,6 +182,6 @@ export const previews = species.flatMap(({id, habit}) =>
     .map(track => ({
       id, track,
       kind: moveNames[track] ? 'attack' : track.startsWith('release') ? 'release' : track.startsWith('hold') ? 'charge' : track === 'habit' ? 'habit' : 'travel',
-      path: 'previews/' + id + '/' + track + '.mp4',
+      path: 'previews/' + id + '.glb',
     }))
 );
