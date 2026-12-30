@@ -1,69 +1,118 @@
 ---
-const { name, caption } = Astro.props;
+const { name, caption, hideCaption = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const pt = Astro.locals.starlightRoute.locale === 'pt-br';
+const src = `${base}/clips/${name}.mp4`;
 ---
 
 <figure class="clip">
-  <video
-    src={`${base}/clips/${name}.mp4`}
-    data-poster={`${base}/clips/${name}.jpg`}
-    width="1280" height="720"
-    muted
-    loop
-    playsinline
-    controls
-    preload="none"
-    aria-label={caption}
-  ></video>
-  <figcaption>{caption}</figcaption>
+  <div class="clip-frame">
+    <video
+      src={src}
+      data-poster={`${base}/clips/${name}.jpg`}
+      width="1280" height="720"
+      muted loop playsinline preload="none"
+      aria-label={caption}
+    ></video>
+    <button type="button" hidden aria-label={pt ? 'Reproduzir vídeo' : 'Play video'} aria-pressed="false">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+        <path class="play" d="M7 4 20 12 7 20Z"/>
+        <path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/>
+      </svg>
+    </button>
+  </div>
+  <noscript><a href={src}>{pt ? 'Assistir ao vídeo' : 'Watch video'}</a></noscript>
+  {!hideCaption && <figcaption>{caption}</figcaption>}
 </figure>
 <script>
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const videos = [...document.querySelectorAll<HTMLVideoElement>('.clip video')];
+  const clips = [...document.querySelectorAll<HTMLElement>('figure.clip')];
+  // OrdersDemo replaces the video on each selection. Keep user intent on the figure.
+  const video = (clip: HTMLElement) => clip.querySelector('video')!;
+  const manual = new WeakSet<HTMLElement>();
+  const visible = new Set<HTMLElement>();
   const posters = new IntersectionObserver(entries => {
     for (const entry of entries) if (entry.isIntersecting) {
-      const video = entry.target as HTMLVideoElement;
-      video.poster = video.dataset.poster!;
-      posters.unobserve(video);
+      const v = video(entry.target as HTMLElement);
+      v.poster = v.dataset.poster!;
+      posters.unobserve(entry.target);
     }
   }, {rootMargin:'240px'});
-  videos.forEach(video => posters.observe(video));
-  const manual = new WeakSet<HTMLVideoElement>(),
-    automatic = new WeakSet<HTMLVideoElement>();
-  const seen = new Map<HTMLVideoElement, number>();
-  function pause(video: HTMLVideoElement) {
-    if (!video.paused) {
-      automatic.add(video);
-      video.pause();
-    }
+
+  // Calling pause() on an untouched video can trigger a load despite preload="none".
+  function pause(clip: HTMLElement) {
+    const v = video(clip);
+    if (!v.paused) v.pause();
   }
   function sync() {
-    const eligible = videos.filter((v) => (seen.get(v) ?? 0) >= 0.4 && !manual.has(v));
-    const next = motion.matches || document.hidden ? null : (eligible.find((v) => !v.paused) ?? eligible[0]);
-    videos.forEach((v) => {
-      if (v !== next) pause(v);
-    });
-    if (next?.paused) next.play().catch(() => {});
+    const eligible = clips.filter(c => visible.has(c) && !manual.has(c));
+    const next = document.hidden ? null :
+      eligible.find(c => !video(c).paused) ?? (motion.matches ? null : eligible[0]);
+    for (const clip of clips) {
+      const v = video(clip);
+      if (clip !== next) pause(clip);
+      else if (v.paused) v.play().catch(() => {});
+    }
   }
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const e of entries) seen.set(e.target as HTMLVideoElement, e.intersectionRatio);
-      sync();
-    },
-    { threshold: [0, 0.4, 1] },
-  );
-  videos.forEach((v) => {
-    observer.observe(v);
-    v.onpause = () => {
-      if (!automatic.delete(v)) manual.add(v);
-    };
-    v.onplay = () => {
-      manual.delete(v);
-      videos.forEach((other) => {
-        if (v !== other) pause(other);
-      });
-    };
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const clip = entry.target.parentElement!;
+      if (entry.intersectionRatio >= .4) visible.add(clip);
+      else visible.delete(clip);
+    }
+    sync();
+  }, {threshold:[0,.4]});
+
+  for (const clip of clips) {
+    const frame = clip.querySelector<HTMLElement>('.clip-frame')!;
+    const button = frame.querySelector('button')!;
+    function update() {
+      const playing = !video(clip).paused;
+      button.setAttribute('aria-pressed', String(playing));
+      button.setAttribute('aria-label', document.documentElement.lang.startsWith('pt')
+        ? (playing ? 'Pausar vídeo' : 'Reproduzir vídeo')
+        : (playing ? 'Pause video' : 'Play video'));
+    }
+    frame.addEventListener('click', () => {
+      const v = video(clip);
+      if (v.paused) {
+        manual.delete(clip);
+        v.play().catch(update);
+      } else {
+        manual.add(clip);
+        v.pause();
+      }
+      update();
+    });
+    frame.addEventListener('play', () => {
+      for (const other of clips) if (other !== clip) pause(other);
+      update();
+    }, true);
+    frame.addEventListener('pause', update, true);
+    clip.addEventListener('clipchange', () => { update(); sync(); });
+    button.hidden = false;
+    posters.observe(clip);
+    observer.observe(frame);
+  }
+  motion.addEventListener('change', () => {
+    if (motion.matches) clips.forEach(pause);
+    else sync();
   });
-  motion.addEventListener('change', sync);
   document.addEventListener('visibilitychange', sync);
 </script>
+<style>
+  .clip-frame { position:relative; cursor:pointer }
+  .clip-frame button:not([hidden]) {
+    position:absolute; bottom:8px; right:8px; display:grid; place-items:center;
+    width:44px; height:44px; margin:0; padding:0; border-radius:50%;
+    background:rgb(8 22 30 / .78); color:white; border:1px solid #ffffff66;
+    cursor:pointer;
+  }
+  button svg { margin:0 }
+  button[aria-pressed=true] .play, button[aria-pressed=false] .pause { display:none }
+  button:focus-visible { outline:3px solid white; outline-offset:2px; box-shadow:0 0 0 6px #102230 }
+  @media (prefers-reduced-motion:no-preference) {
+    button { transition:opacity .16s }
+    .clip-frame:not(:hover) button[aria-pressed=true]:not(:focus) { opacity:.72 }
+  }
+</style>

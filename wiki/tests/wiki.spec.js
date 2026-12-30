@@ -164,23 +164,56 @@ test('copy uses only executable commands', async ({ page, context }) => {
   await page.locator('[data-copy]:visible').click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('/companionsfarm size 4');
 });
-test('native video pause survives scrolling and a motion change', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('island.static', 'true'));
-  await page.goto('./');
-  const clip = page.locator('video').first();
-  await clip.scrollIntoViewIfNeeded();
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await expect.poll(() => clip.evaluate((v) => v.paused)).toBe(false);
-  await clip.evaluate((v) => v.pause());
-  await page.evaluate(() => scrollTo(0, 0));
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await clip.scrollIntoViewIfNeeded();
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await expect.poll(() => clip.evaluate((v) => v.paused)).toBe(true);
-  expect(
-    await page.locator('video').evaluateAll((list) => list.filter((v) => !v.paused).length),
-  ).toBeLessThanOrEqual(1);
-});
+for (const path of ['./', 'pt-br/moves/']) {
+  test('showcase controls preserve manual pause on ' + path, async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('island.static', 'true'));
+    await page.goto(path);
+    const frame = page.locator('.clip-frame').first();
+    const clip = frame.locator('video');
+    const toggle = frame.getByRole('button');
+    const pt = path.startsWith('pt-br');
+    await frame.scrollIntoViewIfNeeded();
+    await expect(page.locator('.clip video[controls]')).toHaveCount(0);
+    expect(await clip.evaluate(v => v.muted && v.loop && v.playsInline)).toBe(true);
+    expect(await toggle.boundingBox()).toMatchObject({width:44, height:44});
+    async function playback(playing) {
+      await expect(toggle).toHaveAttribute('aria-pressed', String(playing));
+      await expect(toggle).toHaveAccessibleName(pt
+        ? (playing ? 'Pausar vídeo' : 'Reproduzir vídeo')
+        : (playing ? 'Pause video' : 'Play video'));
+      await expect.poll(() => clip.evaluate(v => !v.paused)).toBe(playing);
+    }
+    await playback(false);
+    await toggle.press('Space');
+    await playback(true);
+    await clip.click();
+    await playback(false);
+    await page.evaluate(() => scrollTo(0, 0));
+    await expect(frame).not.toBeInViewport();
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await frame.scrollIntoViewIfNeeded();
+    await expect(frame).toBeInViewport();
+    await playback(false);
+    await clip.click();
+    await playback(true);
+    await toggle.click();
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await playback(false);
+    if (!pt) {
+      await page.locator('.choices a').nth(1).click();
+      await expect(clip).toHaveAttribute('src', /farm\.mp4$/);
+      await playback(false);
+    }
+    await toggle.press('Enter');
+    await playback(true);
+    expect(await page.locator('.clip video').evaluateAll(list => list.filter(v => !v.paused).length)).toBe(1);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await playback(false);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await playback(true);
+  });
+}
 
 test('keyboard can switch between poster and 3D without accumulating WebGL contexts', async ({ page }) => {
   test.setTimeout(90000);
