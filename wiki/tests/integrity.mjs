@@ -57,3 +57,18 @@ for (const { id, track, path } of previews) {
 assert.ok(total <= 25000000);
 assert.ok(fs.statSync('src/assets/logo-strip.webp').size < 30000);
 console.log(previews.length, 'body previews,', total, 'bytes');
+
+// Check the production routes as well as the asset registry. Multiple variants
+// of the same phase must remain reachable in each language.
+for (const locale of ['', 'pt-br/']) {
+  for (const route of ['species','moves']) {
+    const page = 'dist/' + locale + route + '/index.html';
+    if (!fs.existsSync(page)) continue;
+    const html = fs.readFileSync(page,'utf8');
+    const links = [...html.matchAll(/href="[^"]*\/(previews\/[^"]+\.mp4)"/g)].map(m => m[1]);
+    const required = previews.filter(c => route === 'species' || c.kind === 'attack');
+    assert.deepEqual(links.sort(), required.map(c => c.path).sort(), page);
+    assert.equal((html.match(/data-preview="game"/g) ?? []).length, route === 'species' ? 3 : 0);
+    assert.ok(!/src="[^"]*\/previews\//.test(html), page);
+  }
+}
