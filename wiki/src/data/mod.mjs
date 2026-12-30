@@ -174,3 +174,14 @@ export const count = {
   habits: habits.length,
   charge: species.filter((one) => one.charge).length,
 };
+
+// One canonical key per active Bedrock track, shared by the renderer and both tables.
+export const previews = species.flatMap(({id, habit}) =>
+  [...(clips[id] ?? []), ...(habit ? ['habit'] : [])]
+    .filter(track => !dormant.has(id + '.' + track))
+    .map(track => ({
+      id, track,
+      kind: moveNames[track] ? 'attack' : track.startsWith('release') ? 'release' : track.startsWith('hold') ? 'charge' : track === 'habit' ? 'habit' : 'travel',
+      path: 'previews/' + id + '/' + track + '.mp4',
+    }))
+);

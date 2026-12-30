@@ -81,3 +81,18 @@ Recovery overlaps the departing flame. The remaining idle time is illustrative.
 Farm team samples the mouth at launch and sweeps the tallest ears of wheat groups
 5–7 over a 3.6-second loop. Splash bends use parent pivots to preserve the wind clips.
 These changes reuse the credited partners and retain the CC BY-NC 3.0 terms above.
+
+### On-demand track library
+
+Run from the repository root with bpy 5.3.1, Pillow 13, numpy, moderngl 5.13, EGL and ffmpeg with libx264.
+Use the pinned local JAR. Only the adapted, credited outputs belong in Git.
+
+```sh
+~/bpy/bin/python wiki/models/portrait.py local/cobblemon.jar --strip
+~/bpy/bin/python wiki/models/render-previews.py --dry-run
+~/bpy/bin/python wiki/models/render-previews.py
+(cd wiki && ~/bpy/bin/python models/verify-previews.py && node tests/integrity.mjs)
+```
+
+Use --species pikachu lapras or --track hold for targeted renders. Remove local/wiki-preview-cache to force a full bake.
+The renderer samples Blender bone transforms over the whole clip, then draws the resulting textured triangles in a headless OpenGL framebuffer at twice output resolution. The camera never tracks individual frames. Release clips are independent of named moves. Update credits.json when adding or removing active paths. Inspect the decoded results before publishing.
