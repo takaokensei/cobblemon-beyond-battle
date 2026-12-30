@@ -1,8 +1,9 @@
 ---
+import Wordmark from './Wordmark.astro';
 import Arrow from './Arrow.astro';
 import Landscape from './Landscape.astro';
 import Scene from './Scene.astro';
-import { deps, cobble, docs, repo, project, release } from '../data/site.mjs';
+import { deps, cobble, repo, project, release } from '../data/site.mjs';
 const { locale, entry } = Astro.locals.starlightRoute;
 const pt = locale === 'pt-br';
 ---
@@ -20,7 +21,8 @@ const pt = locale === 'pt-br';
       Cobblemon {cobble} ◆ Java {deps.java.replace('>=', '')}+
     </div>
     <h1 id="_top" data-page-title>
-      <span class="sr-only">Cobblemon </span>Beyond <em>Battle</em>
+      <span class="sr-only">Cobblemon Beyond Battle</span>
+      <Wordmark/>
     </h1>
     <p>{entry.data.hero?.tagline}</p>
     <div class="actions">
@@ -37,19 +39,6 @@ const pt = locale === 'pt-br';
       <a href="species/">{pt ? 'Espécies' : 'Species'}</a>
       <a href="help/">{pt ? 'Ajuda' : 'Help'}</a>
     </nav>
-    <div class="revision">
-      {pt ? 'Guia' : 'Docs for'} {docs} ·{' '}
-      <a href="#new">
-        {pt ? 'Novidades' : 'What changed'}
-      </a>{' '}{' · '}<a href="install/#limits">{pt ? 'Limitações' : 'Known limitations'}</a>
-      <span class="locale-shortcut">
-        {' '}
-        ·{' '}
-        <a hreflang={pt ? 'en' : 'pt-BR'} href={pt ? '../' : 'pt-br/'}>
-          {pt ? 'English' : 'Português'}
-        </a>
-      </span>
-    </div>
   </div>
   <Scene
     name="home"

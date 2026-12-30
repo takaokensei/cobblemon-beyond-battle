@@ -127,3 +127,38 @@ button[data-code],.sl-menu-button {min-height:44px;min-width:44px}
 @media(max-width:49.99rem) {
   [data-has-sidebar] .mast > .github {display:flex}
 }
+
+/* The title is a single accessible heading with two optical lines. */
+.stage h1 {display:flex; align-items:center; gap:3%; width:min(100%,36rem); margin-inline:auto}
+.lettering {display:block; width:48.5%; height:auto}
+.lettering:last-child {color:var(--leaf)}
+.edition {font:600 .875rem/1.6 var(--sl-font); text-wrap:balance}
+.stage .wide {margin-bottom:1rem}
+.stage .tools {bottom:.75rem}
+.stage .wide .viewport {bottom:3.9rem}
+.stage .tools [data-load]:disabled {visibility:hidden}
+.stage .shortcuts {gap:.4rem 1.1rem;font-size:.95rem}
+.stage .shortcuts a {text-decoration-thickness:1px;text-decoration-color:var(--line)}
+.stage .shortcuts a:is(:hover,:focus-visible) {text-decoration-color:currentColor}
+.stage .words p {text-wrap:pretty}
+.guides a::after {content:'↗';position:absolute;inset:.7rem 1rem auto auto;color:var(--ink);font-size:1.2rem}
+.guides a {background:linear-gradient(155deg,color-mix(in srgb,var(--ink) 9%,var(--paper)),var(--paper) 78%)}
+.guides a:focus-visible {outline:3px solid var(--leaf);outline-offset:3px}
+@media(min-width:57rem) and (min-height:31.01rem) {
+  .stage h1 {display:block; margin:1.3rem 0 0; width:85%}
+  .lettering {width:100%}
+  .stage .wide {margin-bottom:0}
+}
+@media(max-width:42rem) {
+  .stage .wide {height:clamp(15rem,83vw,27rem);margin-bottom:.55rem}
+  .stage .actions {gap:.65rem}
+  .edition {margin-top:.45rem;font-size:.84rem}
+  .stage .shortcuts {column-gap:.8rem;font-size:.9rem}
+  .stage .horizon {height:clamp(20rem,100vw,32rem)}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .guides a::after {transition:transform 170ms cubic-bezier(.22,1,.36,1)}
+  .guides a:is(:hover,:focus-visible)::after {transform:translate(2px,-2px)}
+  .preview[open],#atlas-menu:popover-open {animation:enter-guide 180ms cubic-bezier(.22,1,.36,1)}
+  @keyframes enter-guide {from {opacity:0;transform:translateY(5px)}}
+}

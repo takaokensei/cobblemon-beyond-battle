@@ -10,13 +10,13 @@ animation previews in the documentation show Cobblemon's models; those models
 belong to their authors and are not covered by this repository's license.
 
 The wiki includes web meshes, animation clips and renders adapted from
-Charmander, Squirtle, Bulbasaur and Pidgey in Cobblemon 1.8.4 by the Cobblemon
+the species in the field guide in Cobblemon 1.8.4 by the Cobblemon
 team and contributors (https://modrinth.com/mod/cobblemon/version/PdOzYHKU).
 These adaptations remain under Creative Commons Attribution-NonCommercial
 3.0 (https://creativecommons.org/licenses/by-nc/3.0/). They are outside the
 Apache license and may not be used commercially. See wiki/models/credits.json
 for individual paths, modifications and sources, including the five character
-GLBs, logo, favicon, fallback posters and wiki screenshots. Game footage
+GLBs, body previews, animated logo, favicon, fallback posters and wiki screenshots. Game footage
 retains the respective creators' rights. Review permissions before reuse.
 
 The speech recognition library and voice models by Vosk

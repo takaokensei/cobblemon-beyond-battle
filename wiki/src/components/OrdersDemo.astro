@@ -1,5 +1,6 @@
 ---
-import Clip from './Clip.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const guides = ['moves/', 'farm-team/', 'life/', 'voice/'];
 const pt = Astro.locals.starlightRoute.locale === 'pt-br';
 const orders = [
   ['flamethrower',pt?'Usar um golpe':'Cast a move','G',pt?'Segure e solte para disparar o Lança-chamas.':'Hold and release to fire Flamethrower.'],
@@ -13,25 +14,120 @@ const orders = [
     <h2 id="orders-title">{pt?'Dê sua primeira ordem':'Give your first order'}</h2>
     <div class="choices" role="group" aria-labelledby="orders-title">
       {orders.map(([id,title,key,caption],i)=>
-        <a href={import.meta.env.BASE_URL.replace(/\/$/,'')+'/clips/'+id+'.mp4'} data-caption={caption} data-key={key} aria-current={i===0?'true':'false'}>{title}</a>)}
+        <a href={base+'/clips/'+id+'.mp4'} data-guide={guides[i]} data-caption={caption} data-key={key} aria-current={i===0?'true':'false'}>{title}</a>)}
     </div>
-    <kbd>G</kbd>
+    <div class="instruction" aria-live="polite">
+      <kbd>G</kbd>
+      <span>{orders[0][3]}</span>
+      <a href={guides[0]}>{pt?'Abrir guia':'Open guide'} →</a>
+    </div>
+    <p role="status" hidden>{pt?'Falha ao carregar. Escolha a ação novamente.':'Could not load this demo. Choose the action again.'}</p>
   </div>
-  <Clip name={orders[0][0]} caption={orders[0][3]}/>
+  <figure class="clip">
+    <video src={base+'/clips/flamethrower.mp4'} data-poster={base+'/clips/flamethrower.jpg'}
+      width="1280" height="720" muted loop playsinline controls preload="none" aria-label={orders[0][3]}></video>
+  </figure>
 </section>
 <script>
-  const demo = document.querySelector('.demo')!;
-  const video = demo.querySelector('video')!;
+  const demo = document.querySelector<HTMLElement>('.demo')!;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const links = demo.querySelectorAll<HTMLAnchorElement>('.choices a');
-  for (const link of links) link.onclick = event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+  const message = demo.querySelector<HTMLElement>('[role=status]')!;
+  const stage = demo.querySelector('figure')!;
+  const guide = demo.querySelector<HTMLAnchorElement>('.instruction a')!;
+  let video = stage.querySelector('video')!;
+  let generation = 0;
+  let manual = false;
+  let visible = false;
+  const sync = () => {
+    if (document.hidden || !visible) {
+      if (!video.paused) {
+        video.onpause = null;
+        video.pause();
+      }
+    } else if (!motion.matches && !manual) video.play().catch(() => {});
+  };
+  function bind() {
+    video.onplay = () => {
+      manual = false;
+      video.onpause = () => { manual = true; };
+    };
+    video.onerror = () => { message.hidden = false; };
+  }
+  bind();
+  const initial = video;
+  const posters = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    if (video === initial) initial.poster = initial.dataset.poster!;
+    posters.disconnect();
+  }, {rootMargin:'240px'});
+  posters.observe(stage);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= .4;
+    sync();
+  }, {threshold:[0,.4]}).observe(stage);
+  document.addEventListener('visibilitychange', sync);
+  motion.addEventListener('change', () => {
+    if (motion.matches) {
+      video.onpause = null;
+      video.pause();
+    } else sync();
+  });
+
+  let pending: HTMLImageElement | undefined;
+  let transition: Animation | undefined;
+  for (const link of links) link.onclick = async event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    links.forEach(item => item.setAttribute('aria-current',String(item===link)));
-    demo.querySelector('kbd')!.textContent = link.dataset.key!;
-    demo.querySelector('figcaption')!.textContent = video.ariaLabel = link.dataset.caption!;
-    video.src = link.href;
-    video.poster = video.dataset.poster = link.href.replace(/\.mp4$/,'.jpg');
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) video.play().catch(()=>{});
+    const current = ++generation;
+    transition?.cancel();
+    if (pending) pending.removeAttribute('src');
+    links.forEach(item => item.removeAttribute('aria-busy'));
+    message.hidden = true;
+    if (link.getAttribute('aria-current') === 'true' && !video.error) return;
+    link.setAttribute('aria-busy','true');
+    const poster = pending = new Image();
+    poster.src = link.href.replace(/\.mp4$/,'.jpg');
+    // Swap the entire player at zero opacity. Reusing a video can retain a stale decoded frame.
+    let timer = 0;
+    try {
+      await Promise.race([poster.decode(), new Promise((_,reject) => {
+        timer = window.setTimeout(reject, 6000);
+      })]);
+      if (generation !== current) return;
+      if (!motion.matches) {
+        transition = stage.animate([{opacity:1},{opacity:0}], {duration:95,fill:'forwards'});
+        await transition.finished;
+      }
+      if (generation !== current) return;
+      const next = video.cloneNode(false) as HTMLVideoElement;
+      next.poster = next.dataset.poster = poster.src;
+      next.src = link.href;
+      next.muted = true;
+      next.ariaLabel = link.dataset.caption!;
+      video.onpause = video.onerror = video.onplay = null;
+      video.pause();
+      video.replaceWith(next);
+      video.removeAttribute('src');
+      video.load();
+      video = next;
+      bind();
+      links.forEach(item => item.setAttribute('aria-current',String(item===link)));
+      demo.querySelector('kbd')!.textContent = link.dataset.key!;
+      demo.querySelector('.instruction span')!.textContent = link.dataset.caption!;
+      guide.href = link.dataset.guide!;
+      transition?.cancel();
+      if (!motion.matches) transition = stage.animate([{opacity:0},{opacity:1}], {duration:145});
+      sync();
+    } catch {
+      if (current === generation) message.hidden = false;
+    } finally {
+      clearTimeout(timer);
+      if (current === generation) {
+        pending = undefined;
+        link.removeAttribute('aria-busy');
+      }
+    }
   };
 </script>
 <style>
@@ -42,6 +138,14 @@ const orders = [
   .choices a[aria-current=true] {background:var(--leaf);color:var(--sl-color-bg)}
   .choices a:active {transform:translateY(2px)}
   @media(hover:hover){.choices a:hover {border-color:var(--leaf)}}
+  .instruction {display:flex; flex-wrap:wrap; gap:.6rem; align-items:baseline; line-height:1.6}
+  .instruction a {flex-basis:100%; color:var(--leaf);font-weight:650;text-underline-offset:.25em}
+  .instruction span {flex:1 1 12rem;text-wrap:pretty}
+  .choices a[aria-busy] {border-color:var(--leaf);border-style:dashed}
+  .clip {margin:0}
+  .clip video {aspect-ratio:16/9}
+  .demo > div {min-width:0}
+  @media(prefers-reduced-motion:no-preference){.choices a{transition:background-color 150ms,color 150ms,border-color 150ms}}
   kbd {overflow-wrap:anywhere;white-space:normal}
   @media(min-width:48rem){.demo {grid-template-columns:2fr 3fr}}
 </style>

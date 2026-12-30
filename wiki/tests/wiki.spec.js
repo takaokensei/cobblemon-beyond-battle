@@ -34,7 +34,8 @@ test.describe('Guides', () => {
     await input.fill(' Lança-chamas ');
     await expect(page.locator('tr[data-row]:visible')).toHaveCount(1);
     await page.locator('#move-flamethrower summary').click();
-    await page.locator('#move-flamethrower a[href*="species"]').first().click();
+    await page.locator('#move-flamethrower a[data-preview]').first().click();
+    await page.locator("dialog.preview [data-related]").click();
     await expect(page.locator('tr:target')).toBeInViewport();
     await page.goBack();
     await expect(input).toHaveValue(' Lança-chamas ');
@@ -45,7 +46,7 @@ test.describe('Guides', () => {
     await page.locator('.finder input[type=search]').fill(' AMPHAROS ');
     await page.locator('[name=charge]').check();
     await expect(page.locator('#species-ampharos')).toBeVisible();
-    await expect(page.locator('#species-ampharos [data-label="Charge"]')).toHaveText('Yes');
+    await expect(page.locator('#species-ampharos [data-label="Charge"] a')).toHaveText(['Yes','Release']);
     expect(await page.locator('.catalog').evaluate((t) => t.scrollWidth <= t.clientWidth)).toBeTruthy();
     await page.locator('[name=attack]').check();
     await expect(page.locator('output')).toContainText('0 species');
@@ -291,4 +292,72 @@ test('island stays sharp and fits the first screen across orientations', async (
     }
     await page.close();
   }
+});
+
+for (const locale of ['', 'pt-br/']) {
+  test('exact on-demand body previews and focus recovery ' + locale, async ({page}) => {
+    const requests = [];
+    page.on('request', r => { if (r.url().includes('/previews/')) requests.push(r.url()); });
+    await page.goto(locale+'moves/');
+    await page.locator('#move-flamethrower summary').click();
+    const trigger = page.locator('#move-flamethrower [href$="/charizard/flamethrower.mp4"]');
+    await trigger.focus();
+    expect(requests).toHaveLength(0);
+    const player = page.locator('dialog.preview video');
+    await trigger.press('Enter');
+    await expect(player).toHaveAttribute('src', /charizard\/flamethrower.mp4$/);
+    await expect(page.locator('dialog.preview [data-related]')).toHaveAttribute('href', /species\/#species-charizard$/);
+    await page.keyboard.press('Escape');
+    await expect(trigger).toBeFocused();
+    await expect(player).not.toHaveAttribute('src', /.+/);
+    requests.length = 0;
+    await page.goto(locale+'species/');
+    await expect(page.locator('dialog.preview')).toHaveCount(1);
+    expect(requests).toHaveLength(0);
+    for (const key of ['ampharos/hold','pikachu/habit','arcanine/gallop','charizard/takeoff','gyarados/hydropump']) {
+      const target = page.locator('[data-preview][href$="/'+key+'.mp4"]');
+      await target.click();
+      await expect(player).toHaveAttribute('src', new RegExp(key+'\\.mp4$'));
+      expect(await player.evaluate(v => v.paused)).toBe(true);
+      await page.locator('[data-replay]').click();
+      await expect.poll(() => player.evaluate(v => v.readyState)).toBeGreaterThan(1);
+      await page.keyboard.press('Escape');
+      await expect(target).toBeFocused();
+    }
+    await expect(page.locator('.brand .still')).toBeVisible();
+    await expect(page.locator('.brand object')).toBeHidden();
+  });
+}
+
+test('a late poster cannot overwrite a newer demo', async ({page}) => {
+  await page.addInitScript(() => localStorage.setItem('island.static','true'));
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.route('**/farm.jpg', async route => {
+    await new Promise(resolve => setTimeout(resolve, 600));
+    await route.continue().catch(()=>{});
+  });
+  await page.goto('pt-br/');
+  const demo = page.locator('.demo');
+  const choices = demo.locator('.choices a');
+  await choices.nth(1).click();
+  await expect(demo.locator('kbd')).toHaveText('G');
+  await expect(demo.locator('video')).toHaveAttribute('src', /flamethrower.mp4$/);
+  await choices.nth(2).click();
+  await choices.first().click();
+  await expect(demo.locator('video')).toHaveAttribute('src', /flamethrower.mp4$/);
+  await choices.last().click();
+  await expect(demo.locator('kbd')).toHaveText('V');
+  await page.waitForTimeout(650);
+  await expect(demo.locator('video')).toHaveAttribute('poster', /wood.jpg$/);
+  await expect(demo.locator('video')).toHaveAttribute('src', /wood.mp4$/);
+  await expect(demo.locator('.instruction')).toContainText('pega madeira');
+});
+
+test('the header still has a portrait if the animation strip fails', async ({page}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.route('**/*logo-strip*', r => r.abort());
+  await page.goto('commands/');
+  const fallback = page.locator('.brand object img');
+  await expect(fallback).toBeVisible();
+  await expect.poll(() => fallback.evaluate(img => img.naturalWidth)).toBe(96);
 });

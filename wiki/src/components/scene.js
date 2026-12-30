@@ -5,7 +5,7 @@ import { props } from './props.js';
 import { partners } from './partners.js';
 import {
   ACESFilmicToneMapping,
-  Color, CircleGeometry, Mesh,
+  Color, CircleGeometry, Mesh, Float32BufferAttribute,
   Raycaster,
   DirectionalLight,
   Group,
@@ -162,7 +162,7 @@ export async function show(figure, fail) {
   const fires = [];
   model.traverse((o) => {
     if (
-      lightMode ||
+      (lightMode && !figure.classList.contains("wide")) ||
       !o.visible ||
       /^flame_(impact|tail)/.test(o.name) ||
       !/^flame.*_0$/.test(o.name) ||
@@ -193,6 +193,10 @@ export async function show(figure, fail) {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     frameCamera(camera, size, radius, figure.classList.contains('wide'));
+    if (figure.classList.contains('wide') && w < 500) {
+      camera.position.multiplyScalar(.92);
+      camera.updateMatrixWorld();
+    }
   };
 
   // A short fading spray breaks up the lower edge of the waterfall.
@@ -214,14 +218,18 @@ export async function show(figure, fail) {
   if (home) {
     renderer.shadowMap.enabled = false;
     const shape = new CircleGeometry(1, 24);
-    const shade = new MeshBasicMaterial({color:0x132c34, transparent:true, opacity:.28, depthWrite:false});
+    // Feather the contact patch from the centre vertex to the rim without another texture.
+    const colors = [];
+    for (let i = 0; i < shape.attributes.position.count; i++) colors.push(1,1,1,i === 0 ? .62 : 0);
+    shape.setAttribute('color', new Float32BufferAttribute(colors, 4));
+    const shade = new MeshBasicMaterial({color:0x132c34, vertexColors:true, transparent:true, depthWrite:false});
     for (const name of ['bob_ember','bob_moss','bob_tide']) {
       const actor = model.getObjectByName(name);
       const shadow = new Mesh(shape, shade);
       shadow.rotation.x = -Math.PI / 2;
       shadow.position.copy(actor.position);
       shadow.position.y = name === 'bob_tide' ? -.14 : .015;
-      shadow.scale.set(.61,.43,1);
+      shadow.scale.set(.88,.68,1);
       model.add(shadow);
     }
   }

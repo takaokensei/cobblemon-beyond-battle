@@ -1,0 +1,27 @@
+---
+/* Originals on a 48 by 64 grid. Shared cuts and counters keep the two lines related. */
+const glyphs = {
+  B: 'M0 0H36L46 10V25L40 31L48 38V54L38 64H0ZM16 13V25H29L31 23V15L29 13ZM16 38V51H30L32 49V40L30 38Z',
+  E: 'M0 0H44V14H16V25H38V38H16V50H44V64H0Z',
+  Y: 'M0 0H17L26 23L35 0H52L34 39V57L18 68V39Z',
+  O: 'M11 0H39L50 11V53L39 64H11L0 53V11ZM19 14L16 17V47L19 50H31L34 47V17L31 14Z',
+  N: 'M0 0H16L35 34V0H50V64H34L15 30V64H0Z',
+  D: 'M0 0H35L50 15V49L35 64H0ZM16 14V50H27L34 43V21L27 14Z',
+  A: 'M0 64L14 0H39L53 64H36L34 52H19L17 64ZM21 39H32L26.5 13Z',
+  T: 'M0 0H48V15H32V64H16V15H0Z',
+  L: 'M0 0H16V49H42V64H0Z',
+};
+const lines = [
+  {word:'BEYOND', offsets:[0,53,99,152,208,264]},
+  {word:'BATTLE', offsets:[0,50,99,151,204,250]},
+] as const;
+---
+{lines.map(({word,offsets}) =>
+  <svg class="lettering" aria-hidden="true" viewBox="0 0 322 74" fill="currentColor" fill-rule="evenodd">
+    <g transform="translate(6 2) skewX(-5)">
+      {Array.from(word).map((letter,i) =>
+        <path transform={'translate('+offsets[i]+',0)'} d={glyphs[letter as keyof typeof glyphs]} />)}
+      {word==='BATTLE' && <path d="M298 32V19H303V14H309V9H320V23H315V28H309V33H302V39H297V34L311 20Z"/>}
+    </g>
+  </svg>
+)}

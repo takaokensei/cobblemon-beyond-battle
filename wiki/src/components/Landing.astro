@@ -1,4 +1,6 @@
 ---
+import {docs} from '../data/site.mjs';
+import Arrow from './Arrow.astro';
 import Hero from './Hero.astro';
 import GuideLinks from './GuideLinks.astro';
 import Footer from './Footer.astro';
@@ -10,11 +12,31 @@ const pt = Astro.locals.starlightRoute.locale === 'pt-br';
   <div class="atlas-body">
     <OrdersDemo/>
     <section class="panel" id="new">
+      <div>
+      <span class="release-tag">{pt?'Guia':'Field guide'} · {docs}</span>
       <h2>{pt?'Novidades da versão 1.0':'New in 1.0'}</h2>
       <p>{pt?'Pegue uma onda com Surfe, mergulhe com seu parceiro ou dê ordens sem desmontar.':'Ride a wave with Surf, dive with your partner or give orders from the saddle.'}</p>
-      <a href="life/">{pt?'Veja como explorar em dupla':'Explore with a partner'}</a>
+      <a class="cta" href="life/">{pt?'Veja como explorar em dupla':'Explore with a partner'} <Arrow/></a>
+      <a class="limits" href="install/#limits">{pt?'Limitações':'Known limitations'}</a>
+      </div>
+      <img src={import.meta.env.BASE_URL.replace(/\/$/,'')+'/clips/surf.jpg'} alt="" width="1280" height="720" loading="lazy"/>
     </section>
     <GuideLinks/>
   </div>
 </main>
 <footer class="atlas-body"><Footer landing/></footer>
+<style>
+  #new { display:grid; grid-template-columns:1fr 1fr; align-items:center; overflow:hidden;
+    border:1px solid var(--line); border-radius:1.25rem; padding:0;
+    background:color-mix(in srgb,var(--mist) 28%,var(--paper)); margin-block:2rem 4rem }
+  #new div {padding:clamp(1.3rem,3vw,3rem)}
+  #new h2 {font-size:clamp(1.75rem,3vw,2.8rem);line-height:1.08;margin-top:.4rem}
+  #new p {margin:.9rem 0 1.35rem;max-width:42ch}
+  #new img {width:100%;height:100%;object-fit:cover;min-width:0;clip-path:polygon(8% 0,100% 0,100% 100%,0 100%,0 66%,4% 66%,4% 33%,8% 33%)}
+  .release-tag {color:var(--leaf);font-size:.86rem;font-weight:750;letter-spacing:.06em;text-transform:uppercase}
+  .limits {margin:.65rem .6rem;font-size:.9rem}
+  @media(max-width:48rem) {
+    #new {grid-template-columns:1fr}
+    #new img {grid-row:1;aspect-ratio:2.3;height:auto;clip-path:none}
+  }
+</style>

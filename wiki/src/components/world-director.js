@@ -10,12 +10,14 @@ export function worldDirector(model, cast, shed) {
   const smoke = allocate(5);
   const lights = particles(model, [0xffdc60, 0xfff9ac], 18);
   const flies = lights.allocate(12), sparks = lights.allocate(6);
+  let seed = 457;
+  const random = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
   const beats = ['leaf','skim','fire'];
-  let beat = 'leaf', start = 0, next = 7 + Math.random()*5, gaze = 0;
+  let beat = 'leaf', start = 0, next = 7 + random()*5, gaze = 0;
   function cue(kind, time) {
     beat = kind;
     start = time;
-    next = time + 7 + Math.random()*5;
+    next = time + 7 + random()*5;
     if (kind === 'leaf') shed?.(time);
   }
   const targets = new Map();
@@ -39,7 +41,7 @@ export function worldDirector(model, cast, shed) {
       if (t >= next) {
         const pool = beats.filter(b => b !== beat);
         if (beat !== 'skim') pool.push('skim');
-        cue(pool[Math.floor(Math.random()*pool.length)], t);
+        cue(pool[Math.floor(random()*pool.length)], t);
       }
       if (beat === 'skim') {
         const u = MathUtils.clamp((t-start)/4,0,1);

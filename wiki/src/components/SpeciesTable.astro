@@ -62,8 +62,7 @@ const aliases = new Map(moves.map((m) => [m.name, m.alias]));
                   {pt ? aliases.get(name) : name}
                 </BodyPreview>
               ))
-            : tracks.some(c => c.id===one.id && c.kind==='release') ? '' : '–'}
-          {tracks.filter(c => c.id===one.id && c.kind==="release").map(clip => <BodyPreview {clip} name={one.name} label={variants.get(clip.track)}>{variants.get(clip.track)}</BodyPreview>)}
+            : '–'}
           {previews.has(one.name) && one.moves.includes(previews.get(one.name)![1]) && (
             <a class="preview-link" data-preview="game"
               data-title={one.name+' · '+(pt ? aliases.get(previews.get(one.name)![1]) : previews.get(one.name)![1])} href={`${base}/clips/${previews.get(one.name)![0]}.mp4`}>
@@ -72,10 +71,12 @@ const aliases = new Map(moves.map((m) => [m.name, m.alias]));
           )}
         </td>
         {['charge','habit','travel'].map((kind, i) => {
-          const items = tracks.filter(c => c.id === one.id && c.kind === kind);
+          const items = tracks.filter(c => c.id === one.id &&
+            (c.kind === kind || (kind === 'charge' && c.kind === 'release')))
+            .sort((a,b) => a.kind.localeCompare(b.kind));
           return <td data-label={labels[i + 2]}>
             {items.length ? items.map(clip =>
-              <BodyPreview {clip} name={one.name} label={labels[i+2]+' · '+variants.get(clip.track)}>
+              <BodyPreview {clip} name={one.name} label={['hold','habit'].includes(clip.track) ? labels[i+2] : labels[i+2]+' · '+variants.get(clip.track)}>
                 {variants.get(clip.track)}
               </BodyPreview>
             ) : '–'}
