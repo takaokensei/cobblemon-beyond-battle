@@ -4,131 +4,131 @@ Regenerate with `node models/audit.mjs`. Flags are conservative. They identify a
 
 | Move | Remaining approximations | Unindexed sound |
 |---|---|---|
-| absorb | per-particle children, one cycle, potential cap |  |
+| absorb | bounded child events, one cycle, potential cap |  |
 | acid | scene lighting, potential cap, flat floor collision |  |
-| acidspray | per-particle children, scene lighting, flat floor collision, potential cap |  |
-| aerialace | potential cap, camera-facing sprite |  |
-| amnesia | potential cap, per-particle children | No matching registered move sample and verified trigger |
-| aurorabeam | camera-facing sprite, potential cap, flat floor collision |  |
+| acidspray | bounded child events, scene lighting, flat floor collision, potential cap |  |
+| aerialace | potential cap, approximate orientation |  |
+| amnesia | potential cap, bounded child events | No matching registered move sample and verified trigger |
+| aurorabeam | approximate orientation, potential cap, flat floor collision |  |
 | bite | one cycle, flat floor collision |  |
 | blizzard | flat floor collision, potential cap |  |
-| bodyslam | camera-facing sprite |  |
-| bubble | per-particle children, flat floor collision, potential cap |  |
-| bubblebeam | potential cap, per-particle children |  |
-| bulldoze | per-particle children, flat floor collision, potential cap |  |
-| bulletpunch | per-particle children |  |
-| closecombat | per-particle children, camera-facing sprite, potential cap |  |
-| confusion | one cycle, camera-facing sprite, potential cap |  |
-| cottonguard | per-particle children, potential cap |  |
+| bodyslam | approximate orientation |  |
+| bubble | bounded child events, flat floor collision, potential cap |  |
+| bubblebeam | potential cap, bounded child events |  |
+| bulldoze | bounded child events, flat floor collision, potential cap |  |
+| bulletpunch | bounded child events, flat floor collision, scene lighting |  |
+| closecombat | bounded child events, approximate orientation, potential cap, scene lighting |  |
+| confusion | one cycle, approximate orientation, potential cap |  |
+| cottonguard | bounded child events, potential cap |  |
 | crunch | one cycle, flat floor collision |  |
-| disarmingvoice | camera-facing sprite, potential cap |  |
-| doubleteam | camera-facing sprite, potential cap |  |
-| dracometeor | per-particle children, potential cap, scene lighting, camera-facing sprite |  |
+| disarmingvoice | approximate orientation, potential cap |  |
+| doubleteam | approximate orientation, potential cap |  |
+| dracometeor | bounded child events, potential cap, flat floor collision, approximate orientation, scene lighting |  |
 | dragonbreath | flat floor collision, potential cap, one cycle |  |
-| dragonclaw | camera-facing sprite, potential cap, per-particle children, scene lighting |  |
-| dragonrage | potential cap, flat floor collision, camera-facing sprite, expression: (v.entity_height*(0.7-(v.particle_random_4*0.15)))*math.clamp(v.entity_scale,0.5,1)) | No matching registered move sample and verified trigger |
-| drainpunch | per-particle children, one cycle, flat floor collision, potential cap, camera-facing sprite |  |
-| eggbomb | per-particle children, scene lighting, flat floor collision |  |
+| dragonclaw | approximate orientation, potential cap, bounded child events, scene lighting, flat floor collision |  |
+| dragonrage | potential cap, flat floor collision, approximate orientation | No matching registered move sample and verified trigger |
+| drainpunch | bounded child events, one cycle, flat floor collision, potential cap, approximate orientation |  |
+| eggbomb | bounded child events, scene lighting, flat floor collision, potential cap, one cycle |  |
 | ember | flat floor collision, potential cap |  |
-| eruption | potential cap, per-particle children, flat floor collision, scene lighting |  |
-| fairywind | per-particle children, flat floor collision, potential cap |  |
-| fireblast | per-particle children, potential cap, flat floor collision |  |
+| eruption | potential cap, bounded child events, flat floor collision, scene lighting |  |
+| fairywind | bounded child events, flat floor collision, potential cap |  |
+| fireblast | bounded child events, potential cap, flat floor collision |  |
 | firefang | flat floor collision, potential cap, one cycle |  |
-| firepunch | flat floor collision, potential cap, one cycle, per-particle children |  |
-| firespin | potential cap, flat floor collision, per-particle children |  |
-| flameburst | potential cap, per-particle children, flat floor collision | No matching registered move sample and verified trigger |
-| flamecharge | per-particle children, potential cap, expression: (v.entity_height*(0.5-(v.particle_random_4*0.15)))*math.clamp(v.entity_scale,0.7,1)), expression: -0.05+(v.particle_random_1*0.25)+(v.particle_age*((math.clamp(q.entity_height*2.5,1.5,5))*(v.particle_random_4+0.5)))+(v.particle_random_2*0.5)), expression: -0.05+(v.particle_random_1*0.25)+(v.particle_age*math.clamp(q.entity_height*2,1.5,5))+(v.particle_random_2*0.25)), flat floor collision, expression: (v.entity_height*(0.7-(v.particle_random_4*0.15)))*math.clamp(v.entity_scale,0.5,1)) |  |
-| flamewheel | potential cap, per-particle children, expression: (v.entity_height*(0.75-(v.particle_random_4*0.15)))*math.clamp(v.entity_scale,0.5,1)), flat floor collision, expression: (v.entity_height*(0.7-(v.particle_random_4*0.15)))*math.clamp(v.entity_scale,0.5,1)) |  |
+| firepunch | flat floor collision, potential cap, one cycle, bounded child events |  |
+| firespin | potential cap, flat floor collision, bounded child events |  |
+| flameburst | potential cap, bounded child events, flat floor collision, scene lighting | No matching registered move sample and verified trigger |
+| flamecharge | bounded child events, potential cap, flat floor collision |  |
+| flamewheel | potential cap, bounded child events, flat floor collision |  |
 | frostbreath | flat floor collision, potential cap | No matching registered move sample and verified trigger |
 | frustration | flat floor collision, scene lighting | No matching registered move sample and verified trigger |
-| gigadrain | per-particle children, one cycle, potential cap |  |
+| gigadrain | bounded child events, one cycle, potential cap |  |
 | growl |  | Target recoil only. No indexed move cue. |
 | gust | flat floor collision, scene lighting, potential cap |  |
 | haze | flat floor collision, one cycle, potential cap |  |
-| hornattack | scene lighting, camera-facing sprite |  |
-| horndrill | potential cap, camera-facing sprite, flat floor collision |  |
-| hydropump | scene lighting, potential cap, camera-facing sprite, flat floor collision |  |
+| hornattack | scene lighting, approximate orientation |  |
+| horndrill | potential cap, approximate orientation, flat floor collision |  |
+| hydropump | scene lighting, potential cap, approximate orientation, flat floor collision |  |
 | hyperbeam |  | No matching registered move sample and verified trigger |
 | hyperfang | one cycle, flat floor collision |  |
-| hypnosis | one cycle, camera-facing sprite, potential cap | No matching registered move sample and verified trigger |
-| icebeam | camera-facing sprite, potential cap, flat floor collision, scene lighting |  |
+| hypnosis | one cycle, approximate orientation, potential cap | No matching registered move sample and verified trigger |
+| icebeam | approximate orientation, potential cap, flat floor collision, scene lighting |  |
 | icefang | flat floor collision, scene lighting, one cycle |  |
 | icepunch | flat floor collision, potential cap, one cycle, scene lighting |  |
-| iceshard | per-particle children, flat floor collision, scene lighting, potential cap | Numbered samples. Child launch timing unresolved. |
+| iceshard | bounded child events, flat floor collision, scene lighting, potential cap | Numbered samples. Child launch timing unresolved. |
 | icywind | flat floor collision, scene lighting, potential cap |  |
-| infestation | kill plane, potential cap, camera-facing sprite, one cycle |  |
+| infestation | kill plane, potential cap, approximate orientation, one cycle |  |
 | kinesis | one cycle, potential cap |  |
-| lavaplume | potential cap, per-particle children, flat floor collision |  |
+| lavaplume | potential cap, bounded child events, flat floor collision, scene lighting |  |
 | leafage | flat floor collision, scene lighting, potential cap | No matching registered move sample and verified trigger |
-| leafstorm | potential cap, flat floor collision, camera-facing sprite |  |
-| leechlife | per-particle children, one cycle |  |
-| leechseed | per-particle children, scene lighting, potential cap |  |
+| leafstorm | potential cap, flat floor collision, approximate orientation |  |
+| leechlife | bounded child events, one cycle, flat floor collision |  |
+| leechseed | bounded child events, scene lighting, potential cap |  |
 | leer | one cycle | No matching registered move sample and verified trigger |
 | lick | one cycle, flat floor collision, potential cap |  |
-| lightscreen | camera-facing sprite, potential cap |  |
-| magicalleaf | camera-facing sprite, flat floor collision, potential cap, per-particle children |  |
-| megadrain | per-particle children, one cycle, potential cap |  |
+| lightscreen | approximate orientation, potential cap |  |
+| magicalleaf | approximate orientation, flat floor collision, potential cap, bounded child events |  |
+| megadrain | bounded child events, one cycle, potential cap |  |
 | mist | flat floor collision, one cycle, potential cap |  |
-| mudbomb | per-particle children, scene lighting, flat floor collision, potential cap |  |
-| mudsport | flat floor collision, scene lighting, per-particle children, potential cap |  |
-| mysticalfire | per-particle children, potential cap, flat floor collision | No matching registered move sample and verified trigger |
-| nastyplot | potential cap, per-particle children | Numbered samples. No verified variant order. |
-| nightshade | camera-facing sprite, flat floor collision, potential cap | No matching registered move sample and verified trigger |
+| mudbomb | bounded child events, scene lighting, flat floor collision, potential cap |  |
+| mudsport | flat floor collision, scene lighting, bounded child events, potential cap |  |
+| mysticalfire | bounded child events, potential cap, flat floor collision | No matching registered move sample and verified trigger |
+| nastyplot | potential cap, bounded child events | Numbered samples. No verified variant order. |
+| nightshade | approximate orientation, flat floor collision, potential cap | No matching registered move sample and verified trigger |
 | playrough | flat floor collision, scene lighting, potential cap |  |
 | poisonfang | scene lighting, flat floor collision, one cycle |  |
 | poisongas | scene lighting, potential cap, flat floor collision |  |
 | poisonpowder | scene lighting, one cycle, potential cap |  |
 | pound | scene lighting |  |
-| powder | scene lighting, potential cap, expression: math.clamp((q.entity_radius*0.7)-(v.emitter_age*0.2),0.55,1.05)-(v.emitter_age*0.3),0.75,1.35) |  |
+| powder | scene lighting, potential cap |  |
 | powdersnow | potential cap |  |
-| present | per-particle children, scene lighting | No matching registered move sample and verified trigger |
-| protect | camera-facing sprite, potential cap |  |
-| psybeam | camera-facing sprite, potential cap, flat floor collision |  |
-| psychic | camera-facing sprite, one cycle, potential cap |  |
-| pyroball | per-particle children, flat floor collision, potential cap | No matching registered move sample and verified trigger |
+| present | bounded child events, scene lighting, flat floor collision, potential cap, approximate orientation | No matching registered move sample and verified trigger |
+| protect | approximate orientation, potential cap |  |
+| psybeam | approximate orientation, potential cap, flat floor collision |  |
+| psychic | approximate orientation, one cycle, potential cap |  |
+| pyroball | bounded child events, flat floor collision, potential cap | No matching registered move sample and verified trigger |
 | quickattack | flat floor collision |  |
 | ragepowder | scene lighting, one cycle, potential cap |  |
-| razorleaf | scene lighting, camera-facing sprite, flat floor collision, potential cap, per-particle children |  |
-| reflect | camera-facing sprite, potential cap | No matching registered move sample and verified trigger |
+| razorleaf | scene lighting, approximate orientation, flat floor collision, potential cap, bounded child events |  |
+| reflect | approximate orientation, potential cap | No matching registered move sample and verified trigger |
 | return | scene lighting, potential cap, flat floor collision | No matching registered move sample and verified trigger |
-| rockslide | per-particle children, flat floor collision, scene lighting, potential cap | No matching registered move sample and verified trigger |
-| rockthrow | per-particle children, scene lighting, flat floor collision |  |
-| sandattack | flat floor collision, scene lighting, one cycle, expression: -(q.entity_radius*0.7)) |  |
+| rockslide | bounded child events, flat floor collision, scene lighting, potential cap | No matching registered move sample and verified trigger |
+| rockthrow | bounded child events, scene lighting, flat floor collision |  |
+| sandattack | flat floor collision, scene lighting, one cycle |  |
 | scaryface | one cycle |  |
-| scratch | per-particle children |  |
-| seedbomb | per-particle children, scene lighting, potential cap |  |
-| seismictoss | camera-facing sprite, potential cap, one cycle |  |
-| shadowball | one cycle, potential cap, per-particle children |  |
-| shadowclaw | potential cap, per-particle children, scene lighting |  |
-| sing | one cycle, potential cap, camera-facing sprite |  |
+| scratch | bounded child events, flat floor collision |  |
+| seedbomb | bounded child events, scene lighting, potential cap, flat floor collision |  |
+| seismictoss | approximate orientation, potential cap, one cycle |  |
+| shadowball | one cycle, potential cap, bounded child events |  |
+| shadowclaw | potential cap, bounded child events, scene lighting, flat floor collision |  |
+| sing | one cycle, potential cap, approximate orientation |  |
 | sleeppowder | scene lighting, one cycle, potential cap |  |
 | sludge | scene lighting, potential cap, flat floor collision | No matching registered move sample and verified trigger |
-| sludgebomb | per-particle children, scene lighting, flat floor collision, potential cap |  |
+| sludgebomb | bounded child events, scene lighting, flat floor collision, potential cap |  |
 | smokescreen | scene lighting, potential cap, flat floor collision |  |
 | solarbeam |  | No matching registered move sample and verified trigger |
-| sonicboom | camera-facing sprite | No matching registered move sample and verified trigger |
-| spore | scene lighting, camera-facing sprite, one cycle, potential cap |  |
-| stomp | scene lighting, camera-facing sprite |  |
-| stringshot | scene lighting, camera-facing sprite, potential cap, flat floor collision |  |
+| sonicboom | approximate orientation | No matching registered move sample and verified trigger |
+| spore | scene lighting, approximate orientation, one cycle, potential cap |  |
+| stomp | scene lighting, approximate orientation |  |
+| stringshot | scene lighting, approximate orientation, potential cap, flat floor collision |  |
 | stunspore | scene lighting, one cycle, potential cap |  |
-| suckerpunch | camera-facing sprite, flat floor collision |  |
+| suckerpunch | approximate orientation, flat floor collision |  |
 | superfang | one cycle, potential cap, flat floor collision |  |
-| supersonic | camera-facing sprite, per-particle children | No matching registered move sample and verified trigger |
+| supersonic | approximate orientation, bounded child events | No matching registered move sample and verified trigger |
 | surf |  | No matching registered move sample and verified trigger |
-| swordsdance | per-particle children, camera-facing sprite |  |
+| swordsdance | bounded child events, approximate orientation |  |
 | tackle | flat floor collision |  |
-| tailwhip | camera-facing sprite, potential cap |  |
-| thunder | flat floor collision, camera-facing sprite, scene lighting, potential cap, per-particle children |  |
-| thunderbolt | camera-facing sprite, potential cap, flat floor collision, per-particle children |  |
+| tailwhip | approximate orientation, potential cap |  |
+| thunder | flat floor collision, approximate orientation, scene lighting, potential cap, bounded child events |  |
+| thunderbolt | approximate orientation, potential cap, flat floor collision, bounded child events |  |
 | thunderfang | flat floor collision |  |
 | thunderpunch | flat floor collision, potential cap, one cycle |  |
-| thundershock | camera-facing sprite, potential cap, flat floor collision |  |
-| thunderwave | camera-facing sprite, potential cap |  |
+| thundershock | approximate orientation, potential cap, flat floor collision |  |
+| thunderwave | approximate orientation, potential cap |  |
 | toxic | scene lighting, potential cap | No matching registered move sample and verified trigger |
 | waterfall |  | No matching registered move sample and verified trigger |
 | watergun | scene lighting, potential cap, flat floor collision |  |
-| waterpulse | per-particle children, scene lighting, camera-facing sprite, flat floor collision |  |
-| watershuriken | per-particle children, camera-facing sprite | No matching registered move sample and verified trigger |
-| watersport | flat floor collision, scene lighting, potential cap, per-particle children, camera-facing sprite |  |
-| willowisp | per-particle children, flat floor collision, potential cap |  |
+| waterpulse | bounded child events, scene lighting, approximate orientation, flat floor collision |  |
+| watershuriken | bounded child events, approximate orientation, flat floor collision | No matching registered move sample and verified trigger |
+| watersport | flat floor collision, scene lighting, potential cap, bounded child events, approximate orientation |  |
+| willowisp | bounded child events, flat floor collision, potential cap |  |
 | withdraw | one cycle, scene lighting, potential cap |  |

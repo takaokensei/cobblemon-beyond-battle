@@ -16,12 +16,12 @@ for(const [name,move] of Object.entries(moves)){
     const defs=JSON.parse(readFileSync('effects/generated/particles/'+name+'.json'));
     for(const def of Object.values(defs)){
       const c=def.components;
-      if(c.particle_lifetime_events)flags.add('per-particle children');
+      if(c.particle_lifetime_events)flags.add('bounded child events');
       if(c.particle_motion_collision)flags.add('flat floor collision');
       if(c.particle_appearance_lighting)flags.add('scene lighting');
       if(c.particle_kill_plane)flags.add('kill plane');
       if(c.emitter_lifetime_looping)flags.add('one cycle');
-      if(c.particle_appearance_billboard?.facing_camera_mode!=='rotate_xyz')flags.add('camera-facing sprite');
+      if(c.particle_appearance_billboard?.facing_camera_mode!=='rotate_xyz')flags.add('approximate orientation');
       if(c.emitter_rate_instant?.num_particles>96||c.emitter_rate_steady?.max_particles>96)flags.add('potential cap');
       function visit(obj){
         if(obj && typeof obj==='object')Object.values(obj).forEach(visit);
