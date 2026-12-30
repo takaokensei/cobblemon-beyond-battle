@@ -3,7 +3,9 @@ import {chromium,firefox,webkit} from 'playwright';
 import {open,mkdir,writeFile} from 'node:fs/promises';
 import {moves} from '../src/data/mod.mjs';
 const engine=process.env.ENGINE||'chromium', mode=process.env.MODE||'audit';
-const dir='../build/'+mode;
+const [width,height]=(process.env.VIEWPORT||'480x820').split('x').map(Number);
+const turns=Number(process.env.TURNS||0);
+const dir='../build/'+mode+(process.env.VIEWPORT?'-'+width+'x'+height+'-'+turns:'');
 await mkdir(dir,{recursive:true});
 const browser=await ({chromium,firefox,webkit})[engine].launch(engine==='chromium'?
   {executablePath:process.env.CHROME,args:['--enable-unsafe-swiftshader']}:engine==='firefox'?
@@ -11,7 +13,7 @@ const browser=await ({chromium,firefox,webkit})[engine].launch(engine==='chromiu
 const jar=await open('../local/cobblemon.jar');
 const total=(await jar.stat()).size;
 try {
- const page=await browser.newPage({viewport:{width:480,height:820},reducedMotion:'reduce',
+ const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce',
    ...(mode.startsWith('film')?{recordVideo:{dir,size:{width:480,height:820}}}:{})});
  page.on('pageerror',e=>console.error(e.message));
  await page.route('https://cdn.modrinth.com/**',async route=>{
@@ -39,12 +41,14 @@ try {
    const animation=await canvas.getAttribute('data-animation');
    if(await trigger.getAttribute('data-battle') && !['battle','generic'].includes(animation))throw Error(id);
    if(mode==='audit'){
+     for(let i=0;i<Math.abs(turns);i++)await canvas.press(turns>0?'ArrowRight':'ArrowLeft');
      await page.locator('dialog [data-seek]').evaluate(s=>{
        const start=s.value;
        for(let i=0;i<12;i++){s.value=i*s.max/12;s.dispatchEvent(new Event('input'))}
        s.value=start;s.dispatchEvent(new Event('input'));
      });
-     await page.waitForTimeout(150);
+     await page.waitForTimeout(350);
+     if(!process.env.OFFLINE)await page.waitForFunction(()=>document.querySelector('dialog canvas[data-track]')?.dataset.textures==='ready');
    }
    if(mode.startsWith('film')){
      await page.locator("dialog [data-seek]").fill("0");
@@ -87,7 +91,7 @@ try {
      const {shot,...stats}=result;
      await writeFile(dir+'/'+id+'.png',Buffer.from(shot,'base64'));
      rows.push({id,opened,animation,...stats});
-     console.log(id,opened,result.best,result.textures);
+     console.log(id,opened,result.best,result.textures,Math.max(...result.frames.map(f=>f.edge)));
      await writeFile(dir+'/report.json',JSON.stringify(rows));
    }
    await page.keyboard.press('Escape');

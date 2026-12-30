@@ -94,3 +94,39 @@ abort.abort();
 assert.deepEqual(pivot.children,[actor]);
 for(const bolt of ['actorbolt','bigbolt'])assert.ok(textures.assets['textures/particle/moves/thunder_'+bolt]);
 console.log('Seed expiration, reverse seeking, cleanup and both Thunder sheets passed');
+
+// Exercise the sampled support planes through a full rotation. The camera
+// should fit both opposing edges, including at negative yaw and after a
+// resize, without advancing animation time or moving the contact shadow.
+const {default:casts}=await import('../src/data/cast-bounds.json',{with:{type:'json'}});
+const {OrthographicCamera}=await import('three');
+const {cameraHeight,cameraDistance}=await import('../src/components/miniature.js');
+assert.equal(new Set(Object.keys(casts).map(key=>key.split('/')[0])).size,29);
+for(const [key,reach] of Object.entries(casts)){
+  assert.equal(reach.length,36,key);
+  assert.ok(reach.every(Number.isFinite),key);
+  const rig=new Group(),body=new Group(),shadow=new Group();
+  rig.add(body,shadow);
+  const camera=new OrthographicCamera();
+  camera.position.set(0,cameraHeight,cameraDistance);
+  camera.lookAt(0,0,0);
+  const stage=stageContext(rig,body,shadow,camera);
+  stage.frame({...moves[key.split('/')[0]],effectOnly:false},new Vector3(1,1,1),reach);
+  const contact=shadow.position.clone();
+  for(const ratio of [.85,1.5,4]){
+    camera.right=Math.max(ratio,1);
+    camera.top=Math.max(1,1/ratio);
+    for(let i=-6;i<6;i++){
+      rig.rotation.y=i*Math.PI/6;
+      stage.compose();
+      const x=rig.position.x,y=rig.position.y*Math.cos(camera.rotation.x);
+      const j=(i+12)%12;
+      const horizontal=Math.max(reach[j]/100+x,reach[(j+6)%12]/100-x);
+      const vertical=Math.max(reach[j+12]/100+y,reach[j+24]/100-y);
+      assert.ok(horizontal*camera.zoom<camera.right && vertical*camera.zoom<camera.top,key);
+      assert.ok(camera.zoom>0 && camera.zoom<=1,key);
+      assert.deepEqual(shadow.position,contact);
+    }
+  }
+}
+console.log(Object.keys(casts).length,'actor-specific casts fit 12 angles at three aspect ratios');
