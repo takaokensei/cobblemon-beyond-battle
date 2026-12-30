@@ -5,6 +5,7 @@ const pt = Astro.locals.starlightRoute.locale === 'pt-br';
 ---
 
 {!Astro.props.landing && <Default />}
+{Astro.props.landing && <svg class="trail-end" aria-hidden="true" viewBox="0 0 480 50" preserveAspectRatio="none"><path fill="var(--far)" opacity=".55" d="M0 42L45 25 66 32 95 23 167 39 209 27 291 40 372 12 413 34 449 19 480 31V50H0z"/><path fill="var(--bank)" d="M0 45Q134 38 212 46T480 34V50H0z"/>{[296,309,328,352,415,437,452,471].map((x,i)=><path transform={`translate(${x} ${17+i%3*4})`} fill="var(--bank)" d="M0 0l6 12H3l7 10H2v9h-4v-9h-8l7-10h-3z"/>)}</svg>}
 <p class="notice">
   {pt
     ? 'Projeto de fãs sem afiliação ou apoio oficial de'

@@ -7,3 +7,7 @@ The cover sheet compares the local production builds of af1effc and cf4ec22 in B
 The silent walkthroughs show Chromium with software WebGL and emulated viewports. They demonstrate interaction order, not device frame rates. No media here is loaded by the site.
 
 Pokémon imagery adapted from Cobblemon 1.8.4 by the Cobblemon team and contributors under [CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/). See [source](https://modrinth.com/mod/cobblemon/version/PdOzYHKU), [asset credits](../../../wiki/models/credits.json) and [NOTICE](../../../NOTICE). Game footage retains its respective rights.
+
+## Interactive field guide
+
+Chromium captures with software WebGL, in Brazilian Portuguese. The [desktop](sky.jpg) and [emulated phone](phones.jpg) sheets show night, the transition to daylight and morning. [Trail](trail.jpg) shows the live lake, guide cards and command search. [Viewer](viewer.jpg) pairs effects on and off for Charizard, Pikachu and the separate Charmander demo. The body previews use reduced motion to compare the same pose. The Cobblemon credits above apply to all four sheets.

@@ -1,14 +1,14 @@
 ---
+import TrailArt from './TrailArt.astro';
 import { count, species } from '../data/mod.mjs';
 import { groups, labels } from '../data/site.mjs';
 const pt = Astro.locals.starlightRoute.locale === 'pt-br';
-const cards: { slug: string; title: string; text: string; color: string; path: string }[] = [
+const cards: { slug: string; title: string; text: string; color: string }[] = [
   {
     slug: 'first-ten-minutes',
     title: 'First ten minutes',
     text: pt ? 'Chame um parceiro e dê a primeira ordem.' : 'Meet your partner and give your first orders.',
     color: 'var(--start-icon)',
-    path: 'M2 7h3v1h1v4H1V8h1z M2 13h4v2H2z M9 1h3v1h1v4H8V2h1z M8 7h4v2H8z',
   },
   {
     slug: 'moves',
@@ -17,7 +17,6 @@ const cards: { slug: string; title: string; text: string; color: string; path: s
       ? `Veja ${count.moves} golpes por tipo e alcance.`
       : `Find ${count.moves} moves by type and reach.`,
     color: 'var(--moves-icon)',
-    path: 'M8 1h5L9 7h5L4 16l2-6H2z M1 2h2v2H1z M13 12h2v2h-2z',
   },
   {
     slug: 'species',
@@ -26,28 +25,24 @@ const cards: { slug: string; title: string; text: string; color: string; path: s
       ? `${species.length} espécies, ${count.attacks} com ataques próprios.`
       : `${species.length} listed, ${count.attacks} with custom attacks.`,
     color: 'var(--species-icon)',
-    path: 'M1 1h2v2h2v2h5V3h2V1h2v6h1v5h-2v2H3v-2H1V7z M4 8h2v2H4z M10 8h2v2h-2z',
   },
   {
     slug: 'field-work',
     title: 'Field work',
     text: pt ? 'Colete madeira, minere e cuide da fazenda.' : 'Gather wood, mine ore and tend your farm.',
     color: 'var(--work-icon)',
-    path: 'M1 12h14v3H1zM7 12V9H4V7H2V3h4v2h2v2h1V4h2V2h4v4h-2v2H9v4z',
   },
   {
     slug: 'life',
     title: 'Life with partners',
     text: pt ? 'Tire fotos, nade e procure tesouros.' : 'Take photos, swim and dig for treasure.',
     color: 'var(--life-icon)',
-    path: 'M1 3h2V1h4v2h2V1h4v2h2v5h-2v2h-2v2H9v2H7v-2H5v-2H3V8H1z M3 4h2v2H3z',
   },
   {
     slug: 'help',
     title: 'Help',
     text: pt ? 'Resolva problemas de instalação, voz e ordens.' : 'Troubleshoot setup, voice and orders.',
     color: 'var(--help-icon)',
-    path: 'M7 0h2v2h4v1h1v1h1v2h-1v1h-1v1H9v7H7V8H1V2h6z M3 4h7v2H3z',
   },
 ];
 ---
@@ -59,7 +54,7 @@ const cards: { slug: string; title: string; text: string; color: string; path: s
     <nav>
       {groups.map((group) => (
         <section>
-          <strong>{pt ? group.translations['pt-br'] : group.label}</strong>
+          <strong>{pt ? group.translations['pt-BR'] : group.label}</strong>
           {group.items.map((slug) => (
             <a href={slug + '/'}>{pt ? labels[slug] : slug.replaceAll('-', ' ')}</a>
           ))}
@@ -69,11 +64,9 @@ const cards: { slug: string; title: string; text: string; color: string; path: s
   </details>
 </div>
 <nav class="guides not-content" aria-label={pt ? 'Destaques' : 'Featured guides'}>
-  {cards.map(({ slug, title, text, color, path }) => (
+  {cards.map(({ slug, title, text, color }) => (
     <a data-topic={slug} href={slug + '/'} style={'--ink:' + color}>
-      <svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges">
-        <path d={path} fill={color} fill-rule="evenodd" />
-      </svg>
+      <TrailArt topic={slug}/>
       <strong>{pt ? labels[slug] : title}</strong>
       <span>{text}</span>
     </a>

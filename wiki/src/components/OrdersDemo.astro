@@ -1,4 +1,5 @@
 ---
+import Clip from './Clip.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const guides = ['moves/', 'farm-team/', 'life/', 'voice/'];
 const pt = Astro.locals.starlightRoute.locale === 'pt-br';
@@ -23,10 +24,7 @@ const orders = [
     </div>
     <p role="status" hidden>{pt?'Falha ao carregar. Escolha a ação novamente.':'Could not load this demo. Choose the action again.'}</p>
   </div>
-  <figure class="clip">
-    <video src={base+'/clips/flamethrower.mp4'} data-poster={base+'/clips/flamethrower.jpg'}
-      width="1280" height="720" muted loop playsinline controls preload="none" aria-label={orders[0][3]}></video>
-  </figure>
+  <Clip name="flamethrower" caption={orders[0][3]} hideCaption />
 </section>
 <script>
   const demo = document.querySelector<HTMLElement>('.demo')!;
@@ -37,42 +35,9 @@ const orders = [
   const guide = demo.querySelector<HTMLAnchorElement>('.instruction a')!;
   let video = stage.querySelector('video')!;
   let generation = 0;
-  let manual = false;
-  let visible = false;
-  const sync = () => {
-    if (document.hidden || !visible) {
-      if (!video.paused) {
-        video.onpause = null;
-        video.pause();
-      }
-    } else if (!motion.matches && !manual) video.play().catch(() => {});
-  };
-  function bind() {
-    video.onplay = () => {
-      manual = false;
-      video.onpause = () => { manual = true; };
-    };
-    video.onerror = () => { message.hidden = false; };
-  }
-  bind();
-  const initial = video;
-  const posters = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    if (video === initial) initial.poster = initial.dataset.poster!;
-    posters.disconnect();
-  }, {rootMargin:'240px'});
-  posters.observe(stage);
-  new IntersectionObserver(([entry]) => {
-    visible = entry.intersectionRatio >= .4;
-    sync();
-  }, {threshold:[0,.4]}).observe(stage);
-  document.addEventListener('visibilitychange', sync);
-  motion.addEventListener('change', () => {
-    if (motion.matches) {
-      video.onpause = null;
-      video.pause();
-    } else sync();
-  });
+  stage.addEventListener('error', event => {
+    if (event.target === video) message.hidden = false;
+  }, true);
 
   let pending: HTMLImageElement | undefined;
   let transition: Animation | undefined;
@@ -105,20 +70,18 @@ const orders = [
       next.src = link.href;
       next.muted = true;
       next.ariaLabel = link.dataset.caption!;
-      video.onpause = video.onerror = video.onplay = null;
       video.pause();
       video.replaceWith(next);
       video.removeAttribute('src');
       video.load();
       video = next;
-      bind();
       links.forEach(item => item.setAttribute('aria-current',String(item===link)));
       demo.querySelector('kbd')!.textContent = link.dataset.key!;
       demo.querySelector('.instruction span')!.textContent = link.dataset.caption!;
       guide.href = link.dataset.guide!;
       transition?.cancel();
       if (!motion.matches) transition = stage.animate([{opacity:0},{opacity:1}], {duration:145});
-      sync();
+      stage.dispatchEvent(new Event('clipchange'));
     } catch {
       if (current === generation) message.hidden = false;
     } finally {
@@ -142,8 +105,7 @@ const orders = [
   .instruction a {flex-basis:100%; color:var(--leaf);font-weight:650;text-underline-offset:.25em}
   .instruction span {flex:1 1 12rem;text-wrap:pretty}
   .choices a[aria-busy] {border-color:var(--leaf);border-style:dashed}
-  .clip {margin:0}
-  .clip video {aspect-ratio:16/9}
+  .demo > :global(.clip) {margin:0}
   .demo > div {min-width:0}
   @media(prefers-reduced-motion:no-preference){.choices a{transition:background-color 150ms,color 150ms,border-color 150ms}}
   kbd {overflow-wrap:anywhere;white-space:normal}

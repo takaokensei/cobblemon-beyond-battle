@@ -1,0 +1,55 @@
+---
+const {topic} = Astro.props;
+---
+<svg viewBox="0 0 64 40" aria-hidden="true" shape-rendering="crispEdges">
+  <path fill="#132838" opacity=".36" d="M4 34h54v3H4zM14 37h29v2H14z"/>
+  {topic==='first-ten-minutes' && <>
+    <path fill="#fce8b2" d="M28 9l10 3 9-4 11 3v19l-11-3-9 4-10-3z"/>
+    <path fill="#d1ae78" d="M38 12l9-4v19l-9 4z"/>
+    <path stroke="#639460" fill="none" stroke-width="2" d="M32 20l5-3 5 6 9-7"/>
+    <path stroke="#b85133" stroke-width="2" d="M49 13l6 6m-6 0 6-6"/>
+    <path fill="#b96236" d="M12 9h6V5h10v4h5v6h3v17h-3v3H10v-3H7V17h5z"/>
+    <path fill="#ffad48" d="M12 10h20v11H12zM14 24h16v7H14z"/>
+    <path fill="#ffedbd" d="M19 17h6v5h-6zM44 33h4v3h-4zM51 30h4v3h-4zM57 34h4v3h-4z"/>
+  </>}
+  {topic==='moves' && <>
+    <path fill="#f66b37" d="M6 13l17 6L21 5l11 14L50 9l-9 12 20 2-21 6 6 8-16-6-16 6 6-12z"/>
+    <path fill="#ffe167" d="M31 2h15L32 16h9L20 36l6-15H15zM5 5h5v5H5zM51 27h5v5h-5z"/>
+    <path fill="#fffade" d="M29 16l6-7-3 9h4L26 28l4-9h-6zM50 3h3v3h3v3h-3v3h-3V9h-3V6h3z"/>
+  </>}
+  {topic==='species' && <>
+    <path fill="#64b8db" d="M8 5h4v4h5v6h11v-5h4V4h4v22h-3v7H10v-5H6V15h2z"/>
+    <path fill="#3a7798" d="M9 26h25v4H9zM7 5h5v6H7zM32 4h4v7h-4z"/>
+    <path fill="#ffbd63" d="M32 19h6v-6h4v5h9V9h4v11h3v10h-5v5H34v-4h-4V20h2z"/>
+    <path fill="#162b38" d="M12 18h4v5h-4zM25 18h4v5h-4zM35 24h4v4h-4zM49 24h4v4h-4zM43 28h3v2h-3z"/>
+    <path fill="#fffde4" d="M12 18h2v2h-2zM25 18h2v2h-2zM36 24h2v2h-2zM49 24h2v2h-2z"/>
+  </>}
+  {topic==='field-work' && <>
+    <path fill="#78c963" d="M11 32V20H6v-4H3v-5h6v4h4V5h4v10h3v-5h6v8h-4v3h-5v11z"/>
+    <path fill="#ffd75c" d="M12 4h7v7h-7zM3 9h5v5H3zM21 8h5v4h-5z"/>
+    {[0,1,2].map(i=><g transform={`translate(${22+(i===2?6:i*12)} ${i===2?13:24})`}>
+      <path fill="#945939" d="M2 0h20l3 3v5l-3 3H2z"/>
+      <path fill="#e7ae67" d="M2 0h7v2h2v7H9v2H2V9H0V2h2z"/>
+      <path fill="#9e6741" d="M4 4h3v3H4z"/>
+    </g>)}
+    <path stroke="#f2c081" stroke-width="4" d="M43 24L53 3"/>
+    <path fill="#92bdcf" d="M51 6L40 1l-7 8 13 6z"/>
+    <path fill="#ecffff" d="M40 1l-7 8 4 2 6-9z"/>
+  </>}
+  {topic==='life' && <>
+    <path fill="#69a26c" d="M12 33H0l6-9H3l5-8H5l7-14 6 14h-3l6 11z"/>
+    <path fill="#f49462" d="M7 34L23 9h16l13 25z"/>
+    <path fill="#ffe5a8" d="M7 34L23 9l14 25z"/>
+    <path fill="#733f43" d="M16 34l7-15 7 15z"/>
+    <path fill="#ff623b" d="M41 32V21l5 3 3-12 5 9 4-2v10l-4 4z"/>
+    <path fill="#ffeb78" d="M46 32l4-11 4 11zM55 9h3v3h-3zM43 6h2v2h-2z"/>
+    <path fill="#a56743" d="M39 32h21v4H39z"/>
+  </>}
+  {topic==='help' && <>
+    <path fill="#804a35" d="M27 2h8v34h-8zM8 7h39l10 9-10 9H8z"/>
+    <path fill="#ecb36b" d="M7 5h39l10 9-10 8H7z"/>
+    <path fill="#ffd99c" d="M7 5h39v3H7zM11 13h7v2h-7zM41 15h7v2h-7z"/>
+    <path fill="#603d33" d="M25 9h10v6h-3v2h-4v-4h4v-2h-4v1h-3zM28 18h4v3h-4z"/>
+    <path fill="#7fc669" d="M10 35v-8l7 5 4-7v10zM39 35l4-6 4 3 6-6v9z"/>
+  </>}
+</svg>

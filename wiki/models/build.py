@@ -50,10 +50,26 @@ def grove():
 def home():
     pond = {(2, -2), (3, -2), (2, -1), (3, -1), (2, -3), (4, -2)}
     path = {(x, 0): "#d9b97c" for x in range(-1, 2)}
-    island(4, holes=pond, paint=path)
+    # Broad patches follow the bank rather than alternating grid cells.
+    for x in range(-4, 5):
+        for y in range(-4, 5):
+            if (x, y) not in path:
+                path[x, y] = rng.choice(("#599c51", "#639e48", "#669e45") if y > 0 or x < -2
+                                        else ("#85bb52", "#8bc55c", "#76b557"))
+    island(4, holes=pond, paint=path, depth=3)
+    bank = Part("bank")
+    for x, y in [(-3, 1), (-3, -1), (-2, -2), (-1, -3), (1, -3), (3, 1), (0, 3), (-1, 2)]:
+        bank.box((x, y, .024), (.94, .87, .11), path[x,y], bevel=.045, taper=.88)
+        for i in range(5):
+            bank.box((x+rng.uniform(-.35,.35),y+rng.uniform(-.32,.32),.1),
+                     (.12,.11,rng.uniform(.06,.22)),rng.choice(("#8cbb46","#478541","#8e9987")),
+                     bevel=.02, taper=.7)
+    for x, y in [(-2,-2),(-1,-3),(1,-2),(2,0)]:
+        bank.box((x,y,-1.21),(.8,.82,1.04),"#76533d",taper=1.32)
+    bank.done()
     w = Part("ripple_pond", mat="water")
     for x, y in pond:
-        w.box((x, y, -0.32), (1, 1, 0.28), "#5cc3e0", bevel=0, vary=0.02)
+        w.box((x, y, -0.32), (1, 1, 0.28), "#409bcc" if x>2 else "#67e4d6", bevel=0, vary=0.02)
     w.done()
     grove()
     # An overhanging bough and a sheltered landing at the edge of the pond.
@@ -150,7 +166,7 @@ def farm_team():
     soil = {(x, y): "#6b4a33" if (x + y) % 2 else "#74513a" for x in range(-1, 3) for y in range(-1, 2)}
     island(3, holes={(0, 0)}, paint=soil)
     w = Part("ripple_water", mat="water")
-    w.box((0, 0, -0.32), (1, 1, 0.28), "#5cc3e0", bevel=0)
+    w.box((0, 0, -0.32), (1, 1, 0.28), "#409bcc" if x>2 else "#67e4d6", bevel=0)
     w.done()
     for n, (x, y) in enumerate(c for c in soil if c != (0, 0)):
         p = Part(f"sway_wheat_{n}", (x, y, 0))

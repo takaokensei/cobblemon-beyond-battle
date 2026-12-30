@@ -1,9 +1,11 @@
+import { surprises } from './surprises.js';
 import { camp } from './camp.js';
-import { MathUtils, Vector3 } from 'three';
+import { AdditiveBlending, BufferGeometry, Float32BufferAttribute, MathUtils, Points, ShaderMaterial, Vector3 } from 'three';
 import { particles } from './particles.js';
 
 // Work in island coordinates so the actors follow the scene when it turns.
 export function worldDirector(model, cast, shed, light) {
+  const reaction = surprises(model,cast);
   const story = camp(model, cast, light);
   const fire = model.getObjectByName('campfire');
   const pond = new Vector3(2.4, .5, 2);
@@ -12,11 +14,32 @@ export function worldDirector(model, cast, shed, light) {
   const smoke = allocate(5);
   const lights = particles(model, [0xffdc60, 0xfff9ac], 18);
   const flies = lights.allocate(12), sparks = lights.allocate(6);
+  // One point sprite per firefly supplies a soft halo around its hard voxel core.
+  const halos = new Float32BufferAttribute(new Float32Array(flies.length*3),3);
+  const halo = new Points(new BufferGeometry().setAttribute('position',halos),new ShaderMaterial({
+    transparent:true,depthWrite:false,blending:AdditiveBlending,
+    uniforms:{night:{value:0}},
+    vertexShader:`void main(){
+      gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+      gl_PointSize=clamp(530./gl_Position.w,8.,32.);
+    }`,
+    fragmentShader:`uniform float night;
+      void main(){
+        float radius=length(gl_PointCoord-.5);
+        gl_FragColor=vec4(1.,.79,.21,night*.37*pow(max(0.,1.-radius*2.),2.));
+      }`,
+  }));
+  halo.frustumCulled=false;
+  model.add(halo);
   let seed = 457;
   const random = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
-  const beats = ['leaf','fire','skim'];
+  const perch = new Vector3(1.51,3.09,.85);
+  let night = 0;
+  const beats = ['leaf','fire','skim','perch','rest'];
   let beat = 'leaf', start = 0, next = 6, gaze = 0;
   function cue(kind, time) {
+    if (kind==='charmander') {kind='fire'; time-=1.05}
+    if (kind==='pidgey') kind='perch';
     beat = kind;
     start = time;
     next = time + (kind === 'leaf' ? 6 : 5) + random()*2;
@@ -39,10 +62,17 @@ export function worldDirector(model, cast, shed, light) {
       while (node && !targets.has(node)) node = node.parent;
       return targets.get(node);
     },
-    approach(t) {
+    approach(t, darkness) {
+      night = darkness;
       story.restore();
       if (t >= next) {
         cue(beats[(beats.indexOf(beat)+1)%beats.length], t);
+      }
+      if (beat === 'perch') {
+        const u=t-start;
+        const land=MathUtils.smoothstep(u,0,1.25)-MathUtils.smoothstep(u,2.65,3.9);
+        bird.position.lerp(perch,land);
+        bird.rotation.y+=land*Math.atan2(Math.sin(-.8-bird.rotation.y),Math.cos(-.8-bird.rotation.y));
       }
       if (beat === 'skim') {
         const u = MathUtils.clamp((t-start)/4,0,1);
@@ -54,7 +84,7 @@ export function worldDirector(model, cast, shed, light) {
     pose(name, actor, t) {
       const age = t-start;
       const pulse = Math.sin(Math.PI*Math.min(1, age/4))**2;
-      story.pose(name,actor,beat,age);
+      story.pose(name,actor,beat,age,night);
       const watch = (beat==='leaf' && name==='charmander') ||
         (beat==='skim' && ['bulbasaur','squirtle'].includes(name)) ||
         (beat==='fire' && ['charmander','bulbasaur'].includes(name));
@@ -69,6 +99,7 @@ export function worldDirector(model, cast, shed, light) {
     draw(t, night) {
       const age = beat === 'fire' ? t-start : -1;
       story.draw(t,age);
+      reaction(beat,t-start,t);
       smoke.forEach((o,i) => {
         const u = (t*.39+i/5)%1;
         o.position.copy(fire.position);
@@ -85,12 +116,16 @@ export function worldDirector(model, cast, shed, light) {
         o.position.x += u*Math.cos(i*4)*.6;
         o.scale.setScalar(.09*(1-u));
       });
+      halo.material.uniforms.night.value=night;
+      halo.visible=night>.01;
       flies.forEach((o,i) => {
-        o.visible = night>.05;
+        o.visible = true;
         o.position.set(3.2*Math.sin(i*5+t*.24),1.35+.65*Math.sin(t+i),2.6*Math.cos(i*3+t*.27));
-        o.scale.setScalar(night*(.055+.035*Math.sin(i+t*2)));
+        halos.setXYZ(i,o.position.x,o.position.y,o.position.z);
+        o.scale.setScalar((.021+.041*night)*(1+.55*Math.sin(i+t*2)));
       });
       upload();
+      halos.needsUpdate=true;
       lights.upload();
     },
   };

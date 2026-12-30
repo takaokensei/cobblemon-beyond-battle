@@ -71,3 +71,10 @@
 @media(prefers-reduced-motion:no-preference){
   .scene :is(canvas,picture) {transition:opacity var(--reveal) ease}
 }
+.scene .tools > button[data-effects] {width:auto;border-radius:.75rem;max-width:52%;line-height:1.15}
+@media(max-width:420px) {
+  .scene:has([data-effects]) .tools {gap:1px}
+  .scene .tools > button[data-effects] {max-width:calc(100% - 136px);padding-inline:3px;font-size:.77rem}
+}
+[data-audio][aria-pressed=true] path:last-child,[data-audio][aria-pressed=false] path:nth-child(2) {display:none}
+[data-audio][aria-pressed=true] {color:var(--leaf)}

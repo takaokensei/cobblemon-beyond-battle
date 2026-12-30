@@ -44,19 +44,22 @@ if (fs.existsSync('dist/_astro')) {
 }
 
 const { previews } = await import('../src/data/mod.mjs');
-const expected = previews.map(c => 'public/' + c.path);
-assert.equal(new Set(expected).size, expected.length);
+const expected = species.map(c => 'public/previews/' + c.id + '.glb');
 assert.deepEqual(files.filter(f => f.startsWith('public/previews/')).sort(), expected.sort());
 let total = 0;
-for (const { id, track, path } of previews) {
-  assert.ok(!['golem.earthquake','lucario.aurasphere'].includes(id+'.'+track));
-  const bytes = fs.statSync('public/' + path).size;
-  assert.ok(bytes > 1500, path);
-  total += bytes;
+for (const path of expected) {
+  const bytes = fs.readFileSync(path);
+  total += bytes.length;
+  const doc = JSON.parse(bytes.toString('utf8',20,20+bytes.readUInt32LE(12)));
+  assert.ok(!doc.images && !doc.textures && doc.asset.copyright.includes('CC BY-NC 3.0'),path);
+  assert.ok(doc.extensionsRequired.includes('EXT_meshopt_compression'),path);
+  const tracks = previews.filter(c=>'public/'+c.path===path).map(c=>c.track);
+  assert.deepEqual(doc.animations.map(a=>a.name).sort(),tracks.sort(),path);
+  assert.ok(doc.animations.every(a=>a.channels.length && a.samplers.length),path);
 }
 assert.ok(total <= 25000000);
 assert.ok(fs.statSync('src/assets/logo-strip.webp').size < 30000);
-console.log(previews.length, 'body previews,', total, 'bytes');
+console.log(expected.length,'models,', previews.length, 'tracks,', total, 'bytes');
 
 // Check the production routes as well as the asset registry. Multiple variants
 // of the same phase must remain reachable in each language.
@@ -65,9 +68,9 @@ for (const locale of ['', 'pt-br/']) {
     const page = 'dist/' + locale + route + '/index.html';
     if (!fs.existsSync(page)) continue;
     const html = fs.readFileSync(page,'utf8');
-    const links = [...html.matchAll(/href="[^"]*\/(previews\/[^"]+\.mp4)"/g)].map(m => m[1]);
+    const links = [...html.matchAll(/href="[^"]*\/(previews\/[^"]+\.glb)"[^>]*data-track="([^"]+)"/g)].map(m => m[1]+'#'+m[2]);
     const required = previews.filter(c => route === 'species' || c.kind === 'attack');
-    assert.deepEqual(links.sort(), required.map(c => c.path).sort(), page);
+    assert.deepEqual(links.sort(), required.map(c => c.path+'#'+c.track).sort(), page);
     assert.equal((html.match(/data-preview="game"/g) ?? []).length, route === 'species' ? 3 : 0);
     assert.ok(!/src="[^"]*\/previews\//.test(html), page);
   }

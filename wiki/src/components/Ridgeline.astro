@@ -1,0 +1,28 @@
+---
+const { front=false } = Astro.props;
+const trees = Array.from({length:19},(_,i)=>[i*57,125+Math.floor(Math.sin(i*1.4)*28 + 68*Math.sin(i/18*Math.PI)),3+(i*7%5)]);
+---
+{front ? <svg class="bracken" aria-hidden="true" viewBox="0 0 960 260" preserveAspectRatio="none">
+  {[0,1].map(i=><g transform={i?'translate(960 0) scale(-1 1)':''}>
+    <path fill="var(--near)" d="M0 50h16v39h26v12h13v29h16v24h30v16h62v11h40v34h160v45H0Z"/>
+    <path fill="var(--bank)" d="M0 42h13v26h13v22H14v18h28V72h20V60h22v25H69v30H55v25h21v-14h42v19h-18v17h50v10h15v28h50v25h96v35H0Z"/>
+    <path fill="var(--leaf)" opacity=".32" d="M6 70h15v19H6zM45 83h15v10H45zM82 129h17v9H82zM130 160h10v12h-10z"/>
+    <path fill="var(--near)" d="M122 205v-22h24v-11h31v11h20v22zM207 214v-14h31v14z"/>
+  </g>)}
+</svg> : <>
+  <svg class="skyline" aria-hidden="true" viewBox="0 0 1024 350" preserveAspectRatio="xMidYMid slice">
+    <g class="clouds">
+      {[[160,50,.8],[415,76,1.2],[695,37,.66],[865,85,1.1],[930,28,.45]].map(([x,y,s])=>
+        <g transform={`translate(${x} ${y}) scale(${s})`}>
+          <path fill="#fff7e6" d="M0 30h19V18h17V8h19V0h36v9h14v11h23v8h25v11H0Z"/>
+          <path fill="#c4e6f7" d="M0 33h47v-7h27V15h20v10h22v7h41v9H0zM-18 44h39v4h-39z"/>
+        </g>)}
+    </g>
+    <path opacity=".55" fill="var(--far)" d="M0 160L124 70 285 210 410 93 503 168 577 85 607 116 628 98 743 183 916 57 1024 152V350H0Z"/>
+  </svg>
+  <svg class="treeline" aria-hidden="true" viewBox="0 0 1024 320" preserveAspectRatio="none">
+    {trees.map(([x,y,s])=><path transform={`translate(${x} ${y}) scale(${s})`} fill="var(--bank)" d="M0 0h2v3h2v4h2v4H4v2h3v4h2v4H6v2h4v6H2v20h-3V29h-9v-6h4v-2h-3v-5h3v-3h3v-2h-2V7h2V3h3Z"/>)}
+    <path fill="var(--bank)" d="M0 195Q145 210 213 260T518 275T820 246L1024 184V320H0Z"/>
+  </svg>
+  <i class="meteor"></i>
+</>}

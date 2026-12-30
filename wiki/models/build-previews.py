@@ -1,0 +1,173 @@
+"""Bake Blender poses into one vertex-painted, Meshopt-packed GLB per species."""
+import argparse
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import struct
+import subprocess
+import tempfile
+import sys
+import traceback
+import zipfile
+
+from collections import defaultdict
+from partners import paint
+
+WIKI = Path(__file__).resolve().parents[1]
+ROOT = WIKI.parent
+sys.path.insert(0, str(ROOT / "tools/blender"))
+from pokemon import Pokemon, bpy, FPS, Vector
+
+JAR = ROOT / "local/cobblemon.jar"
+SOURCE = ROOT / "src/main/resources/assets/companions/bedrock/animations"
+
+
+def model(pack, name):
+    folder = next(k.split("/")[-2] for k in pack if k.endswith(".geo.json")
+                  and k.split("/")[-2].endswith("_" + name))
+    geo = f"assets/cobblemon/bedrock/pokemon/models/{folder}/"
+    skin = f"assets/cobblemon/textures/pokemon/{folder}/"
+    stem = next(name+s for s in ("", "_male", "_midday", "_amped") if geo+name+s+".geo.json" in pack)
+    tex = next(s for s in (name, stem, name+"1", name+"_1", name+"_male") if skin+s+".png" in pack)
+    idle = {"banette":"ground_idle_placeholder", "haxorus":"ground_idle_placeholder",
+            "empoleon":"ground_idle_old", "cubone":"idle", "growlithe":"idle", "magneton":"air_idle"}
+    actor = Pokemon(JAR, folder, idle=idle.get(name,"ground_idle"), model=stem, texture=tex)
+    return actor
+
+
+def sample(keys, time):
+    # Pre/post samples allow discrete eye and mouth changes.
+    previous = None
+    for stamp, value in keys.items():
+        t = float(stamp)
+        if t > time:
+            end = value["pre"] if isinstance(value, dict) and "pre" in value else value
+            if isinstance(end, dict):
+                end = end["post"]
+            return previous.lerp(Vector(end), (time-start)/(t-start)) if previous is not None else Vector(end)
+        previous = Vector(value["post"] if isinstance(value, dict) else value)
+        start = t
+    return previous
+
+
+def transforms(actor):
+    # Match Blender's glTF +Y-up local basis, including an unscaled rotation
+    # for hidden bones that grow from zero scale.
+    for bone in actor.bones.values():
+        x, y, z = bone.location
+        yield (bone.name, 'translation'), (x, z, -y)
+        w, x, y, z = bone.rotation_euler.to_quaternion()
+        yield (bone.name, 'rotation'), (x, z, -y, w)
+        x, y, z = bone.scale
+        yield (bone.name, 'scale'), (x, z, y)
+
+
+def bake(actor, track):
+    stem = 'companions_' + ('habit_' if track == 'habit' else '') + actor.name
+    clips = json.loads((SOURCE / (stem + '.animation.json')).read_text())['animations']
+    clip = next(c for k, c in clips.items() if k.endswith('.' + track))
+    duration = clip['animation_length']
+    count = max(1, round(duration * 30))
+    times = [duration * i / count for i in range(count + 1)]
+    channels = defaultdict(list)
+    for t in times:
+        actor.pose(t * FPS)
+        for name, props in clip['bones'].items():
+            bone = actor.bones[name]
+            if 'rotation' in props:
+                for axis, deg in enumerate(sample(props['rotation'], t)):
+                    bone.rotation_euler[axis] += math.radians(deg)
+            if 'position' in props:
+                bone.location += actor._point(sample(props['position'], t))
+            if 'scale' in props:
+                bone.scale = sample(props['scale'], t)
+        for key, value in transforms(actor):
+            channels[key].append(value)
+    return times, channels
+
+
+def read(path):
+    data = path.read_bytes()
+    end = 20 + struct.unpack_from('<I', data, 12)[0]
+    return json.loads(data[20:end]), bytearray(data[end+8:])
+
+
+def write(path, doc, buf):
+    header = json.dumps(doc, separators=(',', ':')).encode()
+    header += b' ' * (-len(header) % 4)
+    path.write_bytes(struct.pack('<4sIII4s', b'glTF', 2, 28+len(header)+len(buf), len(header), b'JSON')
+                     + header + struct.pack('<I4s', len(buf), b'BIN\0') + buf)
+
+
+def export(actor, tracks, tmp):
+    src, packed = tmp/'paint.glb', tmp/'packed.glb'
+    actor.pose(0)
+    rest = dict(transforms(actor))
+    paint(actor)
+    bpy.ops.export_scene.gltf(filepath=str(src), export_format='GLB', export_materials='NONE',
+                              export_active_vertex_color_when_no_material=True, export_animations=False)
+    doc, buf = read(src)
+    indices = {node.get('name'): i for i, node in enumerate(doc['nodes'])}
+    doc['animations'] = []
+
+    def accessor(rows, fmt, **limits):
+        data = b''.join(struct.pack('<'+'f'*len(row), *row) for row in rows)
+        doc['accessors'].append(dict(bufferView=len(doc['bufferViews']), componentType=5126,
+                                     count=len(rows), type=fmt, **limits))
+        doc['bufferViews'].append(dict(buffer=0, byteOffset=len(buf), byteLength=len(data)))
+        buf.extend(data)
+        return len(doc['accessors'])-1
+
+    for track in tracks:
+        times, channels = bake(actor, track)
+        clock = accessor([(t,) for t in times], 'SCALAR', min=[0], max=[times[-1]])
+        anim = dict(name=track, samplers=[], channels=[])
+        for (name, prop), values in channels.items():
+            if all(v == rest[name, prop] for v in values):
+                continue
+            output = accessor(values, 'VEC4' if prop == 'rotation' else 'VEC3')
+            anim['channels'].append(dict(sampler=len(anim['samplers']), target=dict(node=indices[name], path=prop)))
+            anim['samplers'].append(dict(input=clock, output=output))
+        assert anim['channels'], track
+        doc['animations'].append(anim)
+    doc['buffers'][0]['byteLength'] = len(buf)
+    write(src, doc, buf)
+    subprocess.run([os.getenv('GLTFPACK','gltfpack'), '-i', src, '-o', packed,
+                    '-cc','-kn','-km','-kv','-vc','10','-vp','14','-af','30'], check=True)
+    final, data = read(packed)
+    assert sorted(a['name'] for a in final['animations']) == sorted(tracks)
+    assert not final.get('images')
+    assert {k for k in indices if k and k.startswith('locator_')} <= {n.get('name') for n in final['nodes']}
+    final['asset']['copyright'] = 'Adapted from Cobblemon 1.8.4 contributors, CC BY-NC 3.0 https://creativecommons.org/licenses/by-nc/3.0/'
+    out = WIKI/'public/previews'/f'{actor.name}.glb'
+    out.parent.mkdir(exist_ok=True)
+    write(out, final, data)
+    print(actor.name, tracks, out.stat().st_size, flush=True)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--species', nargs='+')
+    args = parser.parse_args()
+    assert bpy.app.version[:3] == (5, 3, 1)
+    pin = json.loads((ROOT/'reference/test-deps.json').read_text())
+    with JAR.open('rb') as f:
+        assert hashlib.file_digest(f, 'sha512').hexdigest() == pin['main']['cobblemon.jar']['sha512']
+    records = json.loads(subprocess.check_output(['node','--input-type=module','-e',
+        "import {previews} from './src/data/mod.mjs'; console.log(JSON.stringify(previews))"], cwd=WIKI))
+    library = defaultdict(list)
+    for row in records:
+        library[row['id']].append(row['track'])
+    pack = set(zipfile.ZipFile(JAR).namelist())
+    failures = []
+    with tempfile.TemporaryDirectory() as folder:
+        for name in args.species or library:
+            try:
+                export(model(pack, name), library[name], Path(folder))
+            except Exception:
+                failures.append(name)
+                traceback.print_exc()
+    if failures:
+        sys.exit(str(failures))

@@ -1,4 +1,5 @@
 ---
+import Ridgeline from './Ridgeline.astro';
 import Wordmark from './Wordmark.astro';
 import Arrow from './Arrow.astro';
 import Landscape from './Landscape.astro';
@@ -13,8 +14,9 @@ const pt = locale === 'pt-br';
 </a>
 <div class="stage">
   <div class="horizon" aria-hidden="true">
-    <Landscape /><div class="haze"></div>
+    <Ridgeline/><Landscape /><div class="haze"></div>
   </div>
+  <div class="fringe" aria-hidden="true"><Ridgeline front/></div>
   <div class="words">
     <div class="edition">
       Fabric ◆ Minecraft {deps.minecraft}{' · '}
@@ -51,3 +53,14 @@ const pt = locale === 'pt-br';
     }
   />
 </div>
+<script>
+  const horizon = document.querySelector('.horizon');
+  let timer: number;
+  new MutationObserver(()=>{
+    horizon?.classList.remove('dusk');
+    horizon?.getBoundingClientRect();
+    horizon?.classList.add('dusk');
+    clearTimeout(timer);
+    timer=window.setTimeout(()=>horizon?.classList.remove('dusk'),1050);
+  }).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+</script>

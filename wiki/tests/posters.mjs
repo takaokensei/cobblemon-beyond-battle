@@ -1,3 +1,4 @@
+const port = Number(process.env.WIKI_PORT || 4321);
 import { chromium } from '@playwright/test';
 import sharp from 'sharp';
 import { readdirSync, mkdirSync } from 'node:fs';
@@ -14,7 +15,7 @@ try {
   for (const file of readdirSync('public/models')) {
     const name = file.split('.')[0];
     if (process.argv[2] && name !== process.argv[2]) continue;
-    await page.goto('http://localhost:4321/cobblemon-beyond-battle/' + (name === 'home' ? '' : name + '/'));
+    await page.goto(`http://localhost:${port}/cobblemon-beyond-battle/` + (name === 'home' ? '' : name + '/'));
     await page.addStyleTag({
       content: `body * {visibility:hidden!important} html,body {background:transparent!important} .scene {position:fixed!important;left:0!important;top:0!important;width:960px!important;height:776px!important;border:0!important;z-index:100!important} .scene canvas {visibility:visible!important} .stage,.main-pane {overflow:visible!important}`,
     });

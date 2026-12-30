@@ -18,9 +18,9 @@
   --line: #2b414b;
   --heading: #f3f8f4;
   --leaf: #7de3bb;
-  --sky-night: #122839;
+  --sky-night: #101d3d;
   --sky: var(--sky-night);
-  --mist-night: #336369;
+  --mist-night: #416c85;
   --mist: var(--mist-night);
   --far: #29525b;
   --near: #1c4147;
@@ -33,16 +33,16 @@
   --leaf: #096d57;
   --sky: var(--sky-day);
   --mist: var(--mist-day);
-  --far: #a7d6cf;
-  --near: #7dbab0;
+  --far: #72afbb;
+  --near: #438e87;
   --sl-color-accent: var(--leaf);
 }
 :root {
   --reveal: 320ms;
   --theme: 260ms;
   --press: 120ms;
-  --sky-day: #c2e8f9;
-  --mist-day: #fdf7cd;
+  --sky-day: #54b6ee;
+  --mist-day: #fff1b9;
   --sl-color-accent-high: var(--leaf);
   --focus: var(--leaf);
   --gap: 0.8rem;

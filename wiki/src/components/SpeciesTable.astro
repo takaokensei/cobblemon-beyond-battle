@@ -1,4 +1,5 @@
 ---
+import Invite from './Invite.astro';
 import PreviewDialog from './PreviewDialog.astro';
 import BodyPreview from './BodyPreview.astro';
 import { species, moves, count, previews as tracks } from '../data/mod.mjs';
@@ -29,6 +30,7 @@ const aliases = new Map(moves.map((m) => [m.name, m.alias]));
     ? 'A lista indica animações próprias. Ela não determina quais golpes podem ser aprendidos. Qualquer espécie pode ser parceira.'
     : 'These are custom animations. They do not determine which moves a Pokémon can learn. Unlisted species can still be partners.'}
 </p>
+<Invite/>
 <Finder kind="species" />
 <table class="catalog species" data-pagefind-ignore>
   <caption>
@@ -52,7 +54,10 @@ const aliases = new Map(moves.map((m) => [m.name, m.alias]));
         data-habit={one.habit || null}
         data-travel={one.travel}
       >
-        <th scope="row">{one.name}</th>
+        <th scope="row">
+          <button hidden class="open-species" aria-haspopup="dialog">{one.name}</button>
+          <span class="species-name">{one.name}</span>
+        </th>
         <td data-label={labels[1]}>
           {one.moves.length
             ? one.moves.map((name) => (
@@ -64,7 +69,7 @@ const aliases = new Map(moves.map((m) => [m.name, m.alias]));
               ))
             : '–'}
           {previews.has(one.name) && one.moves.includes(previews.get(one.name)![1]) && (
-            <a class="preview-link" data-preview="game"
+            <a data-astro-prefetch="false" class="preview-link" data-preview="game"
               data-title={one.name+' · '+(pt ? aliases.get(previews.get(one.name)![1]) : previews.get(one.name)![1])} href={`${base}/clips/${previews.get(one.name)![0]}.mp4`}>
               {pt ? 'Cena no jogo ·' : 'In-game clip ·'} {pt ? aliases.get(previews.get(one.name)![1]) : previews.get(one.name)![1]}
             </a>
@@ -87,3 +92,17 @@ const aliases = new Map(moves.map((m) => [m.name, m.alias]));
   </tbody>
 </table>
 <PreviewDialog/>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.open-species')) {
+    const link=button.closest('tr')!.querySelector<HTMLAnchorElement>('[data-preview=body]');
+    if (!link) continue;
+    button.hidden=false;
+    button.addEventListener('click',()=>link.click());
+  }
+</script>
+<style>
+  .open-species:not([hidden]) + span {display:none}
+  .open-species {background:none;color:var(--heading);padding:.25rem 0;border:none;cursor:pointer;font:inherit;
+    text-decoration:underline;text-decoration-color:var(--leaf);text-underline-offset:.25em}
+</style>
