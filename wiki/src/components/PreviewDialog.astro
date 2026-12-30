@@ -42,6 +42,7 @@ const phases = pt ? {
   <div data-contribute><Invite/></div>
 </dialog>
 <script>
+  import {unlockMoveAudio} from './move-audio.js';
   const dialog = document.querySelector<HTMLDialogElement>('dialog.preview')!;
   const body = dialog.querySelector<HTMLElement>('[data-body]')!;
   const game = dialog.querySelector<HTMLElement>('[data-game]')!;
@@ -103,6 +104,7 @@ const phases = pt ? {
       if (!motion.matches) play();
       return;
     }
+    unlockMoveAudio();
     stage.textContent = pt?'Carregando 3D…':'Loading 3D…';
     body.querySelectorAll('.selection,.buttons,small,[data-seek],[data-note]').forEach(el=>(el as HTMLElement).hidden=true);
     function unavailable() {
@@ -173,7 +175,7 @@ const phases = pt ? {
   .preview [data-related] {color:var(--leaf);min-height:44px;line-height:44px;text-align:center;font-weight:600;font-size:.92rem;text-decoration:none}
   .preview [data-related]::after {content:' →'}
   .preview [data-related]:hover {text-decoration:underline}
-  .preview [data-contribute] :global(.invite) {min-height:44px;margin:.3rem 0 0;line-height:1.4;text-wrap:balance;text-decoration-color:color-mix(in srgb,currentColor 48%,transparent)}
-  .preview [data-contribute] {text-align:center;margin-top:.15rem;padding:.1rem .65rem .6rem;border-radius:1rem;background:color-mix(in srgb,var(--leaf) 6%,transparent)}
+  .preview [data-contribute] :global(.invite) {min-height:44px;margin:0;line-height:1.32;font-size:.82rem;text-wrap:balance;text-decoration-color:color-mix(in srgb,currentColor 48%,transparent)}
+  .preview [data-contribute] {text-align:center;margin-top:.15rem;padding:.35rem .5rem;border-radius:1rem;background:color-mix(in srgb,var(--leaf) 6%,transparent)}
   @media(max-height:640px){.stage3d:not(:empty){height:32dvh}}
 </style>

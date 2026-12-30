@@ -8,7 +8,7 @@ import { observations } from '../data/habits.mjs';
 import castBounds from '../data/cast-bounds.json';
 import moves from '../data/moves-index.json';
 import { stageEffects } from './move-effects.js';
-import { moveAudio } from './move-audio.js';
+import { moveAudio, moveCues, previewDuration } from './move-audio.js';
 
 export async function viewer(dialog, link, signal) {
   const host = dialog.querySelector('.stage3d');
@@ -72,7 +72,11 @@ export async function viewer(dialog, link, signal) {
   reset();
   let paused = motion.matches, enabled = true, time = 0, previous = 0, duration, bodyDuration;
   function draw() {
-    world.compose();
+    // Reserve a few pixels for particle fringes on short phone canvases.
+    // Precomputed actor envelopes already include a safety margin.
+    const compact=move && Math.min(canvas.width,canvas.height)<320;
+    const margin=track==='waterfall' ? .86 : .94;
+    world.compose(compact ? margin : 1);
     marks?.(move,time,enabled);
     if(!standalone) mixer.setTime(Math.min(time,bodyDuration-.00001));
     seek.value=String(time);
@@ -125,7 +129,8 @@ export async function viewer(dialog, link, signal) {
         related.textContent=(pt?'Ver golpe · ':'View move · ')+labels[name][0];
       }
     }
-    audio.set(move?.sounds);
+    const cues=moveCues(move);
+    audio.set(cues);
     mixer.stopAllAction();
     const clip = clips.find(c=>c.name===name);
     const extent = standalone ? {x:1,y:1,z:1} : frame(bounds.get(name),move?.family?1.96:1.8);
@@ -139,7 +144,7 @@ export async function viewer(dialog, link, signal) {
     }
     world.aim(move);
     effects.load(track,move).catch(()=>{if(!signal.aborted && name===track) note.textContent=pt?"Efeito indisponível":"Effect unavailable"});
-    duration = move ? Math.max(bodyDuration,move.end+.45,move.family==='flame'?4:0,move.family==='leaves'?2.75:0)+.24 : bodyDuration;
+    duration = previewDuration(move,bodyDuration,cues);
     seek.max=String(duration);
     for(const key of ['release','hit'])seek.style.setProperty('--'+key,move?100*move[key]/duration+'%':'-10%');
     time = paused ? Math.min(duration*.95,move ? move.hit+(move.family==="leaves"?.15:move.family==="arc"?-.18:move.family==="flame"?.27:move.family==="cut"?.23:.1) : duration*.48) : 0;

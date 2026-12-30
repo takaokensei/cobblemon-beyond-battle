@@ -25,7 +25,7 @@ try {
    await route.fulfill({status:206,headers:{'access-control-allow-origin':'*',
     'access-control-expose-headers':'Content-Range','content-range':'bytes '+start+'-'+end+'/'+total},body});
  });
- await page.goto('http://localhost:4321/cobblemon-beyond-battle/moves/');
+ await page.goto('http://localhost:'+(process.env.WIKI_PORT||4321)+'/cobblemon-beyond-battle/moves/');
  console.log(engine,browser.version(),await page.evaluate(()=>!!document.createElement('canvas').getContext('webgl2')));
  const rows=[];
  for(const id of process.argv.length>2?process.argv.slice(2):moves.map(m=>m.id)){

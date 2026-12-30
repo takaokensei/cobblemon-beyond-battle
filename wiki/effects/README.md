@@ -29,3 +29,16 @@ Run `python3 effects/extract/capture.py` after lab preparation with a working cl
 [Game sequence](review/wall11.webp) · [3D trace replay](review/replay11.webp) · [Browser samples](review/families.webp)
 
 The game sequence came from the disposable wall probe. Razor Leaf, Thunderbolt and Shadow Ball were checked against the client probe. Additional references include the repository’s Blastoise, Ice Beam and Mewtwo Psychic experiments. These are qualitative comparisons. Charmander has a habit clip only, so the second fire example is Charmeleon.
+
+## Preview audio
+
+Opening the viewer unlocks Web Audio through the original click. Muting persists
+locally across previews and reloads. Reduced motion leaves playback paused.
+The 104 tracks with indexed sounds use the visual clock, including after seeking.
+Target cues follow the hit marker. Actor cues keep their preparation or recovery
+time. The loop leaves space for the final cue before starting over.
+
+Run `node tests/audio.mjs` from wiki to check all timelines for missed or repeated
+events. This uses a test audio sink. The browser repeat test needs the pinned
+local archive and checks Web Audio source starts with decoded effects. Neither
+test assesses the perceived loudness or quality of the sound.

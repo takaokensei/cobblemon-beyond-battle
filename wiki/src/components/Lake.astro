@@ -5,7 +5,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/,'');
 <div class="lake" aria-hidden="true">
   <Landscape lake/>
   <img src={base+'/posters/lapras.webp'} alt="" width="320" height="320" loading="lazy"/>
-  <div class="surface" data-lake={base+'/previews/lapras.glb'}></div>
+  <div class="lake-water" data-lake={base+'/previews/lapras.glb'}></div>
 </div>
 <script>
   const host = document.querySelector<HTMLElement>('[data-lake]')!;
@@ -28,7 +28,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/,'');
       const {lake} = await import('./lake.js');
       if (!signal.aborted) await lake(host,signal);
       if (!signal.aborted) host.parentElement!.classList.add('swimming');
-    } catch {if (!signal.aborted) controller?.abort()}
+    } catch {if (!signal.aborted) {controller?.abort();controller=undefined}}
   }
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update()}).observe(host);
   motion.addEventListener('change',update);
@@ -42,13 +42,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/,'');
   .lake::before,.lake::after {content:'';position:absolute;inset:0;border-radius:1.2rem}
   .lake::before {background:radial-gradient(ellipse at 56% 62%,#ffdca388,transparent 62%)}
   .lake::after {top:64%;border-radius:0 0 1.2rem 0;background:linear-gradient(#5fc5ce,#1672a1 55%,#154469);mask-image:linear-gradient(90deg,transparent,#000 35%)}
-  .lake img,.surface {z-index:1;position:absolute;bottom:0;height:118%;width:100%;object-fit:contain}
-  .lake img {mask-image:linear-gradient(#000 76%,transparent 89%)}
-  .surface {overflow:hidden;border-radius:0 0 1.2rem 0;mask-image:linear-gradient(90deg,transparent,black 22%)}
+  .lake img,.lake-water {z-index:1;position:absolute;bottom:0;height:118%;width:100%;object-fit:contain}
+  .lake img {height:100%;mask-image:linear-gradient(#000 70%,transparent 85%)}
+  .lake-water {overflow:hidden;border-radius:0 0 1.2rem 0;mask-image:linear-gradient(90deg,transparent,black 22%)}
+  .lake-water :global(canvas) {display:block;width:100%;height:100%}
   .swimming img,.swimming::after {visibility:hidden}
   @media(max-width:48rem) {
     .lake {grid-row:1;min-height:clamp(13rem,59vw,17rem)}
     .lake :global(.landscape) {mask-image:none}
-    .surface,.lake::after {border-radius:0;mask-image:linear-gradient(#000 84%,transparent)}
+    .lake-water,.lake::after {border-radius:0;mask-image:linear-gradient(#000 84%,transparent)}
   }
 </style>

@@ -37,7 +37,7 @@ jobs:
       - run: npm run build
         working-directory: wiki
       - name: Validate catalog, credits, animations and internal links
-        run: node tests/integrity.mjs && node models/check-partners.mjs && python3 tests/links.py
+        run: node tests/integrity.mjs && node tests/audio.mjs && node models/check-partners.mjs && python3 tests/links.py
         working-directory: wiki
       - name: Browser smoke tests
         if: github.event_name == 'pull_request'
