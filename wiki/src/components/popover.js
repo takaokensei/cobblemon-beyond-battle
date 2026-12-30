@@ -21,7 +21,9 @@ export function surface(trigger, popup, signal) {
     trigger.ariaExpanded=String(open());
     if (!open()) return;
     place();
-    (popup.querySelector('[aria-selected=true]') || items()[0])?.focus({preventScroll:true});
+    // The native toggle event may arrive after keyboard focus has already moved.
+    if(!popup.contains(document.activeElement))
+      (popup.querySelector('[aria-selected=true]') || items()[0])?.focus({preventScroll:true});
     popup.querySelector(':focus')?.scrollIntoView({block:'nearest'});
   });
   listen(window,'resize',place);
