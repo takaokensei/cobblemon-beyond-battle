@@ -123,3 +123,21 @@ The Lapras cutout was derived from the historical credited Surf preview.
 Refresh the home posters after rebuilding with `node tests/posters.mjs home`
 against the production preview. The Surf gameplay still comes from 0.16 s in
 `public/clips/surf.mp4`.
+
+## Field move demonstrations
+
+From wiki, run `python3 models/battle.py` with the pinned archive present.
+The resolver intersects default species learnsets (excluding legacy-only entries),
+painted rigs, useful sockets and numeric Bedrock tracks. The ordered animation
+candidates follow the action timeline and AttackMotion category fallbacks.
+A cry or a status clip is never counted as a dedicated attack. The selected
+learnset entry, source paths and track are recorded in [battle.json](../src/data/battle.json).
+
+Use Blender Python 5.3.1 for `models/anticipation.py` and the optional
+`models/build-previews.py --battle --species charmander` reference export
+(with gltfpack on PATH). The reference GLBs stay in ../build/battle-reference.
+Production keeps the existing geometry intact. The browser adapts verified
+animation ranges relative to the painted idle pose. This approximation may
+differ from Blender on nonzero rest rotations, discontinuities and easing.
+The small, locally authored anticipation curve works without the archive.
+No extracted models or animation files should be added to the site.

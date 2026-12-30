@@ -1,12 +1,12 @@
 # Web effects
 
-The [coverage report](../models/move-coverage.md) lists 131 moves. 57 moves have body clips and 74 use effect-only studies with source and target markers. All are partial. The extractor runs models/sample-effects.mjs to choose reduced-motion poses. Verified textures and sounds are cached locally when possible. On a cold CDN failure, original pixel silhouettes preserve the trajectories but uncached audio remains unavailable. The viewer describes them accordingly.
+The [coverage report](../models/move-coverage.md) lists 131 moves. 57 have dedicated attacks, 64 use a compatible Cobblemon battle or cry clip, and six use an original generic lean. Hidden Power, Powder, Pyro Ball and Spore retain the isolated view. The other 70 studies remain optional. See [verification](review/verification.md) and the [per-move exceptions](../models/preview-exceptions.md). All are partial. The extractor runs models/sample-effects.mjs to choose reduced-motion poses. Verified textures and sounds are cached locally when possible. On a cold CDN failure, original pixel silhouettes preserve the trajectories but uncached audio remains unavailable. The viewer describes them accordingly.
 
 ## Rebuild and extend
 
 1. Prepare the pinned Cobblemon dependency with `python3 tools/lab.py prepare` from the project root. Work in `wiki` for the remaining steps.
 2. Check that the new attack has a rig, clip and usable locator in the preview catalog. Read the move JSON, the client spectacle code and the action timeline. Add its family and any timing overrides to `models/move-index.py`. Implement custom layers in `effects/renderers` and dispatch them from `src/components/move-effects.js`.
-3. Run `python3 models/move-index.py`. Inspect the generated diff before accepting updated hashes. The build imports `check.mjs` to detect changed sources and generated data. A hash update alone cannot validate changed mathematics.
+3. Run `python3 models/battle.py`, `python3 models/move-index.py`, then `node models/audit.mjs`. Inspect the generated diff before accepting updated hashes. The build imports `check.mjs` to detect changed sources and generated data. A hash update alone cannot validate changed mathematics.
 4. Run `node tests/effects.mjs`, `npm run build` and `npx playwright test`. Compare charge, contact, release and decay with a real client, scrubbing and rotating the preview. Update comparison flags only after inspection.
 
 ## Mapping and limits
@@ -15,7 +15,7 @@ The shared clock uses seconds, with 20 ticks per second. The stage samples the G
 
 - FlameShow, Blast and Painter supply the fire timing, expanding core, turbulent jet, splash, ember motion and palette. The moves island, camp and dialog share the fire renderer. Camp uses a shorter cue. Lighting, burn duration and surface detail differ from gameplay.
 - HydroPump and WaterGun use foam strips and one or two launch points. Thunderbolt uses the three winding paths, forked trunk and impact rays with instanced segments. PsychicWave uses both ring strips. Beam, wave and physical layers vary in completeness.
-- Snowstorm loads individual move definitions on demand. The numeric expression interpreter supports selected operators, functions, curves and variables. Unsupported expressions use defaults. The sampler handles bounded births, drag, parametric paths, selected nested events, tint gradients and flipbooks. It omits full Molang, collisions, some facing modes and branching. Timing for official actions may be estimated from first target contact. The seed and scale differ from Minecraft.
+- Snowstorm loads individual move definitions on demand. The numeric expression interpreter supports selected operators, functions, curves and variables. Unsupported expressions use defaults. The sampler handles bounded births, drag, parametric paths, selected nested events, tint gradients and flipbooks. It omits full Molang, terrain collisions beyond an approximate floor, some facing modes and branching. Timing for official actions may be estimated from first target contact. The seed and scale differ from Minecraft.
 - Sprites are instanced per texture. Snowstorm caps a cast at 320 particles and twelve batches. Fire allows 336 puffs and 96 sparks. The body and effects share one renderer. Closing releases the context and materials. Sound is opt-in, limited to three voices and stopped on pause, hiding or close.
 
 ## References and distribution
