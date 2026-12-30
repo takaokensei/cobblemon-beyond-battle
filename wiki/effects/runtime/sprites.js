@@ -46,8 +46,8 @@ const cache=new Map();
 function acquire(path){
   let entry=cache.get(path);
   if(!entry){
-    entry={refs:0};
-    entry.promise=readEntry(textures,path).then(async bytes=>{
+    entry={refs:0,controller:new AbortController()};
+    entry.promise=readEntry(textures,path,entry.controller.signal).then(async bytes=>{
       const image=await createImageBitmap(new Blob([bytes],{type:'image/png'}));
       const map=new Texture(image);
       map.generateMipmaps=map.flipY=false;
@@ -96,6 +96,7 @@ export function sprites(parent,path,limit,redraw){
     dead=true;
     if(entry && !--entry.refs){
       cache.delete(path);
+      entry.controller.abort();
       const map=material.uniforms.sheet.value;
       map?.image.close();
       map?.dispose();

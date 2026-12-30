@@ -2,9 +2,9 @@ import {readEntry} from '../../effects/runtime/resource.js';
 // Resolve only indexed sound events, never the whole JAR. No third-party audio in dist.
 let context;
 
-async function load(key) {
+async function load(key,signal) {
   const {default:index}=await import('../data/audio-index.json');
-  const bytes=await readEntry(index,key);
+  const bytes=await readEntry(index,key,signal);
   return context.decodeAudioData(bytes);
 }
 
@@ -32,7 +32,7 @@ export function moveAudio(button, signal) {
     const token=epoch;
     for(const [,key] of events){
       if(buffers.has(key)) continue;
-      const promise=load(key);
+      const promise=load(key,signal);
       buffers.set(key,promise);
       promise.catch(()=>{buffers.delete(key);if(token===epoch) mute(true)});
     }
