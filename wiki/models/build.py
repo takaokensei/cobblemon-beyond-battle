@@ -6,6 +6,47 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import *  # noqa: F403
 
 
+def grove():
+    # Sheltered evergreen on the ridge and a spreading crown over the water.
+    for x, y, pine in [(-2.6, 2, True), (2.25, .35, False)]:
+        trunk = Part("trunk", (x, y, 0))
+        trunk.box((0, 0, 1.2), (.46, .46, 2.4), "#714733", taper=.68)
+        for i in range(5):
+            a = i * math.tau / 5
+            trunk.box((.32*math.cos(a), .32*math.sin(a), .12), (.72, .21, .24),
+                      "#624631", rot=(0, 18, i*72), taper=.72)
+        trunk.done()
+        crown = Part("sway_leaves", (x, y, 2.4))
+        if pine:
+            for i, width in enumerate([2.52, 2.15, 1.7, 1.24, .72]):
+                z = -.65 + i*.61
+                for angle in (0, 90):
+                    crown.box((0, 0, z), (width, width*.61, .86),
+                              ["#1b624c", "#247b59", "#319460", "#53ac61", "#8cc768"][i],
+                              rot=(0, 0, angle), taper=.63)
+        else:
+            for i in range(12):
+                a = i * 2.4
+                r = 1.02 - .074*i
+                crown.box((r*math.cos(a), r*math.sin(a), i*.146),
+                          (1.12, .98, .9), ["#327951", "#519b4c", "#80b94c", "#bbd55a"][i//3],
+                          bevel=.075)
+        crown.done()
+    p = Part("undergrowth")
+    for x, y in [(-3, 1), (-3, -1), (-2, -3), (-1, 3), (2, 2), (3, 1), (1, -3)]:
+        for i in range(5):
+            h = rng.uniform(.18, .59)
+            p.box((x+rng.uniform(-.4,.4), y+rng.uniform(-.4,.4), h/2),
+                  (.13,.16,h), rng.choice(["#548d41","#85b548","#267855"]),
+                  rot=(0,rng.uniform(-28,28),0), bevel=0, taper=.45)
+        p.box((x, y, .09), (.43,.34,.28), "#818a80", rot=(0,0,28), bevel=.06)
+    for x, y in [(-2,-3), (-1,-4), (1,-4), (-3,-2)]:
+        for i in range(3):
+            h = rng.uniform(.35,1.05)
+            p.box((x+.23*i-.22,y-.5,-h/2), (.18,.08,h), "#468349", bevel=0)
+    p.done()
+
+
 def home():
     pond = {(2, -2), (3, -2), (2, -1), (3, -1), (2, -3), (4, -2)}
     path = {(x, 0): "#d9b97c" for x in range(-1, 2)}
@@ -14,8 +55,7 @@ def home():
     for x, y in pond:
         w.box((x, y, -0.32), (1, 1, 0.28), "#5cc3e0", bevel=0, vary=0.02)
     w.done()
-    tree((-2.6, 2, 0), 3)
-    tree((2.25, 0.35, 0), 3, ("#6fb84f", "#7cc45a", "#5fa845"))
+    grove()
     # An overhanging bough and a sheltered landing at the edge of the pond.
     branch = Part("sway_bough", (2.25, .35, 2.45))
     branch.box((-.24, -.68, .04), (.18, 1.42, .17), "#795233", rot=(0, 0, -18))

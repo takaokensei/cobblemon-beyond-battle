@@ -1,13 +1,14 @@
 ---
 let seed = 731;
 const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-const stars = Array.from({length:160}, () => [random()*99,random()*77,random()*1.4+.7,random()*.6+.3]);
-const woods = Array.from({length:54}, (_,i) => [i*64, 115 + Math.floor(48*Math.sin(i*.38)+random()*36)]);
+const stars = Array.from({length:Astro.props.lake ? 30 : 160}, () => [random()*99,random()*77,random()*1.4+.7,random()*.6+.3]);
+const woods = Array.from({length:54}, (_,i) => [i*64, 80 + Math.floor(58*Math.sin(i*.38)+random()*36)]);
 ---
 <svg class="landscape" aria-hidden="true" width="100%" height="100%">
   <g class="stars">{stars.map(([x,y,r,o])=><circle cx={x+'%'} cy={y+'%'} r={r} opacity={o} fill="currentColor"/>)}</g>
   <svg y="30%" height="70%" width="100%" viewBox="0 0 3456 360" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges">
     <path fill="var(--far)" d="M0 220L600 60 910 245 1400 100 1640 200 1900 130 2130 240 2400 65 3100 230 3456 150V360H0Z"/>
+    {woods.map(([x,y],i)=><path transform={`translate(${x+32} ${y-46}) scale(${3+i%3})`} fill="var(--far)" d="M6 0h2v5h2v5h2v4h-2v2h3v5h-2v2h3v5H0v-5h3v-2H1v-5h3v-2H2v-4h2V5h2zM5 27h4v8H5z"/>)}
     {woods.map(([x,y])=><path transform={`translate(${x} ${y}) scale(5)`} fill="var(--near)" d="M6 0h2v4h2v4h2v3h-2v2h3v4h-2v2h3v4H0v-4h3v-2H1v-4h3v-2H2V8h2V4h2zM6 22h2v8H6zM0 27h14v55H0z"/>)}
   </svg>
 </svg>

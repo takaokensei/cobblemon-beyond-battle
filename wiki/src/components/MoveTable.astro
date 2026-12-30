@@ -1,5 +1,7 @@
 ---
-import { moves, species } from '../data/mod.mjs';
+import PreviewDialog from './PreviewDialog.astro';
+import BodyPreview from './BodyPreview.astro';
+import { moves, species, previews } from '../data/mod.mjs';
 import Type from './Type.astro';
 import Finder from './Finder.astro';
 const pt = Astro.locals.starlightRoute.locale === 'pt-br';
@@ -55,7 +57,10 @@ const pt = Astro.locals.starlightRoute.locale === 'pt-br';
                 <p>
                   {pt ? 'Animações próprias' : 'Custom animations'} ·{' '}
                   {actors.map((one) => (
-                    <a href={'../species/#species-' + one.id}>{one.name} </a>
+                    <BodyPreview clip={previews.find(c => c.id===one.id && c.track===move.id)}
+                      name={one.name} label={pt ? move.alias : move.name}
+                      related={'../species/#species-' + one.id}
+                      destination={(pt ? 'Ver espécie · ' : 'View species · ') + one.name}>{one.name}</BodyPreview>
                   ))}
                 </p>
               )}
@@ -73,3 +78,4 @@ const pt = Astro.locals.starlightRoute.locale === 'pt-br';
     })}
   </tbody>
 </table>
+<PreviewDialog/>

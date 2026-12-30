@@ -1,0 +1,11 @@
+---
+const { clip, name, label, related, destination } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const title = name + ' · ' + label;
+---
+<a href={base+'/'+clip.path} data-preview="body" data-title={title} aria-label={title}
+  data-related={related} data-label={destination}><slot/></a>
+<style>
+  a {color: var(--leaf); font-weight: 600; text-underline-offset:.19em}
+  a::before {content:'';display:inline-block;border:.31em solid transparent;border-left:.47em solid currentColor}
+</style>

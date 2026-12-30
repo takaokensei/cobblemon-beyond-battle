@@ -81,3 +81,33 @@ Recovery overlaps the departing flame. The remaining idle time is illustrative.
 Farm team samples the mouth at launch and sweeps the tallest ears of wheat groups
 5–7 over a 3.6-second loop. Splash bends use parent pivots to preserve the wind clips.
 These changes reuse the credited partners and retain the CC BY-NC 3.0 terms above.
+
+### On-demand track library
+
+Run from the repository root with bpy 5.3.1, Pillow 13, numpy, moderngl 5.13, EGL and ffmpeg with libx264.
+Use the pinned local JAR. Only the adapted, credited outputs belong in Git.
+
+```sh
+~/bpy/bin/python wiki/models/portrait.py local/cobblemon.jar --strip
+~/bpy/bin/python wiki/models/render-previews.py --dry-run
+~/bpy/bin/python wiki/models/render-previews.py
+(cd wiki && ~/bpy/bin/python models/verify-previews.py && node tests/integrity.mjs)
+```
+
+Use --species pikachu lapras or --track hold for targeted renders. Remove local/wiki-preview-cache to force a full bake.
+The renderer samples Blender bone transforms over the whole clip, then draws the resulting textured triangles in a headless OpenGL framebuffer at twice output resolution. The camera never tracks individual frames. Release clips are independent of named moves. Update credits.json when adding or removing active paths. Inspect the decoded results before publishing.
+
+### Campfire sequence
+
+The home island starts with the pond gust. Six seconds later the fire dims.
+Charmander leans in, opens its jaw and lights the fire. Squirtle jumps and
+leaves a wake. Pidgey skims the water before the next gust. Press the campfire
+to replay the fire beat. The same mixer clock drives the sockets, light and
+water. Restore additive poses before sampling again, including on paused turns.
+Run `node models/check-partners.mjs` from the wiki directory to check the jet
+against both jaw locators and the wake against the landing time.
+
+The Lapras cutout uses the first frame of the existing credited Surf preview.
+Refresh the home posters after rebuilding with `node tests/posters.mjs home`
+against the production preview. The Surf gameplay still comes from 0.16 s in
+`public/clips/surf.mp4`.

@@ -1,8 +1,12 @@
 ---
+import {docs} from '../data/site.mjs';
+import Arrow from './Arrow.astro';
+import Landscape from './Landscape.astro';
 import Hero from './Hero.astro';
 import GuideLinks from './GuideLinks.astro';
 import Footer from './Footer.astro';
 import OrdersDemo from './OrdersDemo.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/,'');
 const pt = Astro.locals.starlightRoute.locale === 'pt-br';
 ---
 <main data-pagefind-body>
@@ -10,11 +14,58 @@ const pt = Astro.locals.starlightRoute.locale === 'pt-br';
   <div class="atlas-body">
     <OrdersDemo/>
     <section class="panel" id="new">
-      <h2>{pt?'Novidades da versão 1.0':'New in 1.0'}</h2>
-      <p>{pt?'Pegue uma onda com Surfe, mergulhe com seu parceiro ou dê ordens sem desmontar.':'Ride a wave with Surf, dive with your partner or give orders from the saddle.'}</p>
-      <a href="life/">{pt?'Veja como explorar em dupla':'Explore with a partner'}</a>
+      <div>
+      <span class="release-tag">{pt?'Guia':'Field guide'} · {docs}</span>
+      <h2>{pt?'Explore além das batalhas':'Explore beyond battle'}</h2>
+      <p>{pt?'Pegue uma onda com ':'Ride a wave with '}<a href="moves/#surf">{pt?'Surfe':'Surf'}</a>{pt?', mergulhe com seu parceiro ou dê ordens sem desmontar.':', dive with your partner or give orders from the saddle.'}</p>
+      <a class="cta" href="life/">{pt?'Guia de exploração':'Exploration guide'} <Arrow/></a>
+      <a class="limits" href="install/#limits">{pt?'Limitações':'Known limitations'}</a>
+      </div>
+      <div class="lake" aria-hidden="true">
+        <Landscape lake/>
+        <svg class="foam" viewBox="0 0 320 50" fill="currentColor"><path d="M22 24h38v3H22zM14 32h16v2H14zM53 38h70v3H53zM82 18h38v3H82zM184 39h85v3h-85zM237 32h62v3h-62zM252 23h18v2h-18zM141 45h20v2h-20z"/></svg>
+        <img src={base+'/posters/lapras.webp'} alt="" width="320" height="320" loading="lazy"/>
+      </div>
     </section>
     <GuideLinks/>
   </div>
 </main>
-<footer class="atlas-body"><Footer landing/></footer>
+<footer class="atlas-body">
+  <a class="return" href="#_top">↑ {pt?'Voltar ao acampamento':'Back to camp'}</a>
+  <Footer landing/>
+</footer>
+<style>
+  #new {display:grid; grid-template-columns:1.12fr 1fr; align-items:center; position:relative;
+    border:1px solid var(--line); border-radius:1.25rem; padding:0; isolation:isolate;
+    background:linear-gradient(115deg,var(--paper) 24%,color-mix(in srgb,#359ec4 26%,var(--paper)));
+    margin-block:5rem 4rem}
+  #new > div:first-child {padding:clamp(1.3rem,3vw,3rem);z-index:1}
+  #new h2 {font-size:clamp(1.9rem,3.4vw,3.1rem);line-height:1.03;margin-top:.4rem;text-wrap:balance}
+  #new p {margin:.9rem 0 1.35rem;max-width:42ch;text-wrap:pretty}
+  .lake {position:relative;align-self:stretch;min-height:15rem;display:grid;justify-items:center}
+  .lake :global(.landscape) {border-radius:1.2rem;mask-image:linear-gradient(90deg,transparent,#000 46%)}
+  .lake::before,.lake::after {content:'';position:absolute;inset:0;border-radius:1.2rem}
+  .lake::before {background:radial-gradient(ellipse at 56% 62%,#ffdca388,transparent 62%)}
+  .lake::after {top:64%;border-radius:0 0 1.2rem 0;background:
+    repeating-linear-gradient(175deg,transparent 0 12px,#98fff529 13px 15px,transparent 16px 27px),
+    linear-gradient(#5fc5ce,#1672a1 55%,#154469);mask-image:linear-gradient(90deg,transparent,#000 35%)}
+  .lake img {z-index:1;position:absolute;bottom:0;height:118%;width:100%;object-fit:contain;
+    filter:drop-shadow(0 12px 5px #06396066)}
+  .foam {position:absolute;z-index:2;bottom:9%;height:17%;width:100%;color:#c1fffa;pointer-events:none}
+  .lake img {mask-image:linear-gradient(#000 76%,transparent 89%)}
+  @media(prefers-reduced-motion:no-preference) {
+    #new:is(:hover,:focus-within) .foam {animation:wash 1.2s ease-out}
+    @keyframes wash {50% {transform:translateY(-5px) scaleX(.94);opacity:.6}}
+  }
+  .release-tag,.return {color:var(--leaf);font-size:.86rem;font-weight:750;letter-spacing:.04em}
+  .release-tag {text-transform:uppercase}
+  .limits {margin:.65rem .6rem;font-size:.9rem}
+  footer {border-top:1px solid var(--line)}
+  .return {display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.28em}
+  @media(max-width:48rem) {
+    #new {grid-template-columns:1fr}
+    .lake {grid-row:1;min-height:clamp(12rem,54vw,17rem)}
+    .lake :global(.landscape) {mask-image:none}
+    .lake::after {border-radius:0;mask-image:linear-gradient(#000 45%,transparent)}
+  }
+</style>

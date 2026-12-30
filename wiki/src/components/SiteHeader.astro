@@ -2,6 +2,7 @@
 import Search from './Search.astro';
 import { Icon } from '@astrojs/starlight/components';
 import { labels, repo } from '../data/site.mjs';
+import strip from '../assets/logo-strip.webp';
 import logo from '../assets/logo.webp';
 const pt = Astro.locals.starlightRoute.locale === 'pt-br';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
@@ -10,7 +11,12 @@ const alternate = Astro.locals.starlightRoute.entry.id.endsWith('404') ? (pt ? b
 const links = ['install','orders','moves','species','help'];
 ---
 <div class="mast">
-  <a href={root} class="brand" aria-label="Beyond Battle"><img src={logo.src} width="42" height="42" alt=""/><span>Beyond Battle</span></a>
+  <a href={root} class="brand" aria-label="Beyond Battle"><div class="mascot" aria-hidden="true">
+    <object type="image/webp" data={strip.src} tabindex="-1">
+      <img src={logo.src} width="42" height="42" alt="" />
+    </object>
+    <img class="still" src={logo.src} width="42" height="42" alt=""/>
+  </div><span>Beyond Battle</span></a>
   <nav aria-label={pt?'Guias':'Guides'}>
     {links.map(slug => <a href={root+slug+'/'}>{pt? labels[slug] : slug[0].toUpperCase()+slug.slice(1)}</a>)}
   </nav>
@@ -43,3 +49,20 @@ const links = ['install','orders','moves','species','help'];
     try { localStorage.setItem('starlight-theme', theme); } catch {}
   });
 </script>
+<style>
+  .mascot {flex:none; width:42px; height:42px; pointer-events:none; overflow:hidden}
+  .mascot object {display:none; width:42px; height:42px; object-fit:cover; object-position:left}
+
+  @media (prefers-reduced-motion:no-preference) {
+    .mascot .still {display:none}
+    .mascot object {display:block; animation: breathe 2.2s steps(12) 2}
+    .mascot object img {position:absolute; left:0; top:0}
+    .mascot {position:relative}
+
+    @keyframes breathe {to {object-position:109.090909% 50%}}
+    @media (hover:hover) and (pointer:fine) {
+      .brand:is(:hover,:focus-visible) .mascot {animation: perk 320ms ease-out}
+      @keyframes perk {45% {transform:translateY(-3px) rotate(-5deg)}}
+    }
+  }
+</style>

@@ -5,7 +5,7 @@ import { props } from './props.js';
 import { partners } from './partners.js';
 import {
   ACESFilmicToneMapping,
-  Color, CircleGeometry, Mesh,
+  Color, CircleGeometry, Mesh, Float32BufferAttribute,
   Raycaster,
   DirectionalLight,
   Group,
@@ -162,7 +162,7 @@ export async function show(figure, fail) {
   const fires = [];
   model.traverse((o) => {
     if (
-      lightMode ||
+      (lightMode && !figure.classList.contains("wide")) ||
       !o.visible ||
       /^flame_(impact|tail)/.test(o.name) ||
       !/^flame.*_0$/.test(o.name) ||
@@ -209,19 +209,24 @@ export async function show(figure, fail) {
     deep = new Color('#6398ca');
   let night = theme();
   const home = figure.classList.contains('wide');
-  const director = home && worldDirector(model, drawPartners.cast, drawPartners.trigger);
+  const director = home && worldDirector(model, drawPartners.cast, drawPartners.trigger, fires[0]);
+  if (director) drawPartners.direct = director.pose;
   let batch = home ? fastStage(scene, model, materials.toy) : null;
   if (home) {
     renderer.shadowMap.enabled = false;
     const shape = new CircleGeometry(1, 24);
-    const shade = new MeshBasicMaterial({color:0x132c34, transparent:true, opacity:.28, depthWrite:false});
+    // Feather the contact patch from the centre vertex to the rim without another texture.
+    const colors = [];
+    for (let i = 0; i < shape.attributes.position.count; i++) colors.push(1,1,1,i === 0 ? .83 : 0);
+    shape.setAttribute('color', new Float32BufferAttribute(colors, 4));
+    const shade = new MeshBasicMaterial({color:0x132c34, vertexColors:true, transparent:true, depthWrite:false});
     for (const name of ['bob_ember','bob_moss','bob_tide']) {
       const actor = model.getObjectByName(name);
       const shadow = new Mesh(shape, shade);
       shadow.rotation.x = -Math.PI / 2;
       shadow.position.copy(actor.position);
       shadow.position.y = name === 'bob_tide' ? -.14 : .015;
-      shadow.scale.set(.61,.43,1);
+      shadow.scale.set(.88,.68,1);
       model.add(shadow);
     }
   }
@@ -236,7 +241,7 @@ export async function show(figure, fail) {
       mist.scale.setScalar(0.48 * Math.sin(Math.PI * u));
     });
     fires.forEach((light, i) => {
-      light.intensity = 4 + 6 * night + Math.sin(t * 11 + i) + Math.sin(t * 7.3);
+      light.intensity = (home ? 1.6 + 2.8 * night : 4 + 6 * night) + (home ? .5 : 1) * (Math.sin(t * 11 + i) + Math.sin(t * 7.3));
     });
     sun.color.lerpColors(day, moon, night);
     sun.intensity = 3.05 - night * 1.55;
