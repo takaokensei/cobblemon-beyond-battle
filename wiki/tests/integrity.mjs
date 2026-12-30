@@ -42,3 +42,18 @@ if (fs.existsSync('dist/_astro')) {
     assert.ok(fs.statSync('dist/_astro/' + chunk).size <= 450000, chunk + ' exceeds 450 KB');
   }
 }
+
+const { previews } = await import('../src/data/mod.mjs');
+const expected = previews.map(c => 'public/' + c.path);
+assert.equal(new Set(expected).size, expected.length);
+assert.deepEqual(files.filter(f => f.startsWith('public/previews/')).sort(), expected.sort());
+let total = 0;
+for (const { id, track, path } of previews) {
+  assert.ok(!['golem.earthquake','lucario.aurasphere'].includes(id+'.'+track));
+  const bytes = fs.statSync('public/' + path).size;
+  assert.ok(bytes > 1500, path);
+  total += bytes;
+}
+assert.ok(total <= 25000000);
+assert.ok(fs.statSync('src/assets/logo-strip.webp').size < 30000);
+console.log(previews.length, 'body previews,', total, 'bytes');

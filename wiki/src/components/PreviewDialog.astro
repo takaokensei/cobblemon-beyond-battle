@@ -1,0 +1,72 @@
+---
+const pt = Astro.locals.starlightRoute.locale === 'pt-br';
+---
+<dialog class="preview not-content" aria-labelledby="preview-name" aria-describedby="preview-note">
+  <form method="dialog"><button autofocus class="cta alt">{pt ? 'Fechar' : 'Close'}</button></form>
+  <strong id="preview-name"></strong>
+  <video muted controls playsinline preload="none" aria-labelledby="preview-name"></video>
+  <p id="preview-note">
+    <span data-body>{pt ? 'Animação corporal · A prévia não inclui os efeitos do jogo.' : 'Body animation · Game effects are omitted.'}</span>
+    <span data-game>{pt ? 'Cena no jogo' : 'In-game clip'}</span>
+  </p>
+  <p role="status" hidden>{pt ? 'Vídeo indisponível. Use Repetir para tentar novamente.' : 'Video unavailable. Use Replay to retry.'}</p>
+  <button class="cta alt" data-replay>{pt ? 'Repetir' : 'Replay'}</button>
+  <a data-related></a>
+</dialog>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('dialog.preview')!;
+  const video = dialog.querySelector('video')!;
+  const related = dialog.querySelector<HTMLAnchorElement>('[data-related]')!;
+  const error = dialog.querySelector<HTMLElement>('[role=status]')!;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let trigger: HTMLAnchorElement | undefined;
+  const play = () => {
+    error.hidden = true;
+    if (video.error) video.load();
+    video.currentTime = 0;
+    video.play().catch(() => {}); // Native controls remain available if autoplay is blocked.
+  };
+  document.addEventListener('click', e => {
+    const link = (e.target as Element).closest<HTMLAnchorElement>('a[data-preview]');
+    if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !dialog.showModal) return;
+    e.preventDefault();
+    trigger = link;
+    const body = link.dataset.preview === 'body';
+    dialog.querySelector('strong')!.textContent = link.dataset.title!;
+    dialog.querySelector<HTMLElement>('[data-body]')!.hidden = !body;
+    dialog.querySelector<HTMLElement>('[data-game]')!.hidden = body;
+    related.hidden = !link.dataset.related;
+    related.textContent = link.dataset.label ?? '';
+    related.href = link.dataset.related ?? '';
+    error.hidden = true;
+    video.loop = body;
+    video.src = link.href;
+    dialog.showModal();
+    if (!motion.matches) play();
+  });
+  video.addEventListener('error', () => { if (dialog.open && video.error) error.hidden = false; });
+  dialog.querySelector('[data-replay]')!.addEventListener('click', play);
+  const outside = (e: MouseEvent) => {
+    const r = dialog.getBoundingClientRect();
+    return e.target === dialog && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom);
+  };
+  let backdrop = false;
+  dialog.addEventListener('pointerdown', e => { backdrop = outside(e); });
+  dialog.addEventListener('click', e => { if (backdrop && outside(e)) dialog.close(); });
+  dialog.addEventListener('close', () => {
+    if (dialog.open) return;
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    trigger?.focus({ preventScroll: true });
+    trigger = undefined;
+  });
+  motion.addEventListener('change', () => video.pause());
+  window.addEventListener('pagehide', () => { if (dialog.open) dialog.close(); });
+</script>
+<style>
+  .preview video[loop] {max-width: min(100%, 22rem, 48dvh); margin: auto; aspect-ratio: 1}
+  .preview [data-related] {margin-inline-start: .75rem}
+  .preview strong {display:block; padding-block:.55rem}
+  .preview p {margin: .25rem 0 1rem}
+</style>
