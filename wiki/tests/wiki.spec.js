@@ -676,3 +676,83 @@ test('source sprites survive scrubbing and disappear when effects are off',async
   }
   expect(audio).toEqual([]);
 });
+
+test('the related link follows the selected attack and hides for non-attacks',async({page})=>{
+  for(const locale of ['','pt-br/']){
+    await page.goto(locale+'species/');
+    await page.locator('#species-blastoise [data-track=hydropump]').click();
+    const related=page.locator('dialog [data-related]');
+    const select=async name=>{
+      await page.locator('[data-pick]').click();
+      await page.locator('#tracks [data-track='+name+']').click();
+    };
+    await expect(related).toHaveAttribute('href','../moves/#move-hydropump');
+    await select('hold');
+    await expect(related).toBeHidden();
+    await select('surf');
+    await expect(related).toHaveAttribute('href','../moves/#move-surf');
+    await related.click();
+    await expect(page).toHaveURL(new RegExp('/'+locale+'moves/#move-surf$'));
+  }
+});
+
+test('a cold CDN failure keeps the actual emission visible using local pixel shapes',async({page})=>{
+  await page.route('https://cdn.modrinth.com/**',r=>r.abort());
+  await page.goto('species/');
+  for(const [id,name] of [['charizard','flamethrower'],['bayleef','razorleaf']]){
+    await page.locator('#species-'+id+' [data-track='+name+']').click();
+    const canvas=page.locator('dialog canvas');
+    await expect(canvas).toHaveAttribute('data-textures','unavailable');
+    await expect(page.locator('[data-note]')).toContainText('unavailable');
+    const on=await canvas.screenshot();
+    await page.locator('dialog [data-effects]').click();
+    await expect(canvas).toHaveAttribute('data-particles','0');
+    expect(await canvas.screenshot()).not.toEqual(on);
+    await page.keyboard.press('Escape');
+  }
+});
+
+test('verified entries survive a reload and a CDN outage',async({page})=>{
+  const sounds=await pinArchive(page);
+  const open=async()=>{
+    await page.goto('species/');
+    await page.locator('#species-charizard [data-track=flamethrower]').click();
+    await expect(page.locator('dialog canvas')).toHaveAttribute('data-textures','ready');
+    await page.locator('dialog [data-move-sound]').click();
+  };
+  await open();
+  await expect.poll(()=>page.evaluate(async()=>{
+    const store=await caches.open('beyond-battle-effects-v1');
+    return (await store.keys()).length;
+  })).toBeGreaterThanOrEqual(4);
+  expect(sounds.length).toBe(2);
+  let retries=0;
+  await page.route('https://cdn.modrinth.com/**',r=>{ retries++; return r.abort() });
+  await open();
+  await page.locator('dialog [data-play]').click();
+  await expect(page.locator('dialog canvas')).toHaveAttribute('data-particles',/^[1-9]/);
+  await expect(page.locator('dialog [data-move-sound]')).toHaveAttribute('aria-pressed','true');
+  expect(retries).toBe(0);
+});
+
+test('effect-only studies render without fetching a species rig',async({page})=>{
+  const rigs=[];
+  page.on('request',r=>{if(r.url().endsWith('.glb'))rigs.push(r.url())});
+  await page.route('https://cdn.modrinth.com/**',r=>r.abort());
+  await page.goto('pt-br/moves/');
+  for(const name of ['solarbeam','fireblast','tailwhip','growl']){
+    await page.locator('#move-'+name+' summary').click();
+    await page.locator('#move-'+name+' .study').click();
+    const canvas=page.locator('dialog canvas');
+    await expect(canvas).toHaveAttribute('data-track',name);
+    await expect(page.locator('dialog [data-related]')).toBeHidden();
+    await expect(page.locator('dialog [data-effects]')).toBeHidden();
+    if(name==='growl'){
+      const before=await canvas.screenshot();
+      await page.locator('dialog [data-seek]').fill('0');
+      expect(await canvas.screenshot()).not.toEqual(before);
+    }else await expect(canvas).toHaveAttribute('data-particles',/^[1-9]/);
+    await page.keyboard.press('Escape');
+  }
+  expect(rigs).toEqual([]);
+});

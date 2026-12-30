@@ -81,8 +81,24 @@ export function value(x,v,fallback=0){
 }
 export function curves(definitions,v){
   for(const [key,curve] of Object.entries(definitions)){
-    if(!Array.isArray(curve.nodes))continue;
+
     const t=Math.min(1,Math.max(0,value(curve.input,v)/(value(curve.horizontal_range,v,1)||1)));
+    if(curve.type==='bezier_chain'){
+      // Bedrock stores values and derivatives, with time as the node key.
+      const points=Object.entries(curve.nodes).sort(([a],[b])=>+a-+b);
+      const index=points.findIndex(([at])=>+at>=t);
+      const name=key.split('.').pop();
+      if(index<=0){
+        v[name]=value(points.at(index)[1].value,v);
+        continue;
+      }
+      const [a,left]=points[index-1], [b,right]=points[index];
+      const dt=b-a, f=(t-a)/dt, u=1-f;
+      v[name]=(1+2*f)*u*u*value(left.value,v)+(1+2*u)*f*f*value(right.value,v)
+        +dt*f*u*(u*value(left.slope,v)-f*value(right.slope,v));
+      continue;
+    }
+    if(!Array.isArray(curve.nodes))continue;
     const x=t*(curve.nodes.length-1),i=Math.floor(x),a=value(curve.nodes[i],v);
     v[key.split('.').pop()]=a+(value(curve.nodes[Math.ceil(x)],v)-a)*(x-i);
   }

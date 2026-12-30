@@ -1,4 +1,5 @@
 ---
+import index from '../data/moves-index.json';
 import Invite from './Invite.astro';
 import PreviewDialog from './PreviewDialog.astro';
 import BodyPreview from './BodyPreview.astro';
@@ -55,6 +56,12 @@ const pt = Astro.locals.starlightRoute.locale === 'pt-br';
                   {pt ? 'Como usar' : 'How it works'}
                 </a>
               )}
+              {index[move.id as keyof typeof index]?.family && !actors.length && (
+                <button type="button" class="study" hidden data-preview="study" data-track={move.id}
+                  data-name={pt ? move.alias : move.name}>
+                  {pt ? 'Ver efeito sem Pokémon' : 'Preview effect without Pokémon'}
+                </button>
+              )}
               {actors.length > 0 && (
                 <p>
                   {pt ? 'Animações próprias' : 'Custom animations'} ·{' '}
@@ -81,3 +88,14 @@ const pt = Astro.locals.starlightRoute.locale === 'pt-br';
   </tbody>
 </table>
 <PreviewDialog/>
+
+<script>
+  if (HTMLDialogElement.prototype.showModal) {
+    document.querySelectorAll<HTMLButtonElement>('.study').forEach(button=>button.hidden=false);
+  }
+</script>
+<style>
+  .study {padding:.5rem .85rem;min-height:44px;border-radius:1.5rem;border:1px solid var(--line);font:inherit;font-weight:600;color:var(--leaf);background:var(--paper);cursor:pointer}
+  .study::before {content:'✦';margin-right:.5rem}
+  .study:hover {border-color:currentColor}
+</style>

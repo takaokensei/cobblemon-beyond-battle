@@ -56,3 +56,11 @@ assert.deepEqual(frames(.89),shot);
 assert.equal(fire(start,end,.89,false),0);
 assert.ok(parent.children.every(o=>!o.visible));
 console.log(attacks,'attack sockets and timelines, indexed assets, expression boundaries and deterministic flame buffers passed');
+
+const studies=Object.entries(moves).filter(([,m])=>m.effectOnly);
+for(const [name,m] of studies){
+  assert.ok(m.release<=m.hit && m.hit<=m.end,name);
+  if(m.family==='snowstorm')assert.ok(m.still>=0 && m.still<m.end+.45,name);
+  for(const [,key] of m.sounds)assert.ok(sounds.assets[key],name);
+}
+console.log(studies.length,'effect-only timelines checked');

@@ -89,3 +89,11 @@ for (const locale of [0,1]) {
   }
 }
 console.log(habits.length, 'habits in both languages');
+
+import effects from '../src/data/moves-index.json' with {type:'json'};
+assert.deepEqual(Object.keys(effects).sort(),moves.map(m=>m.id).sort());
+for(const locale of ['','pt-br/']){
+  const html=fs.readFileSync('dist/'+locale+'moves/index.html','utf8');
+  const keys=[...html.matchAll(/data-preview="study" data-track="([^"]+)"/g)].map(m=>m[1]);
+  assert.deepEqual(keys.sort(),Object.keys(effects).filter(name=>effects[name].effectOnly).sort());
+}

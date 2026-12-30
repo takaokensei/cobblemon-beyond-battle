@@ -30,8 +30,8 @@ export function stageContext(pivot,model,shade,camera){
   }
   function frame(move,extent){
     close=short.has(move?.family);
-    offset=move?.family?(close?.12:.52):0;
-    range=move?.family?(close?.69:1.36):0;
+    offset=move?.effectOnly ? .84 : move?.family?(close?.12:.52):0;
+    range=move?.effectOnly ? .84 : move?.family?(close?.69:1.36):0;
     model.position.z+=offset;
     floor.constant=extent.y/2;
     shade.position.set(0,-floor.constant,offset);

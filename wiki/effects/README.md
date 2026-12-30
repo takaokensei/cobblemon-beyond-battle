@@ -1,6 +1,6 @@
 # Web effects
 
-The [coverage report](../models/move-coverage.md) lists 131 moves. Only the 57 attacks with compatible body clips have effects. All are partial. The viewer describes them accordingly.
+The [coverage report](../models/move-coverage.md) lists 131 moves. 57 moves have body clips and 74 use effect-only studies with source and target markers. All are partial. The extractor runs models/sample-effects.mjs to choose reduced-motion poses. Verified textures and sounds are cached locally when possible. On a cold CDN failure, original pixel silhouettes preserve the trajectories but uncached audio remains unavailable. The viewer describes them accordingly.
 
 ## Rebuild and extend
 

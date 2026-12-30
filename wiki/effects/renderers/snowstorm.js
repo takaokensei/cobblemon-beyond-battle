@@ -3,7 +3,7 @@ import {sprites} from '../runtime/sprites.js';
 import {value,curves} from '../runtime/expression.js';
 import {chance} from './flame.js';
 
-const sources=import.meta.glob('../generated/particles/*.json',{import:'default'});
+
 const clamp=x=>Math.min(1,Math.max(0,x));
 const deg=Math.PI/180;
 function rgba(c,v){
@@ -90,7 +90,14 @@ function emitter(parent,def,world,at,target,root,draw){
           p.addScaledVector(dir,travel).addScaledVector(vector(acc,motion?.linear_acceleration,v),drag>0?(age-travel)/drag:age*age/2);
         }
         p.multiplyScalar(size).add(origin);
-        const w=value(bill.size?.[0],v,.12)*size,h=value(bill.size?.[1],v,.12)*size;
+        let w=value(bill.size?.[0],v,.12)*size,h=value(bill.size?.[1],v,.12)*size;
+        if(def.texture.endsWith('/smallbeam') && bill.facing_camera_mode==='lookat_direction'){
+          // Original sheet extends from its midpoint. Anchor the active half
+          // between the two stage markers and follow the send curve.
+          const f=clamp(v.send??1);
+          p.lerpVectors(origin,dest,f*.5);
+          w=origin.distanceTo(dest)*f*.5;
+        }
         const [red,green,blue,alpha=1]=rgba(grad,v);
         const rgb=(Math.round(red*255)<<16)|(Math.round(green*255)<<8)|Math.round(blue*255);
         const n=Math.max(1,value(flip?.max_frame,v,1));
@@ -108,7 +115,7 @@ function emitter(parent,def,world,at,target,root,draw){
   };
 }
 
-export function snowstorm(parent,world,redraw,signal){
+export function snowstorm(parent,world,redraw,signal,sources){
   let active=[],generation=0,loaded='';
   function clear(){
     generation++;
@@ -125,7 +132,7 @@ export function snowstorm(parent,world,redraw,signal){
   return {
     async load(name,move){
       clear();
-      const read=sources['../generated/particles/'+name+'.json'];
+      const read=sources['../../effects/generated/particles/'+name+'.json'];
       if(!move||!read)return;
       const current=generation;
       const defs=await read();
@@ -136,7 +143,9 @@ export function snowstorm(parent,world,redraw,signal){
         if(key.endsWith('eggmiss')||key==='icebeam_actorpilot'||(name==='hydropump'&&world.cannons.every(Boolean)&&key.startsWith('hydropump_actor')))return;
         const e=emitter(parent,def,world,at,target,loc.includes('root'),redraw);
         if(e)active.push(e);
-        for(const [delay,event] of Object.entries(def.components.emitter_lifetime_events?.timeline||{})){
+        const events=def.components.emitter_lifetime_events;
+        const births=events?.creation_event ? [[0,events.creation_event]] : [];
+        for(const [delay,event] of [...births,...Object.entries(events?.timeline||{})]){
           for(const id of [event].flat()){
             const child=def.events[id]?.particle_effect?.effect;
             if(child)add(at+Number(delay),child.split(':').pop(),loc,target,depth+1);

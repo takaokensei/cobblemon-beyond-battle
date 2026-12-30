@@ -1,3 +1,5 @@
+import {batchRig} from './rig-batch.js';
+import {study} from '../../effects/renderers/study.js';
 import {stageContext} from '../../effects/runtime/context.js';
 import { AnimationMixer, Box3, CircleGeometry, Float32BufferAttribute, Mesh, MeshBasicMaterial, Vector3 } from 'three';
 import { miniature } from './miniature.js';
@@ -12,12 +14,15 @@ export async function viewer(dialog, link, signal) {
   const pt = document.documentElement.lang.startsWith('pt');
   const labels = JSON.parse(dialog.dataset.labels);
   const phases = JSON.parse(dialog.dataset.phases);
+  const standalone = link.dataset.preview==='study';
+  const related = dialog.querySelector('[data-related]');
+  const fromMoves = link.dataset.related?.includes('#species-');
   const note = dialog.querySelector('[data-note]');
   const play = dialog.querySelector('[data-play]');
   const seek = dialog.querySelector('[data-seek]');
   const toggle = dialog.querySelector('[data-effects]');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const {scene, model, pivot, clips, renderer, camera, canvas, size, frame} = await miniature(host,link.href,signal);
+  const {scene, model, pivot, clips, renderer, camera, canvas, size, frame} = await miniature(host,standalone ? null : link.href,signal);
   if (signal.aborted) return;
   const on = (target,event,fn)=>target.addEventListener(event,fn,{signal});
   const mixer = new AnimationMixer(model);
@@ -33,6 +38,7 @@ export async function viewer(dialog, link, signal) {
     action.stop();
   }
 
+  if(!standalone) batchRig(scene,model,signal);
   const shape = new CircleGeometry(1,32);
   const colors = Array.from({length:shape.attributes.position.count},(_,i)=>[1,1,1,i?0:.67]).flat();
   shape.setAttribute('color',new Float32BufferAttribute(colors,4));
@@ -42,7 +48,9 @@ export async function viewer(dialog, link, signal) {
   shade.rotation.x = -Math.PI/2;
   pivot.add(shade);
   const world = stageContext(pivot,model,shade,camera);
-  const effects = stageEffects(pivot,world,()=>{if(!signal.aborted && paused)draw()},signal);
+  const marks = standalone ? study(pivot,world) : null;
+  shade.visible = !standalone;
+  const effects = stageEffects(pivot,world,()=>{if(!signal.aborted && paused)draw()},signal,link.dataset.track==='solarbeam');
   let replay;
   if (import.meta.env.DEV && link.dataset.id==='charizard' && new URLSearchParams(location.search).has('trace')) {
     const {capture}=await import('../../effects/runtime/replay.js');
@@ -51,13 +59,19 @@ export async function viewer(dialog, link, signal) {
   }
   const audio = moveAudio(dialog.querySelector('[data-move-sound]'),signal);
   let track, move;
-  const reset = ()=>pivot.rotation.set(0,move?.family==='flame'?-1.84:move?.family?2.1:2.48,0);
+  const reset = ()=>pivot.rotation.set(0,standalone ? 1.75 : move?.family==='flame'?-1.84:move?.family?2.1:2.48,0);
   reset();
   let paused = motion.matches, enabled = true, time = 0, previous = 0, duration, bodyDuration;
   function draw() {
     world.compose();
-    mixer.setTime(Math.min(time,bodyDuration-.00001));
+    if(standalone && ['eruption','lavaplume','dracometeor','thunder'].includes(track)){
+      pivot.position.y=-.37;
+      pivot.scale.setScalar(.79);
+    }
+    if(marks) marks(move,time);
+    else mixer.setTime(Math.min(time,bodyDuration-.00001));
     seek.value=String(time);
+    seek.style.setProperty('--progress', (100*time/duration).toFixed(2)+'%');
     const useTrace=replay && track==='flamethrower';
     const live=effects.draw(track,move,labels[track]?.[1],time,enabled && !useTrace);
     canvas.dataset.particles=live+(replay?.(time,enabled && useTrace,move)||0);
@@ -70,8 +84,10 @@ export async function viewer(dialog, link, signal) {
     });
     canvas.dataset.textures=failed?'unavailable':loading?'loading':'ready';
     if(move?.family) {
+      note.hidden=!enabled;
       const label=failed?(pt?'Algumas texturas estão indisponíveis':'Some textures are unavailable')
-        :(pt?'Efeitos simplificados':'Simplified effects');
+        :standalone ? (pt?'Prévia do efeito · Sem animação corporal':'Effect study · No body animation')
+        :(pt?'Efeito adaptado para a web':'Web adaptation of the move');
       if(note.textContent!==label)note.textContent=label;
     }
     if (!paused) audio.tick(time);
@@ -93,22 +109,32 @@ export async function viewer(dialog, link, signal) {
   function change(name) {
     track=name;
     move=moves[name];
+    if(!fromMoves){
+      related.hidden=standalone || !labels[name];
+      if(!related.hidden){
+        related.href='../moves/#move-'+name;
+        related.textContent=(pt?'Ver golpe · ':'View move · ')+labels[name][0];
+      }
+    }
     audio.set(move?.sounds);
     mixer.stopAllAction();
     const clip = clips.find(c=>c.name===name);
-    const extent = frame(bounds.get(name),1.76);
+    const extent = standalone ? {x:1,y:1,z:1} : frame(bounds.get(name),move?.family?1.96:1.8);
     world.frame(move,extent);
     previous=0;
     if(!canvas.dataset.track) reset();
-    mixer.clipAction(clip).play();
-    bodyDuration=clip.duration;
-    mixer.setTime(Math.min(move?.release||0,bodyDuration-.00001));
+    bodyDuration=clip?.duration || 0;
+    if(clip){
+      mixer.clipAction(clip).play();
+      mixer.setTime(Math.min(move?.release||0,bodyDuration-.00001));
+    }
     world.aim(move);
     effects.load(track,move).catch(()=>{if(!signal.aborted && name===track) note.textContent=pt?"Efeito indisponível":"Effect unavailable"});
     duration = move ? Math.max(bodyDuration,move.end+.45,move.family==='flame'?4:0,move.family==='leaves'?2.75:0)+.24 : bodyDuration;
     seek.max=String(duration);
     time = paused ? Math.min(duration*.95,move ? move.hit+(move.family==="leaves"?.15:move.family==="arc"?-.18:move.family==="flame"?.27:move.family==="cut"?.23:.1) : duration*.48) : 0;
-    toggle.hidden = !move?.family;
+    if(paused && move?.still!=null) time=move.still;
+    toggle.hidden = standalone || !move?.family;
     toggle.ariaPressed = String(enabled);
     toggle.querySelector('span').textContent = enabled ? toggle.dataset.on : toggle.dataset.off;
     canvas.dataset.track = name;
@@ -116,9 +142,7 @@ export async function viewer(dialog, link, signal) {
     const description=observations[link.dataset.id]?.[name]?.[pt?1:0];
     note.classList.toggle('availability',!!move);
     note.hidden=!move && !description;
-    note.textContent=description || (move?.family
-      ? (pt?'Efeitos simplificados':'Simplified effects')
-      : (pt?'Somente a animação corporal. Efeitos indisponíveis.':'Body animation only. Effects unavailable.'));
+    note.textContent=description || '';
     draw();
   }
   canvas.tabIndex = 0;
@@ -163,6 +187,9 @@ export async function viewer(dialog, link, signal) {
   observer.observe(host);
   on(signal,'abort',()=>{observer.disconnect();mixer.stopAllAction();mixer.uncacheRoot(model)});
   size();
-  picker(dialog,clips,link.dataset.track,labels,phases,pt,signal,change);
+  if(standalone){
+    dialog.querySelector('.selection').hidden=true;
+    change(link.dataset.track);
+  } else picker(dialog,clips,link.dataset.track,labels,phases,pt,signal,change);
   sync();
 }

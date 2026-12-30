@@ -104,6 +104,61 @@
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm"
   },
+  "acidspray": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.25,
+        "acidspray_actorfling",
+        [
+          "special",
+          "target"
+        ],
+        false
+      ],
+      [
+        1.25,
+        "acidspray_actor",
+        [
+          "special",
+          "target"
+        ],
+        false
+      ],
+      [
+        2.15,
+        "acidspray_target",
+        [
+          "target"
+        ],
+        true
+      ]
+    ],
+    "end": 2.45,
+    "family": "snowstorm",
+    "hit": 2.15,
+    "release": 1.25,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        1.25,
+        "move.acidspray.actor",
+        0.8,
+        1
+      ],
+      [
+        2.16,
+        "move.acidspray.target",
+        0.8,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/acidspray.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 2.167
+  },
   "aerialace": {
     "emitters": [
       [
@@ -145,6 +200,123 @@
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm"
   },
+  "amnesia": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        0,
+        "amnesia_actortrailsmall",
+        [
+          "top"
+        ],
+        false
+      ],
+      [
+        0.1,
+        "amnesia_actortraillarge",
+        [
+          "top"
+        ],
+        false
+      ],
+      [
+        0.2,
+        "amnesia_actorcloud",
+        [
+          "top"
+        ],
+        false
+      ],
+      [
+        2,
+        "amnesia_actorquestion",
+        [
+          "top"
+        ],
+        false
+      ]
+    ],
+    "end": 2.3,
+    "family": "snowstorm",
+    "hit": 1.2,
+    "release": 0,
+    "renderer": "Bedrock",
+    "sounds": [],
+    "source": "data/cobblemon/action_effects/moves/amnesia.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 0.7
+  },
+  "aurorabeam": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        0.8,
+        "aurorabeam_charge",
+        [
+          "special",
+          "target"
+        ],
+        false
+      ],
+      [
+        1.33,
+        "aurorabeam_actorpilot",
+        [
+          "special",
+          "target"
+        ],
+        false
+      ],
+      [
+        1.43,
+        "aurorabeam_target",
+        [
+          "target"
+        ],
+        true
+      ],
+      [
+        1.93,
+        "aurorabeam_targetburst",
+        [
+          "target"
+        ],
+        true
+      ]
+    ],
+    "end": 2.23,
+    "family": "snowstorm",
+    "hit": 1.45,
+    "release": 0.8,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        0.8,
+        "move.aurorabeam.actor_1",
+        0.8,
+        1
+      ],
+      [
+        1.33,
+        "move.aurorabeam.actor_2",
+        0.8,
+        1
+      ],
+      [
+        1.43,
+        "move.aurorabeam.target",
+        0.8,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/aurorabeam.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 1.933
+  },
   "bite": {
     "emitters": [
       [
@@ -177,6 +349,59 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm"
+  },
+  "blizzard": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.25,
+        "blizzard_actor",
+        [
+          "root"
+        ],
+        false
+      ],
+      [
+        1.55,
+        "blizzard_targetswirl",
+        [
+          "middle"
+        ],
+        true
+      ],
+      [
+        2.4,
+        "blizzard_target",
+        [
+          "middle"
+        ],
+        true
+      ]
+    ],
+    "end": 2.7,
+    "family": "snowstorm",
+    "hit": 1.55,
+    "release": 1.25,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        1.25,
+        "move.blizzard.actor",
+        1,
+        1
+      ],
+      [
+        1.75,
+        "move.blizzard.target",
+        1,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/blizzard.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 2.133
   },
   "bodyslam": {
     "emitters": [
@@ -218,6 +443,52 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm"
+  },
+  "bubble": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.25,
+        "bubble_actor",
+        [
+          "special",
+          "target"
+        ],
+        false
+      ],
+      [
+        1.675,
+        "bubble_target",
+        [
+          "target"
+        ],
+        true
+      ]
+    ],
+    "end": 2,
+    "family": "snowstorm",
+    "hit": 1.7,
+    "release": 1.25,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        1.25,
+        "move.bubble.actor",
+        0.8,
+        1
+      ],
+      [
+        2.325,
+        "move.bubble.target",
+        0.8,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/bubble.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 1.7
   },
   "bubblebeam": {
     "emitters": [
@@ -429,6 +700,37 @@
     "timing": "action timeline + contact estimate",
     "web": "rings + Snowstorm"
   },
+  "cottonguard": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        0.1,
+        "cottonguard",
+        [
+          "middle"
+        ],
+        false
+      ]
+    ],
+    "end": 0.4,
+    "family": "snowstorm",
+    "hit": 0.05,
+    "release": 0.05,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        0.1,
+        "move.cottonguard.actor",
+        0.65,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/cottonguard.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 0.767
+  },
   "crunch": {
     "emitters": [
       [
@@ -527,6 +829,148 @@
     "timing": "action timeline + contact estimate",
     "web": "rings + Snowstorm"
   },
+  "doubleteam": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        0.75,
+        "doubleteam_dashlines",
+        [
+          "middle"
+        ],
+        false
+      ]
+    ],
+    "end": 1.05,
+    "family": "snowstorm",
+    "hit": 0.45,
+    "release": 0.45,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        0,
+        "move.doubleteam.actor",
+        0.8,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/doubleteam.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 0.967
+  },
+  "dracometeor": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.17,
+        "dracometeor_actorpulse",
+        [
+          "mouth",
+          "special",
+          "target"
+        ],
+        false
+      ],
+      [
+        1.87,
+        "dracometeor_accent",
+        [],
+        false
+      ],
+      [
+        2.87,
+        "dracometeor_meteor1",
+        [],
+        true
+      ],
+      [
+        2.92,
+        "dracometeor_meteortrail1",
+        [],
+        true
+      ],
+      [
+        3.17,
+        "dracometeor_meteor2",
+        [],
+        true
+      ],
+      [
+        3.22,
+        "dracometeor_meteortrail2",
+        [],
+        true
+      ],
+      [
+        3.345,
+        "dracometeor_meteor3",
+        [],
+        true
+      ],
+      [
+        3.395,
+        "dracometeor_meteortrail3",
+        [],
+        true
+      ],
+      [
+        3.895,
+        "dracometeor_meteor4",
+        [],
+        true
+      ],
+      [
+        3.945,
+        "dracometeor_meteortrail4",
+        [],
+        true
+      ],
+      [
+        4.695,
+        "dracometeor_targetfloorscorch",
+        [],
+        true
+      ]
+    ],
+    "end": 4.995,
+    "family": "snowstorm",
+    "hit": 2.85,
+    "release": 1.17,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        1.17,
+        "move.dracometeor.actor_1",
+        0.8,
+        1
+      ],
+      [
+        2.12,
+        "move.dracometeor.actor_2",
+        0.8,
+        1
+      ],
+      [
+        3.395,
+        "move.dracometeor.target_1",
+        0.95,
+        1
+      ],
+      [
+        4.545,
+        "move.dracometeor.target_3",
+        1,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/dracometeor.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 3.9
+  },
   "dragonbreath": {
     "emitters": [
       [
@@ -609,6 +1053,95 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm"
+  },
+  "dragonrage": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.25,
+        "dragonrage_actorburst",
+        [
+          "special",
+          "target"
+        ],
+        false
+      ],
+      [
+        1.26,
+        "dragonrage_actor",
+        [
+          "special",
+          "target"
+        ],
+        false
+      ],
+      [
+        1.86,
+        "dragonrage_target",
+        [
+          "target"
+        ],
+        true
+      ]
+    ],
+    "end": 2.16,
+    "family": "snowstorm",
+    "hit": 1.85,
+    "release": 1.25,
+    "renderer": "Bedrock",
+    "sounds": [],
+    "source": "data/cobblemon/action_effects/moves/dragonrage.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 1.867
+  },
+  "drainpunch": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.2,
+        "drainpunch_target",
+        [
+          "target"
+        ],
+        true
+      ],
+      [
+        1.25,
+        "drainpunch_actor",
+        [
+          "target"
+        ],
+        false
+      ],
+      [
+        1.25,
+        "megadrain_actorhealtimer",
+        [
+          "middle"
+        ],
+        false
+      ]
+    ],
+    "end": 1.55,
+    "family": "snowstorm",
+    "hit": 1.2,
+    "release": 1.2,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        2.16,
+        "move.megadrain.actor",
+        0.3,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/drainpunch.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 1.6
   },
   "eggbomb": {
     "emitters": [
@@ -693,6 +1226,51 @@
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm"
   },
+  "eruption": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.25,
+        "eruption_actor",
+        [
+          "middle"
+        ],
+        false
+      ],
+      [
+        2.1,
+        "eruption_target",
+        [
+          "root"
+        ],
+        true
+      ]
+    ],
+    "end": 2.4,
+    "family": "snowstorm",
+    "hit": 2.1,
+    "release": 1.25,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        1.25,
+        "move.eruption.actor",
+        0.8,
+        1
+      ],
+      [
+        2.1,
+        "move.eruption.target",
+        0.8,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/eruption.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 1.633
+  },
   "fairywind": {
     "emitters": [
       [
@@ -738,6 +1316,89 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm"
+  },
+  "fireblast": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.25,
+        "fireblast_actorshoot",
+        [
+          "special",
+          "target"
+        ],
+        false
+      ],
+      [
+        1.26,
+        "fireblast_actor1",
+        [
+          "special",
+          "target"
+        ],
+        false
+      ],
+      [
+        1.26,
+        "fireblast_actor2",
+        [
+          "special",
+          "target"
+        ],
+        false
+      ],
+      [
+        2.21,
+        "fireblast_target",
+        [
+          "target"
+        ],
+        true
+      ],
+      [
+        2.24,
+        "daimonji1",
+        [
+          "target"
+        ],
+        true
+      ],
+      [
+        2.24,
+        "daimonji2",
+        [
+          "target"
+        ],
+        true
+      ],
+      [
+        2.24,
+        "daimonji3",
+        [
+          "target"
+        ],
+        true
+      ],
+      [
+        2.24,
+        "daimonji4",
+        [
+          "target"
+        ],
+        true
+      ]
+    ],
+    "end": 2.54,
+    "family": "snowstorm",
+    "hit": 2.2,
+    "release": 1.25,
+    "renderer": "Bedrock",
+    "sounds": [],
+    "source": "data/cobblemon/action_effects/moves/fireblast.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 2.533
   },
   "firefang": {
     "emitters": [
@@ -826,6 +1487,111 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm"
+  },
+  "firespin": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.25,
+        "firespin_actorburst",
+        [
+          "special",
+          "target"
+        ],
+        false
+      ],
+      [
+        1.26,
+        "firespin_actor",
+        [
+          "special",
+          "target"
+        ],
+        false
+      ],
+      [
+        1.61,
+        "firespin_targetburst",
+        [
+          "root"
+        ],
+        true
+      ],
+      [
+        1.62,
+        "firespin_target",
+        [
+          "root"
+        ],
+        true
+      ]
+    ],
+    "end": 1.92,
+    "family": "snowstorm",
+    "hit": 1.6,
+    "release": 1.25,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        1.25,
+        "move.firespin.actor",
+        0.8,
+        1
+      ],
+      [
+        1.62,
+        "move.firespin.target",
+        0.8,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/firespin.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 2.1
+  },
+  "flameburst": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.25,
+        "flameburst_actorfling",
+        [
+          "special",
+          "target"
+        ],
+        false
+      ],
+      [
+        1.26,
+        "flameburst_actor",
+        [
+          "special",
+          "target"
+        ],
+        false
+      ],
+      [
+        2.14,
+        "flameburst_target",
+        [
+          "target"
+        ],
+        true
+      ]
+    ],
+    "end": 2.45,
+    "family": "snowstorm",
+    "hit": 2.15,
+    "release": 1.25,
+    "renderer": "Bedrock",
+    "sounds": [],
+    "source": "data/cobblemon/action_effects/moves/flameburst.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 2.267
   },
   "flamecharge": {
     "emitters": [
@@ -955,6 +1721,333 @@
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm"
   },
+  "frostbreath": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.28,
+        "frostbreath_actor",
+        [
+          "special",
+          "target"
+        ],
+        false
+      ],
+      [
+        1.28,
+        "frostbreath_actorsparkle",
+        [
+          "special",
+          "target"
+        ],
+        false
+      ],
+      [
+        1.53,
+        "frostbreath_target",
+        [
+          "target"
+        ],
+        true
+      ]
+    ],
+    "end": 1.85,
+    "family": "snowstorm",
+    "hit": 1.55,
+    "release": 1.28,
+    "renderer": "Bedrock",
+    "sounds": [],
+    "source": "data/cobblemon/action_effects/moves/frostbreath.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 2.133
+  },
+  "frustration": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        0,
+        "anger",
+        [
+          "top"
+        ],
+        false
+      ],
+      [
+        0,
+        "anger_steaming",
+        [
+          "hat",
+          "top"
+        ],
+        false
+      ],
+      [
+        0.2,
+        "anger_steaming",
+        [
+          "hat",
+          "top"
+        ],
+        false
+      ],
+      [
+        1.2,
+        "frustration_target_1",
+        [
+          "target"
+        ],
+        true
+      ],
+      [
+        1.2,
+        "frustration_target_2",
+        [
+          "target"
+        ],
+        true
+      ]
+    ],
+    "end": 1.5,
+    "family": "snowstorm",
+    "hit": 1.2,
+    "release": 0,
+    "renderer": "Bedrock",
+    "sounds": [],
+    "source": "data/cobblemon/action_effects/moves/frustration.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 1.2
+  },
+  "gigadrain": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.2,
+        "gigadrain_actorhit",
+        [
+          "target"
+        ],
+        true
+      ],
+      [
+        1.2,
+        "gigadrain_actor",
+        [
+          "special",
+          "target"
+        ],
+        false
+      ],
+      [
+        1.2,
+        "gigadrain_actorouter",
+        [
+          "special",
+          "target"
+        ],
+        false
+      ],
+      [
+        1.2,
+        "gigadrain_actordrainaccent",
+        [
+          "special",
+          "target"
+        ],
+        false
+      ],
+      [
+        1.2,
+        "gigadrain_actorhealtimer",
+        [
+          "middle"
+        ],
+        false
+      ]
+    ],
+    "end": 1.5,
+    "family": "snowstorm",
+    "hit": 1.2,
+    "release": 1.2,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        1.2,
+        "move.gigadrain.target",
+        1,
+        1
+      ],
+      [
+        2.11,
+        "move.gigadrain.actor",
+        0.3,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/gigadrain.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 1.867
+  },
+  "growl": {
+    "effectOnly": true,
+    "emitters": [],
+    "end": 0.683,
+    "family": "recoil",
+    "hit": 0.1,
+    "recoil": [
+      [
+        0,
+        0
+      ],
+      [
+        0.0833,
+        -0.25
+      ],
+      [
+        0.1667,
+        0.25
+      ],
+      [
+        0.25,
+        -0.25
+      ],
+      [
+        0.3333,
+        0.25
+      ],
+      [
+        0.4167,
+        -0.25
+      ],
+      [
+        0.5,
+        0.25
+      ],
+      [
+        0.5833,
+        0
+      ]
+    ],
+    "release": 0.1,
+    "renderer": "Bedrock",
+    "sounds": [],
+    "source": "data/cobblemon/action_effects/moves/growl.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "recoil"
+  },
+  "gust": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.25,
+        "gust_actor",
+        [
+          "special_attack",
+          "target"
+        ],
+        false
+      ],
+      [
+        1.55,
+        "gust_target",
+        [
+          "target"
+        ],
+        true
+      ],
+      [
+        1.55,
+        "gust_targethit",
+        [
+          "target"
+        ],
+        true
+      ]
+    ],
+    "end": 1.85,
+    "family": "snowstorm",
+    "hit": 1.55,
+    "release": 1.25,
+    "renderer": "Bedrock",
+    "sounds": [],
+    "source": "data/cobblemon/action_effects/moves/gust.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 1.767
+  },
+  "haze": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        0.5,
+        "haze_actor",
+        [],
+        false
+      ],
+      [
+        1.4,
+        "haze_actorshroud",
+        [],
+        false
+      ]
+    ],
+    "end": 1.7,
+    "family": "snowstorm",
+    "hit": 0.85,
+    "release": 0.5,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        0.5,
+        "move.haze.actor",
+        0.6,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/haze.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 1.8
+  },
+  "hiddenpower": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.2,
+        "impact_normal",
+        [
+          "target"
+        ],
+        true
+      ]
+    ],
+    "end": 1.5,
+    "family": "snowstorm",
+    "hit": 1.2,
+    "release": 1.2,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        1.2,
+        "impact.normal",
+        0.8,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/hiddenpower.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 1.2
+  },
   "hornattack": {
     "emitters": [
       [
@@ -995,6 +2088,59 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm"
+  },
+  "horndrill": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.2,
+        "horndrill_target",
+        [
+          "target"
+        ],
+        true
+      ],
+      [
+        2.7,
+        "tackle_target",
+        [
+          "target"
+        ],
+        true
+      ],
+      [
+        2.7,
+        "quickattack_targetsparks",
+        [
+          "target"
+        ],
+        true
+      ]
+    ],
+    "end": 3,
+    "family": "snowstorm",
+    "hit": 1.2,
+    "release": 1.2,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        1.2,
+        "move.horndrill.target_1",
+        0.8,
+        1
+      ],
+      [
+        2.7,
+        "move.horndrill.target_2",
+        1,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/horndrill.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 2.7
   },
   "hydropump": {
     "emitters": [
@@ -1051,13 +2197,13 @@
       [
         1.25,
         "move.hydropump.actor",
-        1.0,
+        1,
         1
       ],
       [
         1.55,
         "move.hydropump.target",
-        1.0,
+        1,
         1
       ]
     ],
@@ -1068,7 +2214,7 @@
   },
   "hyperbeam": {
     "emitters": [],
-    "end": 2.0,
+    "end": 2,
     "family": "beam",
     "hit": 1.6,
     "release": 1.45,
@@ -1078,6 +2224,47 @@
     "status": "Partially supported",
     "timing": "ticks",
     "web": "beam"
+  },
+  "hyperfang": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.05,
+        "hyperfang_target",
+        [],
+        true
+      ],
+      [
+        1.2,
+        "hyperfang_targetspark",
+        [],
+        true
+      ],
+      [
+        1.2,
+        "hyperfang_targetdot",
+        [],
+        true
+      ]
+    ],
+    "end": 1.5,
+    "family": "snowstorm",
+    "hit": 1.05,
+    "release": 1.05,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        1.05,
+        "move.hyperfang.target",
+        0.8,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/hyperfang.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 1.333
   },
   "hypnosis": {
     "emitters": [
@@ -1273,6 +2460,31 @@
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm"
   },
+  "iceshard": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        0,
+        "iceshard_actor",
+        [
+          "special",
+          "middle"
+        ],
+        false
+      ]
+    ],
+    "end": 0.35,
+    "family": "snowstorm",
+    "hit": 0.05,
+    "release": 0,
+    "renderer": "Bedrock",
+    "sounds": [],
+    "source": "data/cobblemon/action_effects/moves/iceshard.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 0.567
+  },
   "icywind": {
     "emitters": [
       [
@@ -1301,7 +2513,7 @@
         true
       ]
     ],
-    "end": 3.0,
+    "end": 3,
     "family": "spray",
     "hit": 1.85,
     "release": 1.35,
@@ -1318,6 +2530,370 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm"
+  },
+  "infestation": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        0.5,
+        "infestation_actorground",
+        [
+          "root"
+        ],
+        false
+      ],
+      [
+        0.5,
+        "infestation_actorflydisperse",
+        [
+          "middle"
+        ],
+        false
+      ],
+      [
+        1.5,
+        "infestation_targetground",
+        [
+          "root"
+        ],
+        true
+      ],
+      [
+        1.5,
+        "infestation_targetflyengulf",
+        [
+          "middle"
+        ],
+        true
+      ],
+      [
+        1.8,
+        "infestation_targetswarm",
+        [
+          "middle"
+        ],
+        true
+      ],
+      [
+        1.8,
+        "infestation_targetsmallhits",
+        [
+          "middle"
+        ],
+        true
+      ]
+    ],
+    "end": 2.1,
+    "family": "snowstorm",
+    "hit": 1.5,
+    "release": 0.5,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        0.5,
+        "move.infestation.actor",
+        0.8,
+        1
+      ],
+      [
+        1.5,
+        "move.infestation.target",
+        0.8,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/infestation.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 1.967
+  },
+  "kinesis": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        0.1,
+        "kinesis_actor",
+        [],
+        false
+      ],
+      [
+        0.2,
+        "kinesis_actorspiral",
+        [],
+        false
+      ]
+    ],
+    "end": 0.5,
+    "family": "snowstorm",
+    "hit": 0.1,
+    "release": 0.1,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        0.1,
+        "move.kinesis.actor",
+        0.7,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/kinesis.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 0.867
+  },
+  "lavaplume": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.25,
+        "lavaplume_actor",
+        [
+          "middle"
+        ],
+        false
+      ],
+      [
+        2.1,
+        "lavaplume_target",
+        [
+          "root"
+        ],
+        true
+      ]
+    ],
+    "end": 2.4,
+    "family": "snowstorm",
+    "hit": 2.1,
+    "release": 1.25,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        1.25,
+        "move.lavaplume.actor",
+        0.8,
+        1
+      ],
+      [
+        2.1,
+        "move.lavaplume.target",
+        0.8,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/lavaplume.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 1.733
+  },
+  "leafage": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.25,
+        "leafage_actorexcess",
+        [
+          "special",
+          "target"
+        ],
+        false
+      ],
+      [
+        1.25,
+        "leafage_actor",
+        [
+          "special",
+          "target"
+        ],
+        false
+      ],
+      [
+        1.75,
+        "leafage_target",
+        [
+          "target"
+        ],
+        true
+      ]
+    ],
+    "end": 2.05,
+    "family": "snowstorm",
+    "hit": 1.75,
+    "release": 1.25,
+    "renderer": "Bedrock",
+    "sounds": [],
+    "source": "data/cobblemon/action_effects/moves/leafage.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 1.767
+  },
+  "leafstorm": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.2,
+        "leafstorm_actorexcess1",
+        [
+          "special",
+          "target"
+        ],
+        false
+      ],
+      [
+        1.3,
+        "leafstorm_actor",
+        [
+          "special",
+          "target"
+        ],
+        false
+      ],
+      [
+        1.6,
+        "leafstorm_target",
+        [
+          "target"
+        ],
+        true
+      ]
+    ],
+    "end": 1.9,
+    "family": "snowstorm",
+    "hit": 1.6,
+    "release": 1.2,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        1.2,
+        "move.leafstorm.actor",
+        1,
+        1
+      ],
+      [
+        1.6,
+        "move.leafstorm.target",
+        1,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/leafstorm.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 2.067
+  },
+  "leechlife": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.1,
+        "leechlife_target",
+        [
+          "target"
+        ],
+        true
+      ],
+      [
+        1.225,
+        "leechlife_targetdrain",
+        [
+          "target"
+        ],
+        true
+      ],
+      [
+        1.225,
+        "leechlife_actor",
+        [
+          "target"
+        ],
+        false
+      ]
+    ],
+    "end": 1.525,
+    "family": "snowstorm",
+    "hit": 1.1,
+    "release": 1.1,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        1.1,
+        "move.leechlife.target",
+        0.8,
+        1
+      ],
+      [
+        1.225,
+        "move.leechlife.actor",
+        0.8,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/leechlife.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 1.567
+  },
+  "leechseed": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.25,
+        "leechseed_actor",
+        [
+          "special",
+          "target"
+        ],
+        false
+      ]
+    ],
+    "end": 1.55,
+    "family": "snowstorm",
+    "hit": 0.75,
+    "release": 0.75,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        1.25,
+        "move.leechseed.actor",
+        0.8,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/leechseed.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 1.833
+  },
+  "leer": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.35,
+        "leer_gleam",
+        [
+          "eye",
+          "target"
+        ],
+        false
+      ]
+    ],
+    "end": 1.75,
+    "family": "snowstorm",
+    "hit": 1.45,
+    "release": 1.35,
+    "renderer": "Bedrock",
+    "sounds": [],
+    "source": "data/cobblemon/action_effects/moves/leer.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 1.367
   },
   "lick": {
     "emitters": [
@@ -1357,6 +2933,45 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm"
+  },
+  "lightscreen": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.17,
+        "lightscreen_actor",
+        [
+          "target"
+        ],
+        false
+      ],
+      [
+        1.24,
+        "lightscreen_actoreffect",
+        [
+          "target"
+        ],
+        false
+      ]
+    ],
+    "end": 1.54,
+    "family": "snowstorm",
+    "hit": 0.75,
+    "release": 0.75,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        1.17,
+        "move.lightscreen.actor",
+        1,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/lightscreen.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 1.333
   },
   "magicalleaf": {
     "curves": {
@@ -1460,6 +3075,104 @@
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm"
   },
+  "megadrain": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.2,
+        "megadrain_actorhit",
+        [
+          "target"
+        ],
+        true
+      ],
+      [
+        1.2,
+        "megadrain_actor",
+        [
+          "special",
+          "target"
+        ],
+        false
+      ],
+      [
+        1.2,
+        "megadrain_actordrainaccent",
+        [
+          "special",
+          "target"
+        ],
+        false
+      ],
+      [
+        1.2,
+        "megadrain_actorhealtimer",
+        [
+          "middle"
+        ],
+        false
+      ]
+    ],
+    "end": 1.5,
+    "family": "snowstorm",
+    "hit": 1.2,
+    "release": 1.2,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        1.2,
+        "move.megadrain.target",
+        1,
+        1
+      ],
+      [
+        2.11,
+        "move.megadrain.actor",
+        0.3,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/megadrain.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 1.867
+  },
+  "mist": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        0.5,
+        "mist_actor",
+        [],
+        false
+      ],
+      [
+        1.4,
+        "mist_actorshroud",
+        [],
+        false
+      ]
+    ],
+    "end": 1.7,
+    "family": "snowstorm",
+    "hit": 0.85,
+    "release": 0.5,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        0.5,
+        "move.mist.actor",
+        0.6,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/mist.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 1.8
+  },
   "mudbomb": {
     "emitters": [
       [
@@ -1513,6 +3226,185 @@
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm"
   },
+  "mudsport": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.2,
+        "mudsport_actor",
+        [
+          "root"
+        ],
+        false
+      ],
+      [
+        1.2,
+        "mudsport_actorbubbles",
+        [
+          "root"
+        ],
+        false
+      ],
+      [
+        1.65,
+        "mudsport_targetbubbles",
+        [
+          "root"
+        ],
+        false
+      ]
+    ],
+    "end": 1.95,
+    "family": "snowstorm",
+    "hit": 1,
+    "release": 1,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        1.2,
+        "move.mudsport.actor",
+        0.8,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/mudsport.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 1.667
+  },
+  "mysticalfire": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        0.7,
+        "mysticalfire_actor",
+        [
+          "special",
+          "target"
+        ],
+        false
+      ],
+      [
+        2.5,
+        "mysticalfire_target",
+        [
+          "target"
+        ],
+        true
+      ]
+    ],
+    "end": 2.8,
+    "family": "snowstorm",
+    "hit": 2.5,
+    "release": 0.7,
+    "renderer": "Bedrock",
+    "sounds": [],
+    "source": "data/cobblemon/action_effects/moves/mysticalfire.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 2.7
+  },
+  "nastyplot": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        0,
+        "nastyplot_actortrailsmall",
+        [
+          "top"
+        ],
+        false
+      ],
+      [
+        0.1,
+        "nastyplot_actortraillarge",
+        [
+          "top"
+        ],
+        false
+      ],
+      [
+        0.2,
+        "nastyplot_actorcloud",
+        [
+          "top"
+        ],
+        false
+      ],
+      [
+        1.6,
+        "nastyplot_actorexclamation",
+        [
+          "top"
+        ],
+        false
+      ]
+    ],
+    "end": 1.9,
+    "family": "snowstorm",
+    "hit": 0.95,
+    "release": 0,
+    "renderer": "Bedrock",
+    "sounds": [],
+    "source": "data/cobblemon/action_effects/moves/nastyplot.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 0.7
+  },
+  "nightshade": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.25,
+        "nightshade_actorpulse1",
+        [
+          "special",
+          "target"
+        ],
+        false
+      ],
+      [
+        1.25,
+        "nightshade_actor",
+        [
+          "special",
+          "target"
+        ],
+        false
+      ],
+      [
+        1.27,
+        "nightshade_actorpulse2",
+        [
+          "special",
+          "target"
+        ],
+        false
+      ],
+      [
+        1.27,
+        "nightshade_target",
+        [
+          "target"
+        ],
+        true
+      ]
+    ],
+    "end": 1.57,
+    "family": "snowstorm",
+    "hit": 1.25,
+    "release": 1.25,
+    "renderer": "Bedrock",
+    "sounds": [],
+    "source": "data/cobblemon/action_effects/moves/nightshade.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 1.5
+  },
   "playrough": {
     "emitters": [
       [
@@ -1539,6 +3431,160 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm"
+  },
+  "poisonfang": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.05,
+        "poisonfang_target",
+        [
+          "target"
+        ],
+        true
+      ],
+      [
+        1.2,
+        "poisonfang_targetspark",
+        [
+          "target"
+        ],
+        true
+      ],
+      [
+        1.2,
+        "poisonfang_targetimpact",
+        [
+          "target"
+        ],
+        true
+      ],
+      [
+        1.2,
+        "poisonfang_targetbubble",
+        [
+          "target"
+        ],
+        true
+      ]
+    ],
+    "end": 1.5,
+    "family": "snowstorm",
+    "hit": 1.05,
+    "release": 1.05,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        1.05,
+        "move.bite.target",
+        0.8,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/poisonfang.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 1.2
+  },
+  "poisongas": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.25,
+        "poisongas_actor",
+        [
+          "special",
+          "target"
+        ],
+        false
+      ],
+      [
+        1.85,
+        "poisongas_target",
+        [
+          "target"
+        ],
+        true
+      ]
+    ],
+    "end": 2.15,
+    "family": "snowstorm",
+    "hit": 1.85,
+    "release": 1.25,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        1.25,
+        "move.poisongas.actor",
+        0.8,
+        1
+      ],
+      [
+        1.85,
+        "move.poisongas.target",
+        0.8,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/poisongas.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 2.333
+  },
+  "poisonpowder": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.25,
+        "poisonpowder",
+        [
+          "target"
+        ],
+        false
+      ],
+      [
+        1.25,
+        "poisonpowder_cloud",
+        [
+          "target"
+        ],
+        false
+      ],
+      [
+        1.9,
+        "poisonpowder_land",
+        [
+          "root"
+        ],
+        true
+      ]
+    ],
+    "end": 2.2,
+    "family": "snowstorm",
+    "hit": 1.9,
+    "release": 1.25,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        1.25,
+        "move.poisonpowder.actor",
+        1,
+        1
+      ],
+      [
+        1.9,
+        "move.poisonpowder.target",
+        1,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/poisonpowder.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 2.233
   },
   "pound": {
     "emitters": [
@@ -1572,6 +3618,37 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm"
+  },
+  "powder": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.15,
+        "powder_particles",
+        [
+          "root"
+        ],
+        true
+      ]
+    ],
+    "end": 1.45,
+    "family": "snowstorm",
+    "hit": 1.15,
+    "release": 1.15,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        1.15,
+        "move.powder.actor",
+        1,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/powder.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 1.667
   },
   "powdersnow": {
     "emitters": [
@@ -1625,6 +3702,69 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm"
+  },
+  "present": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.25,
+        "present_actor",
+        [
+          "target"
+        ],
+        false
+      ]
+    ],
+    "end": 1.55,
+    "family": "snowstorm",
+    "hit": 0.75,
+    "release": 0.75,
+    "renderer": "Bedrock",
+    "sounds": [],
+    "source": "data/cobblemon/action_effects/moves/present.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 1.433
+  },
+  "protect": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        0.55,
+        "protect_actor1",
+        [
+          "root"
+        ],
+        false
+      ],
+      [
+        0.65,
+        "protect_actorcolor1",
+        [
+          "root"
+        ],
+        false
+      ]
+    ],
+    "end": 0.95,
+    "family": "snowstorm",
+    "hit": 0.4,
+    "release": 0.4,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        0.55,
+        "move.protect.actor",
+        0.65,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/protect.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 0.667
   },
   "psybeam": {
     "emitters": [
@@ -1748,6 +3888,71 @@
     "timing": "action timeline + contact estimate",
     "web": "rings + Snowstorm"
   },
+  "pursuit": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        0.3,
+        "pursuit_target",
+        [],
+        true
+      ],
+      [
+        1.25,
+        "pursuit_targethit",
+        [],
+        true
+      ],
+      [
+        1.25,
+        "pursuit_targetdots",
+        [],
+        true
+      ]
+    ],
+    "end": 1.55,
+    "family": "snowstorm",
+    "hit": 0.3,
+    "release": 0.3,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        0.65,
+        "move.pursuit.target",
+        0.8,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/pursuit.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 0.633
+  },
+  "pyroball": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.25,
+        "flamethrower_targetburst",
+        [
+          "target"
+        ],
+        true
+      ]
+    ],
+    "end": 1.55,
+    "family": "snowstorm",
+    "hit": 1.25,
+    "release": 1.25,
+    "renderer": "Bedrock",
+    "sounds": [],
+    "source": "data/cobblemon/action_effects/moves/pyroball.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 1.4
+  },
   "quickattack": {
     "emitters": [
       [
@@ -1784,6 +3989,59 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm"
+  },
+  "ragepowder": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.15,
+        "ragepowder",
+        [
+          "target"
+        ],
+        false
+      ],
+      [
+        1.15,
+        "ragepowder_cloud",
+        [
+          "target"
+        ],
+        false
+      ],
+      [
+        1.8,
+        "ragepowder_land",
+        [
+          "root"
+        ],
+        false
+      ]
+    ],
+    "end": 2.1,
+    "family": "snowstorm",
+    "hit": 1.1,
+    "release": 1.1,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        1.15,
+        "move.ragepowder.actor",
+        1,
+        1
+      ],
+      [
+        1.8,
+        "move.ragepowder.target",
+        1,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/ragepowder.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 2.133
   },
   "razorleaf": {
     "curves": {
@@ -1887,6 +4145,78 @@
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm"
   },
+  "reflect": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.17,
+        "reflect_actor",
+        [
+          "target"
+        ],
+        false
+      ],
+      [
+        1.24,
+        "reflect_actoreffect",
+        [
+          "target"
+        ],
+        false
+      ]
+    ],
+    "end": 1.54,
+    "family": "snowstorm",
+    "hit": 0.75,
+    "release": 0.75,
+    "renderer": "Bedrock",
+    "sounds": [],
+    "source": "data/cobblemon/action_effects/moves/reflect.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 1.333
+  },
+  "return": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        0,
+        "return_actor",
+        [
+          "root"
+        ],
+        false
+      ],
+      [
+        1.4,
+        "return_target_1",
+        [
+          "target"
+        ],
+        true
+      ],
+      [
+        1.4,
+        "return_target_2",
+        [
+          "target"
+        ],
+        true
+      ]
+    ],
+    "end": 1.7,
+    "family": "snowstorm",
+    "hit": 1.4,
+    "release": 0,
+    "renderer": "Bedrock",
+    "sounds": [],
+    "source": "data/cobblemon/action_effects/moves/return.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 0.7
+  },
   "rockslide": {
     "emitters": [
       [
@@ -1944,6 +4274,107 @@
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm"
   },
+  "sandattack": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.25,
+        "sandattack_actor",
+        [
+          "root"
+        ],
+        false
+      ],
+      [
+        1.25,
+        "sandattack_residual",
+        [
+          "root"
+        ],
+        false
+      ],
+      [
+        1.65,
+        "sandattack_impact",
+        [
+          "target"
+        ],
+        true
+      ],
+      [
+        1.65,
+        "sandattack_impactresidual",
+        [
+          "target"
+        ],
+        true
+      ]
+    ],
+    "end": 1.95,
+    "family": "snowstorm",
+    "hit": 1.65,
+    "release": 1.25,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        1.25,
+        "move.sandattack.actor",
+        0.8,
+        1
+      ],
+      [
+        1.65,
+        "move.sandattack.target",
+        0.8,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/sandattack.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 1.8
+  },
+  "scaryface": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        0.65,
+        "scaryface_gleam",
+        [
+          "eye"
+        ],
+        false
+      ],
+      [
+        1.43,
+        "scaryface_actor",
+        [
+          "face",
+          "target"
+        ],
+        false
+      ]
+    ],
+    "end": 1.73,
+    "family": "snowstorm",
+    "hit": 0.85,
+    "release": 0.65,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        0.65,
+        "move.scaryface.actor",
+        0.8,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/scaryface.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 2.1
+  },
   "scratch": {
     "emitters": [
       [
@@ -1970,6 +4401,44 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm"
+  },
+  "seedbomb": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.25,
+        "seedbomb_actor",
+        [
+          "special",
+          "target"
+        ],
+        false
+      ]
+    ],
+    "end": 2.25,
+    "family": "snowstorm",
+    "hit": 1.95,
+    "release": 1.25,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        1.25,
+        "move.seedbomb.actor",
+        0.6,
+        1
+      ],
+      [
+        1.97,
+        "move.seedbomb.target",
+        1,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/seedbomb.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 1.933
   },
   "seismictoss": {
     "emitters": [
@@ -2093,7 +4562,7 @@
     ],
     "end": 2.32,
     "family": "orb",
-    "hit": 2.0,
+    "hit": 2,
     "release": 0.01,
     "renderer": "ShadowBall.kt",
     "sounds": [
@@ -2152,6 +4621,152 @@
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm"
   },
+  "sing": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.15,
+        "sing_actorwave",
+        [
+          "mouth",
+          "jaw_lower",
+          "special",
+          "target"
+        ],
+        false
+      ],
+      [
+        1.15,
+        "sing_actor",
+        [
+          "mouth",
+          "jaw_lower",
+          "special",
+          "target"
+        ],
+        false
+      ],
+      [
+        2.4,
+        "sing_target",
+        [],
+        true
+      ]
+    ],
+    "end": 2.7,
+    "family": "snowstorm",
+    "hit": 2.4,
+    "release": 1.15,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        1.15,
+        "move.sing.actor",
+        0.6,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/sing.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 3
+  },
+  "sleeppowder": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.25,
+        "sleeppowder",
+        [
+          "target"
+        ],
+        false
+      ],
+      [
+        1.25,
+        "sleeppowder_cloud",
+        [
+          "target"
+        ],
+        false
+      ],
+      [
+        1.9,
+        "sleeppowder_land",
+        [
+          "root"
+        ],
+        true
+      ]
+    ],
+    "end": 2.2,
+    "family": "snowstorm",
+    "hit": 1.9,
+    "release": 1.25,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        1.25,
+        "move.sleeppowder.actor",
+        1,
+        1
+      ],
+      [
+        1.9,
+        "move.sleeppowder.target",
+        1,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/sleeppowder.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 2.267
+  },
+  "sludge": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.25,
+        "sludge_actorfling",
+        [
+          "special",
+          "target"
+        ],
+        false
+      ],
+      [
+        1.25,
+        "sludge_actor",
+        [
+          "special",
+          "target"
+        ],
+        false
+      ],
+      [
+        1.83,
+        "sludge_target",
+        [
+          "target"
+        ],
+        true
+      ]
+    ],
+    "end": 2.15,
+    "family": "snowstorm",
+    "hit": 1.85,
+    "release": 1.25,
+    "renderer": "Bedrock",
+    "sounds": [],
+    "source": "data/cobblemon/action_effects/moves/sludge.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 1.833
+  },
   "sludgebomb": {
     "emitters": [
       [
@@ -2204,6 +4819,176 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm"
+  },
+  "smokescreen": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.25,
+        "smokescreen_actor",
+        [
+          "special",
+          "target"
+        ],
+        false
+      ],
+      [
+        1.85,
+        "smokescreen_target",
+        [
+          "root"
+        ],
+        true
+      ]
+    ],
+    "end": 2.15,
+    "family": "snowstorm",
+    "hit": 1.85,
+    "release": 1.25,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        1.25,
+        "move.smokescreen.actor",
+        0.7,
+        1
+      ],
+      [
+        1.85,
+        "move.smokescreen.target",
+        0.7,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/smokescreen.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 2.467
+  },
+  "solarbeam": {
+    "effectOnly": true,
+    "emitters": [],
+    "end": 1.85,
+    "family": "solar",
+    "hit": 1.25,
+    "release": 1.1,
+    "renderer": "SolarBeam.kt",
+    "sounds": [],
+    "source": "../src/main/resources/data/companions/companions/moves/solarbeam.json",
+    "status": "Partially supported",
+    "timing": "ticks",
+    "web": "solar"
+  },
+  "sonicboom": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.25,
+        "sonicboom_actor",
+        [
+          "special",
+          "target"
+        ],
+        false
+      ],
+      [
+        1.55,
+        "sonicboom_target",
+        [
+          "target"
+        ],
+        true
+      ]
+    ],
+    "end": 1.85,
+    "family": "snowstorm",
+    "hit": 1.55,
+    "release": 1.25,
+    "renderer": "Bedrock",
+    "sounds": [],
+    "source": "data/cobblemon/action_effects/moves/sonicboom.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 1.767
+  },
+  "spore": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.25,
+        "spore",
+        [
+          "target"
+        ],
+        false
+      ],
+      [
+        1.25,
+        "spore_cloud",
+        [
+          "target"
+        ],
+        false
+      ],
+      [
+        1.9,
+        "spore_land",
+        [
+          "root"
+        ],
+        true
+      ]
+    ],
+    "end": 2.2,
+    "family": "snowstorm",
+    "hit": 1.9,
+    "release": 1.25,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        1.25,
+        "move.spore.actor",
+        1,
+        1
+      ],
+      [
+        1.9,
+        "move.spore.target",
+        1,
+        1
+      ],
+      [
+        2.4,
+        "move.spore.mushroom",
+        0.3,
+        1
+      ],
+      [
+        2.5,
+        "move.spore.mushroom",
+        0.3,
+        1
+      ],
+      [
+        2.7,
+        "move.spore.mushroom",
+        0.3,
+        1
+      ],
+      [
+        2.9,
+        "move.spore.mushroom",
+        0.3,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/spore.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 2.267
   },
   "stomp": {
     "emitters": [
@@ -2313,6 +5098,106 @@
     "timing": "action timeline + contact estimate",
     "web": "web + Snowstorm"
   },
+  "stunspore": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.25,
+        "stunspore",
+        [
+          "target"
+        ],
+        false
+      ],
+      [
+        1.25,
+        "stunspore_cloud",
+        [
+          "target"
+        ],
+        false
+      ],
+      [
+        1.9,
+        "stunspore_land",
+        [
+          "root"
+        ],
+        true
+      ]
+    ],
+    "end": 2.2,
+    "family": "snowstorm",
+    "hit": 1.9,
+    "release": 1.25,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        1.25,
+        "move.stunspore.actor",
+        1,
+        1
+      ],
+      [
+        1.9,
+        "move.stunspore.target",
+        1,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/stunspore.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 2.267
+  },
+  "suckerpunch": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        0.6,
+        "suckerpunch_target1",
+        [],
+        true
+      ],
+      [
+        0.8,
+        "suckerpunch_target2",
+        [],
+        true
+      ],
+      [
+        0.83,
+        "suckerpunch_targethit",
+        [],
+        true
+      ],
+      [
+        0.83,
+        "suckerpunch_targetspark",
+        [],
+        true
+      ]
+    ],
+    "end": 1.13,
+    "family": "snowstorm",
+    "hit": 0.05,
+    "release": 0.05,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        0.6,
+        "move.suckerpunch.target",
+        1,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/suckerpunch.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 0.933
+  },
   "superfang": {
     "emitters": [
       [
@@ -2347,7 +5232,7 @@
     "renderer": "Bedrock",
     "sounds": [
       [
-        0.0,
+        0,
         "move.superfang.actor",
         0.6,
         1
@@ -2364,6 +5249,46 @@
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm"
   },
+  "supersonic": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.25,
+        "supersonic_launch",
+        [
+          "special_attack"
+        ],
+        false
+      ],
+      [
+        1.35,
+        "supersonic_actor",
+        [
+          "special_attack"
+        ],
+        false
+      ],
+      [
+        2,
+        "supersonic_impact1",
+        [
+          "target"
+        ],
+        true
+      ]
+    ],
+    "end": 2.3,
+    "family": "snowstorm",
+    "hit": 2,
+    "release": 1.25,
+    "renderer": "Bedrock",
+    "sounds": [],
+    "source": "data/cobblemon/action_effects/moves/supersonic.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 1.7
+  },
   "surf": {
     "emitters": [],
     "end": 1.4,
@@ -2376,6 +5301,244 @@
     "status": "Partially supported",
     "timing": "ticks",
     "web": "wave"
+  },
+  "swordsdance": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        0.1,
+        "swordsdance_actor",
+        [
+          "middle"
+        ],
+        false
+      ]
+    ],
+    "end": 0.4,
+    "family": "snowstorm",
+    "hit": 0.05,
+    "release": 0.05,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        0.1,
+        "move.swordsdance.actor",
+        0.8,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/swordsdance.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 0.1
+  },
+  "tackle": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.25,
+        "tackle_targetsparks",
+        [],
+        true
+      ],
+      [
+        1.25,
+        "tackle_target",
+        [],
+        true
+      ]
+    ],
+    "end": 1.55,
+    "family": "snowstorm",
+    "hit": 1.25,
+    "release": 1.25,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        1.25,
+        "impact.normal",
+        0.8,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/tackle.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 1.267
+  },
+  "tailwhip": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.175,
+        "tailwhip_actorsparkle",
+        [
+          "root"
+        ],
+        false
+      ],
+      [
+        1.2167000000000001,
+        "tailwhip_actor",
+        [
+          "root"
+        ],
+        false
+      ],
+      [
+        1.425,
+        "tailwhip_actorsparkle",
+        [
+          "root"
+        ],
+        false
+      ],
+      [
+        1.7167,
+        "tailwhip_actorsparkle",
+        [
+          "root"
+        ],
+        false
+      ],
+      [
+        1.7583000000000002,
+        "tailwhip_actor",
+        [
+          "root"
+        ],
+        false
+      ],
+      [
+        1.9667000000000001,
+        "tailwhip_actorsparkle",
+        [
+          "root"
+        ],
+        false
+      ]
+    ],
+    "end": 2.8,
+    "family": "snowstorm",
+    "hit": 0.8,
+    "release": 0.8,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        0.8,
+        "move.tailwhip.actor",
+        0.8,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/tailwhip.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 1.633
+  },
+  "thunder": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1,
+        "thunderbolt_actorsparks",
+        [
+          "middle"
+        ],
+        false
+      ],
+      [
+        1,
+        "thundershock_actorbolts",
+        [
+          "root"
+        ],
+        false
+      ],
+      [
+        1.25,
+        "thunder_actor",
+        [
+          "root"
+        ],
+        false
+      ],
+      [
+        1.3,
+        "thunder_actorring",
+        [
+          "root"
+        ],
+        false
+      ],
+      [
+        1.35,
+        "thunder_actorcloud",
+        [
+          "root"
+        ],
+        false
+      ],
+      [
+        1.8,
+        "thunder_targetcloud",
+        [
+          "root"
+        ],
+        true
+      ],
+      [
+        3.3,
+        "thunder_target",
+        [
+          "root"
+        ],
+        true
+      ],
+      [
+        3.32,
+        "thunder_actorfloorscorch",
+        [
+          "middle"
+        ],
+        true
+      ],
+      [
+        3.32,
+        "thunder_actorsmoke",
+        [
+          "root"
+        ],
+        true
+      ]
+    ],
+    "end": 3.62,
+    "family": "snowstorm",
+    "hit": 1.8,
+    "release": 1,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        1,
+        "move.thunder.actor",
+        0.8,
+        1
+      ],
+      [
+        3.3,
+        "move.thunder.target",
+        0.8,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/thunder.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 3.367
   },
   "thunderbolt": {
     "emitters": [
@@ -2593,6 +5756,115 @@
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm"
   },
+  "thunderwave": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.15,
+        "thunderwave_launch1",
+        [
+          "special_attack"
+        ],
+        false
+      ],
+      [
+        1.15,
+        "thunderwave_actor",
+        [
+          "special_attack"
+        ],
+        false
+      ],
+      [
+        1.2,
+        "thunderwave_launch2",
+        [
+          "special_attack"
+        ],
+        false
+      ],
+      [
+        1.85,
+        "thunderwave_impact1",
+        [
+          "target"
+        ],
+        true
+      ],
+      [
+        2,
+        "thunderwave_impact2",
+        [
+          "target"
+        ],
+        true
+      ],
+      [
+        2.05,
+        "thunderwave_sparking",
+        [
+          "target"
+        ],
+        true
+      ],
+      [
+        2.2,
+        "thunderwave_impact3",
+        [
+          "target"
+        ],
+        true
+      ]
+    ],
+    "end": 2.5,
+    "family": "snowstorm",
+    "hit": 1.85,
+    "release": 1.15,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        1.15,
+        "move.thunderwave.actor",
+        0.8,
+        1
+      ],
+      [
+        1.85,
+        "move.thunderwave.target",
+        0.8,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/thunderwave.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 2.3
+  },
+  "toxic": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.15,
+        "toxpoison_actor",
+        [
+          "target"
+        ],
+        true
+      ]
+    ],
+    "end": 1.45,
+    "family": "snowstorm",
+    "hit": 1.15,
+    "release": 1.15,
+    "renderer": "Bedrock",
+    "sounds": [],
+    "source": "data/cobblemon/action_effects/moves/toxic.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 1.333
+  },
   "waterfall": {
     "emitters": [],
     "end": 2.3,
@@ -2666,5 +5938,227 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "squirt + Snowstorm"
+  },
+  "waterpulse": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        0.5,
+        "waterpulse_actorsuds",
+        [
+          "root"
+        ],
+        false
+      ],
+      [
+        1.1,
+        "waterpulse_actor",
+        [
+          "special",
+          "target"
+        ],
+        false
+      ],
+      [
+        1.95,
+        "waterpulse_target",
+        [
+          "target"
+        ],
+        true
+      ],
+      [
+        1.96,
+        "waterpulse_targetsplash",
+        [
+          "target"
+        ],
+        true
+      ],
+      [
+        1.96,
+        "waterpulse_actorsuds",
+        [
+          "root"
+        ],
+        true
+      ]
+    ],
+    "end": 2.26,
+    "family": "snowstorm",
+    "hit": 1.95,
+    "release": 0.5,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        0.5,
+        "move.waterpulse.actor",
+        0.8,
+        1
+      ],
+      [
+        1.95,
+        "move.waterpulse.target",
+        0.8,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/waterpulse.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 2.367
+  },
+  "watershuriken": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.25,
+        "watershuriken_actoralt",
+        [
+          "hand_primary",
+          "special",
+          "target"
+        ],
+        false
+      ]
+    ],
+    "end": 2.05,
+    "family": "snowstorm",
+    "hit": 1.75,
+    "release": 1.25,
+    "renderer": "Bedrock",
+    "sounds": [],
+    "source": "data/cobblemon/action_effects/moves/watershuriken.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 1.567
+  },
+  "watersport": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.2,
+        "watersport_actor",
+        [
+          "root"
+        ],
+        false
+      ],
+      [
+        1.65,
+        "watersport_targetrain",
+        [
+          "root"
+        ],
+        false
+      ]
+    ],
+    "end": 1.95,
+    "family": "snowstorm",
+    "hit": 1,
+    "release": 1,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        1.2,
+        "move.watersport.actor",
+        0.8,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/watersport.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 1.6
+  },
+  "willowisp": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        1.25,
+        "willowisp_actor",
+        [
+          "special",
+          "target"
+        ],
+        false
+      ],
+      [
+        3.9,
+        "willowisp_target",
+        [
+          "target"
+        ],
+        true
+      ]
+    ],
+    "end": 4.2,
+    "family": "snowstorm",
+    "hit": 3.9,
+    "release": 1.25,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        1.25,
+        "move.willowisp.actor_1",
+        0.8,
+        1
+      ],
+      [
+        2.6,
+        "move.willowisp.actor_2",
+        0.8,
+        1
+      ],
+      [
+        3.9,
+        "move.willowisp.target",
+        0.8,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/willowisp.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 4.067
+  },
+  "withdraw": {
+    "effectOnly": true,
+    "emitters": [
+      [
+        0.5,
+        "withdraw_actor1",
+        [],
+        false
+      ],
+      [
+        1,
+        "withdraw_actorbubbles",
+        [],
+        false
+      ]
+    ],
+    "end": 1.3,
+    "family": "snowstorm",
+    "hit": 0.6,
+    "release": 0.5,
+    "renderer": "Bedrock",
+    "sounds": [
+      [
+        0.5,
+        "move.withdraw.actor",
+        0.8,
+        1
+      ]
+    ],
+    "source": "data/cobblemon/action_effects/moves/withdraw.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "Snowstorm",
+    "still": 0.5
   }
 }

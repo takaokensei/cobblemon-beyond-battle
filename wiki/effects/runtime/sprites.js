@@ -7,23 +7,37 @@ import textures from '../generated/textures.json' with {type:'json'};
 const vertexShader=`
 attribute vec4 centerTurn, extentUV, tileAlpha;
 attribute vec3 tint;
-varying vec2 tex;
+varying vec2 tex, localUV;
 varying vec4 ink;
 void main(){
   vec4 p=modelViewMatrix*vec4(centerTurn.xyz,1.);
   float a=centerTurn.w;
   p.xy+=mat2(cos(a),sin(a),-sin(a),cos(a))*(position.xy*2.*extentUV.xy)*length(modelViewMatrix[0].xyz);
   gl_Position=projectionMatrix*p;
+  localUV=uv;
   tex=extentUV.zw+vec2(uv.x,1.-uv.y)*tileAlpha.xy;
   ink=vec4(tint,tileAlpha.z);
 }`;
 const fragmentShader=`
 uniform sampler2D sheet;
 uniform bool ready;
-varying vec2 tex;
+uniform int fallback;
+varying vec2 tex, localUV;
 varying vec4 ink;
 void main(){
-  if(!ready)discard;
+  // Keep the source trajectories, scale, spin and tint on a cold CDN failure.
+  // Use original pixel silhouettes in local UV space, independent of atlas UVs.
+  if(!ready){
+    vec2 q=(floor(localUV*12.)-5.5)/6.;
+    float r=length(q);
+    if(fallback==1) r=length(vec2(q.x+q.y,(q.x-q.y)*.45));
+    if(fallback==2 && r<.73)discard;
+    if(fallback==3) r=min(abs(q.x)*4.+abs(q.y),abs(q.x)+abs(q.y)*4.);
+    if(r>1. || ink.a<.1)discard;
+    vec3 tint=fallback==1 ? vec3(.45,.93,.23) : ink.rgb;
+    gl_FragColor=vec4(tint*(r>.75?.79:1.),ink.a);
+    return;
+  }
   vec4 pixel=texture2D(sheet,tex);
   if(pixel.a*ink.a<.1)discard;
   gl_FragColor=pixel*ink;
@@ -58,15 +72,17 @@ export function sprites(parent,path,limit,redraw){
     return a;
   };
   const pos=attr('centerTurn',4),size=attr('extentUV',4),tile=attr('tileAlpha',4),color=attr('tint',3);
+  const fallback=/leaf|leaves/.test(path)?1:/ring/.test(path)?2:/spark|star/.test(path)?3:0;
   const material=new ShaderMaterial({vertexShader,fragmentShader,transparent:true,
-    uniforms:{sheet:{value:null},ready:{value:false}}});
+    uniforms:{fallback:{value:fallback},sheet:{value:null},ready:{value:false}}});
   const mesh=new Mesh(geometry,material);
   mesh.frustumCulled=false;
   mesh.visible=false;
   parent.add(mesh);
   let entry,dead=false,count=0;
   function request(){
-    if(entry||dead||typeof createImageBitmap==='undefined')return;
+    if(entry||dead)return;
+    if(typeof createImageBitmap==='undefined'){mesh.userData.unavailable=true;return;}
     entry=acquire(path);
     entry.promise.then(map=>{
       if(dead)return;

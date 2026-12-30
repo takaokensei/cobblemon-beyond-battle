@@ -6,13 +6,18 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
 // One owner per canvas. A close during fetch or decode must never resurrect a renderer.
-export async function miniature(host, url, signal) {
+async function load(url,signal) {
   const response = await fetch(url,{signal});
   if (!response.ok) throw Error(response.statusText);
-  const asset = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(await response.arrayBuffer(),'');
+  return new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(await response.arrayBuffer(),'');
+}
+
+export async function miniature(host, url, signal) {
+  const asset = url ? await load(url,signal) : {scene:new Group(),animations:[]};
   const model = asset.scene;
+  if(!url) model.name='locator_mouth';
   const scene = new Scene(), pivot = new Group();
-  const material = new MeshStandardMaterial({vertexColors:true,roughness:.88});
+  const material = url && new MeshStandardMaterial({vertexColors:true,roughness:.88});
   const camera = new OrthographicCamera(-1,1,1,-1,.01,30);
   camera.position.set(0,1.25,6);
   camera.lookAt(0,0,0);

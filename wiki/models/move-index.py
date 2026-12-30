@@ -46,10 +46,11 @@ def particle(key, at):
                           curves=obj.get('curves',{}),events=events)
     timeline=components.get('emitter_lifetime_events',{})
     for delay,event in [(0,timeline.get('creation_event')),*timeline.get('timeline',{}).items()]:
-        if not isinstance(event,str): continue
-        child=events.get(event,{})
-        if 'sound_effect' in child: cue(at+float(delay),child['sound_effect']['event_name'])
-        if 'particle_effect' in child: particle(child['particle_effect']['effect'].split(':')[-1],at+float(delay))
+        for event_id in event if isinstance(event,list) else [event]:
+            if not isinstance(event_id,str): continue
+            child=events.get(event_id,{})
+            if 'sound_effect' in child: cue(at+float(delay),child['sound_effect']['event_name'])
+            if 'particle_effect' in child: particle(child['particle_effect']['effect'].split(':')[-1],at+float(delay))
 
 def cue(at, key):
     key = key.removeprefix('cobblemon:')
@@ -57,7 +58,7 @@ def cue(at, key):
         if isinstance(sound,str): sound={'name':sound}
         path = 'assets/cobblemon/sounds/'+sound['name'].removeprefix('cobblemon:')+'.ogg'
         if path in z.NameToInfo and path.startswith(('assets/cobblemon/sounds/move/','assets/cobblemon/sounds/impact/')):
-            if name in active: assets[key]=asset(path)
+            assets[key]=asset(path)
             if not any(a[1]==key and abs(a[0]-at)<.06 for a in audio):
                 audio.append([round(at,3),key,sound.get('volume',1),sound.get('pitch',1)])
             break
@@ -78,7 +79,7 @@ def sequence(steps,t):
         if target: contacts.append(t)
         if 'effect' in step:
             key=step['effect'].split(':')[-1]
-            if name in active: particle(key,t)
+            particle(key,t)
             emitters.append([round(t,3),key,step.get('locators',[]),target])
         if 'sound' in step: cue(t,step['sound'])
         for exp in step.get('expressions',[]):
@@ -122,12 +123,24 @@ for move in catalog:
         hit=max(1,int(hit*20+.5))/20
         release=min([e[0] for e in emitters if not e[3]]+[hit])
         end=max([e[0] for e in emitters]+[hit])+.3
-        if not audio and name!='rockslide' and move['type'] and name not in ('hypnosis','stringshot'):
+        if name in active and not audio and name!='rockslide' and move['type'] and name not in ('hypnosis','stringshot'):
             cue(hit,'impact.'+move['type'].lower())
         if name=='hydropump' and abs(hit-1.55)<.05: release,end=1.25,2.1
         if name=='psychic': end=hit+2.2
         if name=='icebeam': end=hit+1.1
         if name=='thunderbolt': release=max(0,hit-.12)
+    # Animation events can carry the entire effect outside the action timeline.
+    motion=None
+    if name in ('tailwhip','growl'):
+        path=f'assets/cobblemon/bedrock/generic/animations/moves/{name}.animation.json'
+        anim=next(iter(json.loads(z.read(path))['animations'].values()))
+        for delay,event in anim.get('particle_effects',{}).items():
+            at=release+float(delay)
+            particle(event['effect'],at)
+            emitters.append([at,event['effect'],[event.get('locator','root')],False])
+        if name=='growl':
+            motion=[[float(k),v[0]] for k,v in anim['bones']['root_part']['position'].items()]
+        end=release+anim['animation_length']
     family=next((k for k,ids in {
         'flame':'flamethrower','leaves':'razorleaf magicalleaf','pressure':'hydropump','frost':'icebeam',
         'bolt':'thunderbolt thundershock','rings':'psychic hypnosis confusion disarmingvoice','wave':'surf','column':'waterfall',
@@ -140,9 +153,11 @@ for move in catalog:
         'web':'stringshot','orb':'shadowball','spike':'hornattack','quake':'bulldoze',
         'dust':'playrough','dash':'seismictoss','cut':'aerialace','tongue':'lick',
     }.items() if name in ids.split()),None)
-    supported=name in active and family and name not in uncertain
+    if name not in active:
+        family={'solarbeam':'solar','growl':'recoil'}.get(name,'snowstorm' if definitions else None)
+    supported=family and name not in uncertain
     status='Partially supported' if supported else 'Unsupported'
-    if name in active:
+    if supported:
         file=Path('effects/generated/particles')/(name+'.json')
         file.parent.mkdir(exist_ok=True)
         if definitions:
@@ -150,15 +165,19 @@ for move in catalog:
         index[name]=dict(release=round(release,3),hit=round(hit,3),end=round(end,3),
             family=family if supported else None,emitters=emitters,sounds=sorted(audio),source=str(source) if source.exists() else 'data/cobblemon/action_effects/moves/'+name+'.json',status=status)
     renderer=renderers.get(name,'Bedrock')
-    web=' + '.join(filter(None,[family if family in ('flame','pressure','squirt','beam','web','frost','rings','wave','column','quake','boulder') or name=='thunderbolt' else '', 'Snowstorm' if definitions else ''])) if supported else '—'
+    web=' + '.join(filter(None,[family if family in ('flame','pressure','squirt','beam','web','frost','rings','wave','column','quake','boulder','solar','recoil') or name=='thunderbolt' else '', 'Snowstorm' if definitions else ''])) if supported else '—'
     visual='Compared with game' if name in compared else 'Browser still' if name in inspected else 'Unverified'
     data_source='Move JSON' if source.exists() else 'Cobblemon 1.8.4 action'
-    if name in active:
+    if supported:
+        if name not in active:
+            index[name]['effectOnly']=True
+            if motion: index[name]['recoil']=motion
         index[name].update(renderer=renderer,web=web,timing='ticks' if source.exists() else 'action timeline + contact estimate')
+    if supported and name not in active: web+=' (effect only)'
     cues=', '.join(a[1] for a in audio) if supported else ''
     report.append(f"| {name} | {renderer} | {web} | {data_source} `{name}.json` | {visual} | {cues or '—'} | {status} | {release:.2f} / {hit:.2f} |")
 partial=sum(bool(i['family']) for i in index.values())
-report.insert(3,f"\n{len(catalog)} catalog moves · {partial} partial · {len(catalog)-partial} unsupported · {sum(bool(i['sounds']) for i in index.values())} with sound cues · {len(compared)} visually compared · 0 certified matches.")
+report.insert(3,f"\n{len(catalog)} catalog moves · {len(active)} with body clips · {partial-len(active)} effect-only studies · {len(catalog)-partial} unsupported · {sum(bool(i['sounds']) for i in index.values())} with sound cues · {len(compared)} visually compared · 0 certified matches.")
 leaf=json.loads(z.read('assets/cobblemon/bedrock/particles/moves/razorleaf/razorleaf_actor.particle.json'))['particle_effect']
 index['magicalleaf']['curves']=index['razorleaf']['curves']={k.split('.')[1]:v['nodes'] for k,v in leaf['curves'].items()}
 painter=(root/'Painter.kt').read_text()
@@ -169,11 +188,12 @@ for filename,data in [('textures',dict(url=pin['url'],assets=sprites)),('flame',
     Path('effects/generated/'+filename+'.json').write_text(json.dumps(data,sort_keys=True,indent=2)+'\n')
 for path,data in [('moves',index),('audio',dict(url=pin['url'],assets=assets))]:
     Path('src/data/'+path+'-index.json').write_text(json.dumps(data,ensure_ascii=False,sort_keys=True,indent=2)+'\n')
+subprocess.run(['node','models/sample-effects.mjs'],check=True)
 Path('models/move-coverage.md').write_text('\n'.join(report)+'\n')
 print(len(catalog),'moves,',len(active),'attacks,',sum(bool(i['family']) for i in index.values()),'partial,',len(assets),'audio ranges')
 
 sources=[*root.glob('*.kt'),*Path('../src/main/resources/data/companions/companions/moves').glob('*.json'),
     *Path('../src/main/kotlin/dev/companions/action').glob('*MoveCatalog.kt'),Path('../src/main/kotlin/dev/companions/OfficialEffect.kt'),
-    Path('../src/client/kotlin/dev/companions/FieldSoundController.kt'),Path('../reference/test-deps.json'),Path('models/move-index.py'),
+    Path('../src/client/kotlin/dev/companions/FieldSoundController.kt'),Path('../reference/test-deps.json'),Path('models/move-index.py'),Path('models/sample-effects.mjs'),Path('effects/runtime/expression.js'),Path('effects/runtime/context.js'),Path('effects/renderers/snowstorm.js'),
     Path('src/data/moves-index.json'),Path('src/data/audio-index.json'),Path('models/move-coverage.md'),*Path('effects/generated').rglob('*.json')]
 Path('effects/provenance.json').write_text(json.dumps({str(f):hashlib.sha256(f.read_bytes()).hexdigest() for f in sources},sort_keys=True,indent=2)+'\n')

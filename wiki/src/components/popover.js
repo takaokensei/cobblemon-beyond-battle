@@ -99,7 +99,19 @@ export function picker(dialog, clips, initial, labels, phases, pt, signal, chang
       button.role='option';
       button.tabIndex=-1;
       button.dataset.track=name;
+      const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
+      icon.setAttribute('viewBox','0 0 24 24');
+      icon.setAttribute('aria-hidden','true');
+      const path=document.createElementNS(icon.namespaceURI,'path');
+      path.setAttribute('d',[
+        'M14 2 4 14h7l-1 8 10-12h-7z',
+        'M9 4a9 9 0 1 0 6 0M12 2v10',
+        'M12 20C-6 9 6 0 12 7c6-7 18 2 0 13Z',
+        'm3 11 18-8-8 18-2-8zM11 13 21 3'
+      ][category]);
+      icon.append(path);
       button.textContent=labels[name]?.[0] || phases[name] || name;
+      button.prepend(icon);
       button.addEventListener('click',()=>select(name),{signal});
       groups.get(category).append(button);
       options.set(name,button);
