@@ -1,6 +1,6 @@
 # Web effects
 
-The [coverage report](../models/move-coverage.md) lists 131 moves. 57 have dedicated attacks, 64 use a compatible Cobblemon battle or cry clip, and six use an original generic lean. Hidden Power, Powder, Pyro Ball and Spore retain the isolated view. The other 70 studies remain optional. See [verification](review/verification.md) and the [per-move exceptions](../models/preview-exceptions.md). All are partial. The extractor runs models/sample-effects.mjs to choose reduced-motion poses. Verified textures and sounds are cached locally when possible. On a cold CDN failure, original pixel silhouettes preserve the trajectories but uncached audio remains unavailable. The viewer describes them accordingly.
+The [coverage report](../models/move-coverage.md) lists 131 moves. 57 have dedicated attacks, 64 use a compatible Cobblemon battle or cry clip, and six use an original generic lean. Hidden Power, Powder, Pyro Ball and Spore retain the isolated view. The other 70 studies remain optional. See the [storm and seed review](review/storm.md), [previous verification](review/verification.md) and the [per-move exceptions](../models/preview-exceptions.md). All are partial. The extractor runs models/sample-effects.mjs to choose reduced-motion poses. Verified textures and sounds are cached locally when possible. On a cold CDN failure, original pixel silhouettes preserve the trajectories but uncached audio remains unavailable. The viewer describes them accordingly.
 
 ## Rebuild and extend
 
