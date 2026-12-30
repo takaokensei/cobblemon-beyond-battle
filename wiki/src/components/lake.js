@@ -82,7 +82,7 @@ export async function lake(host,signal) {
   const changes=new MutationObserver(sync);
   if (pause) changes.observe(pause,{attributes:true,attributeFilter:['aria-pressed']});
   document.addEventListener('visibilitychange',sync,{signal});
-  canvas.addEventListener('webglcontextlost',()=>host.parentElement.classList.remove('swimming'),{signal});
+  canvas.addEventListener('webglcontextlost',()=>{host.parentElement.classList.remove('swimming');renderer.setAnimationLoop(null);canvas.style.display="none"},{signal});
   signal.addEventListener('abort',()=>{observer.disconnect();changes.disconnect();mirror.dispose()},{once:true});
   render(0);
   sync();
