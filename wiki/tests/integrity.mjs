@@ -44,6 +44,8 @@ if (fs.existsSync('dist/_astro')) {
 }
 
 const { previews } = await import('../src/data/mod.mjs');
+const battle=JSON.parse(fs.readFileSync('src/data/battle.json'));
+const extra=Object.entries(battle).map(([track,b])=>({path:'previews/'+b.id+'.glb',track}));
 const expected = species.map(c => 'public/previews/' + c.id + '.glb');
 assert.deepEqual(files.filter(f => f.startsWith('public/previews/')).sort(), expected.sort());
 let total = 0;
@@ -70,6 +72,7 @@ for (const locale of ['', 'pt-br/']) {
     const html = fs.readFileSync(page,'utf8');
     const links = [...html.matchAll(/href="[^"]*\/(previews\/[^"]+\.glb)"[^>]*data-track="([^"]+)"/g)].map(m => m[1]+'#'+m[2]);
     const required = previews.filter(c => route === 'species' || c.kind === 'attack');
+    if(route==='moves')required.push(...extra);
     assert.deepEqual(links.sort(), required.map(c => c.path+'#'+c.track).sort(), page);
     assert.equal((html.match(/data-preview="game"/g) ?? []).length, route === 'species' ? 3 : 0);
     assert.ok(!/src="[^"]*\/previews\//.test(html), page);

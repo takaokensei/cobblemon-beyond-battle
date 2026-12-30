@@ -11,17 +11,20 @@ export function stageContext(pivot,model,shade,camera){
   const origin=new Vector3(),target=new Vector3(),other=new Vector3(),launch=new Vector3();
   const floor=new Plane(new Vector3(0,1,0)),normal=new Vector3(0,0,1);
   const box=new Box3(),ray=new Ray(),half=new Vector3(.25,.3,.09);
+  let height=1,radius=0;
   let close=false,range=0,offset=0;
   function locate(move){
     const family=move.family;
     const hand=['punch','claws'].includes(family);
     const loc=move.emitters.find(e=>!e[3])?.[2]?.[0];
-    const socket=(hand && (node('hand')||node('hand_primary')||node('physical')||bones.get('hand_right')||bones.get('arm_right3'))) ||
+    const socket=(loc==='eye' && (node('eye')||node('eye_left')||node('eye_right'))) ||
+      (hand && (node('hand')||node('hand_primary')||node('physical')||bones.get('hand_right')||bones.get('arm_right3'))) ||
       (family==='leaves' && node('middle')) || (family==='bolt' && (node('special')||node('special1'))) ||
       (loc && !['root','target','middle'].includes(loc) && node(loc)) || node('mouth') || node('special') || node('face') || node('head') ||
       bones.get('jaw') || bones.get('head') || node('eye') || node('face_right') || node('eye_left');
     if(move.renderer==='PsychicWave.kt' && node('hand_primary') && node('hand_secondary'))
       position(node('hand_primary'),origin).lerp(position(node('hand_secondary'),other),.5);
+    else if(loc==='eye' && socket)position(socket,origin);
     else if(upper && lower && !hand && !['leaves','bolt','rings','wave','column','quake','cut','dust'].includes(family))
       position(upper,origin).lerp(position(lower,other),.5);
     else if(socket)position(socket,origin);
@@ -29,6 +32,9 @@ export function stageContext(pivot,model,shade,camera){
     return origin;
   }
   function frame(move,extent){
+    // Stable envelope across playback. Reserve space below the actor too.
+    height=Math.min(2.4,Math.max(1,move?.framing?.[0]||1));
+    radius=Math.min(2.7,(move?.framing?.[1]||0)+(move?.framing && !move.effectOnly ? .52 : 0));
     close=short.has(move?.family);
     offset=move?.effectOnly ? .84 : move?.family?(close?.12:.52):0;
     range=move?.effectOnly ? .84 : move?.family?(close?.69:1.36):0;
@@ -50,7 +56,11 @@ export function stageContext(pivot,model,shade,camera){
   }
   function compose(){
     const extent=range?Math.max(1,Math.abs(Math.sin(pivot.rotation.y))*range+(close?.18:.41)):1;
-    const zoom=Math.min(1,camera.right/extent);
+    const side=Math.sin(pivot.rotation.y);
+    const shift=Math.max(0,(radius-1.55)*.38);
+    pivot.position.x=shift*side;
+    const zoom=Math.min(1,camera.right/Math.max(extent,radius*1.04-shift*Math.abs(side)),camera.top*2/(height+1));
+    pivot.position.y=-(height-1)*.5;
     if(camera.zoom!==zoom){camera.zoom=zoom;camera.updateProjectionMatrix()}
   }
   return {get offset(){return offset},frame,aim,compose,locate,position,cannons,launch,origin,target,box,normal,floor};

@@ -2,7 +2,7 @@
 const degree=Math.PI/180;
 const functions={
   sin:x=>Math.sin(x*degree),cos:x=>Math.cos(x*degree),sqrt:Math.sqrt,
-  max:Math.max,min:Math.min,round:Math.round,abs:Math.abs,floor:Math.floor,
+  pow:Math.pow,ceil:Math.ceil,max:Math.max,min:Math.min,round:Math.round,abs:Math.abs,floor:Math.floor,
   clamp:(x,a,b)=>Math.min(b,Math.max(a,x)),lerp:(x,y,t)=>x+(y-x)*t
 };
 const ops={
@@ -99,6 +99,12 @@ export function curves(definitions,v){
       continue;
     }
     if(!Array.isArray(curve.nodes))continue;
+    if(curve.type==='catmull_rom' && curve.nodes.length>=4){
+      const x=t*(curve.nodes.length-3),i=Math.min(Math.floor(x),curve.nodes.length-4),f=x-i;
+      const [a,b,c,d]=curve.nodes.slice(i,i+4).map(n=>value(n,v));
+      v[key.split('.').pop()]=b+.5*f*(c-a+f*(2*a-5*b+4*c-d+f*(3*(b-c)+d-a)));
+      continue;
+    }
     const x=t*(curve.nodes.length-1),i=Math.floor(x),a=value(curve.nodes[i],v);
     v[key.split('.').pop()]=a+(value(curve.nodes[Math.ceil(x)],v)-a)*(x-i);
   }

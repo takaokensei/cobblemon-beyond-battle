@@ -288,6 +288,18 @@
       8,
       "bd4a3068d097a73e492eaeb1f89624103eec669a3a36708a406fcd030fa3b860"
     ],
+    "move.fireblast.actor": [
+      58383468,
+      58414343,
+      8,
+      "22af7be722bf0c2806d78c3f0d9855f775a139b518d5fb8d230a9208c239496f"
+    ],
+    "move.fireblast.target": [
+      58414449,
+      58459742,
+      8,
+      "0143bea4ad1fcdd56a39e561fa61ab94aeca1c5d870e072a6c46dcce1318b757"
+    ],
     "move.firepunch.actor": [
       58459934,
       58492277,
@@ -359,6 +371,18 @@
       58847796,
       8,
       "066df5b0b3cca6e6ebad6ef42d957157e4fa06ae6a8d6e033ca88c728b848b21"
+    ],
+    "move.gust.actor": [
+      58847973,
+      58863979,
+      8,
+      "5a0d5c7015abfe5410085c59536359b36384e7c6d0f3b032231ade9beb2de0e7"
+    ],
+    "move.gust.target": [
+      58864075,
+      58883041,
+      8,
+      "737164ed77047b00d719c802b0807f08bd882056039fbb52b533b34217f92117"
     ],
     "move.haze.actor": [
       58883218,

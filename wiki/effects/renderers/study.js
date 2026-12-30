@@ -2,7 +2,7 @@ import {Group, Mesh, MeshBasicMaterial, OctahedronGeometry, RingGeometry, Double
 
 // Reference marks for actions without a matching species rig. Keep both in the
 // simulation's coordinate system so the camera can orbit a stationary shot.
-export function study(pivot, world) {
+export function study(pivot, world, isolated=true) {
   const markers = [0x78ead3, 0xffca75].map(color => {
     const marker = new Group();
     const material = new MeshBasicMaterial({color, side: DoubleSide});
@@ -13,14 +13,15 @@ export function study(pivot, world) {
     pivot.add(marker);
     return marker;
   });
-  return (move,time) => {
+  return (move,time,enabled) => {
     for (const [i,marker] of markers.entries()) {
+      marker.visible=isolated || !!(enabled && i && move?.recoil);
       marker.position.copy(i ? world.target : world.launch);
       marker.position.y = -world.floor.constant;
       marker.children[0].position.y = move.recoil ? world.floor.constant : .08;
     }
     markers[1].children[0].position.z = 0;
-    if (!move.recoil) return;
+    if (!enabled || !move?.recoil) return;
     // Growl has no particles. Its target shakes along the Bedrock root X axis.
     const age = time - move.hit;
     const i = move.recoil.findIndex(([t]) => t >= age);

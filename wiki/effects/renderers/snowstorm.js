@@ -27,14 +27,20 @@ function vector(out,values,v){
 
 // Evaluate one bounded emission from its birth time. Dynamic motion integrates
 // constant acceleration and linear drag analytically, independent of RAF rate.
-function emitter(parent,def,world,at,target,root,draw){
+function emitter(parent,def,world,at,target,loc,draw){
+  const root=loc.includes("root"),eye=loc.includes("eye");
   const c=def.components, bill=c.particle_appearance_billboard;
   if(!bill||!def.texture||def.texture.endsWith('/invisible'))return;
   const batch=sprites(parent,def.texture,96,draw);
+  // Tiny eye highlights should stay on the moving face, above the eyelid.
+  if(eye){batch.mesh.material.depthTest=false;batch.mesh.material.depthWrite=false}
   const uv=bill.uv||{},flip=uv.flipbook,tw=uv.texture_width||1,th=uv.texture_height||1;
-  const shape=c.emitter_shape_sphere||c.emitter_shape_disc||c.emitter_shape_point||{};
+  const shape=c.emitter_shape_sphere||c.emitter_shape_disc||c.emitter_shape_box||c.emitter_shape_point||{};
   const p=new Vector3(),dir=new Vector3(),origin=new Vector3(),acc=new Vector3();
   const v={entity_height:1.6,entity_width:1,entity_radius:.5,entity_size:1,entity_scale:1};
+  // Literal author defaults only. Live aim below overrides example target deltas.
+  for(const [,key,n] of (c.emitter_initialization?.creation_expression||'').matchAll(/v\.(entity_\w+)=(\d+(?:\.\d+)?);/g))v[key]=Number(n);
+  v.emitter_random_1=chance(at+1,7);
   const size=.28;
   const grad=c.particle_appearance_tinting?.color;
   const instant=c.emitter_rate_instant,continuous=c.emitter_rate_steady;
@@ -46,8 +52,12 @@ function emitter(parent,def,world,at,target,root,draw){
       batch.reset();
       const elapsed=t-at;
       if(elapsed<0||budget<=0)return 0;
-      origin.copy(target?world.target:world.launch);
+      origin.copy(target?world.target:eye?world.origin:world.launch);
       if(root&&!target)origin.set(0,-world.floor.constant,world.offset);
+      if(root && def.source.includes('/tailwhip/') && world.offset){
+        origin.y+=world.floor.constant*.6;
+        origin.z+=.5;
+      }
       const dest=world.target;
       v.target_deltax=(origin.x-dest.x)/size;
       v.target_deltay=(dest.y-origin.y)/size;
@@ -71,7 +81,18 @@ function emitter(parent,def,world,at,target,root,draw){
         const a=v.particle_random_1*Math.PI*2,y=c.emitter_shape_disc?0:2*v.particle_random_2-1;
         const r=Math.sqrt(1-y*y);
         dir.set(Math.cos(a)*r,y,Math.sin(a)*r);
-        if(shape.radius)p.addScaledVector(dir,value(shape.radius,v)*(shape.surface_only?1:Math.cbrt(v.particle_random_3)));
+        if(c.emitter_shape_box){
+          vector(acc,shape.half_dimensions,v);
+          dir.set(2*v.particle_random_1-1,2*v.particle_random_2-1,2*v.particle_random_3-1);
+          if(shape.surface_only){
+            const side=Math.floor(v.particle_random_4*6);
+            dir.setComponent(side%3,side<3?-1:1);
+          }
+          p.add(dir.multiply(acc));
+          dir.normalize();
+        }
+        if(Array.isArray(shape.plane_normal))dir.applyAxisAngle(new Vector3(1,0,0),Math.atan2(shape.plane_normal[2],shape.plane_normal[1]));
+        if(shape.radius)p.addScaledVector(dir,value(shape.radius,v)*(shape.surface_only?1:c.emitter_shape_disc?Math.sqrt(v.particle_random_3):Math.cbrt(v.particle_random_3)));
         if(Array.isArray(shape.direction))vector(dir,shape.direction,v).normalize();
         if(shape.direction==='inwards')dir.negate();
         if(param?.relative_position){
@@ -90,6 +111,12 @@ function emitter(parent,def,world,at,target,root,draw){
           p.addScaledVector(dir,travel).addScaledVector(vector(acc,motion?.linear_acceleration,v),drag>0?(age-travel)/drag:age*age/2);
         }
         p.multiplyScalar(size).add(origin);
+        const collision=c.particle_motion_collision;
+        if(collision && motion && p.y<-world.floor.constant && origin.y>=-world.floor.constant){
+          if(collision.expire_on_contact)continue;
+          p.y=-world.floor.constant+(-world.floor.constant-p.y)*value(collision.coefficient_of_restitution,v);
+        }
+        v.emitter_age=elapsed;
         let w=value(bill.size?.[0],v,.12)*size,h=value(bill.size?.[1],v,.12)*size;
         if(def.texture.endsWith('/smallbeam') && bill.facing_camera_mode==='lookat_direction'){
           // Original sheet extends from its midpoint. Anchor the active half
@@ -141,10 +168,13 @@ export function snowstorm(parent,world,redraw,signal,sources){
         const def=defs[key];
         if(!def||depth>3||active.length>=12)return;
         if(key.endsWith('eggmiss')||key==='icebeam_actorpilot'||(name==='hydropump'&&world.cannons.every(Boolean)&&key.startsWith('hydropump_actor')))return;
-        const e=emitter(parent,def,world,at,target,loc.includes('root'),redraw);
+        const e=emitter(parent,def,world,at,target,loc,redraw);
         if(e)active.push(e);
         const events=def.components.emitter_lifetime_events;
         const births=events?.creation_event ? [[0,events.creation_event]] : [];
+        if(events?.expiration_event && def.components.emitter_lifetime_once){
+          births.push([value(def.components.emitter_lifetime_once.active_time,{}),events.expiration_event]);
+        }
         for(const [delay,event] of [...births,...Object.entries(events?.timeline||{})]){
           for(const id of [event].flat()){
             const child=def.events[id]?.particle_effect?.effect;

@@ -138,20 +138,24 @@ const phases = pt ? {
   .selection {display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
   [data-pick] {min-height:44px;color:var(--heading);background:var(--paper);border:1px solid var(--line);border-radius:.65rem;padding:.4rem;font:inherit}
   .stage3d:not(:empty) {display:grid;place-items:center;height:clamp(10rem,min(43dvh,80vw),24rem);margin-block:.65rem;border-radius:1rem;background:
-    radial-gradient(ellipse 38% 7% at 50% 78%,#91ffde22,transparent),
+    radial-gradient(ellipse 41% 10% at 50% 82%,#a7ffd52b,transparent),
+    radial-gradient(ellipse 85% 28% at 50% 89%,#35656488 0%,#254e5280 74%,transparent 75%),
+    linear-gradient(transparent 60%,#96dac015 68%,#142f3c55 74%),
     radial-gradient(ellipse 68% 21% at 50% 80%,#488f923d,transparent),
     radial-gradient(ellipse at 50% 54%,#3e6978,#1b394c 72%,#102636);color:white}
   .stage3d :global(canvas) {display:block;width:100%;height:100%;min-height:0;cursor:grab;touch-action:none}
   .stage3d :global(canvas:active) {cursor:grabbing}
   [data-seek] {
-    --track:linear-gradient(to right,var(--leaf) var(--progress,0%),color-mix(in srgb,var(--leaf) 20%,var(--paper)) 0);
-    appearance:none;display:block;width:100%;margin:-.4rem 0 .2rem;height:32px;
+    --track:linear-gradient(to right,transparent calc(var(--hit) - 1px),var(--heading) 0 calc(var(--hit) + 1px),transparent 0),linear-gradient(to right,transparent calc(var(--release) - 1px),var(--heading) 0 calc(var(--release) + 1px),transparent 0),linear-gradient(to right,var(--leaf) var(--progress,0%),color-mix(in srgb,var(--leaf) 20%,var(--paper)) 0);
+    appearance:none;display:block;width:100%;margin:-.4rem 0 .2rem;height:44px;
     background:transparent;cursor:pointer;border-radius:.65rem;
   }
-  [data-seek]::-webkit-slider-runnable-track {height:5px;background:var(--track);border-radius:1rem}
-  [data-seek]::-moz-range-track {height:5px;background:var(--track);border-radius:1rem}
+  [data-seek]::-webkit-slider-runnable-track {height:4px;background:var(--track);border-radius:1rem}
+  [data-seek]::-moz-range-track {height:4px;background:var(--track);border-radius:1rem}
   [data-seek]::-webkit-slider-thumb {appearance:none;width:15px;height:15px;margin-top:-5px;border-radius:50%;background:var(--leaf);border:2px solid var(--paper);box-shadow:0 0 0 1px var(--leaf)}
   [data-seek]::-moz-range-thumb {width:11px;height:11px;border-radius:50%;background:var(--leaf);border:2px solid var(--paper);box-shadow:0 0 0 1px var(--leaf)}
+  [data-seek]:hover::-webkit-slider-thumb {box-shadow:0 0 0 4px color-mix(in srgb,var(--leaf) 25%,transparent)}
+  [data-seek]:hover::-moz-range-thumb {box-shadow:0 0 0 4px color-mix(in srgb,var(--leaf) 25%,transparent)}
   [data-seek]:focus-visible {outline:2px solid var(--leaf);outline-offset:2px}
   @media(forced-colors:active){[data-seek]{appearance:auto}}
   .buttons {display:flex;justify-content:center;gap:.35rem}
@@ -166,10 +170,10 @@ const phases = pt ? {
   .preview {border-radius:1.35rem}
   .preview .stage3d {overflow:hidden}
   .preview small,.preview [data-related] {display:block;margin-top:.6rem}
-  .preview [data-related] {color:var(--leaf);min-height:32px;text-align:center;font-weight:600;font-size:.92rem;text-decoration:none}
+  .preview [data-related] {color:var(--leaf);min-height:44px;line-height:44px;text-align:center;font-weight:600;font-size:.92rem;text-decoration:none}
   .preview [data-related]::after {content:' →'}
   .preview [data-related]:hover {text-decoration:underline}
-  .preview [data-contribute] :global(.invite) {margin:.6rem 0 0;line-height:1.4;text-wrap:balance;text-decoration-color:color-mix(in srgb,currentColor 48%,transparent)}
-  .preview [data-contribute] {text-align:center;margin-top:.55rem;border-top:1px solid var(--line)}
+  .preview [data-contribute] :global(.invite) {min-height:44px;margin:.3rem 0 0;line-height:1.4;text-wrap:balance;text-decoration-color:color-mix(in srgb,currentColor 48%,transparent)}
+  .preview [data-contribute] {text-align:center;margin-top:.15rem;padding:.1rem .65rem .6rem;border-radius:1rem;background:color-mix(in srgb,var(--leaf) 6%,transparent)}
   @media(max-height:640px){.stage3d:not(:empty){height:32dvh}}
 </style>

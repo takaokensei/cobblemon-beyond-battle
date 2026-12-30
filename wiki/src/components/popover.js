@@ -6,14 +6,15 @@ export function surface(trigger, popup, signal) {
   function place() {
     if (!open()) return;
     const r = trigger.getBoundingClientRect();
+    const visibleHeight=Math.min(innerHeight,window.visualViewport?.height||innerHeight);
     const sheet = popup.role==='listbox' && innerWidth<540;
-    const above = r.top-16, below = innerHeight-r.bottom-16;
+    const above = r.top-16, below = visibleHeight-r.bottom-16;
     const up = sheet || above >= popup.scrollHeight || above > below;
-    popup.style.maxHeight = (sheet ? innerHeight*.42 : Math.max(44,up?above:below))+'px';
+    popup.style.maxHeight = (sheet ? visibleHeight*.38 : Math.max(44,up?above:below))+'px';
     const x = Math.max(8,Math.min(innerWidth-popup.offsetWidth-8,
       sheet ? (innerWidth-popup.offsetWidth)/2 : popup.role==='listbox'?r.left:r.right-popup.offsetWidth));
     popup.style.left=x+'px';
-    popup.style.top=(sheet?innerHeight-popup.offsetHeight-8:up?r.top-popup.offsetHeight-8:r.bottom+8)+'px';
+    popup.style.top=(sheet?visibleHeight-popup.offsetHeight-8:up?r.top-popup.offsetHeight-8:r.bottom+8)+'px';
     popup.style.transformOrigin=(sheet?'center':(r.left+r.width/2-x)+'px')+(up?' bottom':' top');
   }
   listen(popup,'toggle',()=>{
@@ -24,6 +25,7 @@ export function surface(trigger, popup, signal) {
     popup.querySelector(':focus')?.scrollIntoView({block:'nearest'});
   });
   listen(window,'resize',place);
+  if(window.visualViewport)listen(window.visualViewport,'resize',place);
   listen(document,'scroll',place,{capture:true,passive:true});
   listen(popup,'click',e=>{
     if (!e.target.closest('button')) return;

@@ -54,12 +54,13 @@ export function stageEffects(pivot,world,redraw,signal,solarStudy){
     for(const b of bits)b.visible=false;
     const family=enabled && m?.family;
     if(fire && family!=='flame')fire(origin,end,0,false);
+    const socket=family && world.locate(m);
     const snowFrame=snow.draw(name,t,enabled);
     if(waterJet)waterJet(null);
     if(wave)wave(null);
     if(!family){pool.upload();return 0}
     const {release,hit,end:cut}=m;
-    if(!world.locate(m)){pool.upload();return 0}
+    if(!socket){pool.upload();return 0}
     if(['arc','orb','spray','leaves','drain'].includes(family) && t>=release) origin.copy(world.launch);
     const c=colors[type]||0xffcd68;
     const age=t-release, impact=t-hit, progress=clamp(age/Math.max(.05,hit-release));

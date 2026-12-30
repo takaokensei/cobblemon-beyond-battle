@@ -3,7 +3,7 @@ const { clip, name, label, related, destination } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const title = name + ' · ' + label;
 ---
-<a data-astro-prefetch="false" href={base+'/'+clip.path} data-preview="body" data-id={clip.id} data-track={clip.track} data-name={name} data-title={title} aria-label={title}
+<a data-astro-prefetch="false" href={base+'/'+clip.path} data-preview="body" data-id={clip.id} data-track={clip.track} data-battle={clip.battle} data-name={name} data-title={title} aria-label={title}
   data-related={related} data-label={destination}><slot/></a>
 <style>
   a {color: var(--leaf); font-weight: 600; text-underline-offset:.19em}

@@ -168,12 +168,15 @@
   "effects/generated/particles/willowisp.json": "84d10d6deb260b19e028b8ac250e54db13d093791965f7d377d7f95b9d23f349",
   "effects/generated/particles/withdraw.json": "d51e0b9a19fccd55dc715af5ba5e856bb7d2373b40e42dcc3b87b3e380f47d10",
   "effects/generated/textures.json": "3699e873948e036e04ace2b2bdabaed3a89512734226cb423aeb8c76bf7f71ab",
-  "effects/renderers/snowstorm.js": "541ad2de854639c51d2b42bd482b879c342803f8070391432e9d4774c79dff8e",
-  "effects/runtime/context.js": "e78bf9bdbe7636d79e3a5ce92a4d21276c43b39a69dae17f9ccb0d3b9894bf96",
-  "effects/runtime/expression.js": "2baa2ea86c076b89d2c8e41df2aee02b8af36d0460ba40e1921378183bcdc96e",
-  "models/move-coverage.md": "a1e4ddead17021f64c08d56db63d7ed99ce0bbdd7a413343b269e42591db1672",
-  "models/move-index.py": "6e5b6c107caefc7cf01035c15de19cbddb968b85ff463735868e1cd5946d704e",
-  "models/sample-effects.mjs": "60771715a994cf1449c5016a59fdac43515760b73073b800867fe685960a04ba",
-  "src/data/audio-index.json": "46fa0b07b7336cfd109418fb7cae84f3c1a42f90f01e692adcbabdc6ce4b0642",
-  "src/data/moves-index.json": "f3fa814137fb660ac28bebfcb504483d009ec0b9263a97cdce9ab6530caa6a08"
+  "effects/renderers/snowstorm.js": "23fce14239809c1ae8baa9a1f6237072e2c8222ed6f8151348632aa191d3b0cc",
+  "effects/runtime/context.js": "ec80cdc275e7028a390520b2e4aaf48be02c4e37d87dfe6743bc3e40d0226ed6",
+  "effects/runtime/expression.js": "b74ad16e1f894750f48d0cf40391218ce94004d7bcb89b6f6314ba1a37244839",
+  "models/battle.py": "28b131d39af2ef0eba36640b105023e59503aea50bca5d44252396ea60dbc44c",
+  "models/move-coverage.md": "d480ae4d52567af0f9171efa5244c872d10784cd18ee67a0edd55b2069c5b829",
+  "models/move-index.py": "1c09e0d070a89fef230a177193efbcd374cebdb085b9e6d3933ae9b0570ef70b",
+  "models/sample-effects.mjs": "19ccc14d07ac86a7a50351fc7ae708fefe1803454f659485676af53223803bcc",
+  "src/data/audio-index.json": "bd6f0dea72821418d47bd5a81e2a297b085cdc0f4383b6ed0f29acfe5c438c79",
+  "src/data/battle-index.json": "7858c92db92e46657d17f753b439387d2280752601f050bdddaadbb5e4404f3f",
+  "src/data/battle.json": "a8ae9998734ab07188e89241781c70df44c67fa724c844159ab82ee916175d97",
+  "src/data/moves-index.json": "c6a481af89739eb00d01e6f07f71927b0e9f658372f43ef86ee743d709d600ac"
 }

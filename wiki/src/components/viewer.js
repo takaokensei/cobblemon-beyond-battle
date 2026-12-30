@@ -24,6 +24,14 @@ export async function viewer(dialog, link, signal) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const {scene, model, pivot, clips, renderer, camera, canvas, size, frame} = await miniature(host,standalone ? null : link.href,signal);
   if (signal.aborted) return;
+  let pose;
+  if(link.dataset.battle){
+    const {battlePose}=await import('./battle.js');
+    signal.throwIfAborted();
+    pose=await battlePose(model,link,moves[link.dataset.track],signal);
+    signal.throwIfAborted();
+    clips.unshift(pose);
+  }
   const on = (target,event,fn)=>target.addEventListener(event,fn,{signal});
   const mixer = new AnimationMixer(model);
   const bounds = new Map();
@@ -48,7 +56,7 @@ export async function viewer(dialog, link, signal) {
   shade.rotation.x = -Math.PI/2;
   pivot.add(shade);
   const world = stageContext(pivot,model,shade,camera);
-  const marks = standalone ? study(pivot,world) : null;
+  const marks = standalone || moves[pose?.name]?.recoil ? study(pivot,world,standalone) : null;
   shade.visible = !standalone;
   const effects = stageEffects(pivot,world,()=>{if(!signal.aborted && paused)draw()},signal,link.dataset.track==='solarbeam');
   let replay;
@@ -64,12 +72,8 @@ export async function viewer(dialog, link, signal) {
   let paused = motion.matches, enabled = true, time = 0, previous = 0, duration, bodyDuration;
   function draw() {
     world.compose();
-    if(standalone && ['eruption','lavaplume','dracometeor','thunder'].includes(track)){
-      pivot.position.y=-.37;
-      pivot.scale.setScalar(.79);
-    }
-    if(marks) marks(move,time);
-    else mixer.setTime(Math.min(time,bodyDuration-.00001));
+    marks?.(move,time,enabled);
+    if(!standalone) mixer.setTime(Math.min(time,bodyDuration-.00001));
     seek.value=String(time);
     seek.style.setProperty('--progress', (100*time/duration).toFixed(2)+'%');
     const useTrace=replay && track==='flamethrower';
@@ -87,6 +91,8 @@ export async function viewer(dialog, link, signal) {
       note.hidden=!enabled;
       const label=failed?(pt?'Algumas texturas estão indisponíveis':'Some textures are unavailable')
         :standalone ? (pt?'Prévia do efeito · Sem animação corporal':'Effect study · No body animation')
+        :pose?.generic && track===pose.name ? (pt?'Pose genérica':'Generic battle pose')
+        :pose && track===pose.name ? (pt?'Pose de batalha do Cobblemon':'Cobblemon battle pose')
         :(pt?'Efeito adaptado para a web':'Web adaptation of the move');
       if(note.textContent!==label)note.textContent=label;
     }
@@ -109,6 +115,8 @@ export async function viewer(dialog, link, signal) {
   function change(name) {
     track=name;
     move=moves[name];
+    if(pose && name===pose.name)move={...move,effectOnly:false};
+    canvas.dataset.animation=pose && name===pose.name ? (pose.generic?'generic':'battle') : standalone?'study':'dedicated';
     if(!fromMoves){
       related.hidden=standalone || !labels[name];
       if(!related.hidden){
@@ -132,6 +140,7 @@ export async function viewer(dialog, link, signal) {
     effects.load(track,move).catch(()=>{if(!signal.aborted && name===track) note.textContent=pt?"Efeito indisponível":"Effect unavailable"});
     duration = move ? Math.max(bodyDuration,move.end+.45,move.family==='flame'?4:0,move.family==='leaves'?2.75:0)+.24 : bodyDuration;
     seek.max=String(duration);
+    for(const key of ['release','hit'])seek.style.setProperty('--'+key,move?100*move[key]/duration+'%':'-10%');
     time = paused ? Math.min(duration*.95,move ? move.hit+(move.family==="leaves"?.15:move.family==="arc"?-.18:move.family==="flame"?.27:move.family==="cut"?.23:.1) : duration*.48) : 0;
     if(paused && move?.still!=null) time=move.still;
     toggle.hidden = standalone || !move?.family;
@@ -185,7 +194,8 @@ export async function viewer(dialog, link, signal) {
   });
   const observer = new ResizeObserver(()=>{size();draw()});
   observer.observe(host);
-  on(signal,'abort',()=>{observer.disconnect();mixer.stopAllAction();mixer.uncacheRoot(model)});
+  // A listener bound to its own signal is removed before abort dispatch.
+  signal.addEventListener('abort',()=>{observer.disconnect();mixer.stopAllAction();mixer.uncacheRoot(model)},{once:true});
   size();
   if(standalone){
     dialog.querySelector('.selection').hidden=true;

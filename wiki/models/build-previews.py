@@ -64,15 +64,40 @@ def transforms(actor):
         yield (bone.name, 'scale'), (x, z, y)
 
 
-def bake(actor, track):
+def battle_pose(actor, clip, t):
+    # Sample numeric Bedrock channels before the Blender coordinate conversion.
+    def vector(value):
+        if isinstance(value, dict):
+            return {k: vector(v) for k,v in value.items() if k in ("pre","post")}
+        return value if isinstance(value,list) else [value]*3
+
+    def channel(keys):
+        if not isinstance(keys, dict): return vector(keys)
+        ordered = {k: vector(keys[k]) for k in sorted(keys,key=float)}
+        return list(sample(ordered,t))
+
+    actor.idle = {name: {k: channel(v) for k,v in props.items() if k in ("position","rotation","scale")}
+                  for name,props in clip["bones"].items()}
+    actor.pose(0)
+
+
+def bake(actor, track, original=None):
     stem = 'companions_' + ('habit_' if track == 'habit' else '') + actor.name
-    clips = json.loads((SOURCE / (stem + '.animation.json')).read_text())['animations']
-    clip = next(c for k, c in clips.items() if k.endswith('.' + track))
+    if original is None:
+        clips = json.loads((SOURCE / (stem + '.animation.json')).read_text())['animations']
+        clip = next(c for k, c in clips.items() if k.endswith('.' + track))
+    else:
+        clip = original
     duration = clip['animation_length']
     count = max(1, round(duration * 30))
     times = [duration * i / count for i in range(count + 1)]
     channels = defaultdict(list)
     for t in times:
+        if original is not None:
+            battle_pose(actor, clip, t)
+            for key, value in transforms(actor):
+                channels[key].append(value)
+            continue
         actor.pose(t * FPS)
         for name, props in clip['bones'].items():
             bone = actor.bones[name]
@@ -101,7 +126,7 @@ def write(path, doc, buf):
                      + header + struct.pack('<I4s', len(buf), b'BIN\0') + buf)
 
 
-def export(actor, tracks, tmp):
+def export(actor, tracks, tmp, supplied):
     src, packed = tmp/'paint.glb', tmp/'packed.glb'
     actor.pose(0)
     rest = dict(transforms(actor))
@@ -121,7 +146,7 @@ def export(actor, tracks, tmp):
         return len(doc['accessors'])-1
 
     for track in tracks:
-        times, channels = bake(actor, track)
+        times, channels = bake(actor, track, supplied.get(track))
         clock = accessor([(t,) for t in times], 'SCALAR', min=[0], max=[times[-1]])
         anim = dict(name=track, samplers=[], channels=[])
         for (name, prop), values in channels.items():
@@ -141,14 +166,16 @@ def export(actor, tracks, tmp):
     assert not final.get('images')
     assert {k for k in indices if k and k.startswith('locator_')} <= {n.get('name') for n in final['nodes']}
     final['asset']['copyright'] = 'Adapted from Cobblemon 1.8.4 contributors, CC BY-NC 3.0 https://creativecommons.org/licenses/by-nc/3.0/'
-    out = WIKI/'public/previews'/f'{actor.name}.glb'
-    out.parent.mkdir(exist_ok=True)
+    target = ROOT/'build/battle-reference' if args.battle else WIKI/'public/previews'
+    out = target/f'{actor.name}.glb'
+    out.parent.mkdir(exist_ok=True,parents=True)
     write(out, final, data)
     print(actor.name, tracks, out.stat().st_size, flush=True)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
+    parser.add_argument('--battle',action='store_true',help='Local comparison bake only')
     parser.add_argument('--species', nargs='+')
     args = parser.parse_args()
     assert bpy.app.version[:3] == (5, 3, 1)
@@ -160,12 +187,20 @@ if __name__ == '__main__':
     library = defaultdict(list)
     for row in records:
         library[row['id']].append(row['track'])
-    pack = set(zipfile.ZipFile(JAR).namelist())
+    archive = zipfile.ZipFile(JAR)
+    pack = set(archive.namelist())
+    supplied = defaultdict(dict)
+    for row in json.loads((WIKI/'src/data/battle.json').read_text()).values():
+        if not args.battle or 'animation' not in row: continue
+        name, track = row['id'], row['track']
+        if track in supplied[name]: continue
+        library[name].append(track)
+        supplied[name][track] = json.loads(archive.read(row['animation']))['animations'][row['clip']]
     failures = []
     with tempfile.TemporaryDirectory() as folder:
         for name in args.species or library:
             try:
-                export(model(pack, name), library[name], Path(folder))
+                export(model(pack, name), library[name], Path(folder), supplied[name])
             except Exception:
                 failures.append(name)
                 traceback.print_exc()

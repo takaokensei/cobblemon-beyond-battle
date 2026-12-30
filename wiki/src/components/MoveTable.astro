@@ -1,4 +1,5 @@
 ---
+import battle from '../data/battle.json';
 import index from '../data/moves-index.json';
 import Invite from './Invite.astro';
 import PreviewDialog from './PreviewDialog.astro';
@@ -26,6 +27,8 @@ const pt = Astro.locals.starlightRoute.locale === 'pt-br';
   </thead>
   <tbody>
     {moves.map((move) => {
+      const demo = battle[move.id as keyof typeof battle];
+      const learner = demo && species.find(one=>one.id===demo.id);
       const actors = species.filter((one) => one.moves.includes(move.name));
       return (
         <tr
@@ -55,6 +58,15 @@ const pt = Astro.locals.starlightRoute.locale === 'pt-br';
                 <a href={'#' + (move.id === 'hyperbeam' ? 'hyper-beam' : move.id)}>
                   {pt ? 'Como usar' : 'How it works'}
                 </a>
+              )}
+              {learner && (
+                <p>
+                  {pt ? 'Pose de batalha' : 'Battle pose'} ·{' '}
+                  <BodyPreview clip={{id:demo.id,track:move.id,path:'previews/'+demo.id+'.glb',battle:demo.clip}}
+                    name={learner.name} label={pt ? move.alias : move.name}
+                    related={'../species/#species-'+demo.id}
+                    destination={(pt ? 'Ver espécie · ' : 'View species · ')+learner.name}>{learner.name}</BodyPreview>
+                </p>
               )}
               {index[move.id as keyof typeof index]?.family && !actors.length && (
                 <button type="button" class="study" hidden data-preview="study" data-track={move.id}

@@ -157,7 +157,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 2.167
+    "still": 2.167,
+    "framing": [
+      0.33,
+      1.219
+    ]
   },
   "aerialace": {
     "emitters": [
@@ -246,7 +250,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 0.7
+    "still": 0.7,
+    "framing": [
+      0.5,
+      0.913
+    ]
   },
   "aurorabeam": {
     "effectOnly": true,
@@ -315,7 +323,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 1.933
+    "still": 1.933,
+    "framing": [
+      0.182,
+      1.039
+    ]
   },
   "bite": {
     "emitters": [
@@ -401,7 +413,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 2.133
+    "still": 2.167,
+    "framing": [
+      2.88,
+      4.771
+    ]
   },
   "bodyslam": {
     "emitters": [
@@ -488,7 +504,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 1.7
+    "still": 1.7,
+    "framing": [
+      0.496,
+      1.463
+    ]
   },
   "bubblebeam": {
     "emitters": [
@@ -729,7 +749,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 0.767
+    "still": 0.767,
+    "framing": [
+      0.731,
+      1.652
+    ]
   },
   "crunch": {
     "emitters": [
@@ -858,7 +882,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 0.967
+    "still": 0.967,
+    "framing": [
+      0.186,
+      1.058
+    ]
   },
   "dracometeor": {
     "effectOnly": true,
@@ -969,7 +997,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 3.9
+    "still": 3.9,
+    "framing": [
+      2.842,
+      2.757
+    ]
   },
   "dragonbreath": {
     "emitters": [
@@ -1094,7 +1126,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 1.867
+    "still": 1.867,
+    "framing": [
+      0.466,
+      1.504
+    ]
   },
   "drainpunch": {
     "effectOnly": true,
@@ -1141,7 +1177,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 1.6
+    "still": 1.6,
+    "framing": [
+      0.346,
+      1.389
+    ]
   },
   "eggbomb": {
     "emitters": [
@@ -1269,7 +1309,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 1.633
+    "still": 1.633,
+    "framing": [
+      2.636,
+      1.955
+    ]
   },
   "fairywind": {
     "emitters": [
@@ -1393,12 +1437,29 @@
     "hit": 2.2,
     "release": 1.25,
     "renderer": "Bedrock",
-    "sounds": [],
+    "sounds": [
+      [
+        1.25,
+        "move.fireblast.actor",
+        0.8,
+        1
+      ],
+      [
+        2.2,
+        "move.fireblast.target",
+        0.8,
+        1
+      ]
+    ],
     "source": "data/cobblemon/action_effects/moves/fireblast.json",
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 2.533
+    "still": 2.533,
+    "framing": [
+      0.527,
+      2.004
+    ]
   },
   "firefang": {
     "emitters": [
@@ -1549,7 +1610,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 2.1
+    "still": 2.1,
+    "framing": [
+      0.998,
+      1.571
+    ]
   },
   "flameburst": {
     "effectOnly": true,
@@ -1591,7 +1656,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 2.267
+    "still": 2.267,
+    "framing": [
+      0.769,
+      1.44
+    ]
   },
   "flamecharge": {
     "emitters": [
@@ -1761,7 +1830,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 2.133
+    "still": 2.133,
+    "framing": [
+      0.322,
+      1.063
+    ]
   },
   "frustration": {
     "effectOnly": true,
@@ -1819,7 +1892,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 1.2
+    "still": 1.2,
+    "framing": [
+      0.549,
+      1.159
+    ]
   },
   "gigadrain": {
     "effectOnly": true,
@@ -1891,7 +1968,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 1.867
+    "still": 1.867,
+    "framing": [
+      0.451,
+      1.33
+    ]
   },
   "growl": {
     "effectOnly": true,
@@ -1975,12 +2056,29 @@
     "hit": 1.55,
     "release": 1.25,
     "renderer": "Bedrock",
-    "sounds": [],
+    "sounds": [
+      [
+        1.25,
+        "move.gust.actor",
+        0.8,
+        1
+      ],
+      [
+        1.55,
+        "move.gust.target",
+        0.8,
+        1
+      ]
+    ],
     "source": "data/cobblemon/action_effects/moves/gust.json",
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 1.767
+    "still": 1.767,
+    "framing": [
+      0.417,
+      1.38
+    ]
   },
   "haze": {
     "effectOnly": true,
@@ -2015,7 +2113,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 1.8
+    "still": 1.767,
+    "framing": [
+      1.569,
+      2.122
+    ]
   },
   "hiddenpower": {
     "effectOnly": true,
@@ -2046,7 +2148,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 1.2
+    "still": 1.2,
+    "framing": [
+      0.469,
+      1.246
+    ]
   },
   "hornattack": {
     "emitters": [
@@ -2140,7 +2246,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 2.7
+    "still": 2.7,
+    "framing": [
+      0.988,
+      1.437
+    ]
   },
   "hydropump": {
     "emitters": [
@@ -2264,7 +2374,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 1.333
+    "still": 1.333,
+    "framing": [
+      0.356,
+      1.356
+    ]
   },
   "hypnosis": {
     "emitters": [
@@ -2483,7 +2597,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 0.567
+    "still": 0.567,
+    "framing": [
+      0.216,
+      0.906
+    ]
   },
   "icywind": {
     "emitters": [
@@ -2606,7 +2724,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 1.967
+    "still": 1.967,
+    "framing": [
+      0.29,
+      1.24
+    ]
   },
   "kinesis": {
     "effectOnly": true,
@@ -2641,7 +2763,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 0.867
+    "still": 0.867,
+    "framing": [
+      0.31,
+      0.804
+    ]
   },
   "lavaplume": {
     "effectOnly": true,
@@ -2686,7 +2812,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 1.733
+    "still": 1.733,
+    "framing": [
+      2.373,
+      1.244
+    ]
   },
   "leafage": {
     "effectOnly": true,
@@ -2728,7 +2858,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 1.767
+    "still": 1.767,
+    "framing": [
+      0.341,
+      1.193
+    ]
   },
   "leafstorm": {
     "effectOnly": true,
@@ -2783,7 +2917,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 2.067
+    "still": 2.067,
+    "framing": [
+      0.556,
+      1.391
+    ]
   },
   "leechlife": {
     "effectOnly": true,
@@ -2836,7 +2974,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 1.567
+    "still": 1.567,
+    "framing": [
+      0.28,
+      1.19
+    ]
   },
   "leechseed": {
     "effectOnly": true,
@@ -2868,7 +3010,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 1.833
+    "still": 1.833,
+    "framing": [
+      0.23,
+      0.841
+    ]
   },
   "leer": {
     "effectOnly": true,
@@ -2893,7 +3039,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 1.367
+    "still": 1.4700000000000002,
+    "framing": [
+      0.07,
+      0.882
+    ]
   },
   "lick": {
     "emitters": [
@@ -2971,7 +3121,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 1.333
+    "still": 1.333,
+    "framing": [
+      0.35,
+      0.968
+    ]
   },
   "magicalleaf": {
     "curves": {
@@ -3136,7 +3290,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 1.867
+    "still": 1.867,
+    "framing": [
+      0.316,
+      1.262
+    ]
   },
   "mist": {
     "effectOnly": true,
@@ -3171,7 +3329,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 1.8
+    "still": 1.767,
+    "framing": [
+      1.569,
+      2.122
+    ]
   },
   "mudbomb": {
     "emitters": [
@@ -3271,7 +3433,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 1.667
+    "still": 1.667,
+    "framing": [
+      0.807,
+      1.676
+    ]
   },
   "mysticalfire": {
     "effectOnly": true,
@@ -3304,7 +3470,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 2.7
+    "still": 2.7,
+    "framing": [
+      0.645,
+      1.546
+    ]
   },
   "nastyplot": {
     "effectOnly": true,
@@ -3352,7 +3522,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 0.7
+    "still": 0.7,
+    "framing": [
+      0.48,
+      0.895
+    ]
   },
   "nightshade": {
     "effectOnly": true,
@@ -3403,7 +3577,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 1.5
+    "still": 1.5,
+    "framing": [
+      0.555,
+      1.488
+    ]
   },
   "playrough": {
     "emitters": [
@@ -3485,7 +3663,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 1.2
+    "still": 1.2,
+    "framing": [
+      0.332,
+      1.284
+    ]
   },
   "poisongas": {
     "effectOnly": true,
@@ -3531,7 +3713,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 2.333
+    "still": 2.333,
+    "framing": [
+      0.258,
+      1.028
+    ]
   },
   "poisonpowder": {
     "effectOnly": true,
@@ -3584,7 +3770,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 2.233
+    "still": 2.233,
+    "framing": [
+      0.947,
+      1.16
+    ]
   },
   "pound": {
     "emitters": [
@@ -3648,7 +3838,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 1.667
+    "still": 1.667,
+    "framing": [
+      0.473,
+      1.104
+    ]
   },
   "powdersnow": {
     "emitters": [
@@ -3725,7 +3919,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 1.433
+    "still": 1.433,
+    "framing": [
+      0.32,
+      0.97
+    ]
   },
   "protect": {
     "effectOnly": true,
@@ -3764,7 +3962,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 0.667
+    "still": 0.667,
+    "framing": [
+      0.048,
+      1.553
+    ]
   },
   "psybeam": {
     "emitters": [
@@ -3927,7 +4129,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 0.633
+    "still": 0.633,
+    "framing": [
+      0.28,
+      1.176
+    ]
   },
   "pyroball": {
     "effectOnly": true,
@@ -3951,7 +4157,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 1.4
+    "still": 1.4,
+    "framing": [
+      1.098,
+      1.507
+    ]
   },
   "quickattack": {
     "emitters": [
@@ -4041,7 +4251,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 2.133
+    "still": 2.133,
+    "framing": [
+      1.229,
+      1.434
+    ]
   },
   "razorleaf": {
     "curves": {
@@ -4175,7 +4389,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 1.333
+    "still": 1.333,
+    "framing": [
+      0.35,
+      0.968
+    ]
   },
   "return": {
     "effectOnly": true,
@@ -4215,7 +4433,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 0.7
+    "still": 0.7,
+    "framing": [
+      0.406,
+      1.169
+    ]
   },
   "rockslide": {
     "emitters": [
@@ -4333,7 +4555,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 1.8
+    "still": 1.8,
+    "framing": [
+      0.354,
+      1.108
+    ]
   },
   "scaryface": {
     "effectOnly": true,
@@ -4373,7 +4599,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 2.1
+    "still": 0.77,
+    "framing": [
+      0.154,
+      0.901
+    ]
   },
   "scratch": {
     "emitters": [
@@ -4438,7 +4668,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 1.933
+    "still": 1.933,
+    "framing": [
+      0.443,
+      0.917
+    ]
   },
   "seismictoss": {
     "emitters": [
@@ -4670,7 +4904,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 3
+    "still": 3,
+    "framing": [
+      0.217,
+      0.916
+    ]
   },
   "sleeppowder": {
     "effectOnly": true,
@@ -4723,7 +4961,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 2.267
+    "still": 2.267,
+    "framing": [
+      0.947,
+      1.16
+    ]
   },
   "sludge": {
     "effectOnly": true,
@@ -4765,7 +5007,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 1.833
+    "still": 1.833,
+    "framing": [
+      0.317,
+      1.203
+    ]
   },
   "sludgebomb": {
     "emitters": [
@@ -4864,7 +5110,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 2.467
+    "still": 2.467,
+    "framing": [
+      0.326,
+      1.039
+    ]
   },
   "solarbeam": {
     "effectOnly": true,
@@ -4911,7 +5161,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 1.767
+    "still": 1.767,
+    "framing": [
+      0.49,
+      1.524
+    ]
   },
   "spore": {
     "effectOnly": true,
@@ -4988,7 +5242,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 2.267
+    "still": 2.267,
+    "framing": [
+      0.902,
+      1.155
+    ]
   },
   "stomp": {
     "emitters": [
@@ -5149,7 +5407,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 2.267
+    "still": 2.267,
+    "framing": [
+      0.947,
+      1.16
+    ]
   },
   "suckerpunch": {
     "effectOnly": true,
@@ -5196,7 +5458,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 0.933
+    "still": 0.933,
+    "framing": [
+      0.38,
+      1.704
+    ]
   },
   "superfang": {
     "emitters": [
@@ -5287,7 +5553,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 1.7
+    "still": 1.7,
+    "framing": [
+      0.28,
+      1.12
+    ]
   },
   "surf": {
     "emitters": [],
@@ -5314,7 +5584,7 @@
         false
       ]
     ],
-    "end": 0.4,
+    "end": 2.6,
     "family": "snowstorm",
     "hit": 0.05,
     "release": 0.05,
@@ -5331,7 +5601,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 0.1
+    "still": 2.15,
+    "framing": [
+      0.621,
+      1.223
+    ]
   },
   "tackle": {
     "effectOnly": true,
@@ -5366,7 +5640,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 1.267
+    "still": 1.4,
+    "framing": [
+      0.312,
+      1.45
+    ]
   },
   "tailwhip": {
     "effectOnly": true,
@@ -5437,7 +5715,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 1.633
+    "still": 1.4,
+    "framing": [
+      0.083,
+      1.875
+    ]
   },
   "thunder": {
     "effectOnly": true,
@@ -5538,7 +5820,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 3.367
+    "still": 3.367,
+    "framing": [
+      2.753,
+      3.531
+    ]
   },
   "thunderbolt": {
     "emitters": [
@@ -5839,7 +6125,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 2.3
+    "still": 2.3,
+    "framing": [
+      0.418,
+      1.204
+    ]
   },
   "toxic": {
     "effectOnly": true,
@@ -5863,7 +6153,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 1.333
+    "still": 1.333,
+    "framing": [
+      0.419,
+      1.042
+    ]
   },
   "waterfall": {
     "emitters": [],
@@ -6007,7 +6301,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 2.367
+    "still": 2.367,
+    "framing": [
+      0.464,
+      1.426
+    ]
   },
   "watershuriken": {
     "effectOnly": true,
@@ -6033,7 +6331,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 1.567
+    "still": 1.567,
+    "framing": [
+      0.234,
+      0.907
+    ]
   },
   "watersport": {
     "effectOnly": true,
@@ -6072,7 +6374,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 1.6
+    "still": 1.6,
+    "framing": [
+      0.756,
+      1.524
+    ]
   },
   "willowisp": {
     "effectOnly": true,
@@ -6124,7 +6430,11 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 4.067
+    "still": 4.067,
+    "framing": [
+      0.553,
+      1.37
+    ]
   },
   "withdraw": {
     "effectOnly": true,
@@ -6159,6 +6469,10 @@
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
     "web": "Snowstorm",
-    "still": 0.5
+    "still": 0.633,
+    "framing": [
+      0.4,
+      1.078
+    ]
   }
 }
