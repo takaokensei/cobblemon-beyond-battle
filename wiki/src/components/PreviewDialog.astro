@@ -1,9 +1,10 @@
 ---
 import { moves } from '../data/mod.mjs';
+import { labels as types } from '../data/types';
 import Invite from './Invite.astro';
 import Effects from './Effects.astro';
 const pt = Astro.locals.starlightRoute.locale === 'pt-br';
-const labels = Object.fromEntries(moves.map(m=>[m.id,[pt?m.alias:m.name,m.type,m.contact]]));
+const labels = Object.fromEntries(moves.map(m=>[m.id,[pt?m.alias:m.name,m.type,pt?types[m.type]:m.type]]));
 const phases = pt ? {
   hold:'Carga',hold_flying:'Carga em voo',release:'Disparo',release_flying:'Disparo em voo',
   habit:'Hábito',takeoff:'Decolar',landing:'Pousar',boost:'Impulso',gallop:'Galope',start:'Partida',brake:'Frear'
@@ -13,17 +14,24 @@ const phases = pt ? {
 };
 ---
 <dialog class="preview not-content" aria-labelledby="preview-name" data-labels={JSON.stringify(labels)} data-phases={JSON.stringify(phases)}>
-  <form method="dialog"><button autofocus class="cta alt">{pt?'Fechar':'Close'}</button></form>
+  <form method="dialog"><button autofocus class="dismiss" aria-label={pt?'Fechar':'Close'}><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></form>
   <strong id="preview-name"></strong>
   <div data-body hidden>
-    <select aria-label={pt?'Animação':'Animation'}></select>
+    <div class="selection" hidden>
+      <span data-single></span>
+      <button data-pick popovertarget="tracks" aria-haspopup="listbox" aria-controls="tracks"></button>
+      <span data-element hidden></span>
+      <div popover id="tracks" class="surface" role="listbox" aria-label={pt?'Animação':'Animation'}></div>
+    </div>
     <div class="stage3d"></div>
-    <div class="buttons">
-      <button class="cta alt" data-play>{pt?'Reproduzir':'Play'}</button>
-      <button class="cta alt" data-reset>{pt?'Redefinir':'Reset'}</button>
+    <input hidden type="range" data-seek min="0" step="0.005" aria-label={pt?'Posição da animação':'Animation time'} />
+    <div class="buttons" hidden>
+      <button data-play><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l12-8Z"/><path d="M8 5v14M16 5v14"/></svg><span class="sr-only"></span></button>
+      <button data-reset title={pt?'Restaurar vista':'Reset view'} aria-label={pt?'Restaurar vista':'Reset view'}><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/></svg></button>
       <Effects/>
     </div>
-    <small>{pt?'Arraste ou use as setas para girar. Efeitos ilustrativos.':'Drag or use arrow keys to rotate. Effects are illustrative.'}</small>
+    <p data-note aria-live="polite" hidden></p>
+    <small>{pt?'Arraste ou use as setas para girar.':'Drag or use arrow keys to rotate.'}</small>
     <p role="status" hidden>{pt?'3D indisponível. Confira o guia ou tente novamente com WebGL ativado.':'3D unavailable. Browse the guide or try again with WebGL enabled.'}</p>
   </div>
   <div data-game hidden>
@@ -96,12 +104,12 @@ const phases = pt ? {
       return;
     }
     stage.textContent = pt?'Carregando 3D…':'Loading 3D…';
-    body.querySelectorAll('select,.buttons,small').forEach(el=>(el as HTMLElement).hidden=true);
+    body.querySelectorAll('.selection,.buttons,small,[data-seek],[data-note]').forEach(el=>(el as HTMLElement).hidden=true);
     function unavailable() {
       if (signal.aborted) return;
       controller.abort();
       stage.replaceChildren();
-      body.querySelectorAll('select,.buttons,small').forEach(el=>(el as HTMLElement).hidden=true);
+      body.querySelectorAll('.selection,.buttons,small,[data-seek],[data-note]').forEach(el=>(el as HTMLElement).hidden=true);
       error.hidden = false;
     }
     stage.addEventListener('webglcontextlost',unavailable,{capture:true,signal});
@@ -127,12 +135,23 @@ const phases = pt ? {
   dialog.preview {width:min(95vw,38rem);max-height:94dvh;padding:clamp(.75rem,2vw,1.4rem)}
   .preview form {float:right}
   .preview strong {display:block;font:800 1.45rem/1.3 var(--display);padding:.35rem 0 .8rem}
-  select {width:100%;min-height:44px;color:var(--heading);background:var(--paper);border:1px solid var(--line);border-radius:.65rem;padding:.4rem;font:inherit}
-  .stage3d:not(:empty) {display:grid;place-items:center;height:clamp(10rem,43dvh,24rem);margin-block:.65rem;border-radius:1rem;background:radial-gradient(ellipse at 50% 65%,#507f84,#203949 72%);color:white}
+  .selection {display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+  [data-pick] {min-height:44px;color:var(--heading);background:var(--paper);border:1px solid var(--line);border-radius:.65rem;padding:.4rem;font:inherit}
+  .stage3d:not(:empty) {display:grid;place-items:center;height:clamp(10rem,min(43dvh,80vw),24rem);margin-block:.65rem;border-radius:1rem;background:radial-gradient(ellipse at 50% 75%,color-mix(in srgb,var(--leaf) 23%,#456476),#172d40 88%);color:white}
   .stage3d :global(canvas) {display:block;width:100%;height:100%;min-height:0;cursor:grab;touch-action:none}
   .stage3d :global(canvas:active) {cursor:grabbing}
-  .buttons {display:flex;flex-wrap:wrap;gap:.45rem}
-  .buttons button {font-size:.84rem;min-height:44px;padding-inline:.7rem}
+  [data-seek] {width:100%;margin:0 0 .35rem;accent-color:var(--leaf);height:24px;cursor:pointer}
+  .buttons {display:flex;justify-content:center;gap:.35rem}
+  .preview :global(.buttons button),.preview .dismiss {width:44px;height:44px;display:grid;place-items:center;padding:0;border-radius:50%;color:var(--heading);background:var(--paper);border:1px solid var(--line);cursor:pointer}
+  .preview [data-single] {font-weight:650;color:var(--heading)}
+  .preview [data-pick] {cursor:pointer;display:flex;align-items:center;gap:1rem;padding-inline:.8rem;font-weight:650}
+  [data-pick]::after {content:'';width:.45rem;height:.45rem;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}
+  [data-note] {margin:.65rem auto 0;line-height:1.45;color:var(--leaf);text-wrap:balance;text-align:center}
+  .preview [data-note].availability {font-size:.8rem;color:var(--heading);margin:.4rem auto}
+  .preview small {text-align:center;font-size:.82rem}
+  .preview [data-play][data-paused=true] path:last-child,.preview [data-play][data-paused=false] path:first-child {display:none}
+  .preview {border-radius:1.35rem}
+  .preview .stage3d {overflow:hidden}
   .preview small,.preview [data-related] {display:block;margin-top:.6rem}
   .preview [data-related] {color:var(--leaf);min-height:24px}
   .preview [data-contribute] {margin-top:.4rem;border-top:1px solid var(--line)}

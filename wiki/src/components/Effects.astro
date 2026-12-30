@@ -1,12 +1,13 @@
 ---
 const pt = Astro.locals.starlightRoute.locale === 'pt-br';
+const label = pt?'Efeitos de golpe':'Move effects';
+const sound = pt?'Sons dos golpes':'Move sounds';
 ---
-<button type="button" class="cta alt" data-effects aria-pressed="true"
-  data-on={pt?'Efeitos de golpe: Ligado':'Move effects: On'}
-  data-off={pt?'Efeitos de golpe: Desligado':'Move effects: Off'}>
-  {pt?'Efeitos de golpe: Ligado':'Move effects: On'}
+<button type="button" data-effects aria-pressed="true" title={label} aria-label={label}
+  data-on={label+(pt?': Ligado':': On')} data-off={label+(pt?': Desligado':': Off')}>
+  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-8Z"/></svg>
+  <span class="sr-only">{label+(pt?': Ligado':': On')}</span>
 </button>
-<style>
-  button[data-effects] {font-size:.85rem;min-height:44px}
-  button[data-effects][aria-pressed=true] {border-color:var(--leaf);color:var(--leaf)}
-</style>
+<button type="button" data-move-sound aria-pressed="false" title={sound} aria-label={sound}>
+  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Z"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path d="M16 9l6 6m-6 0 6-6"/></svg>
+</button>

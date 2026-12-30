@@ -1,0 +1,467 @@
+{
+  "assets": {
+    "impact.dragon": [
+      59654395,
+      59676455,
+      8,
+      "a8c7bb2961c3c02058eb58fda636c1cacbbd2d3b4259c5593ca22a80c5be0240"
+    ],
+    "impact.electric": [
+      59834923,
+      59859772,
+      8,
+      "60b99515a4ce74ad8208348d2ebe7928bdcb676c4d7f4b4983b2fc16d73fa6ec"
+    ],
+    "impact.fairy": [
+      60043314,
+      60067989,
+      8,
+      "62a928f2e8649b4b1b7bfd850214e5dbf3b7cd7e37b0e51111d55c721cdbef42"
+    ],
+    "impact.ghost": [
+      60676686,
+      60703067,
+      8,
+      "1282132e2732c04e954d1c3273919f7c82b5b4ca9489c1fdc1e563ba601b4a9b"
+    ],
+    "impact.ice": [
+      61292055,
+      61316224,
+      8,
+      "a3057c8a3cfe48ebb9810da9463f22978809f22f574989bedb511bda557ee0ef"
+    ],
+    "impact.normal": [
+      60243068,
+      60255398,
+      8,
+      "f0e7c0723fa0fefe8fef16d89afe349c7b1c99190db999863abc8b5f8c63d8df"
+    ],
+    "impact.psychic": [
+      61614799,
+      61639242,
+      8,
+      "0da454ffb1b5935286f05e1767c28a14654c9bec1120cae88f52cea25e63661e"
+    ],
+    "move.absorb.actor": [
+      56939016,
+      56970656,
+      8,
+      "5788c81a8c781c5009380921a1b484f0cf4492c3957a1d61dd0c98f45f118409"
+    ],
+    "move.absorb.target": [
+      56970756,
+      57013498,
+      8,
+      "fdc221f50e93d4b602931a97776291bd23a4820ff3dede23cf3a8c73d55e70cc"
+    ],
+    "move.acid.actor": [
+      57013675,
+      57030153,
+      8,
+      "76f2bd8aad9bbe3706265698cd0a904b2a17a2f1c0525fd3f2d8edad66851dd5"
+    ],
+    "move.acid.target": [
+      57030249,
+      57068059,
+      8,
+      "564096032d532c9bd8520f001f73804a89e3388a6b30ec9a661ef7491a2d722a"
+    ],
+    "move.aerialace.actor_1": [
+      57123884,
+      57143904,
+      8,
+      "8fb8dd1f0b42766f8cd0e4a6e1267e632df5b523618f0699f54e6bae66c7efa7"
+    ],
+    "move.aerialace.actor_2": [
+      57144011,
+      57155828,
+      8,
+      "b44f5ba56134fc18e551f25a36bf20e27283238e0e3fbc282f02efa98a74e3fd"
+    ],
+    "move.aerialace.target": [
+      57155934,
+      57173713,
+      8,
+      "2c19daffac46b36faaa1f7482f9a7cf073d2c1e2ea0f586cbff272a2852d88e4"
+    ],
+    "move.bite.target": [
+      57250990,
+      57267973,
+      8,
+      "6769da0f853610dd870c78708bceba69e709985bb4c07b97abdd1a08894db22e"
+    ],
+    "move.bodyslam.actor_1": [
+      57381104,
+      57394235,
+      8,
+      "8317c01361d0e5bf387a751706ef8786499dbacac0de3cd86d5e0d9a218e6f87"
+    ],
+    "move.bodyslam.actor_2": [
+      57394340,
+      57426331,
+      8,
+      "031b3c9c9166730d7136dcdaf5a46d1f3ebbf5f66ebf472d8779e13377cae903"
+    ],
+    "move.bodyslam.target": [
+      57426435,
+      57441642,
+      8,
+      "43d54635f2da8c9b2f83468519619e57fb6e8559d54ada3a61909fec2192e87c"
+    ],
+    "move.bubblebeam.actor": [
+      57479111,
+      57511897,
+      8,
+      "ab3060c7205c86384022cbcb2508377549e0a79ba9fa96b5a72aac3fba9132c7"
+    ],
+    "move.bubblebeam.target": [
+      57512005,
+      57543994,
+      8,
+      "ec93c21a361f74a2d15eef0b4cd3f371c4d70748423a4745400e87edaac258a8"
+    ],
+    "move.bulldoze.actor": [
+      57544183,
+      57569364,
+      8,
+      "a4f50995e77cd48173171de1342990b8cd707087a707f2fbee0b8306e3d507f0"
+    ],
+    "move.bulldoze.target": [
+      57569468,
+      57614196,
+      8,
+      "57fb31f578599a35a46c69f6e0711b5278a23aa2c5c9efbd2d691e9d9531738f"
+    ],
+    "move.bulletpunch.target": [
+      57614395,
+      57633037,
+      8,
+      "b5b6dc97e4b29ce1b89dfaf732b8a2e5c3c7269d2a5d83959b643ed5e86f44c7"
+    ],
+    "move.closecombat.actor_1": [
+      57633237,
+      57644205,
+      8,
+      "06630b9c32541905c02ff4818756f5e8f46964d553f7e43804bf36916607230e"
+    ],
+    "move.closecombat.actor_2": [
+      57644316,
+      57656969,
+      8,
+      "8c445894d6abcc8e29c62e43be411b1698c35d0d6567f001b035cbeb6289094a"
+    ],
+    "move.closecombat.target": [
+      57657079,
+      57697764,
+      8,
+      "e98a4f934bf16714a3b225dd256b6853d6d3033a6697658759dfa76b8ed46efa"
+    ],
+    "move.confusion.actor": [
+      57697956,
+      57725144,
+      8,
+      "62719391171f5d86a573e19d33d96284047bb6ef2313c485877b6f78b8e0c4d8"
+    ],
+    "move.confusion.target": [
+      57725250,
+      57760349,
+      8,
+      "c3b652f33fb416558976d602002181aacf6cd7809d021d7f19d104fac43a5b7b"
+    ],
+    "move.crunch.target": [
+      57807437,
+      57832230,
+      8,
+      "172fecacdaeb32a7e9e862dc1e8b77d3f57a0be05b92860357902bda49767ef3"
+    ],
+    "move.ember.actor": [
+      58227447,
+      58243505,
+      8,
+      "7797ab858989884b5d1d8c10c744c98f6c36394638d23bc972b3154bf5990b2b"
+    ],
+    "move.ember.target": [
+      58243603,
+      58263781,
+      8,
+      "3ed3a9b7f9c72e2cf61af8115912db0c66a074c3c23c6a4d259eb9407e54ca7d"
+    ],
+    "move.firepunch.actor": [
+      58459934,
+      58492277,
+      8,
+      "fbb59226307d7e09c90a5f6229dfa51f68f63ce224ea9898ccf600fef5654e18"
+    ],
+    "move.firepunch.target": [
+      58492383,
+      58519583,
+      8,
+      "34b980d88d9556757fc091c9859cd3d9ea2a4a46e684245c4c2b5750cb55e895"
+    ],
+    "move.flamecharge.actor": [
+      58574319,
+      58608691,
+      8,
+      "a4c4c4f98627b3ed7e1fdb1375f8cfc64e6e30cd527843ffb904a4bd79b9623e"
+    ],
+    "move.flamecharge.target": [
+      58608801,
+      58632216,
+      8,
+      "1773ac7b9f4a2961f4dfe81ef7d068101a0344f3a3767caa8806f1ea863ff050"
+    ],
+    "move.flamethrower.actor": [
+      58632417,
+      58685467,
+      8,
+      "e024422bd94db7a47261f30be11c2100a218741e11dfad1aebd91bb44efe8e36"
+    ],
+    "move.flamethrower.target": [
+      58685579,
+      58703287,
+      8,
+      "a9bbdebc2b5a77a3f5e86f6a31a513c3d8312bfa4066bb25b42e0512b6804a6c"
+    ],
+    "move.flamewheel.actor": [
+      58703482,
+      58744081,
+      8,
+      "db38f438ed7413843d6b78201c6d512109641b8508b07cab775758c79d106048"
+    ],
+    "move.flamewheel.target": [
+      58744189,
+      58767376,
+      8,
+      "ad87894165584d326c8b6e7d0c0c6d03e235cccd38eb83a2e63a89e6b1e6f94a"
+    ],
+    "move.hydropump.actor": [
+      59013684,
+      59058534,
+      8,
+      "faa5c964f3dcf423002dd3174ec2c393d2b3dba59e1a8979ab57dd347e8c912d"
+    ],
+    "move.hydropump.target": [
+      59058640,
+      59101541,
+      8,
+      "7dcb4e337b5d053b976b9c56ee8e1e68e4dfecae018f93c92f9c36fcfee50c84"
+    ],
+    "move.icebeam.actor": [
+      59120265,
+      59151734,
+      8,
+      "dbd6ff35e8c99886f93c0b275c8af2748ba6b6a574d10ba396d451e9debc658c"
+    ],
+    "move.icebeam.target_1": [
+      59151838,
+      59184214,
+      8,
+      "156bae7d459a4641e192a7a73872b4abab68580b98eb8cdcbd39ba6f6b488b2a"
+    ],
+    "move.icebeam.target_2": [
+      59184318,
+      59200011,
+      8,
+      "bf9cecc7df6a5ebc8c71d068c8b067a4ae08c3e30438acd9a719c7df90d0d139"
+    ],
+    "move.icepunch.target": [
+      59200201,
+      59235276,
+      8,
+      "49e7cf688b5455e10a26361b3936cdc5deb125a05a531e59bff64a5609922dd0"
+    ],
+    "move.lick.target": [
+      62770378,
+      62794648,
+      8,
+      "a91a703ce88f0866360f1c298781c4c9cad3864f6965ae1466b70e3b57b80d4e"
+    ],
+    "move.magicalleaf.actor_1": [
+      62817011,
+      62837156,
+      8,
+      "d0ac49d25ab683146547da2a0467512005e8bc798260144d0bf4f78557f583da"
+    ],
+    "move.magicalleaf.actor_2": [
+      62837267,
+      62855505,
+      8,
+      "d25117cc62adb30323c4ea2bfcf9c053ee2938be1895fc70d7a7a6cd22e42207"
+    ],
+    "move.magicalleaf.target": [
+      62855615,
+      62874375,
+      8,
+      "46a23072c95f47d04f4160d55426411ffed1b6eee3e8248ca6d280bf3fe4e6fe"
+    ],
+    "move.mudbomb.actor": [
+      63072704,
+      63091615,
+      8,
+      "14b214483ec4d981bac2cd7eb3f94027d048d968a096e82aed3c8b028dd34b51"
+    ],
+    "move.mudbomb.target": [
+      63091717,
+      63110521,
+      8,
+      "6c01486aee1009c717edd80ddb958067be08dd04490cd47ce20d5c9241733300"
+    ],
+    "move.powdersnow.actor": [
+      63431823,
+      63453759,
+      8,
+      "4a8cf5b6e2ca7812891a4a8248d3add2d276e54d1435ea7a03b7278542dd521e"
+    ],
+    "move.powdersnow.target": [
+      63453867,
+      63483038,
+      8,
+      "6edd64b3a177ead00d6de357114d620ac65f520472b390b86cbcdef3dcaf3864"
+    ],
+    "move.psychic.actor": [
+      63522467,
+      63570734,
+      8,
+      "5ac98e05e111db597870bb18a407c5511bdb03be30e62b728aff72d5895d680a"
+    ],
+    "move.psychic.target": [
+      63570836,
+      63607420,
+      8,
+      "6c1a2a8566fdc4eda4a5ff29b32d009d66cb56764c39e2edde8d69f99a563b2e"
+    ],
+    "move.quickattack.target": [
+      63675475,
+      63689748,
+      8,
+      "2f9f714c9dab2310867d3bc077d37d6f3a3bb1798bdf9e8d4da9c692488b7297"
+    ],
+    "move.razorleaf.actor_1": [
+      63689942,
+      63709864,
+      8,
+      "d58a0e79aad81144d1540c7f29b0dd4fde67d99d6ac60f10c0dd3a80fd9b3186"
+    ],
+    "move.razorleaf.actor_2": [
+      63709971,
+      63728001,
+      8,
+      "d5f091e81ad41a9c8fcee7678df9858ab80fb5b5fb60425e36e767058c4d18dd"
+    ],
+    "move.razorleaf.target": [
+      63728107,
+      63746652,
+      8,
+      "08b970c756bd3668d5056ff319fd5a877b5f4205c117d60f73c7c1165b86b699"
+    ],
+    "move.rockthrow.actor": [
+      63746844,
+      63756951,
+      8,
+      "ac1cd232be72764a51e7b4622ff70e536215e6f3e9e3283fd2ff82d06bbf57c5"
+    ],
+    "move.rockthrow.target": [
+      63757057,
+      63774269,
+      8,
+      "aea0c80716e8237999c708641c849a85a574eb6c4a3dbdcd83a8b9e00f56997f"
+    ],
+    "move.seismictoss.actor": [
+      63904088,
+      63930848,
+      8,
+      "94eed0ddec3119068ea9599784fa051f328be2ed827ca7909454711c8d7753a1"
+    ],
+    "move.seismictoss.target": [
+      63930960,
+      63972675,
+      8,
+      "31420f6d7344d3c76d695e81dbdfb6c21eb2a0deae354ad20678ae598565a0e2"
+    ],
+    "move.shadowball.actor": [
+      64012660,
+      64054713,
+      8,
+      "546b8cd54774d61c37c3e16d3a6376fb5cb5e933fc87f96719477b05f5253b56"
+    ],
+    "move.shadowball.target": [
+      64054821,
+      64083678,
+      8,
+      "3875ae127283569e2c2fb7278d2fe3c9ae5d14480f0eecb07295b1d73c6c7540"
+    ],
+    "move.sludgebomb.actor": [
+      64205835,
+      64227835,
+      8,
+      "1b711e778b97cb231adfdd1211e8279a15cfcaf737a8103a5ed1fb2f38daa6f6"
+    ],
+    "move.sludgebomb.target": [
+      64227943,
+      64253259,
+      8,
+      "80e97a28b5439ae1a406eb4e4019d713e1fd6c096fe7f20245cbdd0156aab303"
+    ],
+    "move.stringshot.actor": [
+      64375927,
+      64416258,
+      8,
+      "e42a420410fac443cf099760cd7ee6298b639fcfd75b3c40f21487bd75e8163f"
+    ],
+    "move.stringshot.target": [
+      64416366,
+      64452661,
+      8,
+      "c36dd1537850a1b95ef2de76deb44d948b71d8ce3bc6cfdeb08b1be0f6c31021"
+    ],
+    "move.superfang.actor": [
+      64541506,
+      64562452,
+      8,
+      "e7a5468cfdeb5a46b362446286b3c6be26d3c120207913db2705f2f06c1281b0"
+    ],
+    "move.superfang.target": [
+      64562558,
+      64578854,
+      8,
+      "4243ddeccb51306c1afba5383d4e5c34fe366d1b4be751a2b4d3633e22787f03"
+    ],
+    "move.thunderbolt.actor": [
+      64804810,
+      64832308,
+      8,
+      "67f5dbf608eba5dcb312330d3d442ace2225bcaa5cd9cabc3306ebe8a43d02e5"
+    ],
+    "move.thunderbolt.target": [
+      64832418,
+      64872544,
+      8,
+      "e3c6e992a2d38ac14b2aca34445688faf504ec868d3496d80f7491b558705b0c"
+    ],
+    "move.thundershock.actor": [
+      64872745,
+      64894673,
+      8,
+      "d8cc14eb88b30079d4e8a658ae9d79b5cd8102409f8ae7905223cbcac907b578"
+    ],
+    "move.thundershock.target": [
+      64894785,
+      64911462,
+      8,
+      "ab75d8b5ac4305afbd3ba54fa675f7faa0f16780e43a3a5de95feaec0120311d"
+    ],
+    "move.watergun.actor": [
+      64976078,
+      65018216,
+      8,
+      "4ab2ec581b20e9f929da022eabd613b3da0f20fbc79509b7c73117848e59346e"
+    ],
+    "move.watergun.target": [
+      65018320,
+      65053451,
+      8,
+      "16be7f334268d0bc5f8dc252547d8088efdd587cd0cfd5a1a64cc0ed322fcffb"
+    ]
+  },
+  "url": "https://cdn.modrinth.com/data/MdwFAVRL/versions/PdOzYHKU/Cobblemon-fabric-1.8.4%2B1.21.1.jar"
+}

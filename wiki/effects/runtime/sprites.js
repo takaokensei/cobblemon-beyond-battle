@@ -1,0 +1,108 @@
+import {InstancedBufferAttribute,InstancedBufferGeometry,Mesh,NearestFilter,PlaneGeometry,ShaderMaterial,Texture} from 'three';
+import {readEntry} from './resource.js';
+import textures from '../generated/textures.json' with {type:'json'};
+
+// Painter uses a full-bright cutout quad. Keep positions in the shared scene
+// basis and expand in camera space so turning the stage never changes a path.
+const vertexShader=`
+attribute vec4 centerTurn, extentUV, tileAlpha;
+attribute vec3 tint;
+varying vec2 tex;
+varying vec4 ink;
+void main(){
+  vec4 p=modelViewMatrix*vec4(centerTurn.xyz,1.);
+  float a=centerTurn.w;
+  p.xy+=mat2(cos(a),sin(a),-sin(a),cos(a))*(position.xy*2.*extentUV.xy)*length(modelViewMatrix[0].xyz);
+  gl_Position=projectionMatrix*p;
+  tex=extentUV.zw+vec2(uv.x,1.-uv.y)*tileAlpha.xy;
+  ink=vec4(tint,tileAlpha.z);
+}`;
+const fragmentShader=`
+uniform sampler2D sheet;
+uniform bool ready;
+varying vec2 tex;
+varying vec4 ink;
+void main(){
+  if(!ready)discard;
+  vec4 pixel=texture2D(sheet,tex);
+  if(pixel.a*ink.a<.1)discard;
+  gl_FragColor=pixel*ink;
+}`;
+const cache=new Map();
+function acquire(path){
+  let entry=cache.get(path);
+  if(!entry){
+    entry={refs:0};
+    entry.promise=readEntry(textures,path).then(async bytes=>{
+      const image=await createImageBitmap(new Blob([bytes],{type:'image/png'}));
+      const map=new Texture(image);
+      map.generateMipmaps=map.flipY=false;
+      map.magFilter=map.minFilter=NearestFilter;
+      map.needsUpdate=true;
+      if(!entry.refs){image.close();map.dispose()}
+      return map;
+    });
+    cache.set(path,entry);
+  }
+  entry.refs++;
+  return entry;
+}
+export function sprites(parent,path,limit,redraw){
+  const geometry=new InstancedBufferGeometry();
+  const plane=new PlaneGeometry(1,1);
+  geometry.setIndex(plane.index);
+  for(const k of ['position','uv'])geometry.setAttribute(k,plane.attributes[k]);
+  const attr=(key,n)=>{
+    const a=new InstancedBufferAttribute(new Float32Array(limit*n),n);
+    geometry.setAttribute(key,a);
+    return a;
+  };
+  const pos=attr('centerTurn',4),size=attr('extentUV',4),tile=attr('tileAlpha',4),color=attr('tint',3);
+  const material=new ShaderMaterial({vertexShader,fragmentShader,transparent:true,
+    uniforms:{sheet:{value:null},ready:{value:false}}});
+  const mesh=new Mesh(geometry,material);
+  mesh.frustumCulled=false;
+  mesh.visible=false;
+  parent.add(mesh);
+  let entry,dead=false,count=0;
+  function request(){
+    if(entry||dead||typeof createImageBitmap==='undefined')return;
+    entry=acquire(path);
+    entry.promise.then(map=>{
+      if(dead)return;
+      material.uniforms.sheet.value=map;
+      material.uniforms.ready.value=true;
+      redraw?.();
+    }).catch(()=>{if(!dead){mesh.userData.unavailable=true;redraw?.()}});
+  }
+  material.addEventListener('dispose',()=>{
+    if(dead)return;
+    dead=true;
+    if(entry && !--entry.refs){
+      cache.delete(path);
+      const map=material.uniforms.sheet.value;
+      map?.image.close();
+      map?.dispose();
+    }
+  });
+  return {
+    mesh,
+    reset(){count=0;mesh.visible=false},
+    put(p,w,h,angle,rgb,x=0,y=0,dx=1,dy=1,alpha=1){
+      if(count>=limit || !(w>0 && h>0 && alpha>0))return;
+      pos.setXYZW(count,p.x,p.y,p.z,angle);
+      size.setXYZW(count,w,h,x,y);
+      tile.setXYZW(count,dx,dy,alpha,0);
+      color.setXYZ(count++,(rgb>>16&255)/255,(rgb>>8&255)/255,(rgb&255)/255);
+    },
+    flush(){
+      geometry.instanceCount=count;
+      mesh.visible=count>0;
+      if(count){
+        request();
+        for(const a of [pos,size,tile,color])a.needsUpdate=true;
+      }
+      return count;
+    }
+  };
+}

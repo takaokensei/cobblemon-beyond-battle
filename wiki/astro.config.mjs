@@ -1,3 +1,4 @@
+import './effects/check.mjs';
 import { groups } from './src/data/site.mjs';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';

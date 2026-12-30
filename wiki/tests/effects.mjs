@@ -1,0 +1,58 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {Group,Vector3} from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {previews} from '../src/data/mod.mjs';
+import moves from '../src/data/moves-index.json' with {type:'json'};
+import sounds from '../src/data/audio-index.json' with {type:'json'};
+import textures from '../effects/generated/textures.json' with {type:'json'};
+import {stageContext} from '../effects/runtime/context.js';
+import {flame} from '../effects/renderers/flame.js';
+import {compile} from '../effects/runtime/expression.js';
+import '../effects/check.mjs';
+
+assert.equal(compile('math.sin(90) * (v.particle_age < 1 ? 3 : 2)')({particle_age:.5}),3);
+for(const bad of ['window.alert(1)','v.age=5','math.constructor(1)','v.foo.bar'])assert.throws(()=>compile(bad));
+const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+let attacks=0;
+for(const {id,track,kind} of previews){
+  if(kind!=='attack')continue;
+  const move=moves[track];
+  assert.ok(move.family && move.release<=move.hit && move.hit<=move.end,track);
+  const bytes=await readFile('public/previews/'+id+'.glb');
+  const {scene}=await loader.parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length),'');
+  const pivot=new Group();
+  pivot.add(scene);
+  const world=stageContext(pivot,scene,new Group());
+  world.frame(move,new Vector3(1,1,1));
+  assert.ok(world.locate(move),id+' '+track);
+  world.aim(move);
+  assert.ok(world.launch.distanceTo(world.target)>.01,id+' '+track);
+  for(const [at,key] of move.sounds)assert.ok(at>=0 && sounds.assets[key],track+' '+key);
+  if(move.emitters.length){
+    const definitions=JSON.parse(await readFile('effects/generated/particles/'+track+'.json'));
+    for(const [,key] of move.emitters)assert.ok(definitions[key],key);
+    for(const def of Object.values(definitions))if(def.texture)assert.ok(textures.assets[def.texture]);
+  }
+  attacks++;
+}
+const parent=new Group(),fire=flame(parent,.22);
+const start=new Vector3(.1,.2,0),end=new Vector3(0,0,-1.65);
+const frames=t=>{
+  const count=fire(start,end,t,true);
+  assert.ok(count<=432 && count>0);
+  return parent.children.filter(o=>o.isMesh).map(({geometry:g})=>{
+    const positions=g.attributes.centerTurn.array.slice(0,4*g.instanceCount);
+    assert.ok(positions.every(Number.isFinite));
+    return positions;
+  });
+};
+const [jet]=frames(.401);
+assert.ok(new Vector3().fromArray(jet).distanceTo(start)<.03);
+const shot=frames(.89);
+frames(1.34);
+assert.deepEqual(frames(.89),shot);
+assert.equal(fire(start,end,.89,false),0);
+assert.ok(parent.children.every(o=>!o.visible));
+console.log(attacks,'attack sockets and timelines, indexed assets, expression boundaries and deterministic flame buffers passed');

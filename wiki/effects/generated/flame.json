@@ -1,0 +1,34 @@
+{
+  "emitters": [],
+  "end": 1.6,
+  "family": "flame",
+  "hit": 0.6,
+  "palette": [
+    16774835,
+    16771186,
+    16763904,
+    16746240,
+    16729856,
+    10690304
+  ],
+  "release": 0.4,
+  "renderer": "FlameShow.kt + Blast.kt",
+  "sounds": [
+    [
+      0,
+      "move.flamethrower.actor",
+      0.8,
+      1
+    ],
+    [
+      0.6,
+      "move.flamethrower.target",
+      0.8,
+      1
+    ]
+  ],
+  "source": "../src/main/resources/data/companions/companions/moves/flamethrower.json",
+  "status": "Partially supported",
+  "timing": "ticks",
+  "web": "flame"
+}

@@ -1,0 +1,443 @@
+{
+  "assets": {
+    "textures/particle/generic/bigfist": [
+      92814500,
+      92815250,
+      8,
+      "dd607f941bb0371116bad7f6529554169f9a327cdccbdd0906513eedd9be7104"
+    ],
+    "textures/particle/generic/bite": [
+      92815348,
+      92816017,
+      8,
+      "4deb1cc8391fd5a5de01a867cb792ed498326cc2618ba0e2e6e0badb31cf0524"
+    ],
+    "textures/particle/generic/bubble/smallbubble": [
+      92819478,
+      92819681,
+      8,
+      "e11a87dc5f2f75a8a15101e839cf517540362bcdb6168ffcd03c5ed20e705615"
+    ],
+    "textures/particle/generic/cut": [
+      92824571,
+      92824828,
+      8,
+      "b87332c5a3431358449b9aa3a92d1169e68b6065c2eaf298fec6481609bcbb84"
+    ],
+    "textures/particle/generic/electricity/bolt": [
+      92826721,
+      92830044,
+      8,
+      "d1e0fa40f6075b9b1d41ee4b8d987226bd2a71faed6b00489855c6ea29f2a025"
+    ],
+    "textures/particle/generic/electricity/boltsheet": [
+      92835784,
+      92841081,
+      8,
+      "d27de6849a18b148b8b5d598a44d63235f0b8d944caf835df79caf597e2f2886"
+    ],
+    "textures/particle/generic/electricity/electricity_yellow": [
+      92841641,
+      92841954,
+      8,
+      "defa91f381ef9dcfb3a0cb598e7a300a6eef89c0842dc27096f60b9f00d7056d"
+    ],
+    "textures/particle/generic/fang": [
+      92843110,
+      92843466,
+      8,
+      "b674c496040c5737d497e364f4e0350a490667a167d47a422f4d6d8cef003d82"
+    ],
+    "textures/particle/generic/fire/cloudyfire_white": [
+      92843677,
+      92843978,
+      8,
+      "d6587572f6836799e38e79c1b392fca20a9762b488092415b4ca47ad4de7ddcf"
+    ],
+    "textures/particle/generic/fire/ember": [
+      92844082,
+      92844245,
+      8,
+      "b35152fd741081f49f01f736a45d7a14476b48323b7f19feec27ab3cf045eaa3"
+    ],
+    "textures/particle/generic/goo/acidsplash": [
+      92846991,
+      92847195,
+      8,
+      "ff15888f4113d108c9dbeae5a4ad645beecd97c1b74fc72c0a2ca156cdfc6865"
+    ],
+    "textures/particle/generic/goo/sludgesplash": [
+      92848422,
+      92848617,
+      8,
+      "6eae4e20783306ac56801139017674d3a251431e83bd4b51214d5c6a1dad0334"
+    ],
+    "textures/particle/generic/grab": [
+      92848715,
+      92850210,
+      8,
+      "b52b7bc00960dddb45fae1c5fc8635f7cf13cfe6a5b5a1ade615664f0ee69ee6"
+    ],
+    "textures/particle/generic/grass/razorleaf": [
+      92851196,
+      92851413,
+      8,
+      "6af0eb5b6db18a323847896fa916e7b7b8da6edce755d489df589692e01496f8"
+    ],
+    "textures/particle/generic/grass/razorleaf_white": [
+      92851528,
+      92851725,
+      8,
+      "d02d4eff03af15a327cdbb7a50f1427140691f96060a82fca95fc1f1dfa8860e"
+    ],
+    "textures/particle/generic/hit_yellow": [
+      92854634,
+      92855052,
+      8,
+      "35b11b2bb005460926dd57fd5e23fdbcb889893c00c01354200fcbc5fb126e50"
+    ],
+    "textures/particle/generic/hollowfist": [
+      92855156,
+      92855495,
+      8,
+      "96604c8bf504d25cec894de5b0c90e2a8748e9668314de3fc581f0722d95e989"
+    ],
+    "textures/particle/generic/ice/iceshard": [
+      92855696,
+      92855922,
+      8,
+      "80939e3d82312c8df24ec9f2a1d97dac1c08d03593ebe7029ec5714c41e3bd9a"
+    ],
+    "textures/particle/generic/impact/impact_dragon": [
+      92857266,
+      92857512,
+      8,
+      "19d672e1536953470f9faecb6cf1a74f1c8d86354a81eb7b74da46fb40482b45"
+    ],
+    "textures/particle/generic/impact/impact_electric": [
+      92857628,
+      92857836,
+      8,
+      "4e340ecbce84040eb523eeee958e064567cb8054462ac631a97d7c1cd7f2b6c8"
+    ],
+    "textures/particle/generic/impact/impact_fairy": [
+      92857949,
+      92858121,
+      8,
+      "bb461d3a454c7254ca1c4e3fe39f1684e2183012a7f4837980118818b3bd17e1"
+    ],
+    "textures/particle/generic/impact/impact_fighting": [
+      92858237,
+      92858408,
+      8,
+      "ee67c13c90f0685839fcd86e4ddae1699e3e16f41622f786de4954bcde6dc539"
+    ],
+    "textures/particle/generic/impact/impact_ghost": [
+      92859189,
+      92859409,
+      8,
+      "e3f3434e69f3ffb41f93194f17c58d8e335fae3bd1ebd676c4ed0de244dbb1a8"
+    ],
+    "textures/particle/generic/impact/impact_ground": [
+      92860141,
+      92860337,
+      8,
+      "a7e8782f4fe510adc5ee1658901df0e82868f37057959fac67b87430c66a9482"
+    ],
+    "textures/particle/generic/impact/impact_ice": [
+      92860448,
+      92860670,
+      8,
+      "e4990a1d6add6fb44b17843fa99a0b5a04a5365a9ccffbeee2e678bd181bd40b"
+    ],
+    "textures/particle/generic/impact/impact_rock": [
+      92861691,
+      92861962,
+      8,
+      "bba1971241da2ea30fc7fe05a4098c61244f62d8cecfe679f9f11d4b477e434d"
+    ],
+    "textures/particle/generic/impact/impact_rock_white": [
+      92862080,
+      92862351,
+      8,
+      "968f9c3956f6315085536d17e2b5dca42bfb185ab4bafdee54198e52610e82ef"
+    ],
+    "textures/particle/generic/impact/impact_water": [
+      92862840,
+      92863039,
+      8,
+      "8f87205cb9721b811eb4cc8e7e8ae390252225c5297d516fcb3cd5ffa2c1bfe5"
+    ],
+    "textures/particle/generic/large_rock": [
+      92863143,
+      92864208,
+      8,
+      "70b7d5f260a4cd6f4066f9a7a91ec68c987c9a4d2968fa7d7770cc7bc5ac963b"
+    ],
+    "textures/particle/generic/minihit": [
+      92864770,
+      92864949,
+      8,
+      "59da5ef3c93474f7813220f49cef28aab7db02e38d5a0b3f79b0ffc781d82b12"
+    ],
+    "textures/particle/generic/mud/mudsplash": [
+      92865465,
+      92865660,
+      8,
+      "6047695b016deb86180b8c306a63e7924e32f99849876c923edbac7c95ab874d"
+    ],
+    "textures/particle/generic/orb/mediumfadeorb": [
+      92868489,
+      92868693,
+      8,
+      "e7694549ed45c8a81158dedceac1a4e988ff38bfd76fdd6a535fae113d13c52e"
+    ],
+    "textures/particle/generic/orb/scaling": [
+      92869211,
+      92869307,
+      8,
+      "e7ad3293ebef5c287a4414c139a4187031b91a157f6b1222dda5da15a2d83a95"
+    ],
+    "textures/particle/generic/orb/scalingshaded": [
+      92869418,
+      92869554,
+      8,
+      "86871fb102c83437dbf366b9325c1d198779f0503b762dcbb1bfd9bc64f4bdc5"
+    ],
+    "textures/particle/generic/orb/smokeorb": [
+      92869920,
+      92870107,
+      8,
+      "a9469811cec98efda7778f13c444151dc695bc6bbb36d5c30bd234bf2389083f"
+    ],
+    "textures/particle/generic/orb/xsfadeorb": [
+      92870704,
+      92870834,
+      8,
+      "31936bab8e5615c5be6bb8422aa2f9e2f03db47416f5d6606e90373dca8e86b7"
+    ],
+    "textures/particle/generic/orb/xsfadeorblite": [
+      92870945,
+      92871060,
+      8,
+      "394770cfc68abb059b2cbdecaf47da1b1a89133c17e1f350e225f4da03607631"
+    ],
+    "textures/particle/generic/psychic/psyring1": [
+      92872991,
+      92873200,
+      8,
+      "273943feb2b58d034f2d1f69220eeb22e1c179e7e02cb7cb0db6002cff070afc"
+    ],
+    "textures/particle/generic/psychic/psyring2": [
+      92873310,
+      92873528,
+      8,
+      "8b7673684b9b12415c37ddb0efa12ad716c9825730462bacc759c1cba1377731"
+    ],
+    "textures/particle/generic/psychic/psyspiral": [
+      92873639,
+      92874165,
+      8,
+      "9c92426215ca22c14b488cb040ec0444fc976859b719f2a6023a86e12e214d71"
+    ],
+    "textures/particle/generic/psychic/psyswirl": [
+      92874275,
+      92874491,
+      8,
+      "966b7af6eba860a8c439e1f79c66acf74f61b79f07904deb20568417d0ab2d61"
+    ],
+    "textures/particle/generic/quickattack_dashlines": [
+      92875056,
+      92875136,
+      8,
+      "4391acc335b3a17d15c1a66da579455792284bf3a9c5cc23883e7c46b0c65a7f"
+    ],
+    "textures/particle/generic/ring/giantring_white": [
+      92875346,
+      92875741,
+      8,
+      "301c6c4fa7ea7b4930a556956f041cfe57247e06fd168792f8382701720c5cd7"
+    ],
+    "textures/particle/generic/ring/largering": [
+      92877709,
+      92877976,
+      8,
+      "ad260a5fcdc08bdb4c2b08cbb6c6aff194106c436e391c84eb3e850ac956b336"
+    ],
+    "textures/particle/generic/ring/mediumring": [
+      92878496,
+      92878711,
+      8,
+      "837d3e069bd0bb964e1eb0ff66a330640d3812fe33db3be78dd1339933ae1365"
+    ],
+    "textures/particle/generic/ring/xlring": [
+      92880291,
+      92880643,
+      8,
+      "529f1719c930ff96b06341c6e36e1164cc2a41f33b0d87556e074960659aad2f"
+    ],
+    "textures/particle/generic/scratch": [
+      92882702,
+      92883056,
+      8,
+      "d757891e82d11cc34c3dd061ad81638d1f7da7292e5913e40dbb1e043d3b838a"
+    ],
+    "textures/particle/generic/scratch_yellow": [
+      92883164,
+      92883518,
+      8,
+      "63b4851f3ba607f9a97069ad6713e397799cde52d304b1baf9e20de607691a4b"
+    ],
+    "textures/particle/generic/sparkle/glowingsparkle_cyan": [
+      92892145,
+      92892275,
+      8,
+      "d6a1be552df9e31639aa6a015a0a6caa0a39c0cc839b98037b5de3c3b9e1d751"
+    ],
+    "textures/particle/generic/sparkle/mediumsparkle": [
+      92892891,
+      92893027,
+      8,
+      "f4c290e48618c10c4836c5a980fa088909b60dfb4d372358b306d510653b4357"
+    ],
+    "textures/particle/generic/sparkle/sparkle": [
+      92893818,
+      92893929,
+      8,
+      "38724a196c4489f109d2b307c54fe655fdb4b9590c22ff7257f025c5563705ca"
+    ],
+    "textures/particle/generic/spike": [
+      92894867,
+      92895318,
+      8,
+      "f17561d3957f876cb9faaf0e4622a9e685ab9877872fda7f72aa5df2982845fa"
+    ],
+    "textures/particle/generic/status/infatuation_heart": [
+      92897236,
+      92897433,
+      8,
+      "79eed8e332671f9b4c9cf3abe5b3f944dca15ea8b0d72ecd3b99ee912a3d4599"
+    ],
+    "textures/particle/generic/steamfast_center": [
+      92898831,
+      92899156,
+      8,
+      "70f122604ef80840ef1f5dc20324bb72cc2d70eb3e6c85c2555be5504d4f0a28"
+    ],
+    "textures/particle/generic/swipe": [
+      92899255,
+      92899449,
+      8,
+      "dff78ceed2afe27a98f4903d5edb69552ec1341fda16cd6ce5e26edd7a8a8745"
+    ],
+    "textures/particle/generic/water/fishsplash": [
+      92902450,
+      92902634,
+      8,
+      "163fdb77ceed502cb64b73c73cdbf2001f73529f3effbfdd23358236c3b7a9e3"
+    ],
+    "textures/particle/generic/water/giantsplash": [
+      92902745,
+      92903101,
+      8,
+      "6e8380e10a9a547c7e069f14b30cc848b01ecd8e29a740e4ebe7021d72c2f672"
+    ],
+    "textures/particle/generic/water/splash": [
+      92903840,
+      92903930,
+      8,
+      "cdaa743676eeae3fbd4f1fc4db6e112abdb1a60ba939f3ecf78082119406518d"
+    ],
+    "textures/particle/generic/white": [
+      92905800,
+      92905861,
+      8,
+      "4811fd8f1a90c87e397c2f005defa5db19dd4a3748ef9879840cad359aa74190"
+    ],
+    "textures/particle/generic/wrap": [
+      92905959,
+      92906479,
+      8,
+      "90c89dae89746c207f1061c51869c8dcfe13906c86b5c0e0c249ca94af45885c"
+    ],
+    "textures/particle/invisible": [
+      92906574,
+      92906633,
+      8,
+      "e5f573e519a559afaf5b632267663dace9da804bc0f59570b6f5e5dfa085a88e"
+    ],
+    "textures/particle/moves/eggbomb_egg": [
+      92907186,
+      92907604,
+      8,
+      "4f1f367232a9a3e3ba26a67771281d65db77c32e57f6771174d24a17fb993d1b"
+    ],
+    "textures/particle/moves/lick": [
+      92908382,
+      92908617,
+      8,
+      "551d188e08c25b7a07ff80a05eac2bf6d189cdd885b58b412c2a7ceed903e67b"
+    ],
+    "textures/particle/moves/mudbomb": [
+      92909075,
+      92909237,
+      8,
+      "cbd607f6347cdd0269cad67dd69f4f4c3e4741b301d26d14d005caa2f91ab827"
+    ],
+    "textures/particle/moves/psychichit": [
+      92912779,
+      92919702,
+      8,
+      "ecd9d00352f9d6d994dbdbde913e88f11184beb3f2b0589d6c2ef1344f2807b2"
+    ],
+    "textures/particle/moves/psychichit_small": [
+      92919810,
+      92921572,
+      8,
+      "b4c156f81dc219a7dd80cbe0daead874e885218cb1a4156c657217da046cfcc9"
+    ],
+    "textures/particle/moves/psychicsend": [
+      92921675,
+      92924668,
+      8,
+      "4517ed0c637001c93e8587e1c4444fc4ebfc76be64acf5141a7289c06de29463"
+    ],
+    "textures/particle/moves/shadowball_impact": [
+      92925681,
+      92927351,
+      8,
+      "6f010c772d9ef36133f4b7d64d428c42ea83e6502bfe24a3ca42d8a93071fd24"
+    ],
+    "textures/particle/moves/sludgebomb": [
+      92927453,
+      92927633,
+      8,
+      "96c3db57ff1a52a77c75c752a62271a974a6ad8db8dbdc308477fb77c24fb107"
+    ],
+    "textures/particle/vanilla/big_smoke_white": [
+      92940280,
+      92940765,
+      8,
+      "48cdd9c5056ab02a7e76b1b93feb7752822061d5d0c6d0287ab079df410cca16"
+    ],
+    "textures/particle/vanilla/critical_hit": [
+      92941612,
+      92941702,
+      8,
+      "829517040e4afea966485d3082400f237ec1a54bddfcc6f1ee89334481792ddf"
+    ],
+    "textures/particle/vanilla/generic": [
+      92942946,
+      92943071,
+      8,
+      "91b3de4b9632f7b9e8375684da7015c6fa7bff4c5d0768eee655588bbd45cb1f"
+    ],
+    "textures/particle/vanilla/spiral": [
+      92944746,
+      92944946,
+      8,
+      "63f006069c67ae775574346ce6ec760dc16b0523460865b8e842db7be9d4a734"
+    ]
+  },
+  "url": "https://cdn.modrinth.com/data/MdwFAVRL/versions/PdOzYHKU/Cobblemon-fabric-1.8.4%2B1.21.1.jar"
+}
