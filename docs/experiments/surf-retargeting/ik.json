@@ -1,0 +1,112 @@
+[
+  {
+    "case": "short",
+    "solver": "ccd",
+    "error": 0.003954047180101338,
+    "steps": 24,
+    "us": 495,
+    "drift": 3.8578840555469895e-07,
+    "flips": 0,
+    "limits": 0,
+    "change": 0.010196258905343088
+  },
+  {
+    "case": "short",
+    "solver": "fabrik",
+    "error": 0.001092414104409993,
+    "steps": 2,
+    "us": 26,
+    "drift": 4.8902734972600115e-08,
+    "flips": 0,
+    "limits": 0,
+    "change": 0.009905602996958938
+  },
+  {
+    "case": "mirrored",
+    "solver": "ccd",
+    "error": 0.003954047180101338,
+    "steps": 24,
+    "us": 286,
+    "drift": 3.8578840555469895e-07,
+    "flips": 0,
+    "limits": 0,
+    "change": 0.010196258905343088
+  },
+  {
+    "case": "mirrored",
+    "solver": "fabrik",
+    "error": 0.001092414104409993,
+    "steps": 2,
+    "us": 8,
+    "drift": 4.8902734972600115e-08,
+    "flips": 0,
+    "limits": 0,
+    "change": 0.009905602996958938
+  },
+  {
+    "case": "long",
+    "solver": "ccd",
+    "error": 0.0007439681788449049,
+    "steps": 5,
+    "us": 466,
+    "drift": 5.701169383809379e-08,
+    "flips": 0,
+    "limits": 0,
+    "change": 0.010008912806864046
+  },
+  {
+    "case": "long",
+    "solver": "fabrik",
+    "error": 0.07254071249572033,
+    "steps": 24,
+    "us": 87,
+    "drift": 4.863296984569665e-08,
+    "flips": 1,
+    "limits": 0,
+    "change": 0.010569254710271184
+  },
+  {
+    "case": "outside",
+    "solver": "ccd",
+    "error": 0.47176449248459085,
+    "steps": 24,
+    "us": 280,
+    "drift": 1.4568407791237803e-07,
+    "flips": 0,
+    "limits": 0,
+    "change": 0.006830791054297922
+  },
+  {
+    "case": "outside",
+    "solver": "fabrik",
+    "error": 0.4761231725883066,
+    "steps": 24,
+    "us": 33,
+    "drift": 1.1320079318366538e-07,
+    "flips": 0,
+    "limits": 0,
+    "change": 0.006820934660455779
+  },
+  {
+    "case": "straight",
+    "solver": "ccd",
+    "error": 0.003910294484591292,
+    "steps": 8,
+    "us": 89,
+    "drift": 9.689987745531425e-08,
+    "flips": 0,
+    "limits": 0,
+    "change": 0.009819652214258007
+  },
+  {
+    "case": "straight",
+    "solver": "fabrik",
+    "error": 0.0033232360625932876,
+    "steps": 2,
+    "us": 5,
+    "drift": 2.7168188143633643e-08,
+    "flips": 0,
+    "limits": 0,
+    "change": 0.00985552136343601
+  }
+]

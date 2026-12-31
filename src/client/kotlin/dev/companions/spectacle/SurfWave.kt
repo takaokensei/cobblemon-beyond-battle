@@ -110,6 +110,10 @@ object SurfWave {
                 val species = actor.pokemon.species.showdownId()
                 val group = "companions_$species"
                 val clip = BedrockAnimationRepository.tryGetAnimation(group, "animation.$group.surf")
+                    // Generated entries are emitted only for rigs with one compatible model.
+                    // The experiment pack is absent from normal builds until visual approval.
+                    ?: BedrockAnimationRepository.tryGetAnimation("companions_surf_generated",
+                        "animation.companions_surf_generated.$species")
                     ?: BedrockAnimationRepository.tryGetAnimation("companions_surf",
                         "animation.companions_surf.surf") ?: return
                 pose = state
