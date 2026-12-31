@@ -4,6 +4,11 @@
       "build": "5c1542fa03de7a152a080a13cc5e9bc43eae80cd",
       "status": "redo",
       "reason": "Shell obscures the target and fills the frame."
+    },
+    {
+      "build": "5793b30e8954cdc2203c40eeac895647763e0e67",
+      "status": "redo",
+      "reason": "Frames 1/16/30/40/56. Wave hits visibly without a contact event. Shell partially masks the husk during recovery."
     }
   ],
   "greninja-watershuriken": [
@@ -11,6 +16,11 @@
       "build": "5c1542fa03de7a152a080a13cc5e9bc43eae80cd",
       "status": "redo",
       "reason": "Body exits the right edge at launch."
+    },
+    {
+      "build": "5793b30e8954cdc2203c40eeac895647763e0e67",
+      "status": "redo",
+      "reason": "Frames 1/12/14/33/45. Throw and recovery fit, then follow AI brings feet outside the frame at 83. Repeated images."
     }
   ],
   "dragonite-dracometeor": [
@@ -18,6 +28,11 @@
       "build": "5c1542fa03de7a152a080a13cc5e9bc43eae80cd",
       "status": "redo",
       "reason": "Body cut off at the start and meteor particles above the frame."
+    },
+    {
+      "build": "5793b30e8954cdc2203c40eeac895647763e0e67",
+      "status": "redo",
+      "reason": "Frames 1/45/67/89/120. Upper trails clipped. Husk dies before the visible landing. Possible mod timing mismatch. Body faces away."
     }
   ],
   "dragonite-hyperbeam": [
@@ -25,6 +40,11 @@
       "build": "5c1542fa03de7a152a080a13cc5e9bc43eae80cd",
       "status": "redo",
       "reason": "Published pilot starts with the tail outside the right edge."
+    },
+    {
+      "build": "5793b30e8954cdc2203c40eeac895647763e0e67",
+      "status": "redo",
+      "reason": "Frames 1/30/37/40/66. Tail now fits but Dragonite faces away during the windup and snaps around on release."
     }
   ]
 }

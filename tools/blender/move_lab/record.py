@@ -52,7 +52,7 @@ def framing(pairs):
             depth = min(12, 5 + size)
             focus = min(3, max(1, size * .55))
             if move in ("dracometeor", "thunder", "blizzard", "eruption"):
-                depth, focus = 13, 5
+                depth, focus = 14, 9
             elif moves[move]["family"] in ("wave", "beam", "bolt") or move == "surf":
                 depth = max(9, depth)
             views["MOVE_LAB_VIEW_" + pair.replace("-", "_")] = f"{depth},{focus}"
@@ -99,10 +99,6 @@ def record(pairs):
     build = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     temp = lab.run("probe")
     env = dict(os.environ, MOVE_LAB_CASTS=",".join(pairs), **framing(pairs))
-    run = temp / "run"
-    run.mkdir(exist_ok=True)
-    (run / "options.txt").write_text("renderDistance:4\nsimulationDistance:5\ngraphicsMode:0\n"
-                                     "particles:0\nenableVsync:false\nbobView:false\npauseOnLostFocus:false\n")
     for name in ("HYDRO_PROBE", "THUNDER_PROBE", "THUNDER_HOLD"):
         env.pop(name, None)
     gradle = ["cmd", "/c", "gradlew.bat"] if os.name == "nt" else ["bash", "gradlew"]

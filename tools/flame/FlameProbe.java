@@ -36,9 +36,12 @@ public final class FlameProbe implements ClientModInitializer {
             String actor = pair.substring(0, pair.indexOf('-'));
             // Keep the same separation for the order. Move both subjects back together.
             double depth = framing(pair)[0];
-            return new Scene(pair, actor + " level=80", new class_243(-2.45, 0, depth - .6),
+            return new Scene(pair, actor + " level=80", new class_243(-2.45, 0, depth + (pair.endsWith("-surf") ? 1.8 : -.6)),
                 new class_243(2.5, 1, depth), 120, "time set 6000", "weather clear",
-                "summon husk {3.0 0.0 " + (depth + .5) + "} {NoAI:1b,PersistenceRequired:1b}");
+                "gamerule doMobLoot false",
+                "summon husk {3.0 0.5 " + (depth + .5) + "} {NoAI:1b,PersistenceRequired:1b}",
+                "attribute @e[type=husk,limit=1] minecraft:generic.max_health base set 100",
+                "data merge entity @e[type=husk,limit=1] {Health:100.0f}");
         }).toList();
     }
     private static final List<Scene> SCENES = REPLAYS != null ? replays() : THUNDER ? List.of(
@@ -71,6 +74,17 @@ public final class FlameProbe implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             if (!entered && mc.method_1530() && mc.method_18506() == null && mc.field_1755 != null && ++seen >= 8) {
                 entered = true;
+                // Apply to the disposable client after startup, before loading its world.
+                if (REPLAYS != null) {
+                    var options = mc.field_1690;
+                    options.method_42503().method_41748(4);
+                    options.method_42510().method_41748(5);
+                    options.method_42534().method_41748(class_5365.field_25427);
+                    options.method_42475().method_41748(class_4066.field_18197);
+                    options.method_42433().method_41748(false);
+                    options.method_42448().method_41748(false);
+                    options.field_1837 = false;
+                }
                 mc.method_41735().method_41895("Flame_World", MinecraftServer.field_17704, class_5285.field_40367,
                     class_5317::method_41598, mc.field_1755);
             }
@@ -82,6 +96,9 @@ public final class FlameProbe implements ClientModInitializer {
             tick++;
             var now = SCENES.get(scene);
             var p = mc.field_1724;
+            if (REPLAYS != null && tick == 1) {
+                mc.field_1690.method_41808().method_41748(now.aim.field_1350 >= 13 ? 90 : 70);
+            }
             // The order needs the crosshair on the target. After it, the view moves to show both ends of the jet.
             var focus = tick < (REPLAYS == null ? 61 : 60) ? now.aim : now.aim.method_35590(now.partner.method_1031(0, 1, 0), 0.5);
             if (REPLAYS != null && tick >= 60) {
@@ -96,7 +113,12 @@ public final class FlameProbe implements ClientModInitializer {
             // companion can walk back to the trainer and obscure the camera.
             if (REPLAYS != null && tick == 59) {
                 var current = partner;
-                mc.method_1576().execute(() -> current.method_5977(false));
+                mc.method_1576().execute(() -> {
+                    System.out.println("FLAME release " + now.name + " held=" + current.method_5987()
+                        + " dx=" + (current.method_23317() - base.field_1352 - now.partner.field_1352)
+                        + " dz=" + (current.method_23321() - base.field_1350 - now.partner.field_1350));
+                    current.method_5977(false);
+                });
             }
             if (tick == 58) class_304.method_1420(class_3675.method_15985(71, 0)); // G via KeyMapping.click
             // THUNDER_HOLD=1 keeps the key down until the charge is full.
@@ -152,9 +174,6 @@ public final class FlameProbe implements ClientModInitializer {
             partner = mon.sendOut(p.method_51469(), at.method_1019(now.partner), null, e -> kotlin.Unit.INSTANCE);
             if (REPLAYS != null) {
                 partner.method_5977(true);
-                partner.method_36456(-83f);
-                partner.method_5847(-83f);
-                partner.field_6283 = -83f;
             }
             System.out.println("FLAME scene " + now.name);
             base = at;
