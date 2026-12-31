@@ -8,6 +8,20 @@ Work as the animation tools engineer and gameplay developer. Build and evaluate 
 
 **Success from the player's perspective.** From the usual camera behind the trainer, the player can tell that the partner gathers its weight and sends the wave forward. A second partner with different proportions looks balanced and moves in its own way. Both remain synchronized with the same wave. Canceling the order leaves neither partner stuck in a pose.
 
+## Primary design reference — Spore and motion retargeting
+
+Start with the animation system developed for **Spore** at Maxis. The broader field is **procedural animation**. The specific problem here is **motion retargeting** — preserving the intent and style of an action when the target skeleton has different proportions, joints or limbs.
+
+Chris Hecker, Bernd Raabe, Ryan W. Enslow, John DeWeese, Jordan Maynard and Kees van Prooijen. *[Real-time Motion Retargeting to Highly Varied User-Created Morphologies](https://doi.org/10.1145/1360612.1360626)*. ACM Transactions on Graphics 27(3), SIGGRAPH 2008. [Read the full paper (PDF)](https://www.cmlab.csie.ntu.edu.tw/~ming/images/new_reference_papers_ICG/Proj_10_Sporeanim-siggraph08_Real-time%20Motion%20Retargeting.pdf).
+
+Spore had to animate creatures that players could invent after the game shipped. Its authors represented relationships between body parts and the style of the motion independently of any one skeleton. At runtime the system turned that description into pose goals for each creature. Inverse kinematics (IK) then determined how to bend the joints to meet those goals.
+
+For Beyond Battle, the target rigs are available before release. Solve the poses offline in Blender and bake the resulting clips into Bedrock resources. Minecraft only needs to select and play a compatible clip.
+
+**Use Surf to demonstrate what transfers.** During the gather, describe how far the torso moves relative to the supporting limbs and when it reverses direction. On a short-legged rig, limit that displacement to keep the feet planted. On a rig without feet, distribute the bend along the body. Both should read as the same effort at the same launch tick.
+
+In the experiment report, compare two contrasting rigs side by side. Identify one shared spatial goal, show how each rig met it, and explain any constraint that had to be relaxed. This makes it possible to judge whether the action itself transfers across anatomies.
+
 ## Why the current workflow gets expensive
 
 The owner reports high agent quota use, repeated visual revisions and uneven results even after technical checks pass. Treat these as observations. Establish a baseline before promising savings.
@@ -38,8 +52,6 @@ For scale, 200 species with 20 attacks each would require 4,000 individual pair 
 | [AttackMotion.kt](../src/main/kotlin/dev/companions/AttackMotion.kt) | Reuse existing shape data as a hint. The default biped category is insufficient evidence of anatomy. Surf has its own playback path. |
 | [SurfWave.kt](../src/client/kotlin/dev/companions/spectacle/SurfWave.kt) | Inspect `Wave.receive`, `lift`, `detach` and the renderer applying the lift. This is where the visible body is selected and synchronized. |
 | [ChargeUp.kt](../src/client/kotlin/dev/companions/spectacle/ChargeUp.kt) | Establish who owns the pose during a variable hold and when it hands off to Surf. Avoid concurrent body drivers. |
-
-For conceptual background, see [Hecker et al., Real-time Motion Retargeting to Highly Varied User-Created Morphologies](https://www.cmlab.csie.ntu.edu.tw/~ming/images/new_reference_papers_ICG/Proj_10_Sporeanim-siggraph08_Real-time%20Motion%20Retargeting.pdf). Borrow the idea of preserving relationships and constraints. Bake the result offline using the repository's own code.
 
 ## Experiment design — commit the split before tuning
 
