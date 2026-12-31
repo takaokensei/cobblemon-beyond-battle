@@ -53,3 +53,44 @@ for(const m of casts){
   assert.equal(pose,sample(m.hit,true),'seek changed '+m.move);
 }
 console.log({cases:casts.length,moves:new Set(casts.map(c=>c.move)).size,sheets:sheets.size,frames});
+
+// Exercise both playback paths without a browser or a network connection.
+const registry=vm.runInNewContext(source('recordings.js')+';recordings');
+for(const [pair,name] of Object.entries(registry)){
+  assert(ids.has(pair),pair);
+  assert.match(name,/^[a-z0-9_-]+$/);
+  const file='public/clips/'+name+'.mp4';
+  assert(assets.has(file),file);
+  assert.equal(fs.readFileSync(file).toString('ascii',4,8),'ftyp');
+}
+function element(){
+  return {value:'',style:{setProperty(){}},append(){},add(){},replaceChildren(){},setAttribute(){}};
+}
+const nodes=Object.fromEntries([...source('index.html').matchAll(/ id="([^"]+)"/g)].map(m=>[m[1],element()]));
+nodes.stage.getContext=()=>({clearRect(){}});
+Object.assign(nodes.movie,{pause(){},load(){},play:async()=>{},removeAttribute(){},duration:4.2,currentTime:0});
+const player=vm.createContext({
+  casts,palette,stage(){},recordings:registry,URLSearchParams,
+  location:{hash:'',search:'?lang=pt&move=surf'},matchMedia:()=>({matches:true,addEventListener(){}}),
+  window:{addEventListener(){}},Option:class{},Image:class{async decode(){}},
+  document:{getElementById:id=>nodes[id],createElement:element,documentElement:{},addEventListener(){}},
+  cancelAnimationFrame(){},requestAnimationFrame(){}
+});
+vm.runInContext(source('player.js'),player);
+assert(nodes.study.hidden);
+assert.equal(nodes.movie.src,'../clips/'+registry['lapras-surf']+'.mp4');
+nodes.next.onclick();
+assert.equal(nodes.movie.currentTime,.075);
+nodes.filter.value='recorded';
+nodes.filter.onchange();
+assert(nodes.count.textContent.startsWith(Object.keys(registry).length+' /'));
+await nodes.switch.onclick();
+assert(nodes.movie.hidden && !nodes.study.hidden);
+for(const m of casts){
+  player.row=m;
+  await vm.runInContext('choose(row)',player);
+  const clip=registry[m.actor+'-'+m.move];
+  assert.equal(nodes.movie.hidden,!clip);
+  assert.equal(nodes.study.hidden,!!clip);
+  if(clip)assert.equal(nodes.movie.src,'../clips/'+clip+'.mp4');
+}

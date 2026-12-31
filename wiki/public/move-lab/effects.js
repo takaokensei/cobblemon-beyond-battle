@@ -12,7 +12,9 @@ const near=new Set(['bite','punch','cut','dash']);
 function stage(ctx,art,m,t,fx=true,dark=false){
   const {move:id,hit:h,type,kind:k,end}=m;
   const close=near.has(k), color=palette[type], white='#fffce3';
-  const r=close?h:Math.min(m.release,h-.2), u=sat((t-r)/Math.max(.01,h-r)),d=t-h;
+  // Follow the baked pose's drive time. The old 200 ms flight minimum
+  // fired short attacks while their bodies were still winding up.
+  const r=close?h:Math.min(m.drive??m.release,h-.01), u=sat((t-r)/Math.max(.01,h-r)),d=t-h;
   const emit=t-r, floor=272, dest=493, ty=213;
   function box(x,y,w,size,c,angle=0){
     ctx.fillStyle=c;
@@ -185,8 +187,8 @@ function stage(ctx,art,m,t,fx=true,dark=false){
         box(xx-4,yy-5,13,12,color,v*5);
       }
     }
-  }else if(close && d>-.24 && d<.29){
-    const f=Math.sin((d+.24)/.53*Math.PI);
+  }else if(close && d>-.055 && d<.29){
+    const f=d<0?ease((d+.055)/.055):1-ease(d/.29);
     if(k==='bite')for(const side of [-1,1])for(let j=-2;j<=2;j++)
       box(dest+j*15,ty+side*(50-38*f+Math.abs(j)*5),11,18,white,side*j*.15);
     else if(k==='cut')for(const side of [-1,1])for(let i=-10;i<=10;i++)

@@ -11,6 +11,37 @@ const label=m=>m.names[pt?1:0],actor=m=>m.actor[0].toUpperCase()+m.actor.slice(1
 const key=m=>m.actor+'-'+m.move;
 const kind=m=>pt?typePt[m.type]:m.type;
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\s-]/g,'');
+const movie=el('movie');
+const hasMovie=m=>Object.hasOwn(recordings,key(m));
+let real=false;
+// Both guide clips and disposable captures use a single 20 fps video track.
+function stepFrame(delta){
+  if(!real || !Number.isFinite(movie.duration))return;
+  movie.pause();
+  const frame=Math.floor(movie.currentTime*20+1e-5)+delta;
+  movie.currentTime=Math.max(0,Math.min(movie.duration-.025,(frame+.5)/20));
+}
+el('prev').onclick=()=>stepFrame(-1);
+el('next').onclick=()=>stepFrame(1);
+el('rate').onchange=()=>{movie.playbackRate=Number(el('rate').value)};
+function modeLabel(){
+  el('switch').hidden=!hasMovie(selected);
+  el('switch').textContent=real?tr('Compare simulation','Comparar simulação'):tr('Watch in game','Ver no jogo');
+  el('mode').textContent=real?tr('Minecraft footage','Gravação do Minecraft'):
+    hasMovie(selected)?tr('Web simulation','Simulação web'):tr('Web simulation · No recording yet','Simulação web · Sem gravação');
+  el('note').textContent=real?
+    tr('Original gameplay with body and effect in one video. Recorded builds and charge levels may differ from your game.',
+       'Corpo e efeito no mesmo vídeo do jogo. A versão gravada e o nível de carga podem diferir dos seus.'):
+    tr('Silent Blender study with approximate effects. Use Impact to inspect contact.',
+       'Estudo silencioso do Blender com efeitos aproximados. Use Impacto para conferir o contato.');
+  movie.setAttribute('aria-label',actor(selected)+' · '+label(selected));
+  el('steps').hidden=!real;
+  el('rate').setAttribute('aria-label',tr('Video speed','Velocidade do vídeo'));
+  el('prev').textContent=tr('← Previous frame','← Quadro anterior');
+  el('next').textContent=tr('Next frame →','Próximo quadro →');
+  el('clock').hidden=real;
+  el('info').hidden=real;
+}
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let playing=!reduced.matches,fx=true,dark=false,t=0,last=0,art,selected,token=0,raf=0;
 const buttons=new Map();
@@ -48,9 +79,18 @@ function header(){
   el('hit').textContent=tr('Impact','Impacto')+' '+m.hit.toFixed(2)+' s';
   canvas.setAttribute('aria-label',actor(m)+' · '+label(m));
 }
-async function choose(m){
+el('switch').onclick=()=>choose(selected,!real);
+async function choose(m,preferMovie=true){
   const id=++token;
+  cancelAnimationFrame(raf);
+  movie.pause();
+  movie.removeAttribute('src');
+  movie.load();
   selected=m;art=null;last=0;
+  real=preferMovie && hasMovie(m);
+  el('study').hidden=real;
+  movie.hidden=!real;
+  modeLabel();
   t=playing?0:m.hit;
   seek.max=m.end;seek.value=t;
   el('clock').textContent='';
@@ -59,6 +99,16 @@ async function choose(m){
   for(const [item,b] of buttons)b.setAttribute('aria-current',String(item===m));
   el('load').hidden=false;
   el('load').textContent=tr('Loading…','Carregando…');
+  if(real){
+    movie.onerror=()=>{
+      if(id===token && movie.error)el('mode').textContent=tr('Recording unavailable','Falha ao carregar a gravação');
+    };
+    const clip=recordings[key(m)];
+    movie.src=offline?embeddedMovies[clip]:'../clips/'+clip+'.mp4';
+    movie.playbackRate=Number(el('rate').value);
+    if(!reduced.matches)movie.play().catch(()=>{}); // native controls remain available
+    return;
+  }
   const img=new Image();
   img.src=offline?embedded[m.page]:m.page+'.webp';
   try{
@@ -75,7 +125,7 @@ function filter(){
   const q=normalize(el('query').value),group=el('filter').value;
   let n=0;
   for(const [m,b] of buttons){
-    b.hidden=!!((group && group!==m.group)||!normalize([m.actor,m.move,...m.names,m.type,typePt[m.type]].join(' ')).includes(q));
+    b.hidden=!!((group && (group==='recorded'?!hasMovie(m):group!==m.group))||!normalize([m.actor,m.move,...m.names,m.type,typePt[m.type]].join(' ')).includes(q));
     if(!b.hidden)n++;
   }
   el('count').textContent=n+' / '+casts.length+tr(' previews',' prévias');
@@ -93,26 +143,24 @@ function language(){
   el('filter').setAttribute('aria-label',tr('Collection','Coleção'));
   el('seek').setAttribute('aria-label',tr('Timeline','Linha do tempo'));
   el('speed').setAttribute('aria-label',tr('Speed','Velocidade'));
-  el('note').textContent=tr('Blender studies with simulated web effects. Use Impact to inspect contact. These silent previews do not verify Minecraft playback.',
-    'Estudos do Blender com efeitos simulados para a web. Use Impacto para conferir o contato. As prévias são silenciosas e não comprovam o resultado no Minecraft.');
   el('credit').textContent=tr('Models adapted from Cobblemon by its team and contributors. Motion tests by Beyond Battle.',
     'Modelos adaptados do trabalho da equipe e dos colaboradores do Cobblemon. Estudos de movimento do Beyond Battle.');
   const group=el('filter').value;
   el('filter').replaceChildren();
-  for(const [id,text] of Object.entries({'':tr('All previews','Todas as prévias'),roadmap:'Roadmap',pilot:tr('Surf pilot','Piloto do Surf'),signature:tr('Signature','Assinaturas'),strike:tr('Strikes','Ataques'),field:tr('More moves','Outros golpes')}))
+  for(const [id,text] of Object.entries({'':tr('All previews','Todas as prévias'),recorded:tr('Minecraft footage','Gravações do jogo'),roadmap:'Roadmap',pilot:tr('Surf pilot','Piloto do Surf'),signature:tr('Signature','Assinaturas'),strike:tr('Strikes','Ataques'),field:tr('More moves','Outros golpes')}))
     el('filter').add(new Option(text,id));
   el('filter').value=group;
   el('list').replaceChildren();buttons.clear();
   for(const m of casts){
     const b=document.createElement('button'),span=document.createElement('span'),sub=document.createElement('small');
     b.style.setProperty('--color',palette[m.type]);
-    sub.textContent=actor(m)+' · '+kind(m);
+    sub.textContent=(hasMovie(m)?'▶ ':'')+actor(m)+' · '+kind(m);
     span.append(label(m),sub);b.append(document.createElement('i'),span);
     b.setAttribute('aria-current',String(m===selected));
     b.onclick=()=>{location.hash=key(m);choose(m);if(innerWidth<811)el('title').scrollIntoView({block:'start'})};
     el('list').append(b);buttons.set(m,b);
   }
-  if(selected)header();
+  if(selected){header();modeLabel()}
   filter();resume();
 }
 el('query').oninput=el('filter').onchange=filter;
@@ -124,13 +172,13 @@ seek.oninput=()=>inspect(Number(seek.value));
 el('fx').onclick=()=>{fx=!fx;el('fx').setAttribute('aria-pressed',String(fx));paint()};
 el('night').onclick=()=>{dark=!dark;el('night').setAttribute('aria-pressed',String(dark));paint()};
 document.addEventListener('visibilitychange',resume);
-reduced.addEventListener('change',()=>{if(reduced.matches)inspect(selected.hit)});
+reduced.addEventListener('change',()=>{if(reduced.matches){movie.pause();inspect(selected.hit)}});
 language();
 window.addEventListener('hashchange',()=>{
   const pick=casts.find(m=>[key(m),m.move].includes(location.hash.slice(1)));
   if(pick && pick!==selected)choose(pick);
 });
-const initial=casts.find(m=>[key(m),m.move].includes(location.hash.slice(1)||params.get('move')))||casts[0];
+const initial=casts.find(m=>[key(m),m.move].includes(location.hash.slice(1)||params.get('pair')||params.get('move')))||casts[0];
 choose(initial);
 el('list').scrollTop=buttons.get(initial).offsetTop-el('list').offsetTop;
 

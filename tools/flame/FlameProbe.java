@@ -22,7 +22,18 @@ public final class FlameProbe implements ClientModInitializer {
     // THUNDER_PROBE=1 films the same electric field order as the standard client check.
     private static final boolean THUNDER = "1".equals(System.getenv("THUNDER_PROBE"));
     private static final boolean HOLD = "1".equals(System.getenv("THUNDER_HOLD"));
-    private static final List<Scene> SCENES = THUNDER ? List.of(
+    // Optional move-lab batch. Each pair still uses the normal G order and renderer.
+    private static final String REPLAYS = System.getenv("MOVE_LAB_CASTS");
+    private static List<Scene> replays() {
+        return java.util.Arrays.stream(REPLAYS.split(",")).map(pair -> {
+            if (!pair.matches("[a-z0-9_]+-[a-z0-9]+")) throw new IllegalArgumentException(pair);
+            String actor = pair.substring(0, pair.indexOf('-'));
+            return new Scene(pair, actor + " level=80", new class_243(-2.4, 0, 5),
+                new class_243(2.5, 1, 7), 120, "time set 6000", "weather clear",
+                "summon husk {2.5 0.0 7.0} {NoAI:1b,PersistenceRequired:1b}");
+        }).toList();
+    }
+    private static final List<Scene> SCENES = REPLAYS != null ? replays() : THUNDER ? List.of(
         new Scene("meadow", "pikachu level=60", new class_243(-3, 0, 5), new class_243(2.5, 0, 6), 105,
             "time set 6000"),
         new Scene("masonry", "pikachu level=60", new class_243(3, 0, 5), new class_243(-2, 1.6, 7), 105,
@@ -72,7 +83,7 @@ public final class FlameProbe implements ClientModInitializer {
             if (tick == 58) class_304.method_1420(class_3675.method_15985(71, 0)); // G via KeyMapping.click
             // THUNDER_HOLD=1 keeps the key down until the charge is full.
             if (HOLD && tick >= 57 && tick <= 58 + 58) class_304.method_1416(class_3675.method_15985(71, 0), tick < 58 + 58);
-            if (tick > 60 && tick <= 60 + frames(now)) snap(mc, String.format("flame_%s_%03d.png", now.name, tick - 60));
+            if (tick > 60 && tick <= 60 + frames(now)) snap(mc, String.format(java.util.Locale.ROOT, "flame_%s_%03d.png", now.name, tick - 60));
             if (tick % 10 == 0) {
                 var at = class_2338.method_49638(base.method_1019(now.aim)).method_10084();
                 System.out.println("FLAME light=" + mc.field_1687.method_8314(class_1944.field_9282, at));
@@ -116,7 +127,8 @@ public final class FlameProbe implements ClientModInitializer {
             p.field_13987.method_14363(at.field_1352, at.field_1351, at.field_1350, 0f, 10f);
             var mon = PokemonProperties.Companion.parse(now.species).create();
             mon.getMoveSet().clear();
-            String move = THUNDER ? "thunderbolt" : HYDRO ? "hydropump" : "flamethrower";
+            String move = REPLAYS != null ? now.name.substring(now.name.indexOf('-') + 1)
+                : THUNDER ? "thunderbolt" : HYDRO ? "hydropump" : "flamethrower";
             mon.getMoveSet().setMove(0, com.cobblemon.mod.common.api.moves.Moves.INSTANCE.getByName(move).create());
             Cobblemon.INSTANCE.getStorage().getParty(p).set(0, mon);
             partner = mon.sendOut(p.method_51469(), at.method_1019(now.partner), null, e -> kotlin.Unit.INSTANCE);

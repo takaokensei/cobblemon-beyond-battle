@@ -56,9 +56,14 @@ def offline():
     pages=sorted(SITE.glob("*.webp"),key=lambda p:int(p.stem))
     data=["data:image/webp;base64,"+base64.b64encode(p.read_bytes()).decode() for p in pages]
     html=html.replace('<script src="data.js"></script>','<script>const embedded='+json.dumps(data)+';\n'+(SITE/"data.js").read_text()+'</script>')
+    registry=(SITE/"recordings.js").read_text()
+    clips=json.loads(registry.split("=",1)[1].strip().rstrip(";"))
+    movies={slug:"data:video/mp4;base64,"+base64.b64encode(
+        (SITE.parent/"clips"/(slug+".mp4")).read_bytes()).decode() for slug in clips.values()}
+    html=html.replace('<script src="recordings.js"></script>',"<script>const embeddedMovies="+json.dumps(movies)+";\n"+registry+"</script>")
     for f in ("effects","player"):
         html=html.replace(f'<script src="{f}.js"></script>',"<script>"+(SITE/(f+".js")).read_text()+"</script>")
-    (OUT/"Beyond-Battle-Move-Lab.html").write_text(html)
+    (OUT/"Beyond-Battle-Replays.html").write_text(html)
 
 
 if __name__=="__main__":

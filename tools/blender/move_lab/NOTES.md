@@ -36,3 +36,18 @@ For a quick iteration pass zero-based row indices to bake.py, for example `0 1`.
 - The rasterizer projects one view at 24 poses per cast. The player uses per-frame sockets and aligns the lowest opaque pixel to the stage. This can move the feet when a tail swings low. It cannot prove grounding, reach or socket accuracy in the game.
 - For changes to silhouettes, waves, projectile paths or contact bursts edit effects.js. Keep timing deterministic under scrubbing. Repack the offline version after changing the player. The Node test checks queue coverage, sheet references, timing and finite draw arguments. Review the actual pixels separately.
 - These are silent web studies. Many actions share choreography and effects. The lab does not simulate a held charge, terrain, game physics or Minecraft rendering. Check the release and recovery against a real target in the client before promoting a clip. Never bulk-copy the experimental JSON into mod resources.
+
+## Recorded playback
+
+Recordings take priority over simulations for the exact actor and move. The guide links to the recorded pair when possible. The initial three videos come from the existing wiki guide and may predate the current mod. The player shows a single Minecraft video with native controls, 20 fps frame stepping and slow playback. It hides the Canvas stage and all simulation timing controls during replay. The comparison button switches to the independent study. The two modes can have different durations, camera angles and charge levels.
+
+With the normal lab dependencies, a built project, a working graphical client and ffmpeg, run from the project root
+
+```sh
+python3 tools/blender/move_lab/record.py --missing --plan
+python3 tools/blender/move_lab/record.py blastoise-surf dragonite-hyperbeam
+```
+
+Use --missing without --plan for the entire registered backlog in groups of four. Each group starts a disposable world through the existing flameClient task. The probe teaches one move in slot zero, summons a stationary husk, clicks G and records 120 consecutive screenshots. The encoder requires every image, restores the intended 20 fps and writes silent MP4s under the disposable build directory. It never changes published files. A complete frame sequence alone does not prove that the move fired. Check the log and visually verify the correct partner, launch, contact, framing and recovery. Target restrictions, a different primary action or a long cast may require a custom scene. Charged studies require separate recordings.
+
+Only after review, copy the approved clip to wiki/public/clips, register its exact actor-move key and filename stem in wiki/public/move-lab/recordings.js and credit the video in wiki/models/credits.json with the build revision. Keep the registry object valid JSON. Run the wiki test and repack the offline file. Never substitute another species or label a Blender render as a game recording.

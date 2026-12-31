@@ -1,4 +1,5 @@
 ---
+import fs from 'node:fs';
 import battle from '../data/battle.json';
 import index from '../data/moves-index.json';
 import Invite from './Invite.astro';
@@ -7,6 +8,8 @@ import BodyPreview from './BodyPreview.astro';
 import { moves, species, previews } from '../data/mod.mjs';
 import Type from './Type.astro';
 import Finder from './Finder.astro';
+const registry = fs.readFileSync('public/move-lab/recordings.js','utf8');
+const recorded = Object.keys(JSON.parse(registry.slice(registry.indexOf('=')+1).trim().replace(/;$/, '')));
 const pt = Astro.locals.starlightRoute.locale === 'pt-br';
 ---
 
@@ -27,6 +30,7 @@ const pt = Astro.locals.starlightRoute.locale === 'pt-br';
   </thead>
   <tbody>
     {moves.map((move) => {
+      const clipKey = recorded.find(key=>key.endsWith('-'+move.id));
       const demo = battle[move.id as keyof typeof battle];
       const learner = demo && species.find(one=>one.id===demo.id);
       const actors = species.filter((one) => one.moves.includes(move.name));
@@ -60,8 +64,9 @@ const pt = Astro.locals.starlightRoute.locale === 'pt-br';
                 </a>
               )}
               <p>
-                <a href={import.meta.env.BASE_URL.replace(/\/$/, '') + '/move-lab/index.html?lang=' + (pt ? 'pt' : 'en') + '&move=' + move.id}>
-                  {pt ? 'Ver animação e efeito no laboratório' : 'Preview body and effect in the move lab'}
+                <a href={import.meta.env.BASE_URL.replace(/\/$/, '') + '/move-lab/index.html?lang=' + (pt ? 'pt' : 'en') + '&move=' + move.id + (clipKey ? '&pair='+clipKey : '')}>
+                  {clipKey ? (pt ? 'Ver gravação do jogo' : 'Watch Minecraft footage')
+                           : (pt ? 'Ver simulação web' : 'Preview web simulation')}
                 </a>
               </p>
               {learner && (
