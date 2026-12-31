@@ -1,0 +1,110 @@
+{
+  "seed": "surf-15-v1",
+  "jar": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+  "controls": [
+    "blastoise",
+    "lapras"
+  ],
+  "rows": [
+    {
+      "folder": "0062_poliwrath",
+      "family": "biped",
+      "split": "dev"
+    },
+    {
+      "folder": "0446_munchlax",
+      "family": "biped",
+      "split": "dev"
+    },
+    {
+      "folder": "0139_omastar",
+      "family": "biped",
+      "split": "dev"
+    },
+    {
+      "folder": "0158_totodile",
+      "family": "biped",
+      "split": "dev"
+    },
+    {
+      "folder": "0159_croconaw",
+      "family": "biped",
+      "split": "dev"
+    },
+    {
+      "folder": "0695_heliolisk",
+      "family": "biped",
+      "split": "dev"
+    },
+    {
+      "folder": "0882_dracovish",
+      "family": "biped",
+      "split": "test"
+    },
+    {
+      "folder": "0621_druddigon",
+      "family": "biped",
+      "split": "test"
+    },
+    {
+      "folder": "0138_omanyte",
+      "family": "quadruped",
+      "split": "dev"
+    },
+    {
+      "folder": "0283_surskit",
+      "family": "quadruped",
+      "split": "dev"
+    },
+    {
+      "folder": "0140_kabuto",
+      "family": "quadruped",
+      "split": "dev"
+    },
+    {
+      "folder": "0507_herdier",
+      "family": "quadruped",
+      "split": "dev"
+    },
+    {
+      "folder": "0751_dewpider",
+      "family": "quadruped",
+      "split": "test"
+    },
+    {
+      "folder": "0098_krabby",
+      "family": "quadruped",
+      "split": "test"
+    },
+    {
+      "folder": "0886_drakloak",
+      "family": "floating",
+      "split": "dev"
+    },
+    {
+      "folder": "0535_tympole",
+      "family": "floating",
+      "split": "dev"
+    },
+    {
+      "folder": "0690_skrelp",
+      "family": "floating",
+      "split": "dev"
+    },
+    {
+      "folder": "0151_mew",
+      "family": "floating",
+      "split": "test"
+    },
+    {
+      "folder": "0961_wugtrio",
+      "family": "serpentine",
+      "split": "dev"
+    },
+    {
+      "folder": "0368_gorebyss",
+      "family": "serpentine",
+      "split": "test"
+    }
+  ]
+}
