@@ -28,9 +28,9 @@ public final class FlameProbe implements ClientModInitializer {
         return java.util.Arrays.stream(REPLAYS.split(",")).map(pair -> {
             if (!pair.matches("[a-z0-9_]+-[a-z0-9]+")) throw new IllegalArgumentException(pair);
             String actor = pair.substring(0, pair.indexOf('-'));
-            return new Scene(pair, actor + " level=80", new class_243(-2.4, 0, 5),
-                new class_243(2.5, 1, 7), 120, "time set 6000", "weather clear",
-                "summon husk {2.5 0.0 7.0} {NoAI:1b,PersistenceRequired:1b}");
+            return new Scene(pair, actor + " level=80", new class_243(-2.45, 0, 5.4),
+                new class_243(2.5, 1, 6), 120, "time set 6000", "weather clear",
+                "summon husk {2.5 0.0 6.0} {NoAI:1b,PersistenceRequired:1b}");
         }).toList();
     }
     private static final List<Scene> SCENES = REPLAYS != null ? replays() : THUNDER ? List.of(
@@ -79,7 +79,13 @@ public final class FlameProbe implements ClientModInitializer {
             var to = base.method_1019(focus).method_1020(p.method_33571());
             p.method_36456((float) Math.toDegrees(Math.atan2(-to.field_1352, to.field_1350)));
             p.method_36457((float) -Math.toDegrees(Math.atan2(to.field_1351, Math.hypot(to.field_1352, to.field_1350))));
-            if (tick == 50) tickRate(mc, 4);
+            if (tick == 50) tickRate(mc, REPLAYS == null ? 4 : Integer.getInteger("moveLab.rate", 4));
+            // Let the normal AI take over when the order arrives. Otherwise the
+            // companion can walk back to the trainer and obscure the camera.
+            if (REPLAYS != null && tick == 59) {
+                var current = partner;
+                mc.method_1576().execute(() -> current.method_5977(false));
+            }
             if (tick == 58) class_304.method_1420(class_3675.method_15985(71, 0)); // G via KeyMapping.click
             // THUNDER_HOLD=1 keeps the key down until the charge is full.
             if (HOLD && tick >= 57 && tick <= 58 + 58) class_304.method_1416(class_3675.method_15985(71, 0), tick < 58 + 58);
@@ -132,6 +138,12 @@ public final class FlameProbe implements ClientModInitializer {
             mon.getMoveSet().setMove(0, com.cobblemon.mod.common.api.moves.Moves.INSTANCE.getByName(move).create());
             Cobblemon.INSTANCE.getStorage().getParty(p).set(0, mon);
             partner = mon.sendOut(p.method_51469(), at.method_1019(now.partner), null, e -> kotlin.Unit.INSTANCE);
+            if (REPLAYS != null) {
+                partner.method_5977(true);
+                partner.method_36456(-83f);
+                partner.method_5847(-83f);
+                partner.field_6283 = -83f;
+            }
             System.out.println("FLAME scene " + now.name);
             base = at;
         });

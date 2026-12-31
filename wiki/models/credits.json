@@ -371,5 +371,15 @@
     "source": "https://modrinth.com/mod/cobblemon/version/PdOzYHKU",
     "license": "CC BY-NC 3.0 https://creativecommons.org/licenses/by-nc/3.0/",
     "changes": "Blender motion studies rendered as transparent turntable frames with original effects."
+  },
+  {
+    "files": [
+      "public/clips/dragonite-hyperbeam.mp4"
+    ],
+    "author": "Beyond Battle project, Cobblemon contributors and game asset owners",
+    "version": "Beyond Battle 1.0.0, commit 5c1542f, Cobblemon 1.8.4",
+    "license": "Game footage. Original asset rights retained. Check individual permissions before reuse.",
+    "source": "https://modrinth.com/mod/cobblemon/version/PdOzYHKU",
+    "changes": "Real Minecraft client capture. 120 tick screenshots encoded at 20 fps without audio."
   }
 ]
