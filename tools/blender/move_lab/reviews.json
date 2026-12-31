@@ -66,5 +66,33 @@
       "status": "approved",
       "reason": "Frames 1/20/32/36/46/58/120. Full tail and natural turn. Beam connects with the visible husk and clears before recovery."
     }
+  ],
+  "eevee-quickattack": [
+    {
+      "build": "4201a1c0d4f7e36dff0f0f19d3b62983bf68c502",
+      "status": "redo",
+      "reason": "Frames 1/23/35/42/44/62. Husk hides Eevee at impact. Approach before begin is valid, confirmed by revalidating the original log."
+    }
+  ],
+  "gyarados-hydropump": [
+    {
+      "build": "4201a1c0d4f7e36dff0f0f19d3b62983bf68c502",
+      "status": "redo",
+      "reason": "Frames 1/30/53/58/65/82/120. Jet and impact fit but the lower tail intersects the ground. Try a ledge."
+    }
+  ],
+  "zapdos-thunder": [
+    {
+      "build": "4201a1c0d4f7e36dff0f0f19d3b62983bf68c502",
+      "status": "redo",
+      "reason": "Frames 1/35/53/63/78/101/118. Bolt fits but upper storm particles leave the frame."
+    }
+  ],
+  "breloom-drainpunch": [
+    {
+      "build": "4201a1c0d4f7e36dff0f0f19d3b62983bf68c502",
+      "status": "redo",
+      "reason": "Frames 1/20/38/44/52/78/120. Drain and recovery fit. Floating husk and other actors in the background distract from contact."
+    }
   ]
 }

@@ -34,12 +34,12 @@ public final class FlameProbe implements ClientModInitializer {
         return java.util.Arrays.stream(REPLAYS.split(",")).map(pair -> {
             if (!pair.matches("[a-z0-9_]+-[a-z0-9]+")) throw new IllegalArgumentException(pair);
             String actor = pair.substring(0, pair.indexOf('-'));
-            // Keep the same separation for the order. Move both subjects back together.
             double depth = framing(pair)[0];
-            return new Scene(pair, actor + " level=80", new class_243(-2.45, 0, depth + (pair.endsWith("-surf") ? 1.8 : -.6)),
+            double offset = pair.endsWith("-surf") ? 1.8 : pair.endsWith("-quickattack") ? -2.6 : -.6;
+            var start = new class_243(-2.45, actor.equals("gyarados") ? 1 : 0, depth + offset);
+            return new Scene(pair, actor + " level=80", start,
                 new class_243(2.5, 1, depth), 120, "time set 6000", "weather clear",
-                "gamerule doMobLoot false",
-                "summon husk {3.0 0.5 " + (depth + .5) + "} {NoAI:1b,PersistenceRequired:1b}",
+                "summon husk {3.0 0.0 " + (depth + .5) + "} {NoAI:1b,PersistenceRequired:1b}",
                 "attribute @e[type=husk,limit=1] minecraft:generic.max_health base set 100",
                 "data merge entity @e[type=husk,limit=1] {Health:100.0f}");
         }).toList();
@@ -67,6 +67,7 @@ public final class FlameProbe implements ClientModInitializer {
     private int seen, scene = -1, tick;
     private volatile class_243 base;
     private PokemonEntity partner;
+    private double floorY;
 
     @Override
     public void onInitializeClient() {
@@ -156,15 +157,25 @@ public final class FlameProbe implements ClientModInitializer {
         server.execute(() -> {
             var p = server.method_3760().method_14602(id);
             if (partner != null) partner.getPokemon().recall();
-            var at = new class_243(Math.floor(p.method_23317()) + 0.5, scene == 0 ? Math.floor(p.method_23318()) : p.method_23318(), Math.floor(p.method_23321()) + 0.5);
+            if (scene == 0) floorY = Math.floor(p.method_23318());
+            var at = new class_243(Math.floor(p.method_23317()) + 0.5, REPLAYS == null && scene > 0 ? p.method_23318() : floorY,
+                Math.floor(p.method_23321()) + 0.5);
             run(server, at, "gamerule doDaylightCycle false");
             run(server, at, "gamerule doMobSpawning false");
+            if (REPLAYS != null) run(server, at, "gamerule doMobLoot false");
             run(server, at, "kill @e[type=!player]");
             run(server, at, "fill {-14 0 -4} {14 9 20} air");
             run(server, at, "fill {-14 -1 -4} {14 -1 20} grass_block");
             for (var line : now.setup) run(server, at, line);
             p.method_7336(class_1934.field_9215);
-            p.field_13987.method_14363(at.field_1352, at.field_1351, at.field_1350, 0f, 10f);
+            // Look down on close approaches to separate small bodies from the target.
+            int rise = REPLAYS != null && now.aim.field_1350 < 8 ? 3 : 0;
+            if (rise > 0) run(server, at, "setblock {0 2 0} barrier");
+            if (REPLAYS != null && now.partner.field_1351 > 0) {
+                int z = (int) now.partner.field_1350;
+                run(server, at, "fill {-4 0 " + (z-1) + "} {-2 0 " + (z+1) + "} grass_block");
+            }
+            p.field_13987.method_14363(at.field_1352, at.field_1351 + rise, at.field_1350, 0f, 10f);
             var mon = PokemonProperties.Companion.parse(now.species).create();
             mon.getMoveSet().clear();
             String move = REPLAYS != null ? now.name.substring(now.name.indexOf('-') + 1)

@@ -52,7 +52,7 @@ def framing(pairs):
             depth = min(12, 5 + size)
             focus = min(3, max(1, size * .55))
             if move in ("dracometeor", "thunder", "blizzard", "eruption"):
-                depth, focus = 14, 9
+                depth, focus = 14, 11 if move == "thunder" else 9
             elif moves[move]["family"] in ("wave", "beam", "bolt") or move == "surf":
                 depth = max(9, depth)
             views["MOVE_LAB_VIEW_" + pair.replace("-", "_")] = f"{depth},{focus}"
@@ -69,8 +69,10 @@ def validate(text, pairs):
         if len({event[0] for event in events}) != 1:
             raise RuntimeError(f"{pair}: missing or mixed sessions")
         kinds = [kind for _, kind, _ in events]
-        if (kinds.count("begin") != 1 or kinds[0] != "begin" or
-                not re.search(rf"\bmove={move}\b", events[0][2]) or "FIRE" not in kinds or
+        # Session can log the initial approach destination before announcing the move.
+        if (kinds.count("begin") != 1 or "FIRE" not in kinds or
+                kinds.index("begin") >= kinds.index("FIRE") or
+                not re.search(rf"\bmove={move}\b", events[kinds.index("begin")][2]) or
                 kinds.count("end") != 1 or kinds[-1] != "end" or
                 not events[-1][2].strip().endswith("phase=DONE fim") or
                 any("cancel" in kind.lower() for kind in kinds)):

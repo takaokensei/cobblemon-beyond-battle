@@ -30,6 +30,13 @@ class CaptureTest(unittest.TestCase):
             with self.subTest(original=original), self.assertRaises(RuntimeError):
                 record.validate(self.log.replace(original, replacement, 1), self.pairs)
 
+    def test_approach_before_begin(self):
+        log = self.log.replace("event=begin", "event=approach age=0 phase=APPROACH\nFieldLab " +
+                               self.log.split("FieldLab ")[1].split()[0] + " event=begin", 1)
+        record.validate(log, self.pairs)
+        with self.assertRaises(RuntimeError):
+            record.validate(log.replace("move=surf", "move=waterfall"), self.pairs)
+
     def test_missing_frame(self):
         with tempfile.TemporaryDirectory() as tmp, self.assertRaisesRegex(RuntimeError, "Missing frame"):
             record.encode(Path(tmp), self.pairs[0], Path(tmp))
