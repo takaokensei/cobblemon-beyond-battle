@@ -72,6 +72,11 @@
       "build": "4201a1c0d4f7e36dff0f0f19d3b62983bf68c502",
       "status": "redo",
       "reason": "Frames 1/23/35/42/44/62. Husk hides Eevee at impact. Approach before begin is valid, confirmed by revalidating the original log."
+    },
+    {
+      "build": "51aed0d7c093da9964afc7dd0d3d6f2e9f656876",
+      "status": "approved",
+      "reason": "Frames 1/23/60/66/69/74/89/120. Raised view separates the approach, leap, hit flash and return from the husk."
     }
   ],
   "gyarados-hydropump": [
@@ -79,6 +84,11 @@
       "build": "4201a1c0d4f7e36dff0f0f19d3b62983bf68c502",
       "status": "redo",
       "reason": "Frames 1/30/53/58/65/82/120. Jet and impact fit but the lower tail intersects the ground. Try a ledge."
+    },
+    {
+      "build": "51aed0d7c093da9964afc7dd0d3d6f2e9f656876",
+      "status": "approved",
+      "reason": "Frames 1/26/51/59/62/72/80/120. Full tail on ledge. Water jet connects, spray fills the contact point and clears."
     }
   ],
   "zapdos-thunder": [
@@ -86,6 +96,11 @@
       "build": "4201a1c0d4f7e36dff0f0f19d3b62983bf68c502",
       "status": "redo",
       "reason": "Frames 1/35/53/63/78/101/118. Bolt fits but upper storm particles leave the frame."
+    },
+    {
+      "build": "51aed0d7c093da9964afc7dd0d3d6f2e9f656876",
+      "status": "redo",
+      "reason": "Frames 1/35/58/63/89/104/120. Upper black particles still touch the edge and the cloud has not dissipated by the last frame."
     }
   ],
   "breloom-drainpunch": [
@@ -93,6 +108,11 @@
       "build": "4201a1c0d4f7e36dff0f0f19d3b62983bf68c502",
       "status": "redo",
       "reason": "Frames 1/20/38/44/52/78/120. Drain and recovery fit. Floating husk and other actors in the background distract from contact."
+    },
+    {
+      "build": "51aed0d7c093da9964afc7dd0d3d6f2e9f656876",
+      "status": "approved",
+      "reason": "Frames 1/25/49/64/69/78/94/120. Both bodies, impact sparks and returning green particles fit. Wild spawns in background remain clear of the cast."
     }
   ]
 }

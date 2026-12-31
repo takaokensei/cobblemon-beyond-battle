@@ -4,5 +4,8 @@ const recordings = {
   "gyarados-waterfall": "waterfall",
   "charizard-flamethrower": "charizard",
   "dragonite-hyperbeam": "dragonite-hyperbeam",
-  "blastoise-surf": "blastoise-surf"
+  "blastoise-surf": "blastoise-surf",
+  "eevee-quickattack": "eevee-quickattack",
+  "gyarados-hydropump": "gyarados-hydropump",
+  "breloom-drainpunch": "breloom-drainpunch"
 };
