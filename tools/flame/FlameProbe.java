@@ -26,7 +26,7 @@ public final class FlameProbe implements ClientModInitializer {
     private static final String REPLAYS = System.getenv("MOVE_LAB_CASTS");
     private static double[] framing(String pair) {
         String value = System.getenv("MOVE_LAB_VIEW_" + pair.replace('-', '_'));
-        if (value == null) return new double[]{8, 1.7};
+        if (value == null) return new double[]{8, 1.7, 120};
         return java.util.Arrays.stream(value.split(",")).mapToDouble(Double::parseDouble).toArray();
     }
 
@@ -34,11 +34,12 @@ public final class FlameProbe implements ClientModInitializer {
         return java.util.Arrays.stream(REPLAYS.split(",")).map(pair -> {
             if (!pair.matches("[a-z0-9_]+-[a-z0-9]+")) throw new IllegalArgumentException(pair);
             String actor = pair.substring(0, pair.indexOf('-'));
-            double depth = framing(pair)[0];
+            double[] view = framing(pair);
+            double depth = view[0];
             double offset = pair.endsWith("-surf") ? 1.8 : pair.endsWith("-quickattack") ? -2.6 : -.6;
             var start = new class_243(-2.45, actor.equals("gyarados") ? 1 : 0, depth + offset);
             return new Scene(pair, actor + " level=80", start,
-                new class_243(2.5, 1, depth), 120, "time set 6000", "weather clear",
+                new class_243(2.5, 1, depth), (int) view[2], "time set 6000", "weather clear",
                 "summon husk {3.0 0.0 " + (depth + .5) + "} {NoAI:1b,PersistenceRequired:1b}",
                 "attribute @e[type=husk,limit=1] minecraft:generic.max_health base set 100",
                 "data merge entity @e[type=husk,limit=1] {Health:100.0f}");
@@ -98,7 +99,7 @@ public final class FlameProbe implements ClientModInitializer {
             var now = SCENES.get(scene);
             var p = mc.field_1724;
             if (REPLAYS != null && tick == 1) {
-                mc.field_1690.method_41808().method_41748(now.aim.field_1350 >= 13 ? 90 : 70);
+                mc.field_1690.method_41808().method_41748(now.name.endsWith("-thunder") ? 105 : now.aim.field_1350 >= 13 ? 90 : 70);
             }
             // The order needs the crosshair on the target. After it, the view moves to show both ends of the jet.
             var focus = tick < (REPLAYS == null ? 61 : 60) ? now.aim : now.aim.method_35590(now.partner.method_1031(0, 1, 0), 0.5);
@@ -165,6 +166,9 @@ public final class FlameProbe implements ClientModInitializer {
             if (REPLAYS != null) run(server, at, "gamerule doMobLoot false");
             run(server, at, "kill @e[type=!player]");
             run(server, at, "fill {-14 0 -4} {14 9 20} air");
+            if (REPLAYS != null && now.aim.field_1350 >= 13) {
+                run(server, at, "fill {-14 10 -4} {14 30 20} air");
+            }
             run(server, at, "fill {-14 -1 -4} {14 -1 20} grass_block");
             for (var line : now.setup) run(server, at, line);
             p.method_7336(class_1934.field_9215);

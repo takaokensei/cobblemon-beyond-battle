@@ -38,6 +38,11 @@ def save_attempts(reviews, pairs, build, text, error=None):
     tmp.replace(LEDGER)
 
 
+def frame_count(pair):
+    # Leave room for long airborne particles and the partner's initial turn.
+    return 160 if pair.endswith(("-thunder", "-dracometeor")) else 120
+
+
 def framing(pairs):
     """Pick depth and focus height in blocks. Stay inside the trainer's 16-block reach."""
     moves = read("moves-index")
@@ -52,10 +57,10 @@ def framing(pairs):
             depth = min(12, 5 + size)
             focus = min(3, max(1, size * .55))
             if move in ("dracometeor", "thunder", "blizzard", "eruption"):
-                depth, focus = 14, 11 if move == "thunder" else 9
+                depth, focus = (15, 13) if move == "thunder" else (14, 9)
             elif moves[move]["family"] in ("wave", "beam", "bolt") or move == "surf":
                 depth = max(9, depth)
-            views["MOVE_LAB_VIEW_" + pair.replace("-", "_")] = f"{depth},{focus}"
+            views["MOVE_LAB_VIEW_" + pair.replace("-", "_")] = f"{depth},{focus},{frame_count(pair)}"
     return views
 
 
@@ -83,13 +88,13 @@ def validate(text, pairs):
 
 
 def encode(shots, pair, out):
-    frames = [shots / f"flame_{pair}_{i:03d}.png" for i in range(1, 121)]
+    frames = [shots / f"flame_{pair}_{i:03d}.png" for i in range(1, frame_count(pair) + 1)]
     for frame in frames:
         if not frame.is_file() or not frame.stat().st_size:
             raise RuntimeError(f"Missing frame {frame}")
     output = out / f"{pair}.mp4"
     subprocess.run(["ffmpeg", "-loglevel", "error", "-xerror", "-n", "-framerate", "20", "-start_number", "1",
-                    "-i", str(shots / f"flame_{pair}_%03d.png"), "-frames:v", "120",
+                    "-i", str(shots / f"flame_{pair}_%03d.png"), "-frames:v", str(len(frames)),
                     "-vf", "scale=960:540", "-an", "-c:v", "libx264", "-crf", "19",
                     "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(output)], check=True)
     print("Review the order, body, impact and recovery before publishing", output)
