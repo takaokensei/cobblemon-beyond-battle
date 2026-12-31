@@ -200,14 +200,19 @@ if __name__=="__main__":
     assert bpy.app.version==(5,3,1)
     pin=json.loads((ROOT/"reference/test-deps.json").read_text())["main"]["cobblemon.jar"]
     assert hashlib.sha512(JAR.read_bytes()).hexdigest()==pin["sha512"]
+    failed = False
     with ZipFile(JAR) as pack:
         for i,row in enumerate(catalog()):
             if sys.argv[1:] and i not in map(int,sys.argv[1:]): continue
             try:
+                (OUT/f"{i}.json").unlink(missing_ok=True)
                 pixels=bake(pack,row)
                 np.save(OUT/f"{i}.npy",pixels)
                 (OUT/f"{i}.json").write_text(json.dumps(row))
                 print(i,row["actor"],row["move"],flush=True)
             except Exception:
+                failed = True
                 print("FAILED",i,row["actor"],row["move"],flush=True)
                 traceback.print_exc()
+    if failed:
+        sys.exit(1)
