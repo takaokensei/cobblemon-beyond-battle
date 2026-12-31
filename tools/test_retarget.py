@@ -40,3 +40,16 @@ class SurfRetargetTest(unittest.TestCase):
         self.assertEqual(decision(clean),[])
         for field,value in dict(slip=.05,sink=.05,overlap=.05,jump=80,launch=10,swing=3).items():
             self.assertTrue(decision(dict(clean,**{field:value})),field)
+
+    def test_recorded_evaluation(self):
+        import csv
+        with (DOC/"first-pass.tsv").open() as stream:
+            rows = list(csv.DictReader(stream, delimiter="\t"))
+        self.assertEqual(len(rows),80)
+        by_key = {(r["rig"],r["variant"]):r for r in rows}
+        self.assertEqual(len(by_key),80)
+        for row in rows:
+            if row["variant"]=="C" and row["effective"]=="B":
+                self.assertEqual(by_key[row["rig"],"B"]["sha"],row["sha"])
+        self.assertEqual(sum(r["split"]=="test" and r["variant"]=="D" and
+                             r["status"]=="screened" for r in rows),5)
