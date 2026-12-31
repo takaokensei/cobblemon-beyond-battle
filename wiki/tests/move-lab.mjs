@@ -36,19 +36,25 @@ for(const m of casts){
     sheets.add(path);
   }
   const ops=[];
+  let waveColumns=0;
   const ctx={save(){},restore(){},createLinearGradient:()=>({addColorStop(){}})};
   for(const name of ['translate','rotate','fillRect','drawImage'])ctx[name]=(...args)=>{
     assert(args.every(Number.isFinite),m.actor+' '+m.move);
+    // Surf draws a band of cyan water below the foam at impact.
+    if(name==='fillRect' && ctx.fillStyle==='#41c7ed' && args[2]===5 && args[3]>0)waveColumns++;
     ops.push(...args);
   };
   function sample(t,fx){
     ops.length=0;
+    waveColumns=0;
     stage(ctx,1,m,t,fx);
     frames++;
     return JSON.stringify(ops);
   }
   const pose=sample(m.hit,true);
+  if(m.move==='surf')assert(waveColumns>0,'Surf must draw water with effects on');
   assert.notEqual(pose,sample(m.hit,false),m.move);
+  if(m.move==='surf')assert.equal(waveColumns,0,'Surf must hide water with effects off');
   for(const t of [0,m.release,m.hit*.82,m.end])sample(t,true);
   assert.equal(pose,sample(m.hit,true),'seek changed '+m.move);
 }
