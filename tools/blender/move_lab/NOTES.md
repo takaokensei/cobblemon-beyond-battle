@@ -48,6 +48,18 @@ python3 tools/blender/move_lab/record.py --missing --plan
 python3 tools/blender/move_lab/record.py blastoise-surf dragonite-hyperbeam
 ```
 
-Use --missing without --plan for the entire registered backlog in groups of four. Each group starts a disposable world through the existing flameClient task. The probe teaches one move in slot zero, summons a stationary husk, clicks G and records 120 consecutive screenshots. The encoder requires every image, restores the intended 20 fps and writes silent MP4s under the disposable build directory. It never changes published files. A complete frame sequence alone does not prove that the move fired. Check the log and visually verify the correct partner, launch, contact, framing and recovery. Target restrictions, a different primary action or a long cast may require a custom scene. Charged studies require separate recordings.
+Use `--missing --plan` to list the publication backlog. Select at most four
+explicit pairs for one launch. Check `reviews.json` before selecting them.
+Each attempted scene appends a build SHA, status and reason. Keep the
+disposable directory for every pending clip until review. Inspect preparation,
+release, contact and recovery and check framing throughout the clip.
+For Surf, verify the wave visually even when there is no contact trace.
+Edit the last entry from `pending` to `approved`, `redo` or `blocked` with
+a concrete reason. Only `redo` allows a new attempt. On the third failed
+attempt use `blocked`. A missing key means that no scene has started.
+Commit the ledger with each reviewed batch. Run
+`python3 tools/blender/move_lab/test_record.py` to check the capture guards.
+
+Each group starts a disposable world through the existing flameClient task. The probe teaches one move in slot zero, summons a stationary husk, clicks G and records 120 consecutive screenshots. The encoder requires every image, restores the intended 20 fps and writes silent MP4s under the disposable build directory. It never changes published files. A complete frame sequence alone does not prove that the move fired. Check the log and visually verify the correct partner, launch, contact, framing and recovery. Target restrictions, a different primary action or a long cast may require a custom scene. Charged studies require separate recordings.
 
 Only after review, copy the approved clip to wiki/public/clips, register its exact actor-move key and filename stem in wiki/public/move-lab/recordings.js and credit the video in wiki/models/credits.json with the build revision. Keep the registry object valid JSON. Run the wiki test and repack the offline file. Never substitute another species or label a Blender render as a game recording.

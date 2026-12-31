@@ -24,13 +24,21 @@ public final class FlameProbe implements ClientModInitializer {
     private static final boolean HOLD = "1".equals(System.getenv("THUNDER_HOLD"));
     // Optional move-lab batch. Each pair still uses the normal G order and renderer.
     private static final String REPLAYS = System.getenv("MOVE_LAB_CASTS");
+    private static double[] framing(String pair) {
+        String value = System.getenv("MOVE_LAB_VIEW_" + pair.replace('-', '_'));
+        if (value == null) return new double[]{8, 1.7};
+        return java.util.Arrays.stream(value.split(",")).mapToDouble(Double::parseDouble).toArray();
+    }
+
     private static List<Scene> replays() {
         return java.util.Arrays.stream(REPLAYS.split(",")).map(pair -> {
             if (!pair.matches("[a-z0-9_]+-[a-z0-9]+")) throw new IllegalArgumentException(pair);
             String actor = pair.substring(0, pair.indexOf('-'));
-            return new Scene(pair, actor + " level=80", new class_243(-2.45, 0, 5.4),
-                new class_243(2.5, 1, 6), 120, "time set 6000", "weather clear",
-                "summon husk {2.5 0.0 6.0} {NoAI:1b,PersistenceRequired:1b}");
+            // Keep the same separation for the order. Move both subjects back together.
+            double depth = framing(pair)[0];
+            return new Scene(pair, actor + " level=80", new class_243(-2.45, 0, depth - .6),
+                new class_243(2.5, 1, depth), 120, "time set 6000", "weather clear",
+                "summon husk {3.0 0.0 " + (depth + .5) + "} {NoAI:1b,PersistenceRequired:1b}");
         }).toList();
     }
     private static final List<Scene> SCENES = REPLAYS != null ? replays() : THUNDER ? List.of(
@@ -75,7 +83,11 @@ public final class FlameProbe implements ClientModInitializer {
             var now = SCENES.get(scene);
             var p = mc.field_1724;
             // The order needs the crosshair on the target. After it, the view moves to show both ends of the jet.
-            var focus = tick < 61 ? now.aim : now.aim.method_35590(now.partner.method_1031(0, 1, 0), 0.5);
+            var focus = tick < (REPLAYS == null ? 61 : 60) ? now.aim : now.aim.method_35590(now.partner.method_1031(0, 1, 0), 0.5);
+            if (REPLAYS != null && tick >= 60) {
+                // Finish the pan before the first screenshot, after the crosshair order.
+                focus = focus.method_1031(0, framing(now.name)[1] - 1, 0);
+            }
             var to = base.method_1019(focus).method_1020(p.method_33571());
             p.method_36456((float) Math.toDegrees(Math.atan2(-to.field_1352, to.field_1350)));
             p.method_36457((float) -Math.toDegrees(Math.atan2(to.field_1351, Math.hypot(to.field_1352, to.field_1350))));

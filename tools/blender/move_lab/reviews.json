@@ -1,0 +1,30 @@
+{
+  "blastoise-surf": [
+    {
+      "build": "5c1542fa03de7a152a080a13cc5e9bc43eae80cd",
+      "status": "redo",
+      "reason": "Shell obscures the target and fills the frame."
+    }
+  ],
+  "greninja-watershuriken": [
+    {
+      "build": "5c1542fa03de7a152a080a13cc5e9bc43eae80cd",
+      "status": "redo",
+      "reason": "Body exits the right edge at launch."
+    }
+  ],
+  "dragonite-dracometeor": [
+    {
+      "build": "5c1542fa03de7a152a080a13cc5e9bc43eae80cd",
+      "status": "redo",
+      "reason": "Body cut off at the start and meteor particles above the frame."
+    }
+  ],
+  "dragonite-hyperbeam": [
+    {
+      "build": "5c1542fa03de7a152a080a13cc5e9bc43eae80cd",
+      "status": "redo",
+      "reason": "Published pilot starts with the tail outside the right edge."
+    }
+  ]
+}
