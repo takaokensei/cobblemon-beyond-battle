@@ -1,0 +1,58 @@
+{
+  "poliwrath": {
+    "file": "dev/0062_poliwrath-D.json",
+    "sha": "adaeb6273c0f03212fd684d8f769b6571650bce23a2a315c92f57ad24e7e06be"
+  },
+  "omastar": {
+    "file": "dev/0139_omastar-D.json",
+    "sha": "d3be297d0dc2650ad85180a0120a9f9a6318501e7ad0dd9ce3b08d455dd2e0ca"
+  },
+  "totodile": {
+    "file": "dev/0158_totodile-D.json",
+    "sha": "19ecf5d6bc2230cb320e6a00f9e89ecd6f401a95aacc00dfc4c5f4b1bcb1a64a"
+  },
+  "croconaw": {
+    "file": "dev/0159_croconaw-D.json",
+    "sha": "23df7a709e68a916e3ff46be986dfd82dd3e5312cf0827e71bab96ea9449fe0a"
+  },
+  "heliolisk": {
+    "file": "dev/0695_heliolisk-D.json",
+    "sha": "a91226b40f8c7dff89c234f4b107fc24177f8a231e0576a61d7f0cf1d6a42b1c"
+  },
+  "surskit": {
+    "file": "dev/0283_surskit-D.json",
+    "sha": "fa51bda65d5b48716c0c6a545f9fd20dfa07be44fb2de0d1c13be43825730f6a"
+  },
+  "kabuto": {
+    "file": "dev/0140_kabuto-D.json",
+    "sha": "14d6842b7d7d4fa6343f746e33415e72c627caee868aa21b01bf16e75a261567"
+  },
+  "drakloak": {
+    "file": "dev/0886_drakloak-D.json",
+    "sha": "86978b27bf010fc876442645df7a7d96b4eab38898a35c650028fe0e0af2fd37"
+  },
+  "skrelp": {
+    "file": "dev/0690_skrelp-D.json",
+    "sha": "41ecb4abbf24bb600528ea95aef60e598f9b65c17b079b877922eebfc7a815d0"
+  },
+  "dracovish": {
+    "file": "test/0882_dracovish-D.json",
+    "sha": "e2f8a89bea4fd9a604c0c6f89e342c0f4925c7634965c38e20e7e5fb315af312"
+  },
+  "druddigon": {
+    "file": "test/0621_druddigon-D.json",
+    "sha": "c36cf89868f3cbf065cda3e694c7728d2f277dd769adf70d07ce3398a0e0580b"
+  },
+  "dewpider": {
+    "file": "test/0751_dewpider-D.json",
+    "sha": "712d0fe180ba9c84b95f7fa7cd764fb0ef53237029204654f910e022068dc326"
+  },
+  "mew": {
+    "file": "test/0151_mew-D.json",
+    "sha": "1d5a88d387f04fda8ee2b95acbc38c30cfe120c0e6f6db760c987102d3f09600"
+  },
+  "gorebyss": {
+    "file": "test/0368_gorebyss-D.json",
+    "sha": "68379d5612ad149ccd2a48074c289e26d903c52e3710d463d2035c580b1cdc44"
+  }
+}

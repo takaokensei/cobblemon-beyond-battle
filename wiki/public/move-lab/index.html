@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Move lab · Beyond Battle</title>
+<meta property="og:image" content="https://takaokensei.github.io/cobblemon-beyond-battle/share.jpg">
+<meta name="twitter:image" content="https://takaokensei.github.io/cobblemon-beyond-battle/share.jpg">
+<meta property="og:image:alt" content="Cobblemon Beyond Battle">
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}
+body{margin:0;background:#0c161b;color:#eff9f6;font:16px/1.45 system-ui,sans-serif}
+main{max-width:1340px;margin:auto;padding:22px clamp(12px,3vw,42px)}
+header,.row,.controls,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:25px}
+b,button,h1{font-weight:750}
+header b{letter-spacing:.16em;font-size:13px}
+header i{display:inline-block;width:13px;height:13px;transform:rotate(45deg);background:#a7f8c6;margin-right:12px;box-shadow:4px -4px #43775d}
+a{color:#acf1ce}header a{text-decoration:none}
+section{display:grid;grid-template-columns:minmax(0,1fr) minmax(265px,26%);gap:22px}
+article,aside{min-width:0}
+small,footer,p,output{color:#adbec3}
+h1{font-size:clamp(24px,3vw,40px);margin:3px 0 10px;line-height:1.1;letter-spacing:-.035em}
+button,input,select{font:inherit;color:inherit;background:#1c2c33;border:1px solid #394b51;border-radius:10px;padding:9px 12px;min-height:42px}
+button,select,input[type=range]{cursor:pointer}
+button:hover,select:hover{background:#34464b}button[aria-pressed=true],#play{color:#0c2824;background:#a7f8c6;border-color:#a7f8c6}
+:focus-visible{outline:3px solid #ffcb87;outline-offset:2px}
+.stage{position:relative;border-radius:15px;overflow:hidden;background:#15272a;isolation:isolate;border:1px solid #41575e}
+canvas{width:100%;display:block;image-rendering:pixelated;aspect-ratio:16/9}
+#load{position:absolute;left:5%;top:40%;background:#142932;padding:12px;color:#fff;border-radius:8px}
+#type{border-radius:6px;background:var(--color);color:#12191c;padding:3px 9px;font-weight:bold;font-size:13px}
+#info{margin:0 0 16px;font-size:14px}
+#seek{width:100%;accent-color:#a7f8c6;padding:0;margin:4px 0;background:none}
+.controls{gap:7px;font-size:14px}.controls button{flex-grow:1}
+#clock{margin-left:auto;font:13px monospace}
+aside{display:flex;flex-direction:column;gap:10px}
+#list{max-height:min(70vh,740px);overflow:auto;padding:3px 7px 3px 3px;scrollbar-color:#405959 transparent}
+#list button{display:flex;align-items:center;gap:12px;text-align:left;background:transparent;width:100%;border:1px solid transparent;border-bottom-color:#26383d;border-radius:6px;padding:10px 9px}
+#list button:hover,#list [aria-current=true]{background:#1e3438;border-color:#477366}
+#list i{background:var(--color);width:9px;height:9px;flex-shrink:0;transform:rotate(45deg)}
+#list small{display:block;font-weight:450}
+#count{font:13px monospace}p,footer{font-size:13px}footer{padding:20px 0;border-top:1px solid #27393e;margin-top:15px}
+footer span{flex:1 1 340px}#name{font-weight:600}
+@media(max-width:810px){section{grid-template-columns:1fr;gap:8px}#list{max-height:350px}.controls{font-size:13px}header{margin-bottom:12px}main{padding-top:14px}.controls>*{padding:7px}aside{display:grid;grid-template-columns:1fr 1fr}aside>*{min-width:0}#count,#list{grid-column:1/-1}#clock{font-size:12px}}
+</style>
+<main>
+<header><b><i></i>BEYOND BATTLE</b><a href="../moves/" id="back">← Moves</a><button id="lang">PT-BR</button></header>
+<section>
+<article>
+<div class="row"><span id="type"></span><span id="name"></span><output id="clock"></output></div>
+<h1 id="title"></h1><p id="info"></p>
+<div class="stage"><canvas id="stage" role="img" width="640" height="360"></canvas><div id="load" role="status">…</div></div>
+<input id="seek" type="range" min="0" max="1" step=".001" value="0" aria-label="Timeline">
+<div class="controls">
+<button id="play"></button><button id="hit"></button><button id="fx" aria-pressed="true"></button>
+<button id="night" aria-pressed="false"></button><select id="speed" aria-label="Speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option></select>
+</div>
+<p id="note"></p>
+</article>
+<aside><input type="search" id="query" autocomplete="off"><select id="filter" aria-label="Collection"></select>
+<output id="count" aria-live="polite"></output><div id="list"></div></aside>
+</section>
+<footer><span id="credit"></span><a href="https://modrinth.com/mod/cobblemon/version/PdOzYHKU">Cobblemon 1.8.4</a><a href="https://creativecommons.org/licenses/by-nc/3.0/">CC BY-NC 3.0</a></footer>
+</main>
+<script src="data.js"></script>
+<script src="effects.js"></script>
+<script src="player.js"></script>
+</html>

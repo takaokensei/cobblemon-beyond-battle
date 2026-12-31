@@ -59,6 +59,11 @@ const pt = Astro.locals.starlightRoute.locale === 'pt-br';
                   {pt ? 'Como usar' : 'How it works'}
                 </a>
               )}
+              <p>
+                <a href={import.meta.env.BASE_URL.replace(/\/$/, '') + '/move-lab/index.html?lang=' + (pt ? 'pt' : 'en') + '&move=' + move.id}>
+                  {pt ? 'Ver animação e efeito no laboratório' : 'Preview body and effect in the move lab'}
+                </a>
+              </p>
               {learner && (
                 <p>
                   {pt ? 'Pose de batalha' : 'Battle pose'} ·{' '}
