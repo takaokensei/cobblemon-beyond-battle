@@ -3,5 +3,6 @@ const recordings = {
   "lapras-surf": "surf",
   "gyarados-waterfall": "waterfall",
   "charizard-flamethrower": "charizard",
-  "dragonite-hyperbeam": "dragonite-hyperbeam"
+  "dragonite-hyperbeam": "dragonite-hyperbeam",
+  "blastoise-surf": "blastoise-surf"
 };

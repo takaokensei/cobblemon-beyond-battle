@@ -9,6 +9,11 @@
       "build": "5793b30e8954cdc2203c40eeac895647763e0e67",
       "status": "redo",
       "reason": "Frames 1/16/30/40/56. Wave hits visibly without a contact event. Shell partially masks the husk during recovery."
+    },
+    {
+      "build": "c0a7294d884ad1108fbe4d03ec9568b395371c14",
+      "status": "approved",
+      "reason": "Frames 1/22/29/46/68/120. Full body, blue wave and husk visible. Red hit and water at the feet in 46 confirm the expected untraced Surf contact."
     }
   ],
   "greninja-watershuriken": [
@@ -21,6 +26,11 @@
       "build": "5793b30e8954cdc2203c40eeac895647763e0e67",
       "status": "redo",
       "reason": "Frames 1/12/14/33/45. Throw and recovery fit, then follow AI brings feet outside the frame at 83. Repeated images."
+    },
+    {
+      "build": "c0a7294d884ad1108fbe4d03ec9568b395371c14",
+      "status": "blocked",
+      "reason": "Frames 1/27/33/40/63. Throw and recovery fit. Hit flash precedes the splash. Follow AI walks toward the camera after recovery and clips the feet at 105\u2013120. Removing that walk would cut moving footage."
     }
   ],
   "dragonite-dracometeor": [
@@ -33,6 +43,11 @@
       "build": "5793b30e8954cdc2203c40eeac895647763e0e67",
       "status": "redo",
       "reason": "Frames 1/45/67/89/120. Upper trails clipped. Husk dies before the visible landing. Possible mod timing mismatch. Body faces away."
+    },
+    {
+      "build": "c0a7294d884ad1108fbe4d03ec9568b395371c14",
+      "status": "blocked",
+      "reason": "Frames 1/27/62/76/84/107/120. Sky fits, but damage at 84 precedes visible impact near 107. Possible mod timing issue. Last frame still shows active meteors, REST starts at age 127. No recovery to review."
     }
   ],
   "dragonite-hyperbeam": [
@@ -45,6 +60,11 @@
       "build": "5793b30e8954cdc2203c40eeac895647763e0e67",
       "status": "redo",
       "reason": "Frames 1/30/37/40/66. Tail now fits but Dragonite faces away during the windup and snaps around on release."
+    },
+    {
+      "build": "c0a7294d884ad1108fbe4d03ec9568b395371c14",
+      "status": "approved",
+      "reason": "Frames 1/20/32/36/46/58/120. Full tail and natural turn. Beam connects with the visible husk and clears before recovery."
     }
   ]
 }
