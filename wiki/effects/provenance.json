@@ -28,7 +28,7 @@
   "../src/client/kotlin/dev/companions/spectacle/SpriteBudget.kt": "fc01ce50c973de1ef55efb882dd3cb1a67bdd2829a72280ec985b74dd6c8d0df",
   "../src/client/kotlin/dev/companions/spectacle/Stage.kt": "90f0fdd55cb0658ba7dd9e3dba39d6e940b98ea1c60f54f78b01889f6628addb",
   "../src/client/kotlin/dev/companions/spectacle/StringWeb.kt": "e172479a844f7be095d60cc71654cf66864aa9b60172f9c88c27bad1da617057",
-  "../src/client/kotlin/dev/companions/spectacle/SurfWave.kt": "272544aa2945e069941b59c33335fb5f514a6e08a019f6b50d6933d68d7d0559",
+  "../src/client/kotlin/dev/companions/spectacle/SurfWave.kt": "fec912954acfc76c19b4eb8ebaa0de26b115735b858c70f62ff4d82719c58c60",
   "../src/client/kotlin/dev/companions/spectacle/Thunderbolt.kt": "c33e7a4c2f3d0984764c21e8ef3613c31d21479fda57d2249fcee221d222ac5f",
   "../src/client/kotlin/dev/companions/spectacle/WaterGun.kt": "4cb11043b1b7d8cbf96c98adceb9aade6bdfdbd30276ceedd6d826f46edd52ef",
   "../src/client/kotlin/dev/companions/spectacle/WaterfallShow.kt": "ec5d01bcdb092870476d06ce7751e9981861c4926901cfb30fc9ffff95dc9d1f",
