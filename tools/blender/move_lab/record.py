@@ -187,6 +187,13 @@ def collect(temp, reviews, pairs, build, text, interrupted=False):
                 for j in range(1, frame_count(pair)+1))):
             failures.append(f"{pair}: interrupted capture")
             continue
+        # An overloaded server can still be executing the order after the
+        # client took every frame. Do not charge the pair for this lost take.
+        final_shot = f"FLAME_SHOT flame_{pair}_{frame_count(pair):03d}.png"
+        if ("Can't keep up!" in part and final_shot in part and
+                "event=end " not in part.split(final_shot, 1)[0]):
+            failures.append(f"{pair}: server stalled before recovery")
+            continue
         try:
             validate_scene(pair, part)
         except RuntimeError as exc:

@@ -52,6 +52,19 @@ class CaptureTest(unittest.TestCase):
             self.assertEqual(reviews[good][0]["status"], "pending")
             encode.assert_called_once_with(Path(tmp) / "run/screenshots", good, Path(tmp))
 
+    def test_overload_before_last_shot_only_skips_affected_pair(self):
+        first, second = self.pairs
+        marker = f"Can't keep up! Running 6329ms behind\nFLAME_SHOT flame_{first}_120.png\n"
+        with tempfile.TemporaryDirectory() as tmp, patch.object(record, "LEDGER", Path(tmp) / "reviews.json"), \
+                patch.object(record, "encode"):
+            reviews = {}
+            late = self.log.replace("event=end ", marker + "event=end ", 1)
+            errors = record.collect(Path(tmp), reviews, self.pairs, "abc", late)
+            self.assertEqual(errors, [f"{first}: server stalled before recovery"])
+            self.assertEqual(list(reviews), [second])
+            recovered = self.log.replace("FLAME scene " + second, marker + "FLAME scene " + second)
+            self.assertEqual(record.collect(Path(tmp), {}, self.pairs, "abc", recovered), [])
+
     def test_machine_failure(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(record, "LEDGER", Path(tmp) / "reviews.json"):
             reviews = {}

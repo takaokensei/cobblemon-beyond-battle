@@ -23,11 +23,11 @@ before another cast. See record.RETAKES for the original history offsets.
 
 ## Current checkpoint
 
-45 of the original 195 are published. 5 are blocked. 143 have no take.
-Hyper Beam is an additional replacement. The 46 PR clips occupy 19,415,087 bytes,
-averaging 422,067 bytes. Four unregistered concepts remain outside the queue.
+48 of the original 195 are published. 5 are blocked. 140 have no take.
+Hyper Beam is an additional replacement. The 49 PR clips occupy 20,454,734 bytes,
+averaging 417,444 bytes. Four unregistered concepts remain outside the queue.
 
-Next eligible keys including replacements: machoke-seismictoss, flygon-dragonbreath, seadra-bubblebeam, wartortle-watergun.
+Next eligible keys including replacements: machoke-seismictoss, flygon-dragonbreath, floatzel-icefang, empoleon-hydropump.
 Use explicit keys for published replacements. The missing plan skips pending and
 exhausted pairs. Pending retries: machoke-seismictoss, flygon-dragonbreath.
 All current blocks: greninja-watershuriken, dragonite-dracometeor, tinkaton-playrough, weavile-iceshard, sableye-leer.
@@ -41,7 +41,9 @@ Zapdos Thunder passed under the revised edge rule. The original authorizations
 were three new attempts per published camera case and one additional take
 for each of the three previous blocks. Do not reset those budgets again.
 
-The Java 21 build passed (13 tasks). Seven recorder tests and the wiki
+The stalled Machoke take at 82e3ac1 is excluded. The final screenshot preceded the end of the order during a 6,329 ms server stall.
+
+The Java 21 build passed (13 tasks). Eight recorder tests and the wiki
 move-lab check passed. Run final verification after the queue is resolved.
 Disposable setup uses only a level grass platform at Y=288, with vanilla
 and Cobblemon spawning off. The field-of-view estimate targets 70% width

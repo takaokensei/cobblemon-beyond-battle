@@ -584,5 +584,26 @@
       "status": "approved",
       "reason": "Frames 1/14/28/50/55/58/62/70/91/116. Blue stream and splash over red husk then visible recovery before walking."
     }
+  ],
+  "seadra-bubblebeam": [
+    {
+      "build": "82e3ac141604af26dc669fe64dd8af56e63f7395",
+      "status": "approved",
+      "reason": "Frames 1/14/28/56/61/64/68/76/91/116. Bubble chain reaches the red husk, dissipates and the seahorse turns back."
+    }
+  ],
+  "wartortle-watergun": [
+    {
+      "build": "82e3ac141604af26dc669fe64dd8af56e63f7395",
+      "status": "approved",
+      "reason": "Frames 1/14/28/50/55/58/62/70/91/116. Water jet connects with the red husk and drops clear on recovery."
+    }
+  ],
+  "croconaw-bite": [
+    {
+      "build": "82e3ac141604af26dc669fe64dd8af56e63f7395",
+      "status": "approved",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Lunge and paired white jaws on the red target followed by reset."
+    }
   ]
 }

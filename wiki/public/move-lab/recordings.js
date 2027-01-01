@@ -48,5 +48,8 @@ const recordings = {
   "zangoose-scratch": "zangoose-scratch",
   "altaria-dragonbreath": "altaria-dragonbreath",
   "haxorus-dragonclaw": "haxorus-dragonclaw",
-  "kingdra-hydropump": "kingdra-hydropump"
+  "kingdra-hydropump": "kingdra-hydropump",
+  "croconaw-bite": "croconaw-bite",
+  "seadra-bubblebeam": "seadra-bubblebeam",
+  "wartortle-watergun": "wartortle-watergun"
 };
