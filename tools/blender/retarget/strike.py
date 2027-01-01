@@ -1,12 +1,14 @@
-"""Bake one asymmetric strike on the supplied pilot rigs with bpy 5.3.1."""
+"""Bake one asymmetric strike on physical learners with bpy 5.3.1."""
 import json
 import re
 import sys
+from pathlib import Path
 from unittest.mock import patch
 
 from bite import ART, FPS, Vector, bpy, compact, curve, learners, load, passes, prepare, solve, spin
 from mathutils import Quaternion
 
+MOVES = set("firepunch icepunch thunderpunch scratch dragonclaw shadowclaw drainpunch pound bulletpunch closecombat".split())
 HIT = 24
 END = HIT + 20
 
@@ -17,33 +19,57 @@ def pulse(t, start, peak, release, end):
 
 def setup(rig):
     prepare(rig)
-    # The leading paw leaves the support polygon until the return.
-    rig.paw = next((chain[0] for tip, chain, _, _ in rig.stand
-                    if 'right' in tip and 'front' in tip), None)
-    rig.stand = [p for p in rig.stand if rig.paw not in p[1]]
+    # Some foot paths include the model root above the leg assembly.
+    rig.stand = [(tip, [n for n in chain if rig.parent(n)], delta, level)
+                 for tip, chain, delta, level in rig.stand]
+    # Prefer arms to decorative wings and ignore claws on hind feet.
+    rig.weapons = []
+    for pattern in (r'arm(1|_upper|_top)?_right1?|right_(upper_)?arm1?|mandible_arm_right',
+                    r'leg_front_right|front_leg_right',
+                    r'wing(_ground|_air|_upper|_closed|_open)?_right(1|_main|_open|_closed)?|right_wing',
+                    r'pincer_right|hand_right1?|right_hand|claws?_right|arm'):
+        roots = {n for n in rig.still if re.fullmatch(pattern, n)
+                 and not any('back_leg' in a or 'foot' in a for a in rig.path(n))}
+        rig.weapons = [n for n in rig.still if n in roots and not roots.intersection(rig.path(n)[1:])]
+        if rig.weapons:
+            break
+    # Prefer a separate arm or pincer over a walking leg. A front toe
+    # on a bird is still part of the foot, so keep it planted.
+    paw = next((chain[0] for tip, chain, _, _ in rig.stand if chain and 'right' in tip
+                and ('front' in chain[0] or chain[0].startswith('arm'))), None)
+    rig.paw = None
+    if paw and (not rig.weapons or paw in rig.weapons or 'wing' in rig.weapons[0]):
+        rig.paw = paw
+        rig.weapons = [paw]
+    rig.stand = [p for p in rig.stand if not any(n in p[1] for n in rig.weapons)]
     rig.plants = rig.stand
-    rig.weapons = [n for n in rig.still if re.fullmatch(
-        r'(arm|wing|claw|pincer)(_ground|_air|_upper)?_right', n)]
-    if rig.paw and rig.paw not in rig.weapons:
-        rig.weapons.append(rig.paw)
 
     # Hand locators define reach without depending on a particular elbow count.
     rig.strikers = {}
     for shoulder in rig.weapons:
         tip = next((n for n in rig.still if shoulder in rig.path(n) and
                     re.fullmatch(r'locator_hand_primary[0-9]*|front_paw_right', n)), None)
+        if not tip:
+            # Prefer a wrist or paw to an arbitrary finger when the locator is missing.
+            ends = [n for n in rig.still if shoulder in rig.path(n)[1:] and
+                    re.search('hand|paw|foot|arm|elbow|wing|leg_front', n)]
+            tip = max(ends, key=lambda n: (rig.base[n][1]-rig.base[shoulder][1]).length, default=None)
         if tip:
             path = rig.path(tip)
             rig.strikers[shoulder] = path[:path.index(shoulder)+1][::-1]
-    if rig.coils:
+    if rig.coils and 'head' in rig.roles:
         rig.chains['neck'] = [n for n in reversed(rig.path(rig.roles['head'])) if n.startswith('neck')]
 
 
 def extend(rig, turns, moves, shoulder, amount):
     """Straighten the striking chain in world space after the torso has rotated."""
+    chain = rig.strikers.get(shoulder, [])
+    # Key even the quiet ticks. Otherwise Blender holds the first and last
+    # elbow rotations outside the extension window.
+    for joint in chain[:-1]:
+        turns.setdefault(joint, spin((0, 0, 0)))
     if amount <= 0:
         return
-    chain = rig.strikers.get(shoulder, [])
     # Keep the blow below long snouts and rotate the paw out of its support pose.
     slope = -.18 if any(n.startswith('hand_') for n in chain) else 0.
     aim = Vector((.09, 1, slope))
@@ -74,7 +100,7 @@ def action(rig, t, scale):
     wind = pulse(t, 1, h-9, h-6, h-1)
     hip = pulse(t, h-7, h-3, h-1, h+8)
     chest = pulse(t, h-5, h-1, h+1, h+11)
-    punch = pulse(t, h-2.5, h, h, h+8)
+    punch = pulse(t, h-(5 if rig.stance == 'tight' else 2.5), h, h, h+8)
     contact = pulse(t, h-2, h, h, h+4)
     cock = pulse(t, 3, h-7, h-3, h)
     recoil = pulse(t, h+1, h+6, h+7, END-1)
@@ -125,6 +151,11 @@ def action(rig, t, scale):
         moves[n] = Vector((0, .075*contact, 0))*rig.size*scale
         if 'wing' not in n:
             extend(rig, turns, moves, n, punch*scale)
+    if rig.stance != 'normal':
+        # Short legs need the shoulders to do more of the work.
+        moves[rig.body] *= .25 if rig.stance == 'tight' else .45
+        twist_gain = .25 if rig.stance == 'tight' else .5
+        turns[rig.body] = Quaternion().slerp(turns[rig.body].to_quaternion(), twist_gain).to_matrix()
     rig.plants = step(rig, t, scale)
     rig.reach(turns, moves, 1.)
     return turns, moves
@@ -136,14 +167,49 @@ def fit(rig, t, scale, **_):
     if sink > 1e-6:
         moves[rig.body].z += sink*rig.height
         rig.reach(turns, moves, 1.)
+        if rig.stance != 'normal':
+            _, residual, _ = rig.errors(rig.solve(turns, moves))
+            moves[rig.body].z += max(0., residual*rig.height-.035)
+    # Leave clearance between sampled poses as a long floating limb uncoils.
+    if rig.stance == 'tight' and not rig.stand:
+        moves[rig.body].z += .04*pulse(t, HIT-7, HIT-4, HIT, HIT+6)
     return turns, moves
+
+
+def unwind(rig, clip):
+    """Keep equivalent XYZ Euler keys close to both idle endpoints."""
+    for name, tracks in clip['bones'].items():
+        keys = list(tracks.get('rotation', {}).values())
+        rest_y = rig.still[name][2][1]
+
+        def alternate(key, previous):
+            x, y, z = key
+            other = (x+180, 180-2*rest_y-y, z+180)
+            choices = [[round(b+(a-b+180)%360-180, 2) for a, b in zip(v, previous)]
+                       for v in (key, other)]
+            return min(choices, key=lambda v: sum((a-b)**2 for a, b in zip(v, previous)))
+
+        for last, key in zip(keys, keys[1:]):
+            if any(abs(a-b) > 130 for a, b in zip(key, last)):
+                key[:] = alternate(key, last)
+        if keys and any(keys[-1]):
+            # The forward path crossed a pole. Trace back from idle and
+            # switch representations where the angular change is smallest.
+            back = [[0., 0., 0.]]
+            for key in reversed(keys[1:-1]):
+                back.append(alternate(key, back[-1]))
+            back.reverse()
+            split = min(range(len(back)), key=lambda i: max(abs(a-b) for a, b in zip(keys[i], back[i])))
+            for key, value in zip(keys[split+1:], back[split:]):
+                key[:] = value
+    return clip
 
 
 def check(rig, clip, scale):
     worst = dict.fromkeys(('miss', 'sink', 'overlap', 'jump'), 0.)
     # Prefer the grounded hand when the model contains both wing poses.
     tip = next((path[-1] for root, path in rig.strikers.items() if '_air' not in root),
-               rig.roles.get('head', rig.body))
+               next(iter(rig.weapons), rig.roles.get('head', rig.body)))
     reach = []
     before = None
     for i in range(2*END+1):
@@ -160,31 +226,76 @@ def check(rig, clip, scale):
             worst['jump'] = max(worst['jump'], (head-before).length)
         before = head
     worst['peak'] = reach.index(max(reach))
+    worst['turn'] = max_turn(clip)
+    worst['rest'] = all(not any(keys['0.0'] + keys[str(END/FPS)])
+                        for tracks in clip['bones'].values() for keys in tracks.values())
     return worst
+
+
+def max_turn(clip):
+    # Reject a spin across an Euler pole even if the limb returns to rest.
+    largest = 0.
+    for tracks in clip['bones'].values():
+        keys = list(tracks.get('rotation', {}).items())
+        for (a, u), (b, v) in zip(keys, keys[1:]):
+            angle = max(abs(x-y) for x, y in zip(u, v))
+            largest = max(largest, angle / ((float(b)-float(a))*FPS))
+    return largest
+
+
+def accepted(found):
+    return passes(found) and found['peak'] == HIT and found['rest'] and found['turn'] <= 130
 
 
 def bake(rig):
     setup(rig)
     with patch.object(solve, 'TICKS', END), patch.object(solve, 'action', fit):
-        for scale in (1., .85, .7, .55):
-            clip = compact(solve.bake(rig, scale)[0])
+        for rig.stance, scale in (('normal', 1.), ('normal', .85), ('normal', .7), ('normal', .55),
+                                  ('braced', .7), ('braced', .55), ('tight', .7), ('tight', .55)):
+            clip = compact(unwind(rig, solve.bake(rig, scale)[0]))
             found = check(rig, clip, scale)
-            print(rig.weapons, scale, {k: round(v, 4) for k, v in found.items()}, flush=True)
-            if passes(found) and found['peak'] == HIT:
-                return clip
-    raise ValueError('No safe fit')
+            found.update(scale=scale, stance=rig.stance, weapons=rig.weapons)
+            if accepted(found):
+                break
+    return clip, found
+
+
+def build(row):
+    _, folder, models, family, _ = row
+    rig = load(folder, models[0], family)
+    return bake(rig)
 
 
 def main(names):
-    if bpy.app.version != (5, 3, 1) or len(names) != 6 or len(set(names)) != 6:
-        sys.exit('Use bpy 5.3.1 and the six pilot names')
-    rows = {name: (folder, models[0], family) for name, folder, models, family, _ in learners(None, None)}
-    clips = {}
-    for name in names:
-        print(name, flush=True)
-        clips['animation.companions_strike.'+name] = bake(load(*rows[name]))
-    text = json.dumps(dict(format_version='1.8.0', animations=clips), separators=(',', ':'))
-    (ART/'companions_strike.animation.json').write_text(text+'\n')
+    if bpy.app.version != (5, 3, 1):
+        sys.exit('Use bpy 5.3.1')
+    rows = learners(MOVES, 'physical') if not names else learners(None, None)
+    clips, report = {}, {}
+    for row in rows:
+        name = row[0]
+        if names and name not in names:
+            continue
+        try:
+            clip, found = build(row)
+            if accepted(found):
+                clips['animation.companions_strike.'+name] = clip
+        except (ValueError, KeyError, IndexError, StopIteration, ZeroDivisionError) as exc:
+            found = dict(error=str(exc))
+        report[name] = found
+        print(name, found, flush=True)
+    if names and len(clips) != len(set(names)):
+        sys.exit('Incomplete selection')
+    write(clips, report)
+
+
+def write(clips, report):
+    text = json.dumps(dict(format_version='1.8.0', animations=clips), separators=(',', ':'), allow_nan=False)+'\n'
+    if len(text.encode()) >= 4_000_000:
+        sys.exit('Strike clips exceed size budget')
+    Path('build').mkdir(exist_ok=True)
+    Path('build/strike-report.json').write_text(json.dumps(report, indent=2))
+    (ART/'companions_strike.animation.json').write_text(text)
+    print(len(clips), 'of', len(report), 'species')
 
 
 if __name__ == '__main__':
