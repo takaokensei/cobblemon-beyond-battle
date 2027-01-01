@@ -78,5 +78,13 @@ const recordings = {
   "sudowoodo-rockthrow": "sudowoodo-rockthrow",
   "dugtrio-mudbomb": "dugtrio-mudbomb",
   "meganium-razorleaf": "meganium-razorleaf",
-  "quagsire-mudbomb": "quagsire-mudbomb"
+  "quagsire-mudbomb": "quagsire-mudbomb",
+  "aggron-rockslide": "aggron-rockslide",
+  "bayleef-razorleaf": "bayleef-razorleaf",
+  "grovyle-absorb": "grovyle-absorb",
+  "ivysaur-razorleaf": "ivysaur-razorleaf",
+  "leafeon-razorleaf": "leafeon-razorleaf",
+  "ludicolo-bubblebeam": "ludicolo-bubblebeam",
+  "roserade-magicalleaf": "roserade-magicalleaf",
+  "sandslash-scratch": "sandslash-scratch"
 };

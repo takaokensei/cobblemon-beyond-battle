@@ -792,6 +792,11 @@
       "build": "876cc7f6ec55bc089fab0799d4c545463f488ac0",
       "status": "redo",
       "reason": "Frames 1/14/28/40/45/48/52/60/91/116. Tail leaves the right edge at 28 and 60. Falling rocks clipped above the target."
+    },
+    {
+      "build": "5456677f211d34ff121280970dd007e6fba7ee43",
+      "status": "approved",
+      "reason": "Frames 1/14/28/41/46/49/53/61/91/116. Boulders descend onto the husk, dust clears and Aggron stands up."
     }
   ],
   "sandslash-scratch": [
@@ -799,6 +804,11 @@
       "build": "876cc7f6ec55bc089fab0799d4c545463f488ac0",
       "status": "redo",
       "reason": "Frames 1/14/28/36/41/44/48/56/91/116. Extra frames 23/45/48 show small body difficult to distinguish from the scratch cloud. Try closer and lower."
+    },
+    {
+      "build": "53e933193cd0f6f6f170f36d922e4df88f7f5a63",
+      "status": "approved",
+      "reason": "Frames 1/14/28/37/42/45/49/57/91/116. Additional frames 38/42/49/52/57/61/72 show the quills and body behind the slash, hit sparks and recovery before walking."
     }
   ],
   "dugtrio-mudbomb": [
@@ -820,6 +830,48 @@
       "build": "876cc7f6ec55bc089fab0799d4c545463f488ac0",
       "status": "approved",
       "reason": "Frames 1/14/28/49/54/57/61/69/91/116. Windup, leaves scatter across the red husk and settle, full body visible."
+    }
+  ],
+  "bayleef-razorleaf": [
+    {
+      "build": "5456677f211d34ff121280970dd007e6fba7ee43",
+      "status": "approved",
+      "reason": "Frames 1/14/28/49/54/57/61/69/91/116. Leaf volley crosses from the head swing to the red flash and Bayleef settles."
+    }
+  ],
+  "ivysaur-razorleaf": [
+    {
+      "build": "5456677f211d34ff121280970dd007e6fba7ee43",
+      "status": "approved",
+      "reason": "Frames 1/14/28/49/54/57/61/69/91/116. Leaves sweep from the bulb into the husk and Ivysaur settles."
+    }
+  ],
+  "grovyle-absorb": [
+    {
+      "build": "5456677f211d34ff121280970dd007e6fba7ee43",
+      "status": "approved",
+      "reason": "Frames 1/14/28/43/48/51/55/63/91/116. Green charge, target flash and returning gold motes all visible before reset."
+    }
+  ],
+  "leafeon-razorleaf": [
+    {
+      "build": "53e933193cd0f6f6f170f36d922e4df88f7f5a63",
+      "status": "approved",
+      "reason": "Frames 1/14/28/49/54/57/61/69/91/116. Leaf spray crosses the gap to the target flash and Leafeon resets."
+    }
+  ],
+  "roserade-magicalleaf": [
+    {
+      "build": "53e933193cd0f6f6f170f36d922e4df88f7f5a63",
+      "status": "approved",
+      "reason": "Frames 1/14/28/49/54/57/61/69/91/116. Multicolored leaves strike the husk and Roserade returns to idle."
+    }
+  ],
+  "ludicolo-bubblebeam": [
+    {
+      "build": "53e933193cd0f6f6f170f36d922e4df88f7f5a63",
+      "status": "approved",
+      "reason": "Frames 1/14/28/56/61/64/68/76/91/116. Sustained bubble stream connects, subsides and Ludicolo recovers before walking."
     }
   ]
 }
