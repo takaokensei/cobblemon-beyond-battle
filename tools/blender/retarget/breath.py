@@ -1,10 +1,22 @@
 """Bake one mouth discharge across the requested rigs. Requires bpy 5.3.1."""
 import argparse
+import copy
 import json
 import math
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
 from unittest.mock import patch
 
-from bite import ART, FPS, Vector, bpy, compact, curve, first, learners, links, load, passes, prepare, solve, spin, thin
+from bite import ART, FPS, PROBLEMS, Vector, bpy, compact, curve, first, learners, links, load, passes, prepare, solve, spin, thin
+
+MOVES = set("""
+    growl flamethrower mysticalfire aurorabeam sing watergun hydropump bubble bubblebeam ember
+    dragonbreath dragonrage fireblast firespin flameburst pyroball acid acidspray sludge sludgebomb
+    mudbomb poisongas smokescreen powdersnow blizzard sonicboom stringshot supersonic disarmingvoice
+    frostbreath icywind icebeam hyperbeam
+""".split())
 
 FIRE = 24
 HOLD = 16
@@ -62,6 +74,13 @@ def action(rig, tick, tracks):
     thrust = max(0, tick-FIRE)
     pressure = min(1, thrust/5, max(0, (end-RECOVERY-tick)/3))
     pulse = pressure*math.sin(thrust*1.5)
+    if not rig.chains["head"] and "torso" not in rig.roles:
+        hip *= 1.8
+    if rig.locked:
+        # Keep short legs connected while the upper body delivers the shot.
+        drive *= .38
+        hip *= .55
+        lift *= .55
     hip *= .55 if rig.feet else 1
     turns = {rig.body: spin((hip, 0, 0))}
     if "torso" in rig.roles:
@@ -90,6 +109,15 @@ def action(rig, tick, tracks):
 
 def step(rig, turns, moves):
     """Brace on the existing contacts and close any remaining reach error at the limb root."""
+    if rig.locked:
+        # Single-bone legs and overlapping toe chains cannot bend to reach.
+        # Counter-rotate the entire support in its parent's rest frame.
+        state = rig.solve(turns, moves)
+        for root in rig.supports:
+            parent = rig.parent(root)
+            turns[root] = rig.base[parent][0] @ state[parent][0].inverted()
+            moves[root] = rig.base[root][1]-state[root][1]
+        return
     rig.reach(turns, moves, 1.)
     state = rig.solve(turns, moves)
     for tip, chain, _, _ in rig.stand:
@@ -102,15 +130,15 @@ def fit(rig, tick, tracks):
     sink = rig.errors(rig.solve(turns, moves)).y*rig.height
     if sink > .005:
         moves[rig.body].z += sink
-        for _, chain, _, _ in rig.stand:
-            moves[chain[0]].z -= sink
+        for root in rig.supports:
+            moves[root].z -= sink
     return turns, moves
 
 
-def bake(rig, hold):
+def setup(rig):
     prepare(rig)
     # Plant the whole paw rather than rolling the paw around a single toe.
-    rig.stand = [(chain[-1], chain[:-1], goal, level) if "toe" in tip and "paw" in chain[-1]
+    rig.stand = [(chain[-1], chain[:-1], goal, level) if len(chain) > 1 and "toe" in tip and "paw" in chain[-1]
                  else (tip, chain, goal, level) for tip, chain, goal, level in rig.stand]
     rig.plants = rig.stand
     if not rig.chains["tail"] and "tail_1" in rig.still:
@@ -119,6 +147,18 @@ def bake(rig, hold):
     rig.limbs += first(rig, r"fin_(left|right)")
     if "neck2" in rig.path(rig.roles.get("head", rig.body)) and "neck2" not in rig.chains["neck"]:
         rig.chains["neck"].append("neck2")
+
+
+def bake(rig, hold, locked=False, precise=False):
+    # The exporter visits every keyed control, including those from a failed fit.
+    rig.p.keys.clear()
+    rig.locked = locked
+    if locked:
+        roots = {n for n in rig.feet if rig.body in rig.path(n)[1:]}
+        rig.supports = {n for n in roots if not roots.intersection(rig.path(n)[1:])}
+        rig.plants = []
+    else:
+        rig.supports = {chain[0] for _, chain, _, _ in rig.stand}
     tracks = performance(hold)
     end = FIRE+hold+RECOVERY
 
@@ -128,13 +168,29 @@ def bake(rig, hold):
 
     with patch.object(solve, "TICKS", end), patch.object(solve, "action", pose):
         raw, _ = solve.bake(rig, 0)
+    # A rest angle outside Blender's principal range can otherwise unwind
+    # through a full turn between the final two keys.
+    for tracks in raw["bones"].values():
+        for angles in tracks.get("rotation", {}).values():
+            for i, angle in enumerate(angles):
+                if abs(angle) > 180:
+                    angles[i] = math.remainder(angle, 360)
     clip = compact(raw)
     if rig.mouth:
         name, shift = rig.mouth
         reveal = {str(t/FPS): [0, 0, -max(.18, shift)*amount] for t, amount in
                   [(0, 0), (.8*FIRE, 0), (.9*FIRE, 1), (FIRE+hold, 1), (FIRE+hold+4, 0), (end, 0)]}
         clip["bones"][name] = {"position": thin(reveal, .001)}
-    return clip
+    # At a singular rest orientation a small wing flare can become a half
+    # turn in Euler space. Let that limb follow the chest without a flare.
+    for name in rig.limbs:
+        if extreme(clip["bones"].get(name, {})):
+            clip["bones"].pop(name)
+    return clip if precise else shrink(clip)
+
+
+def extreme(tracks):
+    return any(abs(x) > 85 for v in tracks.get("rotation", {}).values() for x in v)
 
 
 def check(rig, clip):
@@ -153,32 +209,141 @@ def check(rig, clip):
     return dict(miss=worst.x, sink=worst.y, overlap=worst.z, jump=jump)
 
 
+def shrink(clip):
+    """Keep the pack small. Check the resulting linear interpolation on the rig."""
+    def rounded(value, digits):
+        number = round(float(value), digits)
+        return int(number) if number.is_integer() else number
+
+    bones = {}
+    for name, tracks in clip["bones"].items():
+        small = {}
+        for kind, channel in tracks.items():
+            rotation = kind == "rotation"
+            slack = 1.35 if rotation else (.001 if "mouth" in name else .13)
+            keys = thin(channel, slack)
+            if len(keys) > 2:
+                small[kind] = {t: [rounded(x, 1 if rotation else 2) for x in v] for t, v in keys.items()}
+        if small:
+            bones[name] = small
+    return dict(clip, bones=bones)
+
+
+def fit_forms(row, clip, result):
+    """Use the largest shared motion that passes on the base and loadable forms."""
+    name, folder, models, family, _ = row
+    if len(models) == 1:
+        return name, clip, result
+    forms, skipped = {}, {}
+    for model in models[1:]:
+        try:
+            rig = load(folder, model, family)
+            setup(rig)
+            # Loading the next model clears the Blender scene. Cache its hierarchy.
+            rig.parent = {bone: rig.parent(bone) for bone in rig.still}.__getitem__
+            forms[model] = rig
+        except PROBLEMS as error:
+            skipped[model] = str(error)
+    result["skipped"] = skipped
+    issues = [model for model, form in forms.items() if not passes(check(form, clip))]
+    result["contact"] = issues
+    if not issues:
+        return name, clip, result
+    # Keep the jaw, hidden mouth and head articulation at full strength.
+    # Avoid flattening the common model's performance for a different skeleton.
+    base = load(folder, models[0], family)
+    setup(base)
+    face = set(base.jaws + base.chains["head"])
+    if base.mouth:
+        face.add(base.mouth[0])
+    for gain in (.85, .7, .55):
+        candidate = copy.deepcopy(clip)
+        for bone, tracks in candidate["bones"].items():
+            if bone in face:
+                continue
+            for keys in tracks.values():
+                for t, value in keys.items():
+                    keys[t] = [round(x*gain, 2) if x else 0 for x in value]
+        metrics = check(base, candidate)
+        if passes(metrics) and all(passes(check(form, candidate)) for form in forms.values()):
+            return name, candidate, dict(result, **metrics, contact=[], gain=gain)
+    return name, clip, result
+
+
+def build(task):
+    row, hold = task
+    name, folder, models, family, _ = row
+    try:
+        rig = load(folder, models[0], family)
+        setup(rig)
+        # Long tails amplify small quantization errors. Keep more keys if necessary.
+        for locked, precise in ((False, False), (True, False), (True, True)):
+            clip = bake(rig, hold, locked, precise)
+            result = check(rig, clip)
+            stable = not any(extreme(t) for t in clip["bones"].values())
+            result.update(locked=locked, precise=precise, stable=stable)
+            if passes(result) and stable and result["jump"] < .35*rig.height and clip["bones"]:
+                return fit_forms(row, clip, result)
+        return name, None, result
+    except PROBLEMS as error:
+        return name, None, {"error": f"{type(error).__name__}: {error}"}
+
+
+def generate(rows, hold, jobs):
+    """Run each Blender worker in a clean interpreter with its own scene."""
+    if jobs == 1:
+        return [build((row, hold)) for row in rows]
+    with tempfile.TemporaryDirectory() as folder:
+        parts = [Path(folder)/f"{i}.json" for i in range(min(jobs, len(rows)))]
+        for i, path in enumerate(parts):
+            path.write_text(json.dumps(rows[i::len(parts)]))
+        workers = [subprocess.Popen([sys.executable, __file__, "--part", path, "--hold", str(hold)])
+                   for path in parts]
+        statuses = [worker.wait() for worker in workers]
+        if any(statuses):
+            raise RuntimeError("A Blender worker failed")
+        results = {item[0]: item for path in parts for item in json.loads(path.with_suffix(".out").read_text())}
+        return [results[row[0]] for row in rows]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("species", nargs="+")
+    parser.add_argument("species", nargs="*", help="preview a subset in build/ without replacing the pack")
     parser.add_argument("--hold", type=int, default=HOLD, help="ticks from discharge to closing")
+    parser.add_argument("--jobs", type=int, default=4)
+    parser.add_argument("--part", type=Path, help=argparse.SUPPRESS)
     args = parser.parse_args()
-    if args.hold < 7 or bpy.app.version != (5, 3, 1):
-        parser.error("Use bpy 5.3.1 and a hold of at least seven ticks")
+    if args.hold < 7 or args.jobs < 1 or bpy.app.version != (5, 3, 1):
+        parser.error("Use bpy 5.3.1, a positive job count and a hold of at least seven ticks")
+    if args.part:
+        rows = json.loads(args.part.read_text())
+        results = []
+        for row in rows:
+            results.append(build((row, args.hold)))
+            print(row[0], flush=True)
+        args.part.with_suffix(".out").write_text(json.dumps(results))
+        return
     wanted = set(args.species)
-    clips = {}
-    for name, folder, models, family, _ in learners(None, None):
-        if name not in wanted:
-            continue
-        rig = load(folder, models[0], family)
-        clip = bake(rig, args.hold)
-        result = check(rig, clip)
-        print(name, {k: round(v, 4) for k, v in result.items()}, flush=True)
-        if not passes(result):
-            raise ValueError(f"Contact failed for {name}")
-        clips["animation.companions_breath."+name] = clip
-        wanted.remove(name)
-        if not wanted:
-            break
-    if wanted:
-        parser.error(f"Unresolved rigs: {sorted(wanted)}")
-    text = ",\n".join(json.dumps(k)+":"+json.dumps(v, separators=(",", ":")) for k, v in clips.items())
-    (ART/"companions_breath.animation.json").write_text('{"format_version":"1.8.0","animations":{\n'+text+'\n}}\n')
+    rows = [r for r in learners(MOVES, "special") if not wanted or r[0] in wanted]
+    missing = wanted.difference(r[0] for r in rows)
+    if not rows or missing:
+        parser.error(f"Unresolved rigs: {sorted(missing)}")
+    clips, report = {}, {}
+    for name, clip, result in generate(rows, args.hold, args.jobs):
+        report[name] = result
+        print("OK" if clip else "LEFT OUT", name, result, flush=True)
+        if clip:
+            clips["animation.companions_breath."+name] = clip
+    out = Path("build")
+    out.mkdir(exist_ok=True)
+    (out/"breath-report.json").write_text(json.dumps(report, indent=1))
+    lines = ",\n".join(json.dumps(k)+":"+json.dumps(v, separators=(",", ":"), allow_nan=False) for k, v in clips.items())
+    text = '{"format_version":"1.8.0","animations":{\n'+lines+'\n}}\n'
+    if not clips or len(text) >= 4_000_000:
+        raise ValueError(f"Invalid pack size: {len(clips)} clips in {len(text)} bytes")
+    target = out if wanted or args.hold != HOLD else ART
+    (target/"companions_breath.animation.json").write_text(text)
+    print(len(clips), "of", len(rows), "species,", len(text), "bytes")
 
 
 if __name__ == "__main__":
