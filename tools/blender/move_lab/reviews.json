@@ -180,6 +180,11 @@
       "build": "552695f80afa4899c998289af27f3a9963f7ff00",
       "status": "redo",
       "reason": "Frames 1/31/47/55/60/68/91/111. Full snowstorm and hit visible but too much sky makes the flakes difficult to see on mobile."
+    },
+    {
+      "build": "6e1abec9a4be485f84e63aad94a51f40ee3a024c",
+      "status": "approved",
+      "reason": "Frames 1/14/28/50/55/58/62/70/91/116. Full tail, snow and red flash clear under lower sky framing."
     }
   ],
   "moltres-fireblast": [
@@ -187,6 +192,11 @@
       "build": "552695f80afa4899c998289af27f3a9963f7ff00",
       "status": "redo",
       "reason": "Frames 1/11/31/51/71/81/111. Top of crest and tail outside the frame during the cast."
+    },
+    {
+      "build": "6e1abec9a4be485f84e63aad94a51f40ee3a024c",
+      "status": "redo",
+      "reason": "Frames 1/14/28/63/68/71/75/83/91/116. Crest now fits but tail dips through bottom at 1 and 14."
     }
   ],
   "sceptile-leafstorm": [
@@ -208,6 +218,20 @@
       "build": "0aebe7b7ecf67195fde8d8ac01c213cb69de7d2b",
       "status": "redo",
       "reason": "Frames 1/14/28/59-66/68/72/80/91/116. Ball crosses top edge at 61-64 before kick."
+    }
+  ],
+  "tinkaton-playrough": [
+    {
+      "build": "6e1abec9a4be485f84e63aad94a51f40ee3a024c",
+      "status": "redo",
+      "reason": "Frames 1/14/28/43/48/51/55/63/91/116. Hammer crosses top and sides, body disappears in hit cloud."
+    }
+  ],
+  "jigglypuff-sing": [
+    {
+      "build": "6e1abec9a4be485f84e63aad94a51f40ee3a024c",
+      "status": "redo",
+      "reason": "Frames 1/28/67/72/75/78/80/85/95/116. Notes visible but no visible impact at the target. Zero damage status move."
     }
   ]
 }

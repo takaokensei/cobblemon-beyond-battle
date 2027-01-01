@@ -69,6 +69,9 @@ def camera(actor, move, box, length, family):
     offset = 1.8 if move == "surf" else -2 if close else -.6
     if actor == "eevee":
         offset = .5
+    if actor in ("moltres", "tinkaton"):
+        # Keep long tails and raised props away from the near plane.
+        offset = 2
     if actor == "gyarados":
         # During the initial turn the tail can extend several blocks toward the lens.
         offset = 2
@@ -79,12 +82,17 @@ def camera(actor, move, box, length, family):
         radius = max(radius, 3.2)
     if actor in ("articuno", "moltres"):
         radius = max(radius, 5)
+    if actor == "tinkaton":
+        radius = 5
     spread = 1.65 if family in ("wave", "beam", "bolt") or move == "surf" else .85
     height = max(2.2, box["height"] * 1.15, sky or 2 * spread)
     if actor == "moltres":
         height = max(height, 6.5)
+    if actor == "tinkaton":
+        height, spread = 6, 3
     eye = rise + 1.62
-    left = (-2.45 - radius) / (depth + offset)
+    actor_x = .15 if move == "sing" else -2.45
+    left = (actor_x - radius) / (depth + offset)
     right = (2.5 + spread) / depth
     yaw = (math.atan(left) + math.atan(right)) / 2
     half = math.atan(right) - yaw
@@ -94,7 +102,7 @@ def camera(actor, move, box, length, family):
     # Minecraft takes vertical FOV. Aim for 70% width, reserving 15% vertically.
     tangent = max(math.tan(half) / (16/9 * .70), math.tan(high - pitch) / .85)
     fov = max(30, min(110, math.ceil(math.degrees(2 * math.atan(tangent)))))
-    return depth, eye + depth * math.tan(pitch), fov, depth * math.tan(yaw), offset, rise
+    return depth, eye + depth * math.tan(pitch), fov, depth * math.tan(yaw), offset, rise, actor_x
 
 
 def framing(pairs):

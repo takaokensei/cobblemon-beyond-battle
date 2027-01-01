@@ -10,5 +10,6 @@ const recordings = {
   "breloom-drainpunch": "breloom-drainpunch",
   "zapdos-thunder": "zapdos-thunder",
   "sceptile-leafstorm": "sceptile-leafstorm",
-  "typhlosion-eruption": "typhlosion-eruption"
+  "typhlosion-eruption": "typhlosion-eruption",
+  "articuno-blizzard": "articuno-blizzard"
 };

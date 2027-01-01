@@ -26,7 +26,7 @@ public final class FlameProbe implements ClientModInitializer {
     private static final String REPLAYS = System.getenv("MOVE_LAB_CASTS");
     private static double[] framing(String pair) {
         String value = System.getenv("MOVE_LAB_VIEW_" + pair.replace('-', '_'));
-        if (value == null) return new double[]{8, 1.7, 70, 0, -.6, 0, 120};
+        if (value == null) return new double[]{8, 1.7, 70, 0, -.6, 0, -2.45, 120};
         return java.util.Arrays.stream(value.split(",")).mapToDouble(Double::parseDouble).toArray();
     }
 
@@ -36,9 +36,9 @@ public final class FlameProbe implements ClientModInitializer {
             String actor = pair.substring(0, pair.indexOf('-'));
             double[] view = framing(pair);
             double depth = view[0];
-            var start = new class_243(-2.45, 0, depth + view[4]);
+            var start = new class_243(view[6], 0, depth + view[4]);
             return new Scene(pair, actor + " level=80", start,
-                new class_243(2.5, 1, depth), (int) view[6], "time set 6000", "weather clear",
+                new class_243(2.5, 1, depth), (int) view[7], "time set 6000", "weather clear",
                 "summon husk {3.0 0.0 " + (depth + .5) + "} {NoAI:1b,PersistenceRequired:1b}",
                 "attribute @e[type=husk,limit=1] minecraft:generic.max_health base set 100",
                 "data merge entity @e[type=husk,limit=1] {Health:100.0f}");
