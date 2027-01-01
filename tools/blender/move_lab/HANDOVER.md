@@ -23,14 +23,14 @@ before another cast. See record.RETAKES for the original history offsets.
 
 ## Current checkpoint
 
-142 of the original 195 are published. 14 are blocked. 37 have no take.
-Hyper Beam is an additional replacement. The 143 PR clips occupy 54,129,829 bytes,
-averaging 378,530 bytes. Four unregistered concepts remain outside the queue.
+149 of the original 195 are published. 15 are blocked. 31 have no take.
+Hyper Beam is an additional replacement. The 150 PR clips occupy 56,527,813 bytes,
+averaging 376,852 bytes. Four unregistered concepts remain outside the queue.
 
-Next eligible keys including replacements: treecko-mudsport, chansey-present, rhyhorn-protect, mewtwo-psychic.
+Next eligible keys including replacements: garchomp-sandattack, blastoise-scaryface, primeape-seedbomb, bulbasaur-sludge.
 Use explicit keys for published replacements. The missing plan skips pending and
-exhausted pairs. Pending retries: treecko-mudsport, chansey-present.
-All current blocks: greninja-watershuriken, dragonite-dracometeor, tinkaton-playrough, weavile-iceshard, sableye-leer, machoke-seismictoss, furret-quickattack, clefairy-pound, grimmsnarl-playrough, walrein-icefang, greninja-doubleteam, charmander-growl, ariados-infestation, cyndaquil-lavaplume.
+exhausted pairs. Pending retries: none.
+All current blocks: greninja-watershuriken, dragonite-dracometeor, tinkaton-playrough, weavile-iceshard, sableye-leer, machoke-seismictoss, furret-quickattack, clefairy-pound, grimmsnarl-playrough, walrein-icefang, greninja-doubleteam, charmander-growl, ariados-infestation, cyndaquil-lavaplume, chansey-present.
 Detailed per-take evidence and revision IDs are in [reviews.json](reviews.json).
 
 Greninja Water Shuriken is blocked because the hand and tongue cross the

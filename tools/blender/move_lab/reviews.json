@@ -1394,6 +1394,11 @@
       "build": "9a6cf781e46c1006b895a29cdae64ddab63cd15e",
       "status": "redo",
       "reason": "Frames 1/14/28/39/44/47/51/59/91/116. Spray fits but Treecko too small. Reduce the gap and split the difference in height."
+    },
+    {
+      "build": "2744b87ffe24bad999489f5ed8276d3a6b2322c5",
+      "status": "approved",
+      "reason": "Frames 1/14/28/39/44/47/51/59/91/116. Full spray centered with Treecko visible under the falling mud, feet and recovery clear by frame 120."
     }
   ],
   "charizard-mysticalfire": [
@@ -1455,6 +1460,53 @@
       "build": "9a6cf781e46c1006b895a29cdae64ddab63cd15e",
       "status": "redo",
       "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Husk takes damage at 42 before gift release at 54 and arrival around 64. Confirm timing in a closer view."
+    },
+    {
+      "build": "2744b87ffe24bad999489f5ed8276d3a6b2322c5",
+      "status": "blocked",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Damage again at 42 before the gift appears at 54\u201355 and reaches the husk at 60\u201365. Possible mod timing defect."
+    }
+  ],
+  "rhyhorn-protect": [
+    {
+      "build": "342b59a6fd6d96b7e899c0d66adad119e32ea6f1",
+      "status": "approved",
+      "reason": "Frames 1/14/28/27/32/35/39/47/91/116. Hexagonal barrier forms around Rhyhorn and fades before the turn."
+    }
+  ],
+  "mewtwo-psychic": [
+    {
+      "build": "342b59a6fd6d96b7e899c0d66adad119e32ea6f1",
+      "status": "approved",
+      "reason": "Frames 1/14/28/50/55/58/62/70/91/116. Concentric pink rings travel from the raised hands to the flashing husk and fade."
+    }
+  ],
+  "primeape-pursuit": [
+    {
+      "build": "342b59a6fd6d96b7e899c0d66adad119e32ea6f1",
+      "status": "approved",
+      "reason": "Frames 1/14/28/18/23/26/30/38/91/116. Lunge at the red hit, dark target rings and follow-through punch in frames 32\u201348 then reset."
+    }
+  ],
+  "ariados-ragepowder": [
+    {
+      "build": "342b59a6fd6d96b7e899c0d66adad119e32ea6f1",
+      "status": "approved",
+      "reason": "Frames 1/14/28/41/46/49/53/61/91/116. Red powder sprays upward and settles back around Ariados after the green windup."
+    }
+  ],
+  "pikachu-reflect": [
+    {
+      "build": "2744b87ffe24bad999489f5ed8276d3a6b2322c5",
+      "status": "approved",
+      "reason": "Frames 1/14/28/35/40/43/47/55/91/116. Pink shield appears in front of Pikachu during the jump, fades and leaves both bodies clear."
+    }
+  ],
+  "lopunny-return": [
+    {
+      "build": "2744b87ffe24bad999489f5ed8276d3a6b2322c5",
+      "status": "approved",
+      "reason": "Frames 1/14/28/41/46/49/53/61/91/116. Hearts rise around Lopunny, target flashes and the hearts fade before idle."
     }
   ]
 }

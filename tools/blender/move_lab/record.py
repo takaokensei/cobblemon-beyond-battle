@@ -63,71 +63,74 @@ def frame_count(pair):
 
 def camera(actor, move, box, length, family):
     """Fit a 16:9 frustum around the body, husk and main effect in blocks."""
-    sky = {"thunder": 26, "dracometeor": 18, "blizzard": 7, "eruption": 12, "lavaplume": 9, "pyroball": 5.5, "horndrill": 6, "seismictoss": 14, "rockslide": 9}.get(move)
+    sky = {
+        "thunder": 26, "dracometeor": 18, "blizzard": 7, "eruption": 12,
+        "lavaplume": 9, "pyroball": 5.5, "horndrill": 6, "seismictoss": 14,
+        "rockslide": 9,
+    }.get(move)
     close = move in ("quickattack", "drainpunch") or family in ("claws", "punch", "teeth", "dash")
+    large = actor in ("moltres", "flygon", "aggron", "charizard")
     depth = 14 if sky else 9
     offset = 1.8 if move == "surf" else -2 if close else -.6
+    rise = 3 if close else 0
+    actor_x = -2.45
+
+    # Project near corners, allowing for tails during turns and raised props.
+    radius = max(box["width"] * .65, length * (.95 if actor == "gyarados" else .5))
+    spread = 1.65 if family in ("wave", "beam", "bolt") or move == "surf" else .85
+    height = max(2.2, box["height"] * 1.15, sky or 2 * spread)
+    if actor in ("dragonite", "volcarona", "ninetales", "slowbro", "mamoswine"):
+        radius = max(radius, 3.2)
+    if large or actor == "articuno":
+        radius = max(radius, 5)
+    if large:
+        height = max(height, 6.5)
+    if large or actor == "gyarados":
+        offset = 2
+
+    # Species-specific clearance observed in the disposable client.
     if actor in ("eevee", "garchomp", "furret"):
         offset = .5
     if actor == "tinkaton":
-        rise, offset = 3, -.6
-    if actor in ("moltres", "flygon", "aggron", "charizard"):
-        # Keep long tails and raised props away from the near plane.
-        offset = 2
-    if actor == "gyarados":
-        # During the initial turn the tail can extend several blocks toward the lens.
-        offset = 2
-    rise = 3 if close else 0
-    # Project the near corners to include tails and the impact beyond the husk.
-    radius = max(box["width"] * .65, length * (.95 if actor == "gyarados" else .5))
-    if actor in ("dragonite", "volcarona", "ninetales", "slowbro", "mamoswine"):
-        radius = max(radius, 3.2)
-    if actor in ("articuno", "moltres", "flygon", "aggron", "charizard"):
-        radius = max(radius, 5)
-    if actor == "tinkaton":
-        radius = 5
-    if actor == "walrein":
+        offset, radius, height, spread = -.6, 5, 6, 3
+    elif actor == "walrein":
         offset, rise, depth = -3.5, 5, 11
-    if actor == "mamoswine":
+    elif actor == "mamoswine":
         offset, rise = 1, 0
-    if move in ("mudsport", "watersport"):
-        radius, sky = 3.5, 5
-    if move == "bulldoze":
-        radius, sky = max(radius, 3.5), 5
-    if actor == "grimmsnarl":
-        radius, sky = 5, 7
-    if actor == "furret":
+    elif actor == "grimmsnarl":
+        radius, height = 5, max(height, 7)
+    elif actor == "furret":
         radius, rise, depth = 5, 1, 13
-    spread = 1.65 if family in ("wave", "beam", "bolt") or move == "surf" else .85
-    height = max(2.2, box["height"] * 1.15, sky or 2 * spread)
-    if actor in ("moltres", "flygon", "aggron", "charizard"):
-        height = max(height, 6.5)
-    if actor == "tinkaton":
-        height, spread = 6, 3
-    if actor in ("hypno", "talonflame"):
+    elif actor in ("hypno", "talonflame"):
         depth, offset = 6, -.3
-    if actor in ("mimikyu", "sandslash", "clefairy"):
+    elif actor in ("mimikyu", "sandslash"):
         depth, offset, rise = 6, -.5, 0
-    if move == "leer":
-        rise = 3
-    if actor == "pikachu" or move == "doubleteam":
-        rise = 2
-    eye = rise + 1.62
-    if move in ("sing", "leer", "growl", "kinesis"):
-        depth, offset = 5, -.3
-    actor_x = .55 if move in ("sing", "leer", "growl", "kinesis") else -2.45
-    if actor in ("kirlia", "clefairy"):
+    elif actor in ("kirlia", "clefairy"):
         depth, offset, actor_x = 5, -.4, -.45
-    if actor == "pikachu":
-        depth, offset, actor_x = 6, -.8, -1.2
-    if actor == "unown":
+        if actor == "clefairy":
+            rise = 0
+    elif actor == "pikachu":
+        depth, offset, actor_x, rise = 6, -.8, -1.2, 2
+    elif actor == "unown":
         depth, offset, actor_x = 5, 3, -.8
-    if move in ("lightscreen", "reflect"):
+
+    # Frame the move itself. Screens disappear edge-on, and ground effects
+    # need room above the actor as well as between the two subjects.
+    if move in ("sing", "leer", "growl", "kinesis"):
+        depth, offset, actor_x = 5, -.3, .55
+        if move == "leer":
+            rise = 3
+    elif move == "doubleteam":
+        rise = 2
+    elif move in ("lightscreen", "reflect"):
         depth, offset, actor_x = 5, 1.5, .5
-    if move == "mudsport":
+    elif move == "mudsport":
         height, radius, actor_x = 4.3, 2.8, -.8
-    if move == "present":
+    elif move in ("watersport", "bulldoze"):
+        radius, height = max(radius, 3.5), max(height, 5)
+    elif move == "present":
         actor_x = -.7
+    eye = rise + 1.62
     left = (actor_x - radius) / (depth + offset)
     right = (2.5 + spread) / depth
     yaw = (math.atan(left) + math.atan(right)) / 2

@@ -145,5 +145,12 @@ const recordings = {
   "clefairy-nightshade": "clefairy-nightshade",
   "weezing-poisongas": "weezing-poisongas",
   "charizard-mysticalfire": "charizard-mysticalfire",
-  "vivillon-powder": "vivillon-powder"
+  "vivillon-powder": "vivillon-powder",
+  "ariados-ragepowder": "ariados-ragepowder",
+  "mewtwo-psychic": "mewtwo-psychic",
+  "primeape-pursuit": "primeape-pursuit",
+  "rhyhorn-protect": "rhyhorn-protect",
+  "lopunny-return": "lopunny-return",
+  "pikachu-reflect": "pikachu-reflect",
+  "treecko-mudsport": "treecko-mudsport"
 };
