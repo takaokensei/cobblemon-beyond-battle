@@ -243,4 +243,14 @@ class FieldActionTest {
         assertNotEquals(Intent.EXECUTE, Orders.parse("Nunca, usa flamethrower", listOf("nunca")))
         assertNotEquals(Intent.EXECUTE, Orders.parse("Chama, usa flamethrower", listOf("Outro")))
     }
+
+    @Test fun aContactMoveStopsWhereItsBodyReachesTheTarget() {
+        // A small body comes close, a wide one stays farther, and never inside the target.
+        val small = RangePolicy.touch(0.45, 0.6)
+        val wide = RangePolicy.touch(2.3, 0.6)
+        assertTrue(small in 0.9..1.1 && wide in 2.4..2.8, "$small $wide")
+        // Cobblemon rolls the whole body 2.8 blocks ahead in Flame Wheel, so it needs the room.
+        assertTrue(RangePolicy.touch(0.45, 0.6, "flamewheel") > small + 2)
+        assertTrue(RangePolicy.touch(0.45, 0.6, "flamewheel", 0.5) < RangePolicy.touch(0.45, 0.6, "flamewheel"))
+    }
 }
