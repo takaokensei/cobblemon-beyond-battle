@@ -1,0 +1,1744 @@
+{
+  "blastoise-surf": [
+    {
+      "build": "5c1542fa03de7a152a080a13cc5e9bc43eae80cd",
+      "status": "redo",
+      "reason": "Shell obscures the target and fills the frame."
+    },
+    {
+      "build": "5793b30e8954cdc2203c40eeac895647763e0e67",
+      "status": "redo",
+      "reason": "Frames 1/16/30/40/56. Wave hits visibly without a contact event. Shell partially masks the husk during recovery."
+    },
+    {
+      "build": "c0a7294d884ad1108fbe4d03ec9568b395371c14",
+      "status": "approved",
+      "reason": "Frames 1/22/29/46/68/120. Full body, blue wave and husk visible. Red hit and water at the feet in 46 confirm the expected untraced Surf contact."
+    },
+    {
+      "build": "5b9d06897aaaa98f6f0fc2a2fcc57ce74c82745e",
+      "status": "approved",
+      "reason": "Frames 1/26/40/45/50/72/111. Larger shell clear on the level field, wave and red hit visible at 45 without a contact event, full recovery."
+    }
+  ],
+  "greninja-watershuriken": [
+    {
+      "build": "5c1542fa03de7a152a080a13cc5e9bc43eae80cd",
+      "status": "redo",
+      "reason": "Body exits the right edge at launch."
+    },
+    {
+      "build": "5793b30e8954cdc2203c40eeac895647763e0e67",
+      "status": "redo",
+      "reason": "Frames 1/12/14/33/45. Throw and recovery fit, then follow AI brings feet outside the frame at 83. Repeated images."
+    },
+    {
+      "build": "c0a7294d884ad1108fbe4d03ec9568b395371c14",
+      "status": "blocked",
+      "reason": "Frames 1/27/33/40/63. Throw and recovery fit. Hit flash precedes the splash. Follow AI walks toward the camera after recovery and clips the feet at 105\u2013120. Removing that walk would cut moving footage."
+    },
+    {
+      "build": "117ce6f169a0177fda6a10782229f75b3eded75d",
+      "status": "blocked",
+      "reason": "Final authorized take. Frames 1/21/28/33/34/37/41/42/54/68/114. Rear hand and tongue cross the right edge during the throw. Post-recovery walking is acceptable."
+    }
+  ],
+  "dragonite-dracometeor": [
+    {
+      "build": "5c1542fa03de7a152a080a13cc5e9bc43eae80cd",
+      "status": "redo",
+      "reason": "Body cut off at the start and meteor particles above the frame."
+    },
+    {
+      "build": "5793b30e8954cdc2203c40eeac895647763e0e67",
+      "status": "redo",
+      "reason": "Frames 1/45/67/89/120. Upper trails clipped. Husk dies before the visible landing. Possible mod timing mismatch. Body faces away."
+    },
+    {
+      "build": "c0a7294d884ad1108fbe4d03ec9568b395371c14",
+      "status": "blocked",
+      "reason": "Frames 1/27/62/76/84/107/120. Sky fits, but damage at 84 precedes visible impact near 107. Possible mod timing issue. Last frame still shows active meteors, REST starts at age 127. No recovery to review."
+    },
+    {
+      "build": "117ce6f169a0177fda6a10782229f75b3eded75d",
+      "status": "blocked",
+      "reason": "Possible mod timing defect. Captured all 200 frames. Damage 29.9 and red flash at 84 while meteors are still overhead. Descent at 94, landing around 100-107. REST at age 127, DONE at 135 and recovery visible at 160. No mod changes."
+    }
+  ],
+  "dragonite-hyperbeam": [
+    {
+      "build": "5c1542fa03de7a152a080a13cc5e9bc43eae80cd",
+      "status": "redo",
+      "reason": "Published pilot starts with the tail outside the right edge."
+    },
+    {
+      "build": "5793b30e8954cdc2203c40eeac895647763e0e67",
+      "status": "redo",
+      "reason": "Frames 1/30/37/40/66. Tail now fits but Dragonite faces away during the windup and snaps around on release."
+    },
+    {
+      "build": "c0a7294d884ad1108fbe4d03ec9568b395371c14",
+      "status": "approved",
+      "reason": "Frames 1/20/32/36/46/58/120. Full tail and natural turn. Beam connects with the visible husk and clears before recovery."
+    },
+    {
+      "build": "117ce6f169a0177fda6a10782229f75b3eded75d",
+      "status": "redo",
+      "reason": "Frames 1/35/43/52/61/70. Clear beam and hit but the tail leaves the right edge at 43 and 70."
+    },
+    {
+      "build": "0aebe7b7ecf67195fde8d8ac01c213cb69de7d2b",
+      "status": "approved",
+      "reason": "Frames 1/25/35/45/60/74/100. Full tail through turn, visible beam and red impact, clear recovery."
+    }
+  ],
+  "eevee-quickattack": [
+    {
+      "build": "4201a1c0d4f7e36dff0f0f19d3b62983bf68c502",
+      "status": "redo",
+      "reason": "Frames 1/23/35/42/44/62. Husk hides Eevee at impact. Approach before begin is valid, confirmed by revalidating the original log."
+    },
+    {
+      "build": "51aed0d7c093da9964afc7dd0d3d6f2e9f656876",
+      "status": "approved",
+      "reason": "Frames 1/23/60/66/69/74/89/120. Raised view separates the approach, leap, hit flash and return from the husk."
+    },
+    {
+      "build": "5b9d06897aaaa98f6f0fc2a2fcc57ce74c82745e",
+      "status": "redo",
+      "reason": "Frames 1/2/30/50/60/80. Camera still turning at 1 clips Eevee at right. Keep published version until pan settles."
+    },
+    {
+      "build": "552695f80afa4899c998289af27f3a9963f7ff00",
+      "status": "redo",
+      "reason": "Frames 1/21/33/37-46/55/65. Improved start but the husk hides Eevee around 40-43. Try a more side-on view."
+    },
+    {
+      "build": "889f3b5afe63b308a038b177deca5ba5c37feaff",
+      "status": "approved",
+      "reason": "Frames 1/14/28/36/40/42/44/46/48/56/91/116. Body visible crossing the husk during the dash and red impact. Clear recovery before later walking."
+    }
+  ],
+  "gyarados-hydropump": [
+    {
+      "build": "4201a1c0d4f7e36dff0f0f19d3b62983bf68c502",
+      "status": "redo",
+      "reason": "Frames 1/30/53/58/65/82/120. Jet and impact fit but the lower tail intersects the ground. Try a ledge."
+    },
+    {
+      "build": "51aed0d7c093da9964afc7dd0d3d6f2e9f656876",
+      "status": "approved",
+      "reason": "Frames 1/26/51/59/62/72/80/120. Full tail on ledge. Water jet connects, spray fills the contact point and clears."
+    },
+    {
+      "build": "5b9d06897aaaa98f6f0fc2a2fcc57ce74c82745e",
+      "status": "redo",
+      "reason": "Frames 1/10/26/59/68/89. Jet and impact clear but the tail crosses the right and bottom edges before the turn."
+    },
+    {
+      "build": "552695f80afa4899c998289af27f3a9963f7ff00",
+      "status": "approved",
+      "reason": "Frames 1/20/44/57/61/66/75/90/120. Full tail on flat field, recognizable jet, red flash and splash with clear recovery."
+    }
+  ],
+  "zapdos-thunder": [
+    {
+      "build": "4201a1c0d4f7e36dff0f0f19d3b62983bf68c502",
+      "status": "redo",
+      "reason": "Frames 1/35/53/63/78/101/118. Bolt fits but upper storm particles leave the frame."
+    },
+    {
+      "build": "51aed0d7c093da9964afc7dd0d3d6f2e9f656876",
+      "status": "redo",
+      "reason": "Frames 1/35/58/63/89/104/120. Upper black particles still touch the edge and the cloud has not dissipated by the last frame."
+    },
+    {
+      "build": "bd86ebad7125d0a56686bc3267560f2479064d58",
+      "status": "blocked",
+      "reason": "Frames 1/29/63/81/88/107/145/160. Bolt and recovery fit. Outer storm particles still cross the top edge at frame 107, despite a 105-degree field of view. Both subjects are small."
+    },
+    {
+      "build": "117ce6f169a0177fda6a10782229f75b3eded75d",
+      "status": "approved",
+      "reason": "Frames 1/35/55/61/70/98/107/129/145/160. Clear storm, lightning, target flash and recovery. Only loose cloud particles touch the edge."
+    }
+  ],
+  "breloom-drainpunch": [
+    {
+      "build": "4201a1c0d4f7e36dff0f0f19d3b62983bf68c502",
+      "status": "redo",
+      "reason": "Frames 1/20/38/44/52/78/120. Drain and recovery fit. Floating husk and other actors in the background distract from contact."
+    },
+    {
+      "build": "51aed0d7c093da9964afc7dd0d3d6f2e9f656876",
+      "status": "approved",
+      "reason": "Frames 1/25/49/64/69/78/94/120. Both bodies, impact sparks and returning green particles fit. Wild spawns in background remain clear of the cast."
+    },
+    {
+      "build": "5b9d06897aaaa98f6f0fc2a2fcc57ce74c82745e",
+      "status": "approved",
+      "reason": "Frames 1/22/43/46/52/67/83/100. Clear approach and red target flash followed by yellow and green drain particles. Body remains visible through recovery."
+    }
+  ],
+  "articuno-blizzard": [
+    {
+      "build": "552695f80afa4899c998289af27f3a9963f7ff00",
+      "status": "redo",
+      "reason": "Frames 1/31/47/55/60/68/91/111. Full snowstorm and hit visible but too much sky makes the flakes difficult to see on mobile."
+    },
+    {
+      "build": "6e1abec9a4be485f84e63aad94a51f40ee3a024c",
+      "status": "approved",
+      "reason": "Frames 1/14/28/50/55/58/62/70/91/116. Full tail, snow and red flash clear under lower sky framing."
+    }
+  ],
+  "moltres-fireblast": [
+    {
+      "build": "552695f80afa4899c998289af27f3a9963f7ff00",
+      "status": "redo",
+      "reason": "Frames 1/11/31/51/71/81/111. Top of crest and tail outside the frame during the cast."
+    },
+    {
+      "build": "6e1abec9a4be485f84e63aad94a51f40ee3a024c",
+      "status": "redo",
+      "reason": "Frames 1/14/28/63/68/71/75/83/91/116. Crest now fits but tail dips through bottom at 1 and 14."
+    },
+    {
+      "build": "29cd0abfb18d6908992f328e44ed3435b59ce2e1",
+      "status": "approved",
+      "reason": "Frames 1/14/28/64/69/72/76/84/91/116. Crest and tail fit, flame travels to target, red hit and recovery clear."
+    }
+  ],
+  "sceptile-leafstorm": [
+    {
+      "build": "0aebe7b7ecf67195fde8d8ac01c213cb69de7d2b",
+      "status": "approved",
+      "reason": "Frames 1/14/28/51/56/59/63/71/91/116. Leaves reach the red target. Tail stays in view."
+    }
+  ],
+  "typhlosion-eruption": [
+    {
+      "build": "0aebe7b7ecf67195fde8d8ac01c213cb69de7d2b",
+      "status": "approved",
+      "reason": "Frames 1/14/28/61/66/69/73/81/91/116. Tall arc and fiery rain over the husk, red flash and visible recovery. Height takes priority."
+    }
+  ],
+  "cinderace-pyroball": [
+    {
+      "build": "0aebe7b7ecf67195fde8d8ac01c213cb69de7d2b",
+      "status": "redo",
+      "reason": "Frames 1/14/28/59-66/68/72/80/91/116. Ball crosses top edge at 61-64 before kick."
+    },
+    {
+      "build": "68e997b51b503ae2e34e44ab6eec44968eeed002",
+      "status": "approved",
+      "reason": "Frames 1/14/28/60/65/68/72/80/91/116. Full kick arc, ball and flash, then landing and recovery."
+    }
+  ],
+  "tinkaton-playrough": [
+    {
+      "build": "6e1abec9a4be485f84e63aad94a51f40ee3a024c",
+      "status": "redo",
+      "reason": "Frames 1/14/28/43/48/51/55/63/91/116. Hammer crosses top and sides, body disappears in hit cloud."
+    },
+    {
+      "build": "29cd0abfb18d6908992f328e44ed3435b59ce2e1",
+      "status": "redo",
+      "reason": "Frames 1/14/28/60/64-68/70/76/82/91/116. Hammer fits but the body disappears before impact and returns after the pink cloud. Check whether the animation hides it."
+    },
+    {
+      "build": "e6ca2744ffd368bc69370b2b2f3b9efc6f50b943",
+      "status": "blocked",
+      "reason": "Frames 1/14/28/43/48/51/55/63/91/116. In both wide and raised views the body disappears at the hit before the dust cloud. Cannot show both body and impact in this action."
+    }
+  ],
+  "jigglypuff-sing": [
+    {
+      "build": "6e1abec9a4be485f84e63aad94a51f40ee3a024c",
+      "status": "redo",
+      "reason": "Frames 1/28/67/72/75/78/80/85/95/116. Notes visible but no visible impact at the target. Zero damage status move."
+    },
+    {
+      "build": "29cd0abfb18d6908992f328e44ed3435b59ce2e1",
+      "status": "redo",
+      "reason": "Frames 1/14/28/66/71/74/78/87/97/106/120. Notes reach near the husk but no clear impact and too much empty space."
+    },
+    {
+      "build": "e6ca2744ffd368bc69370b2b2f3b9efc6f50b943",
+      "status": "approved",
+      "reason": "Frames 1/14/28/44/49/52/56/64/91/116. Clear singing with blue notes visibly crossing the husk at close range. Status contact without damage."
+    }
+  ],
+  "volcarona-firespin": [
+    {
+      "build": "68e997b51b503ae2e34e44ab6eec44968eeed002",
+      "status": "redo",
+      "reason": "Frames 1/14/28/51/56/59-73/91/116. Wing crosses the right edge at 66-71 before recovery."
+    },
+    {
+      "build": "889f3b5afe63b308a038b177deca5ba5c37feaff",
+      "status": "approved",
+      "reason": "Frames 1/14/28/51/56/59/63/71/91/116. Wings now fit through the fire spiral and recovery."
+    }
+  ],
+  "heracross-hornattack": [
+    {
+      "build": "68e997b51b503ae2e34e44ab6eec44968eeed002",
+      "status": "approved",
+      "reason": "Frames 1/14/28/39/44/47/51/59/91/116. Horn strike, sparks and red hit followed by a visible recovery."
+    }
+  ],
+  "garchomp-dragonclaw": [
+    {
+      "build": "68e997b51b503ae2e34e44ab6eec44968eeed002",
+      "status": "redo",
+      "reason": "Frames 1/14/28/35/40/43/47/55/91/116. The husk masks the face and claws during the approach and slash."
+    },
+    {
+      "build": "889f3b5afe63b308a038b177deca5ba5c37feaff",
+      "status": "approved",
+      "reason": "Frames 1/14/28/55/60/63/67/75/91/116. Side view shows slashes, body, red target flash and recovery."
+    }
+  ],
+  "luxray-thunderfang": [
+    {
+      "build": "29cd0abfb18d6908992f328e44ed3435b59ce2e1",
+      "status": "approved",
+      "reason": "Frames 1/14/28/31/36/39/43/51/91/116. Sparks and bite with red hit. Walking out after recovery is allowed."
+    }
+  ],
+  "weavile-iceshard": [
+    {
+      "build": "889f3b5afe63b308a038b177deca5ba5c37feaff",
+      "status": "redo",
+      "reason": "Frames 1/14/28/32/40/45/50/55/60/65/70/75/91/116. Damage at 28 before the ice travels at 55 and hits at 65. Check repeatability."
+    },
+    {
+      "build": "a54432033e6e28e35cce8cf21981371041d4fb84",
+      "status": "blocked",
+      "reason": "Timing gap repeated on two takes. Red damage at 28 and DONE age 42 precede ice flight at 52-55 and visible impact at 60-66. Possible mod timing defect, not a framing issue."
+    }
+  ],
+  "absol-suckerpunch": [
+    {
+      "build": "e6ca2744ffd368bc69370b2b2f3b9efc6f50b943",
+      "status": "approved",
+      "reason": "Frames 1/14/18/21/26/30/36/40/50/63/80/91/116. Lunge, lifted red husk and delayed dark particles around the target. Returns to stance."
+    }
+  ],
+  "mimikyu-shadowclaw": [
+    {
+      "build": "e6ca2744ffd368bc69370b2b2f3b9efc6f50b943",
+      "status": "redo",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Purple claw hit clear but body is hard to recognize on mobile against grass."
+    },
+    {
+      "build": "6546b3b5a2abb2bb7cb5203e27ccb912973f4e45",
+      "status": "approved",
+      "reason": "Frames 1/14/28/54/59/62/66/74/91/116. Closer view separates disguise and claw from grass, purple impact clear."
+    }
+  ],
+  "hypno-hypnosis": [
+    {
+      "build": "a54432033e6e28e35cce8cf21981371041d4fb84",
+      "status": "redo",
+      "reason": "Frames 1/14/28/62/67/70/74/78/82/91/116. Purple effect on target too faint at this scale."
+    },
+    {
+      "build": "18cd2b107553ebfbd700ad8685d8899abc2e7051",
+      "status": "approved",
+      "reason": "Frames 1/14/28/62/67/70/74/82/91/116. Purple halo reaches the husk clearly in the closer view."
+    }
+  ],
+  "butterfree-sleeppowder": [
+    {
+      "build": "a54432033e6e28e35cce8cf21981371041d4fb84",
+      "status": "approved",
+      "reason": "Frames 1/14/28/57/62/65/69/77/91/116. Green powder travels to and envelops the husk, then clears."
+    }
+  ],
+  "ninetales-willowisp": [
+    {
+      "build": "a54432033e6e28e35cce8cf21981371041d4fb84",
+      "status": "redo",
+      "reason": "Frames 1/14/28/91/97/102/105/109/116/117. Tail clipped on right, DONE at age 119 leaves little recovery room."
+    },
+    {
+      "build": "18cd2b107553ebfbd700ad8685d8899abc2e7051",
+      "status": "approved",
+      "reason": "Frames 1/28/91/97/102/105/109/117/135/160/200. Full tails, blue flames around husk and recovery before walking."
+    }
+  ],
+  "talonflame-aerialace": [
+    {
+      "build": "6546b3b5a2abb2bb7cb5203e27ccb912973f4e45",
+      "status": "redo",
+      "reason": "Frames 1/14/28/38/46/50/55/60/65/70/80/90/116. Body hardly moves and only a small white flash appears at the husk. Check the slash at closer range."
+    },
+    {
+      "build": "a53fa704a6119f33d161ec1ab2fc37a9e7d53001",
+      "status": "approved",
+      "reason": "Frames 1/14/28/44/49/52/55-64/91/116. White diagonal slash visible on the red husk at 57-59. Subtle body action."
+    }
+  ],
+  "excadrill-horndrill": [
+    {
+      "build": "6546b3b5a2abb2bb7cb5203e27ccb912973f4e45",
+      "status": "redo",
+      "reason": "Frames 1/14/28/42/47/50/54/62/91/116. Drill jump exits the upper edge before diving."
+    },
+    {
+      "build": "a53fa704a6119f33d161ec1ab2fc37a9e7d53001",
+      "status": "approved",
+      "reason": "Frames 1/14/28/42/47/50/54/62/91/116. Raised view fits the drill leap, red hit and return after burrowing."
+    }
+  ],
+  "milotic-waterpulse": [
+    {
+      "build": "6546b3b5a2abb2bb7cb5203e27ccb912973f4e45",
+      "status": "approved",
+      "reason": "Frames 1/14/28/58/63/66/70/78/91/116. Water pulse travels left and bursts around the red husk. Body and recovery visible."
+    }
+  ],
+  "sableye-leer": [
+    {
+      "build": "18cd2b107553ebfbd700ad8685d8899abc2e7051",
+      "status": "redo",
+      "reason": "Frames 1/14/28/48/53-58/61/64/67/71/76/91/116. Eye flash is tiny without a visible response from the target."
+    },
+    {
+      "build": "e3b9f10fcc4edae7f611ddf0c218182c594319da",
+      "status": "redo",
+      "reason": "Frames 1/14/28/48/53/56/60/68/91/116. Close view and extra frames 55-76 show a clear eye glint but no visible response at the husk. Try another angle."
+    },
+    {
+      "build": "2111180cee155570cc61f4762e26174ca4227d0a",
+      "status": "blocked",
+      "reason": "Frames 1/14/28/48/53/56/60/68/91/116. Third take. Raised view confirms eye glint only. No visible impact or status effect at the husk through recovery."
+    }
+  ],
+  "ariados-stringshot": [
+    {
+      "build": "18cd2b107553ebfbd700ad8685d8899abc2e7051",
+      "status": "approved",
+      "reason": "Frames 1/14/28/44/49/52/56/64/91/116. Visible web, stream and dissipation at target."
+    }
+  ],
+  "pidgeot-gust": [
+    {
+      "build": "a53fa704a6119f33d161ec1ab2fc37a9e7d53001",
+      "status": "approved",
+      "reason": "Frames 1/14/28/50/55/58/62/70/91/116. White gust travels from wings to red target and clears."
+    }
+  ],
+  "raichu-thunderbolt": [
+    {
+      "build": "a53fa704a6119f33d161ec1ab2fc37a9e7d53001",
+      "status": "approved",
+      "reason": "Frames 1/14/28/45/50/53/57/65/91/116. Full bolt connects, outer sparks at edge only."
+    }
+  ],
+  "electivire-thunderpunch": [
+    {
+      "build": "e3b9f10fcc4edae7f611ddf0c218182c594319da",
+      "status": "approved",
+      "reason": "Frames 1/14/28/33/38/41/45/53/91/116. Raised fist, electric burst and red husk visible before the return."
+    }
+  ],
+  "manectric-thunderfang": [
+    {
+      "build": "e3b9f10fcc4edae7f611ddf0c218182c594319da",
+      "status": "approved",
+      "reason": "Frames 1/14/28/32/37/40/44/52/91/116. Bite and yellow sparks meet the red husk. Walk after recovery allowed."
+    }
+  ],
+  "magmar-firepunch": [
+    {
+      "build": "e3b9f10fcc4edae7f611ddf0c218182c594319da",
+      "status": "approved",
+      "reason": "Frames 1/14/28/37/42/45/49/57/91/116. Approach, punch, flash and recovery visible before walking."
+    }
+  ],
+  "growlithe-flamewheel": [
+    {
+      "build": "e3b9f10fcc4edae7f611ddf0c218182c594319da",
+      "status": "approved",
+      "reason": "Frames 1/14/28/36/41/44/48/56/91/116. Flame wheel wraps the body and bursts at the red target before clearing."
+    }
+  ],
+  "vulpix-ember": [
+    {
+      "build": "e3b9f10fcc4edae7f611ddf0c218182c594319da",
+      "status": "approved",
+      "reason": "Frames 1/14/28/54/59/62/66/74/91/116. Flame stream connects with a visible orange burst and clear return."
+    }
+  ],
+  "ponyta-stomp": [
+    {
+      "build": "e3b9f10fcc4edae7f611ddf0c218182c594319da",
+      "status": "approved",
+      "reason": "Frames 1/14/28/57/62/65/69/77/91/116. Rears up, strikes and settles as dust clears at the target."
+    }
+  ],
+  "quilava-flamewheel": [
+    {
+      "build": "2111180cee155570cc61f4762e26174ca4227d0a",
+      "status": "approved",
+      "reason": "Frames 1/14/28/41/46/49/53/61/91/116. Wheel of flames and impact at the husk then a visible return."
+    }
+  ],
+  "combusken-flamecharge": [
+    {
+      "build": "2111180cee155570cc61f4762e26174ca4227d0a",
+      "status": "approved",
+      "reason": "Frames 1/14/28/35/40/43/47/55/91/116. Charge in flames reaches the red target and clears before walking."
+    }
+  ],
+  "ceruledge-shadowclaw": [
+    {
+      "build": "2111180cee155570cc61f4762e26174ca4227d0a",
+      "status": "approved",
+      "reason": "Frames 1/14/28/59/64/67/71/79/91/116. Full swing, purple burst around the red husk and clear recovery."
+    }
+  ],
+  "hitmonchan-icepunch": [
+    {
+      "build": "2111180cee155570cc61f4762e26174ca4227d0a",
+      "status": "approved",
+      "reason": "Frames 1/14/28/35/40/43/47/55/91/116. Ice builds by the glove, bursts at the red target and clears after the punch."
+    }
+  ],
+  "hitmonlee-closecombat": [
+    {
+      "build": "2111180cee155570cc61f4762e26174ca4227d0a",
+      "status": "approved",
+      "reason": "Frames 1/14/28/41/46/49/53/61/91/116. White fists, red hit and orange finishing burst visible through recovery."
+    }
+  ],
+  "primeape-closecombat": [
+    {
+      "build": "2111180cee155570cc61f4762e26174ca4227d0a",
+      "status": "approved",
+      "reason": "Frames 1/14/28/41/46/49/53/61/91/116. Fists converge at the husk, followed by the red flash, burst and recovery."
+    }
+  ],
+  "poliwrath-bodyslam": [
+    {
+      "build": "2111180cee155570cc61f4762e26174ca4227d0a",
+      "status": "approved",
+      "reason": "Frames 1/14/28/36/41/44/48/56/91/116. Approach and impact visible above dust, target survives and actor returns."
+    }
+  ],
+  "gallade-aerialace": [
+    {
+      "build": "f3c48d3f1f356f58c6bf42676a0ba518fb20d796",
+      "status": "approved",
+      "reason": "Frames 1/14/28/35/40/43/47/55/91/116. Extra frames 46-53 show the diagonal slash across the red husk and its fade."
+    }
+  ],
+  "machoke-seismictoss": [
+    {
+      "build": "f3c48d3f1f356f58c6bf42676a0ba518fb20d796",
+      "status": "redo",
+      "reason": "Frames 1/14/28/29/34/37/41/49/91/116. Extra frames 31/33/40/47/55/62/70/77. Body disappears from 33 through 70 with no visible toss. Try sky framing."
+    },
+    {
+      "build": "bff3449afe700dbce9c5991b66079d25827b7fe9",
+      "status": "blocked",
+      "reason": "Frames 1/14/28/50/55/58/62/70/91/116. Two valid views plus extra frames 52/56/60/70/85/100/115/120. Body disappears during impact even with overhead clearance, returning at the end. No visible throw."
+    }
+  ],
+  "zangoose-scratch": [
+    {
+      "build": "f3c48d3f1f356f58c6bf42676a0ba518fb20d796",
+      "status": "approved",
+      "reason": "Frames 1/14/28/58/63/66/70/78/91/116. Charge, orange slashes on the red target and recovery clearly separated."
+    }
+  ],
+  "bisharp-scratch": [
+    {
+      "build": "f3c48d3f1f356f58c6bf42676a0ba518fb20d796",
+      "status": "approved",
+      "reason": "Frames 1/14/28/58/63/66/70/78/91/116. Dust and bright claw streaks visible at red hit. Stance restored."
+    }
+  ],
+  "haxorus-dragonclaw": [
+    {
+      "build": "f3c48d3f1f356f58c6bf42676a0ba518fb20d796",
+      "status": "approved",
+      "reason": "Frames 1/14/28/35/40/43/47/55/91/116. Claw arc, red impact and recovery clear. Only stray streaks at the top."
+    }
+  ],
+  "flygon-dragonbreath": [
+    {
+      "build": "f3c48d3f1f356f58c6bf42676a0ba518fb20d796",
+      "status": "redo",
+      "reason": "Frames 1/14/28/49/54/57/61/69/91/116. Wing and long tail cross right edge during the turn and breath."
+    },
+    {
+      "build": "bff3449afe700dbce9c5991b66079d25827b7fe9",
+      "status": "approved",
+      "reason": "Frames 1/14/28/50/55/58/62/70/91/116. Wings and tail fit around the purple breath and impact after moving back."
+    }
+  ],
+  "altaria-dragonbreath": [
+    {
+      "build": "f3c48d3f1f356f58c6bf42676a0ba518fb20d796",
+      "status": "approved",
+      "reason": "Frames 1/14/28/49/54/57/61/69/91/116. Plumes fit through windup, purple breath reaches the red husk, then cloud clears."
+    }
+  ],
+  "kingdra-hydropump": [
+    {
+      "build": "f3c48d3f1f356f58c6bf42676a0ba518fb20d796",
+      "status": "approved",
+      "reason": "Frames 1/14/28/50/55/58/62/70/91/116. Blue stream and splash over red husk then visible recovery before walking."
+    }
+  ],
+  "seadra-bubblebeam": [
+    {
+      "build": "82e3ac141604af26dc669fe64dd8af56e63f7395",
+      "status": "approved",
+      "reason": "Frames 1/14/28/56/61/64/68/76/91/116. Bubble chain reaches the red husk, dissipates and the seahorse turns back."
+    }
+  ],
+  "wartortle-watergun": [
+    {
+      "build": "82e3ac141604af26dc669fe64dd8af56e63f7395",
+      "status": "approved",
+      "reason": "Frames 1/14/28/50/55/58/62/70/91/116. Water jet connects with the red husk and drops clear on recovery."
+    }
+  ],
+  "croconaw-bite": [
+    {
+      "build": "82e3ac141604af26dc669fe64dd8af56e63f7395",
+      "status": "approved",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Lunge and paired white jaws on the red target followed by reset."
+    }
+  ],
+  "floatzel-icefang": [
+    {
+      "build": "bff3449afe700dbce9c5991b66079d25827b7fe9",
+      "status": "approved",
+      "reason": "Frames 1/14/28/33/38/41/45/53/91/116. Blue jaws and red flash visible with the body during contact."
+    }
+  ],
+  "empoleon-hydropump": [
+    {
+      "build": "bff3449afe700dbce9c5991b66079d25827b7fe9",
+      "status": "approved",
+      "reason": "Frames 1/14/28/50/55/58/62/70/91/116. Full crest in shot, stream connects and splashes over the husk."
+    }
+  ],
+  "inteleon-watergun": [
+    {
+      "build": "279d72c07b0fbfe4935cf601b083bed7c4470395",
+      "status": "approved",
+      "reason": "Frames 1/14/28/50/55/58/62/70/91/116. Raised hand and narrow blue stream hit the red husk, then stance returns."
+    }
+  ],
+  "starmie-psybeam": [
+    {
+      "build": "279d72c07b0fbfe4935cf601b083bed7c4470395",
+      "status": "approved",
+      "reason": "Frames 1/14/28/48/53/56/60/68/91/116. Color-changing beam reaches the red target and retracts, gem visible."
+    }
+  ],
+  "golduck-confusion": [
+    {
+      "build": "279d72c07b0fbfe4935cf601b083bed7c4470395",
+      "status": "approved",
+      "reason": "Frames 1/14/28/62/67/70/74/82/91/116. Purple pulse forms on the husk after the hit and fades during recovery."
+    }
+  ],
+  "slowbro-watergun": [
+    {
+      "build": "279d72c07b0fbfe4935cf601b083bed7c4470395",
+      "status": "redo",
+      "reason": "Frames 1/14/28/50/55/58/62/70/91/116. Shell tip clipped on the right through the turn at 28 and recovery at 70."
+    },
+    {
+      "build": "006159c8c6dc86ebfe3d0d15338283d0f4e8b93f",
+      "status": "approved",
+      "reason": "Frames 1/14/28/50/55/58/62/70/91/116. Full shell, blue jet and red impact now visible through return."
+    }
+  ],
+  "alakazam-psybeam": [
+    {
+      "build": "279d72c07b0fbfe4935cf601b083bed7c4470395",
+      "status": "approved",
+      "reason": "Frames 1/14/28/48/53/56/60/68/91/116. Bright beam links the raised spoons to the red target and fades."
+    }
+  ],
+  "kadabra-confusion": [
+    {
+      "build": "279d72c07b0fbfe4935cf601b083bed7c4470395",
+      "status": "approved",
+      "reason": "Frames 1/14/28/62/67/70/74/82/91/116. Visible windup, red flash and purple ring, then return to stance."
+    }
+  ],
+  "kirlia-psybeam": [
+    {
+      "build": "279d72c07b0fbfe4935cf601b083bed7c4470395",
+      "status": "redo",
+      "reason": "Frames 1/14/28/48/53/56/60/68/91/116. Beam clear but Kirlia occupies too few pixels against the grass at this distance."
+    },
+    {
+      "build": "41f9653aad8111ee2ee5b21b55802884875a978f",
+      "status": "approved",
+      "reason": "Frames 1/14/28/48/53/56/60/68/91/116. Closer view and extra frames 46/59/70/85/120 show body and feet, beam contact and recovery."
+    }
+  ],
+  "noctowl-hypnosis": [
+    {
+      "build": "279d72c07b0fbfe4935cf601b083bed7c4470395",
+      "status": "approved",
+      "reason": "Frames 1/14/28/62/67/70/74/82/91/116. Pink charge and purple effect cross the husk, both bodies visible on return."
+    }
+  ],
+  "misdreavus-shadowball": [
+    {
+      "build": "006159c8c6dc86ebfe3d0d15338283d0f4e8b93f",
+      "status": "approved",
+      "reason": "Frames 1/14/28/59/64/67/71/79/91/116. Clear purple orb with black trail, hit burst and recovery."
+    }
+  ],
+  "banette-shadowball": [
+    {
+      "build": "006159c8c6dc86ebfe3d0d15338283d0f4e8b93f",
+      "status": "approved",
+      "reason": "Frames 1/14/28/59/64/67/71/79/91/116. Purple orb expands, travels and bursts at the red husk. Clear reset."
+    }
+  ],
+  "gastly-lick": [
+    {
+      "build": "006159c8c6dc86ebfe3d0d15338283d0f4e8b93f",
+      "status": "approved",
+      "reason": "Frames 1/14/28/32/37/40/44/52/91/116. Extra frames 37/40/42/43/45-47/49 show pink tongue effect against the red target and blue drops. Later walking allowed."
+    }
+  ],
+  "arbok-acid": [
+    {
+      "build": "41f9653aad8111ee2ee5b21b55802884875a978f",
+      "status": "approved",
+      "reason": "Frames 1/14/28/56/61/64/68/76/91/116. Orange spray arcs from the open hood to the husk. Tail fits on recovery."
+    }
+  ],
+  "ekans-bite": [
+    {
+      "build": "41f9653aad8111ee2ee5b21b55802884875a978f",
+      "status": "approved",
+      "reason": "Frames 1/14/28/32/37/40/44/52/91/116. Lunge and jaws visible around the red target. Slithering later is after recovery."
+    }
+  ],
+  "weezing-sludgebomb": [
+    {
+      "build": "41f9653aad8111ee2ee5b21b55802884875a978f",
+      "status": "approved",
+      "reason": "Frames 1/14/28/62/67/70/74/82/91/116. Purple projectile bursts across the red husk and disperses before reset."
+    }
+  ],
+  "nidoking-hornattack": [
+    {
+      "build": "41f9653aad8111ee2ee5b21b55802884875a978f",
+      "status": "approved",
+      "reason": "Frames 1/14/28/42/47/50/54/62/91/116. Horn charge, yellow strike and full tail through recovery."
+    }
+  ],
+  "tauros-hornattack": [
+    {
+      "build": "41f9653aad8111ee2ee5b21b55802884875a978f",
+      "status": "approved",
+      "reason": "Frames 1/14/28/42/47/50/54/62/91/116. Tails fit even on opening frames 1/3/5/8, red hit and recovery before the later walk."
+    }
+  ],
+  "rhyhorn-hornattack": [
+    {
+      "build": "41f9653aad8111ee2ee5b21b55802884875a978f",
+      "status": "approved",
+      "reason": "Frames 1/14/28/42/47/50/54/62/91/116. Dust, horn flash against the red husk and retreat clearly visible."
+    }
+  ],
+  "onix-rockthrow": [
+    {
+      "build": "41f9653aad8111ee2ee5b21b55802884875a978f",
+      "status": "approved",
+      "reason": "Frames 1/14/28/54/59/62/66/74/91/116. Extra frames 40/48/52/55-58/60 show the entire tail sweep, rocks dropping and red impact."
+    }
+  ],
+  "geodude-rockthrow": [
+    {
+      "build": "876cc7f6ec55bc089fab0799d4c545463f488ac0",
+      "status": "approved",
+      "reason": "Frames 1/14/28/54/59/62/66/74/91/116. Visible rock release, flight, red flash and debris before settling."
+    }
+  ],
+  "graveler-rockthrow": [
+    {
+      "build": "876cc7f6ec55bc089fab0799d4c545463f488ac0",
+      "status": "approved",
+      "reason": "Frames 1/14/28/54/59/62/66/74/91/116. Arm lifts and throws rock to red target then lowers."
+    }
+  ],
+  "sudowoodo-rockthrow": [
+    {
+      "build": "876cc7f6ec55bc089fab0799d4c545463f488ac0",
+      "status": "approved",
+      "reason": "Frames 1/14/28/54/59/62/66/74/91/116. Body bends back, single rock and fragments visible at hit."
+    }
+  ],
+  "aggron-rockslide": [
+    {
+      "build": "876cc7f6ec55bc089fab0799d4c545463f488ac0",
+      "status": "redo",
+      "reason": "Frames 1/14/28/40/45/48/52/60/91/116. Tail leaves the right edge at 28 and 60. Falling rocks clipped above the target."
+    },
+    {
+      "build": "5456677f211d34ff121280970dd007e6fba7ee43",
+      "status": "approved",
+      "reason": "Frames 1/14/28/41/46/49/53/61/91/116. Boulders descend onto the husk, dust clears and Aggron stands up."
+    }
+  ],
+  "sandslash-scratch": [
+    {
+      "build": "876cc7f6ec55bc089fab0799d4c545463f488ac0",
+      "status": "redo",
+      "reason": "Frames 1/14/28/36/41/44/48/56/91/116. Extra frames 23/45/48 show small body difficult to distinguish from the scratch cloud. Try closer and lower."
+    },
+    {
+      "build": "53e933193cd0f6f6f170f36d922e4df88f7f5a63",
+      "status": "approved",
+      "reason": "Frames 1/14/28/37/42/45/49/57/91/116. Additional frames 38/42/49/52/57/61/72 show the quills and body behind the slash, hit sparks and recovery before walking."
+    }
+  ],
+  "dugtrio-mudbomb": [
+    {
+      "build": "876cc7f6ec55bc089fab0799d4c545463f488ac0",
+      "status": "approved",
+      "reason": "Frames 1/14/28/62/67/70/74/82/91/116. Extra frames 1/27/70/119 show heads, mud arc and burst, followed by recovery."
+    }
+  ],
+  "quagsire-mudbomb": [
+    {
+      "build": "876cc7f6ec55bc089fab0799d4c545463f488ac0",
+      "status": "approved",
+      "reason": "Frames 1/14/28/62/67/70/74/82/91/116. Clear throw, mud burst across the husk and return before walking."
+    }
+  ],
+  "meganium-razorleaf": [
+    {
+      "build": "876cc7f6ec55bc089fab0799d4c545463f488ac0",
+      "status": "approved",
+      "reason": "Frames 1/14/28/49/54/57/61/69/91/116. Windup, leaves scatter across the red husk and settle, full body visible."
+    }
+  ],
+  "bayleef-razorleaf": [
+    {
+      "build": "5456677f211d34ff121280970dd007e6fba7ee43",
+      "status": "approved",
+      "reason": "Frames 1/14/28/49/54/57/61/69/91/116. Leaf volley crosses from the head swing to the red flash and Bayleef settles."
+    }
+  ],
+  "ivysaur-razorleaf": [
+    {
+      "build": "5456677f211d34ff121280970dd007e6fba7ee43",
+      "status": "approved",
+      "reason": "Frames 1/14/28/49/54/57/61/69/91/116. Leaves sweep from the bulb into the husk and Ivysaur settles."
+    }
+  ],
+  "grovyle-absorb": [
+    {
+      "build": "5456677f211d34ff121280970dd007e6fba7ee43",
+      "status": "approved",
+      "reason": "Frames 1/14/28/43/48/51/55/63/91/116. Green charge, target flash and returning gold motes all visible before reset."
+    }
+  ],
+  "leafeon-razorleaf": [
+    {
+      "build": "53e933193cd0f6f6f170f36d922e4df88f7f5a63",
+      "status": "approved",
+      "reason": "Frames 1/14/28/49/54/57/61/69/91/116. Leaf spray crosses the gap to the target flash and Leafeon resets."
+    }
+  ],
+  "roserade-magicalleaf": [
+    {
+      "build": "53e933193cd0f6f6f170f36d922e4df88f7f5a63",
+      "status": "approved",
+      "reason": "Frames 1/14/28/49/54/57/61/69/91/116. Multicolored leaves strike the husk and Roserade returns to idle."
+    }
+  ],
+  "ludicolo-bubblebeam": [
+    {
+      "build": "53e933193cd0f6f6f170f36d922e4df88f7f5a63",
+      "status": "approved",
+      "reason": "Frames 1/14/28/56/61/64/68/76/91/116. Sustained bubble stream connects, subsides and Ludicolo recovers before walking."
+    }
+  ],
+  "rillaboom-razorleaf": [
+    {
+      "build": "53e933193cd0f6f6f170f36d922e4df88f7f5a63",
+      "status": "approved",
+      "reason": "Frames 1/14/28/49/54/57/61/69/91/116. Drum windup, leaves crossing to the hit and full recovery visible."
+    }
+  ],
+  "raticate-superfang": [
+    {
+      "build": "53e933193cd0f6f6f170f36d922e4df88f7f5a63",
+      "status": "approved",
+      "reason": "Frames 1/14/28/31/36/39/43/51/91/116. Dark biting effect, red hit and reset visible before walking."
+    }
+  ],
+  "furret-quickattack": [
+    {
+      "build": "53e933193cd0f6f6f170f36d922e4df88f7f5a63",
+      "status": "redo",
+      "reason": "Frames 1/14/28/61/66/69/73/81/91/116. Frames 68\u201374 show only the shadow during the dash hit. Retry from the opposite side of the dash path."
+    },
+    {
+      "build": "1e7782ddb9d88ed9955c987c9e53dc3fdeb36e2b",
+      "status": "redo",
+      "reason": "Frames 1/14/28/61/66/69/73/81/91/116. Frames 67/68/70/72 still show a shadow without a body. Widen for the last attempt."
+    },
+    {
+      "build": "b68b62d84c0c0a6ba690684b606940506fedc9bd",
+      "status": "blocked",
+      "reason": "Frames 1/14/28/40/45/48/52/60/91/116. Third take keeps the body in frame but Furret sits still through frames 39/41/43\u201352, with only generic hit sparks and no recognizable dash. Earlier angles lost the body at impact."
+    }
+  ],
+  "kangaskhan-pound": [
+    {
+      "build": "53e933193cd0f6f6f170f36d922e4df88f7f5a63",
+      "status": "approved",
+      "reason": "Frames 1/14/28/36/41/44/48/56/91/116. Full arm strike, white burst, red hit and return before walking."
+    }
+  ],
+  "ursaring-scratch": [
+    {
+      "build": "22dddf086b806ac06bcf1734aad70e69d8874f43",
+      "status": "approved",
+      "reason": "Frames 1/14/28/35/40/43/47/55/91/116. Approach, claw burst against the red husk and reset clear before walking."
+    }
+  ],
+  "persian-scratch": [
+    {
+      "build": "22dddf086b806ac06bcf1734aad70e69d8874f43",
+      "status": "approved",
+      "reason": "Frames 1/14/28/35/40/43/47/55/91/116. Additional frames 50/55/60/65/70/75/80/85 show the actual second Scratch contact at 65, visible body, red flash and clearing particles."
+    }
+  ],
+  "lopunny-pound": [
+    {
+      "build": "22dddf086b806ac06bcf1734aad70e69d8874f43",
+      "status": "approved",
+      "reason": "Frames 1/14/28/38/43/46/50/58/91/116. White strike connects with the husk and clears before the turn."
+    }
+  ],
+  "bibarel-superfang": [
+    {
+      "build": "22dddf086b806ac06bcf1734aad70e69d8874f43",
+      "status": "approved",
+      "reason": "Frames 1/14/28/32/37/40/44/52/91/116. Bite and target flash visible. Recovery precedes the walk offscreen."
+    }
+  ],
+  "clefairy-pound": [
+    {
+      "build": "1e7782ddb9d88ed9955c987c9e53dc3fdeb36e2b",
+      "status": "redo",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Frames 36/40/42/45 show Clefairy almost buried in white particles. Move closer and lower."
+    },
+    {
+      "build": "b68b62d84c0c0a6ba690684b606940506fedc9bd",
+      "status": "redo",
+      "reason": "Frames 1/14/28/58/63/66/70/78/91/116. White cloud still hides most of Clefairy during the hit. Shorten the approach for the final take."
+    },
+    {
+      "build": "0224ec604e4c243230c3235df9dae1a130d81042",
+      "status": "blocked",
+      "reason": "Frames 1/14/28/44/49/52/56/64/91/116. Third attempt. Even close up, white particles hide most of the body in frames 47/50/52/55 during contact."
+    }
+  ],
+  "wigglytuff-bodyslam": [
+    {
+      "build": "1e7782ddb9d88ed9955c987c9e53dc3fdeb36e2b",
+      "status": "approved",
+      "reason": "Frames 1/14/28/35/40/43/47/55/91/116. Body lunge, ground burst and husk hit clear, returns to standing."
+    }
+  ],
+  "chansey-eggbomb": [
+    {
+      "build": "1e7782ddb9d88ed9955c987c9e53dc3fdeb36e2b",
+      "status": "approved",
+      "reason": "Frames 1/14/28/55/60/63/67/75/91/116. Egg arcs into the red husk, bursts and clears before Chansey resets."
+    }
+  ],
+  "togekiss-fairywind": [
+    {
+      "build": "1e7782ddb9d88ed9955c987c9e53dc3fdeb36e2b",
+      "status": "approved",
+      "reason": "Frames 1/14/28/52/57/60/64/72/91/116. Pink sparkles sweep from Togekiss to the flashing husk and dissipate."
+    }
+  ],
+  "mawile-crunch": [
+    {
+      "build": "1e7782ddb9d88ed9955c987c9e53dc3fdeb36e2b",
+      "status": "approved",
+      "reason": "Frames 1/14/28/30/35/38/42/50/91/116. Jaws close around the husk, red hit and release visible before walking."
+    }
+  ],
+  "swellow-aerialace": [
+    {
+      "build": "1e7782ddb9d88ed9955c987c9e53dc3fdeb36e2b",
+      "status": "approved",
+      "reason": "Frames 1/14/28/35/40/43/47/55/91/116. Approach and hit visible. Additional frames 41\u201346 and 50/52/54/56/60 show the short blue diagonal slash over the hit fading before reset."
+    }
+  ],
+  "staraptor-closecombat": [
+    {
+      "build": "1e7782ddb9d88ed9955c987c9e53dc3fdeb36e2b",
+      "status": "approved",
+      "reason": "Frames 1/14/28/42/47/50/54/62/91/116. Fist flurry surrounds the husk, red hit and finisher clear before recovery."
+    }
+  ],
+  "fearow-aerialace": [
+    {
+      "build": "b68b62d84c0c0a6ba690684b606940506fedc9bd",
+      "status": "approved",
+      "reason": "Frames 1/14/28/36/41/44/48/56/91/116. Frames 48\u201355 confirm the blue slash across the red target beside the beak, followed by recovery."
+    }
+  ],
+  "lycanroc-crunch": [
+    {
+      "build": "b68b62d84c0c0a6ba690684b606940506fedc9bd",
+      "status": "approved",
+      "reason": "Frames 1/14/28/51/56/59/63/71/91/116. Purple jaws clamp over the husk and release into the hit flash with Lycanroc clear."
+    }
+  ],
+  "incineroar-firefang": [
+    {
+      "build": "b68b62d84c0c0a6ba690684b606940506fedc9bd",
+      "status": "approved",
+      "reason": "Frames 1/14/28/56/61/64/68/76/91/116. Flaming windup, bite at the red husk and flames around its feet clear before reset."
+    }
+  ],
+  "grimmsnarl-playrough": [
+    {
+      "build": "b68b62d84c0c0a6ba690684b606940506fedc9bd",
+      "status": "redo",
+      "reason": "Frames 1/14/28/38/43/46/50/58/91/116. Body disappears during the pink impact. Widen to check the leap."
+    },
+    {
+      "build": "deeba5323f226fce2a88b0e37dc13f4ac0ad894e",
+      "status": "blocked",
+      "reason": "Frames 1/14/28/38/43/46/50/58/91/116. As in Tinkaton Play Rough, the body disappears during contact even in a wide shot with ample space overhead. Only the pink cloud remains."
+    }
+  ],
+  "toxtricity-thundershock": [
+    {
+      "build": "b68b62d84c0c0a6ba690684b606940506fedc9bd",
+      "status": "approved",
+      "reason": "Frames 1/14/28/43/48/51/55/63/91/116. Yellow charge, electric arc to the flashing husk and recovery clear."
+    }
+  ],
+  "walrein-icefang": [
+    {
+      "build": "b68b62d84c0c0a6ba690684b606940506fedc9bd",
+      "status": "redo",
+      "reason": "Frames 1/14/28/52/57/60/64/72/91/116. Walrein covers the husk at impact. Shift the actor away from the lens for a side view."
+    },
+    {
+      "build": "deeba5323f226fce2a88b0e37dc13f4ac0ad894e",
+      "status": "redo",
+      "reason": "Frames 1/14/28/53/58/61/65/73/91/116. Head still overlaps the target at contact. Try a steeper angle from the near side."
+    },
+    {
+      "build": "ecff503ea5bec84d7b46cf03b61e118919cd0662",
+      "status": "blocked",
+      "reason": "Frames 1/14/28/31/36/39/43/51/91/116. Third angle still hides most of the target behind Walrein during the bite, including frames 36/39/42/44."
+    }
+  ],
+  "mamoswine-powdersnow": [
+    {
+      "build": "0224ec604e4c243230c3235df9dae1a130d81042",
+      "status": "redo",
+      "reason": "Frames 1/14/28/56/61/64/68/76/91/116. Frames 58/62/66/72 show the flank nearly at the edge and tusks masking much of the powder. Increase side clearance."
+    },
+    {
+      "build": "eb2f8e0050892ceef5309551a3a9f1230cc394d9",
+      "status": "approved",
+      "reason": "Frames 1/14/28/57/62/65/69/77/91/116. Clearer gap between tusks and target, powder crosses the red husk and falls before reset."
+    }
+  ],
+  "froslass-icywind": [
+    {
+      "build": "0224ec604e4c243230c3235df9dae1a130d81042",
+      "status": "approved",
+      "reason": "Frames 1/14/28/56/61/64/68/76/91/116. Snow gust crosses the frame, husk flashes and Froslass settles as the trail dissipates."
+    }
+  ],
+  "venomoth-psybeam": [
+    {
+      "build": "0224ec604e4c243230c3235df9dae1a130d81042",
+      "status": "approved",
+      "reason": "Frames 1/14/28/48/53/56/60/68/91/116. Color-changing beam connects to the flashing target and clears before idle."
+    }
+  ],
+  "galvantula-stringshot": [
+    {
+      "build": "deeba5323f226fce2a88b0e37dc13f4ac0ad894e",
+      "status": "approved",
+      "reason": "Frames 1/14/28/44/49/52/56/64/91/116. White strand reaches the web on the husk and clears as Galvantula settles."
+    }
+  ],
+  "vikavolt-thunderbolt": [
+    {
+      "build": "deeba5323f226fce2a88b0e37dc13f4ac0ad894e",
+      "status": "approved",
+      "reason": "Frames 1/14/28/45/50/53/57/65/91/116. Branching lightning strikes the red husk and recedes, whole body visible through recovery."
+    }
+  ],
+  "electrode-thundershock": [
+    {
+      "build": "eb2f8e0050892ceef5309551a3a9f1230cc394d9",
+      "status": "approved",
+      "reason": "Frames 1/14/28/43/48/51/55/63/91/116. Turn, charge, yellow arc into the target and reset all clear."
+    }
+  ],
+  "magneton-thundershock": [
+    {
+      "build": "eb2f8e0050892ceef5309551a3a9f1230cc394d9",
+      "status": "approved",
+      "reason": "Frames 1/14/28/43/48/51/55/63/91/116. Magnets charge, bolt bridges the gap at the hit and Magneton settles."
+    }
+  ],
+  "blastoise-hydropump": [
+    {
+      "build": "eb2f8e0050892ceef5309551a3a9f1230cc394d9",
+      "status": "approved",
+      "reason": "Frames 1/14/28/50/55/58/62/70/91/116. Water jet connects to the red husk before a large splash. Full shell and recovery visible."
+    }
+  ],
+  "garchomp-bulldoze": [
+    {
+      "build": "ecff503ea5bec84d7b46cf03b61e118919cd0662",
+      "status": "redo",
+      "reason": "Frames 1/14/28/27/32/35/39/47/91/116. Raised fin touches the top edge at frame 28. Allow extra height and tail room."
+    },
+    {
+      "build": "37483855087d9caa72b82ecd8828898a51e4dc92",
+      "status": "approved",
+      "reason": "Frames 1/14/28/27/32/35/39/47/91/116. Full leap, ground crack and hit clear. End at frame 91 after recovery before walk to lens."
+    }
+  ],
+  "gengar-shadowball": [
+    {
+      "build": "ecff503ea5bec84d7b46cf03b61e118919cd0662",
+      "status": "approved",
+      "reason": "Frames 1/14/28/59/64/67/71/79/91/116. Purple orb grows and travels to the husk, bursts on the red flash and clears."
+    }
+  ],
+  "golem-rockslide": [
+    {
+      "build": "ecff503ea5bec84d7b46cf03b61e118919cd0662",
+      "status": "approved",
+      "reason": "Frames 1/14/28/40/45/48/52/60/91/116. Boulders drop into the hit and debris clears with both bodies visible."
+    }
+  ],
+  "lapras-icebeam": [
+    {
+      "build": "ecff503ea5bec84d7b46cf03b61e118919cd0662",
+      "status": "approved",
+      "reason": "Frames 1/14/28/48/53/56/60/68/91/116. Snowflake windup, bright ice beam to the flashing target and recovery clear."
+    }
+  ],
+  "pikachu-thunderbolt": [
+    {
+      "build": "ecff503ea5bec84d7b46cf03b61e118919cd0662",
+      "status": "redo",
+      "reason": "Frames 1/14/28/45/50/53/57/65/91/116. Pikachu too small to distinguish behind the main lightning branches. Bring the camera closer."
+    },
+    {
+      "build": "2e0fc6f96b2b474c188633d95949b6310c3933d2",
+      "status": "redo",
+      "reason": "Frames 1/14/28/45/50/53/57/65/91/116. Closer but lightning covers Pikachu against the bottom edge at 53\u201360. Raise camera for final attempt."
+    },
+    {
+      "build": "983bcc33cd00de3a49184de79dcecde7cf626d6e",
+      "status": "approved",
+      "reason": "Frames 1/14/28/45/50/53/57/65/91/116. Frame 53 at phone size confirms body and tail below the arc, red target and surrounding bolts visible. Reset clear."
+    }
+  ],
+  "ariados-acidspray": [
+    {
+      "build": "ecff503ea5bec84d7b46cf03b61e118919cd0662",
+      "status": "approved",
+      "reason": "Frames 1/14/28/62/67/70/74/82/91/116. Purple spray arcs into the red husk, splatters and dissipates."
+    }
+  ],
+  "munchlax-amnesia": [
+    {
+      "build": "ecff503ea5bec84d7b46cf03b61e118919cd0662",
+      "status": "approved",
+      "reason": "Frames 1/14/28/46/51/54/58/66/91/116. Blue thought cloud forms above Munchlax, pulses and fades. Self move with husk in view."
+    }
+  ],
+  "kingdra-aurorabeam": [
+    {
+      "build": "37483855087d9caa72b82ecd8828898a51e4dc92",
+      "status": "approved",
+      "reason": "Frames 1/14/28/48/53/56/60/68/91/116. Shifting colors connect to the husk before Kingdra recovers."
+    }
+  ],
+  "blastoise-bubble": [
+    {
+      "build": "37483855087d9caa72b82ecd8828898a51e4dc92",
+      "status": "approved",
+      "reason": "Frames 1/14/28/53/58/61/65/73/91/116. Bubbles hit, drift past and clear before reset."
+    }
+  ],
+  "scizor-bulletpunch": [
+    {
+      "build": "37483855087d9caa72b82ecd8828898a51e4dc92",
+      "status": "approved",
+      "reason": "Frames 1/14/28/36/41/44/48/56/91/116. Approach and metallic blow at the red flash visible. End at frame 91 after recovery before walk to lens."
+    }
+  ],
+  "ampharos-cottonguard": [
+    {
+      "build": "2e0fc6f96b2b474c188633d95949b6310c3933d2",
+      "status": "approved",
+      "reason": "Frames 1/14/28/20/25/28/32/40/91/116. Cotton forms around Ampharos and dissolves after the self buff. Full stance visible before and after."
+    }
+  ],
+  "sylveon-disarmingvoice": [
+    {
+      "build": "2e0fc6f96b2b474c188633d95949b6310c3933d2",
+      "status": "approved",
+      "reason": "Frames 1/14/28/64/69/72/76/84/91/116. Pink sound rings and heart reach the flashing husk before Sylveon resets."
+    }
+  ],
+  "greninja-doubleteam": [
+    {
+      "build": "2e0fc6f96b2b474c188633d95949b6310c3933d2",
+      "status": "redo",
+      "reason": "Frames 1/14/28/28/33/36/40/48/91/116. Frames 30\u201382 show hand gestures and a spin but no doubles. Try an elevated view to separate possible afterimages."
+    },
+    {
+      "build": "983bcc33cd00de3a49184de79dcecde7cf626d6e",
+      "status": "blocked",
+      "reason": "Frames 1/14/28/28/33/36/40/48/91/116. Even from above, only one Greninja gestures and turns through 37/43/47/50/55/59/65/70. No recognizable doubles or afterimages."
+    }
+  ],
+  "charmander-dragonrage": [
+    {
+      "build": "2e0fc6f96b2b474c188633d95949b6310c3933d2",
+      "status": "approved",
+      "reason": "Frames 1/14/28/56/61/64/68/76/91/116. Pink dragon fire travels into the flashing husk and dissipates."
+    }
+  ],
+  "charmander-flameburst": [
+    {
+      "build": "2e0fc6f96b2b474c188633d95949b6310c3933d2",
+      "status": "approved",
+      "reason": "Frames 1/14/28/62/67/70/74/82/91/116. Fireball explodes into orange embers and smoke around the red target, clear recovery."
+    }
+  ],
+  "lapras-frostbreath": [
+    {
+      "build": "2e0fc6f96b2b474c188633d95949b6310c3933d2",
+      "status": "approved",
+      "reason": "Frames 1/14/28/50/55/58/62/70/91/116. Frost plume connects with the flashing target and clears before Lapras turns."
+    }
+  ],
+  "lopunny-frustration": [
+    {
+      "build": "2e0fc6f96b2b474c188633d95949b6310c3933d2",
+      "status": "approved",
+      "reason": "Frames 1/14/28/59/64/67/71/79/91/116. Approach and hit clear. Additional frames 73\u201378/80/81/82 confirm red anger symbols around the head after the flash, gone by 85."
+    }
+  ],
+  "treecko-gigadrain": [
+    {
+      "build": "983bcc33cd00de3a49184de79dcecde7cf626d6e",
+      "status": "approved",
+      "reason": "Frames 1/14/28/43/48/51/55/63/91/116. Green charge, target hit and returning white orbs visible before Treecko resets."
+    }
+  ],
+  "charmander-growl": [
+    {
+      "build": "983bcc33cd00de3a49184de79dcecde7cf626d6e",
+      "status": "redo",
+      "reason": "Frames 1/14/28/21/26/29/33/41/91/116. No visible effect at target in frames 30\u201356. Try close view for the vocalization."
+    },
+    {
+      "build": "0568cba8f6625d3b81303c0f18779afc4ebb3247",
+      "status": "blocked",
+      "reason": "Frames 1/14/28/21/26/29/33/41/91/116. Close view confirms the head tilt and mouth movement, but no visible effect or response on the target around contact or through frames 30\u201354."
+    }
+  ],
+  "squirtle-haze": [
+    {
+      "build": "983bcc33cd00de3a49184de79dcecde7cf626d6e",
+      "status": "approved",
+      "reason": "Frames 1/14/28/36/41/44/48/56/91/116. White vapor darkens into a spreading black haze before Squirtle turns and recovers."
+    }
+  ],
+  "unown-hiddenpower": [
+    {
+      "build": "983bcc33cd00de3a49184de79dcecde7cf626d6e",
+      "status": "redo",
+      "reason": "Frames 1/14/28/43/48/51/55/63/91/116. Frames 46\u201366 show the blue charge and hit but Unown is nearly invisible edge-on. Shift and tighten."
+    },
+    {
+      "build": "0a2face40267ce2f9b9541fdabc83f27e5a8f8de",
+      "status": "redo",
+      "reason": "Frames 1/14/28/43/48/51/55/63/91/116. Still edge-on throughout the hit. Try a three-quarter view to make the eye recognizable."
+    },
+    {
+      "build": "7f41b918b9c1a87e7e09ae9e7a67a03657f55b66",
+      "status": "approved",
+      "reason": "Frames 1/14/28/45/50/53/57/65/91/116. Three-quarter view shows the eye and floating body, blue aura, hit stars and recovery."
+    }
+  ],
+  "raticate-hyperfang": [
+    {
+      "build": "983bcc33cd00de3a49184de79dcecde7cf626d6e",
+      "status": "approved",
+      "reason": "Frames 1/14/28/30/35/38/42/50/91/116. Body visible through white particles at contact, paired golden fang marks appear over the hit and clear."
+    }
+  ],
+  "ariados-infestation": [
+    {
+      "build": "0568cba8f6625d3b81303c0f18779afc4ebb3247",
+      "status": "blocked",
+      "reason": "Two disposable clients crashed at Infestation contact age 57, immediately after infestation_targetflyengulf. Cobblemon GradientParticleTinting.getTint:141 reports no gradient nodes. No complete take. Possible mod defect, no gameplay fix here."
+    }
+  ],
+  "alakazam-kinesis": [
+    {
+      "build": "0a2face40267ce2f9b9541fdabc83f27e5a8f8de",
+      "status": "redo",
+      "reason": "Frames 1/14/28/21/26/29/33/41/91/116. Purple spirals stay beside Alakazam through 37\u201370 without reaching the husk. Reduce the gap."
+    },
+    {
+      "build": "7f41b918b9c1a87e7e09ae9e7a67a03657f55b66",
+      "status": "approved",
+      "reason": "Frames 1/14/28/3/6/10/18/91/116. Additional frames 16/20/24/30/33/39 show the bent spoon and purple spirals over the husk before reset."
+    }
+  ],
+  "cyndaquil-lavaplume": [
+    {
+      "build": "0a2face40267ce2f9b9541fdabc83f27e5a8f8de",
+      "status": "redo",
+      "reason": "Frames 1/14/28/61/66/69/73/81/91/116. Main plume extends above the frame and fire appears at husk well after damage. Prioritize height."
+    },
+    {
+      "build": "7f41b918b9c1a87e7e09ae9e7a67a03657f55b66",
+      "status": "blocked",
+      "reason": "Frames 1/14/28/61/66/69/73/81/91/116. Full column visible. Damage at 69, husk normal again by 78, falling fire only reaches the husk around 82\u201386. Possible mod timing issue."
+    }
+  ],
+  "treecko-leafage": [
+    {
+      "build": "0a2face40267ce2f9b9541fdabc83f27e5a8f8de",
+      "status": "approved",
+      "reason": "Frames 1/14/28/54/59/62/66/74/91/116. Green leaves travel to the red hit and clear while Treecko returns to idle."
+    }
+  ],
+  "ariados-leechlife": [
+    {
+      "build": "0a2face40267ce2f9b9541fdabc83f27e5a8f8de",
+      "status": "approved",
+      "reason": "Frames 1/14/28/33/38/41/45/53/91/116. Approach, green drain and returning orange orbs after the hit. End at 91 after recovery."
+    }
+  ],
+  "treecko-leechseed": [
+    {
+      "build": "0a2face40267ce2f9b9541fdabc83f27e5a8f8de",
+      "status": "approved",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Frames 58/62/66/70/74/78/82/86 show seed arc and visible green sprout on the husk before recovery. No damage expected."
+    }
+  ],
+  "pikachu-lightscreen": [
+    {
+      "build": "0a2face40267ce2f9b9541fdabc83f27e5a8f8de",
+      "status": "redo",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Pink aura but no distinct screen from the side. Try a three-quarter view."
+    },
+    {
+      "build": "5a3b7550b492374ef3e2ee9bbc6364bbc7444fbd",
+      "status": "approved",
+      "reason": "Frames 1/14/28/36/41/44/48/56/91/116. Oblique angle reveals the pink rectangular screen as Pikachu jumps, followed by a visible landing and reset."
+    }
+  ],
+  "treecko-megadrain": [
+    {
+      "build": "0a2face40267ce2f9b9541fdabc83f27e5a8f8de",
+      "status": "approved",
+      "reason": "Frames 1/14/28/43/48/51/55/63/91/116. Green glow, red hit and returning lime orbs lead into reset."
+    }
+  ],
+  "wartortle-mist": [
+    {
+      "build": "7f41b918b9c1a87e7e09ae9e7a67a03657f55b66",
+      "status": "approved",
+      "reason": "Frames 1/14/28/36/41/44/48/56/91/116. White snow mist spreads from Wartortle across the field and dissipates."
+    }
+  ],
+  "treecko-mudsport": [
+    {
+      "build": "5a3b7550b492374ef3e2ee9bbc6364bbc7444fbd",
+      "status": "redo",
+      "reason": "Frames 1/14/28/39/44/47/51/59/91/116. Main mud spray crosses the top and right at 62. Center the area of effect and allow more height."
+    },
+    {
+      "build": "9a6cf781e46c1006b895a29cdae64ddab63cd15e",
+      "status": "redo",
+      "reason": "Frames 1/14/28/39/44/47/51/59/91/116. Spray fits but Treecko too small. Reduce the gap and split the difference in height."
+    },
+    {
+      "build": "2744b87ffe24bad999489f5ed8276d3a6b2322c5",
+      "status": "approved",
+      "reason": "Frames 1/14/28/39/44/47/51/59/91/116. Full spray centered with Treecko visible under the falling mud, feet and recovery clear by frame 120."
+    }
+  ],
+  "charizard-mysticalfire": [
+    {
+      "build": "5a3b7550b492374ef3e2ee9bbc6364bbc7444fbd",
+      "status": "redo",
+      "reason": "Frames 1/14/28/69/74/77/81/89/91/116. Tail and wing cross the right edge during fire release. Reserve more space behind Charizard."
+    },
+    {
+      "build": "9a6cf781e46c1006b895a29cdae64ddab63cd15e",
+      "status": "approved",
+      "reason": "Frames 1/14/28/70/75/78/82/90/91/116. Tail flame and wings fully in view through fireball release, explosion and reset."
+    }
+  ],
+  "pikachu-nastyplot": [
+    {
+      "build": "5a3b7550b492374ef3e2ee9bbc6364bbc7444fbd",
+      "status": "approved",
+      "reason": "Frames 1/14/28/19/24/27/31/39/91/116. Dark thought bubble changes to a red exclamation mark before Pikachu resets."
+    }
+  ],
+  "clefairy-nightshade": [
+    {
+      "build": "10dce3062a3af9ed7bc791df7f1d0cb9fa492f40",
+      "status": "approved",
+      "reason": "Frames 1/14/28/44/49/52/56/64/91/116. Blue flames and dark ray connect to the flashing target and fade."
+    }
+  ],
+  "arbok-poisonfang": [
+    {
+      "build": "10dce3062a3af9ed7bc791df7f1d0cb9fa492f40",
+      "status": "approved",
+      "reason": "Frames 1/14/28/31/36/39/43/51/91/116. Purple bite ring over the flashing husk, full snake visible until recovery."
+    }
+  ],
+  "weezing-poisongas": [
+    {
+      "build": "10dce3062a3af9ed7bc791df7f1d0cb9fa492f40",
+      "status": "approved",
+      "reason": "Frames 1/14/28/56/61/64/68/76/91/116. Purple gas cloud crosses the gap and envelops the husk before Weezing resets."
+    }
+  ],
+  "bulbasaur-poisonpowder": [
+    {
+      "build": "10dce3062a3af9ed7bc791df7f1d0cb9fa492f40",
+      "status": "approved",
+      "reason": "Frames 1/14/28/57/62/65/69/77/91/116. Powder rises from the bulb and descends over the target before clearing."
+    }
+  ],
+  "vivillon-powder": [
+    {
+      "build": "9a6cf781e46c1006b895a29cdae64ddab63cd15e",
+      "status": "approved",
+      "reason": "Frames 1/14/28/42/47/50/54/62/91/116. Green wing charge and visible dust enveloping the head of the husk, then clear recovery."
+    }
+  ],
+  "chansey-present": [
+    {
+      "build": "9a6cf781e46c1006b895a29cdae64ddab63cd15e",
+      "status": "redo",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Husk takes damage at 42 before gift release at 54 and arrival around 64. Confirm timing in a closer view."
+    },
+    {
+      "build": "2744b87ffe24bad999489f5ed8276d3a6b2322c5",
+      "status": "blocked",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Damage again at 42 before the gift appears at 54\u201355 and reaches the husk at 60\u201365. Possible mod timing defect."
+    }
+  ],
+  "rhyhorn-protect": [
+    {
+      "build": "342b59a6fd6d96b7e899c0d66adad119e32ea6f1",
+      "status": "approved",
+      "reason": "Frames 1/14/28/27/32/35/39/47/91/116. Hexagonal barrier forms around Rhyhorn and fades before the turn."
+    }
+  ],
+  "mewtwo-psychic": [
+    {
+      "build": "342b59a6fd6d96b7e899c0d66adad119e32ea6f1",
+      "status": "approved",
+      "reason": "Frames 1/14/28/50/55/58/62/70/91/116. Concentric pink rings travel from the raised hands to the flashing husk and fade."
+    }
+  ],
+  "primeape-pursuit": [
+    {
+      "build": "342b59a6fd6d96b7e899c0d66adad119e32ea6f1",
+      "status": "approved",
+      "reason": "Frames 1/14/28/18/23/26/30/38/91/116. Lunge at the red hit, dark target rings and follow-through punch in frames 32\u201348 then reset."
+    }
+  ],
+  "ariados-ragepowder": [
+    {
+      "build": "342b59a6fd6d96b7e899c0d66adad119e32ea6f1",
+      "status": "approved",
+      "reason": "Frames 1/14/28/41/46/49/53/61/91/116. Red powder sprays upward and settles back around Ariados after the green windup."
+    }
+  ],
+  "pikachu-reflect": [
+    {
+      "build": "2744b87ffe24bad999489f5ed8276d3a6b2322c5",
+      "status": "approved",
+      "reason": "Frames 1/14/28/35/40/43/47/55/91/116. Pink shield appears in front of Pikachu during the jump, fades and leaves both bodies clear."
+    }
+  ],
+  "lopunny-return": [
+    {
+      "build": "2744b87ffe24bad999489f5ed8276d3a6b2322c5",
+      "status": "approved",
+      "reason": "Frames 1/14/28/41/46/49/53/61/91/116. Hearts rise around Lopunny, target flashes and the hearts fade before idle."
+    }
+  ],
+  "garchomp-sandattack": [
+    {
+      "build": "2744b87ffe24bad999489f5ed8276d3a6b2322c5",
+      "status": "approved",
+      "reason": "Frames 1/14/28/52/57/60/64/72/91/116. Sand crosses the gap and dust surrounds the husk while Garchomp settles."
+    }
+  ],
+  "blastoise-scaryface": [
+    {
+      "build": "2744b87ffe24bad999489f5ed8276d3a6b2322c5",
+      "status": "approved",
+      "reason": "Frames 1/14/28/36/41/44/48/56/91/116. Frames 58/61/64/67/70/73 show the purple scowling face projected toward the husk and gone by 76. Non-damaging status move."
+    }
+  ],
+  "primeape-seedbomb": [
+    {
+      "build": "2744b87ffe24bad999489f5ed8276d3a6b2322c5",
+      "status": "approved",
+      "reason": "Frames 1/14/28/58/63/66/70/78/91/116. Seed volley in flight during flash, leading seeds touch the still red husk at 68\u201369 and burst at 72\u201375. Full recovery."
+    }
+  ],
+  "bulbasaur-sludge": [
+    {
+      "build": "2744b87ffe24bad999489f5ed8276d3a6b2322c5",
+      "status": "approved",
+      "reason": "Frames 1/14/28/56/61/64/68/76/91/116. Purple sludge stream splashes over the red target and clears."
+    }
+  ],
+  "charmander-smokescreen": [
+    {
+      "build": "aa46aa5c0d66e0032af5765ebf7a356459fcae6c",
+      "status": "approved",
+      "reason": "Frames 1/14/28/56/61/64/68/76/91/116. Black smoke stream envelops the husk and then clears, both bodies visible."
+    }
+  ],
+  "chansey-solarbeam": [
+    {
+      "build": "aa46aa5c0d66e0032af5765ebf7a356459fcae6c",
+      "status": "approved",
+      "reason": "Frames 1/14/28/22/27/30/34/42/91/116. Bright charge and full beam connect to the flashing husk, fade and leave Chansey in view."
+    }
+  ],
+  "ariados-sonicboom": [
+    {
+      "build": "aa46aa5c0d66e0032af5765ebf7a356459fcae6c",
+      "status": "approved",
+      "reason": "Frames 1/14/28/50/55/58/62/70/91/116. Concentric waves hit the red target and dissipate before Ariados resets."
+    }
+  ],
+  "breloom-spore": [
+    {
+      "build": "3bfe0ae15cae4318bb004728f8d055420d200d09",
+      "status": "blocked",
+      "reason": "Two disposable clients crashed after frames 78 (aa46aa5) and 79 (3bfe0ae) in Cobblemon DiscParticleEmitterShape.getNewParticlePosition. Random bound must be finite and positive. No complete take. Possible mod defect."
+    }
+  ],
+  "venomoth-stunspore": [
+    {
+      "build": "3bfe0ae15cae4318bb004728f8d055420d200d09",
+      "status": "approved",
+      "reason": "Frames 1/14/28/57/62/65/69/77/91/116. Golden spores travel from the wingbeat to the husk and dissipate."
+    }
+  ],
+  "dragonite-supersonic": [
+    {
+      "build": "3bfe0ae15cae4318bb004728f8d055420d200d09",
+      "status": "approved",
+      "reason": "Frames 1/14/28/59/64/67/71/79/91/116. Blue concentric waves reach and wrap the husk before Dragonite turns."
+    }
+  ],
+  "rhyhorn-swordsdance": [
+    {
+      "build": "3bfe0ae15cae4318bb004728f8d055420d200d09",
+      "status": "approved",
+      "reason": "Frames 1/14/28/20/25/28/32/40/91/116. Frames 43\u201376 confirm the blue swords circling over the back, rising and dissolving."
+    }
+  ],
+  "blastoise-tackle": [
+    {
+      "build": "3bfe0ae15cae4318bb004728f8d055420d200d09",
+      "status": "approved",
+      "reason": "Frames 1/14/28/39/44/47/51/59/91/116. Blastoise lunges, hits the visible red husk and draws back into stance."
+    }
+  ],
+  "rhyhorn-tailwhip": [
+    {
+      "build": "2a39444c395eee82dc8ce17259200a78a27bd09b",
+      "status": "approved",
+      "reason": "Frames 1/14/28/35/40/43/47/55/91/116. Frames 49/53/58/62/65/70/75/79 show the rear swing toward the husk, white trail and full turn back."
+    }
+  ],
+  "pikachu-thunderwave": [
+    {
+      "build": "2a39444c395eee82dc8ce17259200a78a27bd09b",
+      "status": "approved",
+      "reason": "Frames 1/14/28/33/38/41/45/53/91/116. Expanding yellow rings travel to and encircle the husk before Pikachu resets."
+    }
+  ],
+  "nidoking-toxic": [
+    {
+      "build": "2a39444c395eee82dc8ce17259200a78a27bd09b",
+      "status": "approved",
+      "reason": "Frames 1/14/28/42/47/50/54/62/91/116. Green and purple droplets hit the shoulder at 58. Additional frames 68/70/73/75/76 confirm the tail stays inside during reset."
+    }
+  ],
+  "greninja-watersport": [
+    {
+      "build": "2a39444c395eee82dc8ce17259200a78a27bd09b",
+      "status": "approved",
+      "reason": "Frames 1/14/28/39/44/47/51/59/91/116. Water arcs over Greninja and rains down during recovery. End at 91 before the walk."
+    }
+  ],
+  "squirtle-withdraw": [
+    {
+      "build": "2a39444c395eee82dc8ce17259200a78a27bd09b",
+      "status": "approved",
+      "reason": "Frames 1/14/28/31/36/39/43/51/91/116. Squirtle tucks into the swirling water, reappears and stands up."
+    }
+  ],
+  "poliwrath-surf": [
+    {
+      "build": "2a39444c395eee82dc8ce17259200a78a27bd09b",
+      "status": "approved",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Frames 43\u201348 show wave, red hit and full body. End at 91 after recovery before walking to lens."
+    }
+  ],
+  "omastar-surf": [
+    {
+      "build": "2a39444c395eee82dc8ce17259200a78a27bd09b",
+      "status": "approved",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Frames 43\u201348 show wave and red hit at the feet with the shell distinct. Omastar stops and turns."
+    }
+  ],
+  "totodile-surf": [
+    {
+      "build": "2a39444c395eee82dc8ce17259200a78a27bd09b",
+      "status": "redo",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Wave hits at 43\u201346 but Totodile looks tiny and slips behind the legs. Try closer side view."
+    },
+    {
+      "build": "c0c025427f4127fe3a60007fb40d7959c9c0eb6d",
+      "status": "approved",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Frames 28\u201332 show Totodile alongside the wave and red flash, stops by 44. End at 54 before walking out."
+    }
+  ],
+  "croconaw-surf": [
+    {
+      "build": "8066559780886ae0c46464ba8905fdc9e1c6cdba",
+      "status": "approved",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Crest arrives at the red target at 43\u201346, Croconaw clear through the hit and upright again by 73."
+    }
+  ],
+  "heliolisk-surf": [
+    {
+      "build": "8066559780886ae0c46464ba8905fdc9e1c6cdba",
+      "status": "approved",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Yellow body and tail distinct at 43\u201346 with foam at the red target. Reset by 73, cut at 91 before exit."
+    }
+  ],
+  "surskit-surf": [
+    {
+      "build": "8066559780886ae0c46464ba8905fdc9e1c6cdba",
+      "status": "redo",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Spindly legs disappear against grass under the wave at 43\u201348. Try closer framing."
+    },
+    {
+      "build": "4d2a995299fd8fb16e51e925b012b262835d78a1",
+      "status": "approved",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Distinct legs and head above the blue trail, wave at red target at 43\u201345. End at 67 after recovery."
+    }
+  ],
+  "kabuto-surf": [
+    {
+      "build": "8066559780886ae0c46464ba8905fdc9e1c6cdba",
+      "status": "redo",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Shell barely distinguishable against dirt even at 43\u201348. Bring camera closer."
+    },
+    {
+      "build": "4d2a995299fd8fb16e51e925b012b262835d78a1",
+      "status": "approved",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Shell rides over wave with red target visible at 27\u201330. End at 60 after recovery and turn."
+    }
+  ],
+  "drakloak-surf": [
+    {
+      "build": "c0c025427f4127fe3a60007fb40d7959c9c0eb6d",
+      "status": "approved",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Hovering body separate at wave contact 43\u201346 and visible through recovery. End at 73 before exit."
+    }
+  ],
+  "skrelp-surf": [
+    {
+      "build": "c0c025427f4127fe3a60007fb40d7959c9c0eb6d",
+      "status": "approved",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Early wave hits the red husk at 28\u201330 while Skrelp is distinct. End at 54 after reset at 44."
+    }
+  ],
+  "dracovish-surf": [
+    {
+      "build": "c0c025427f4127fe3a60007fb40d7959c9c0eb6d",
+      "status": "approved",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Foam at the red target and distinct jaw above it at 43\u201346. End at 73 after recovery."
+    }
+  ],
+  "druddigon-surf": [
+    {
+      "build": "4d2a995299fd8fb16e51e925b012b262835d78a1",
+      "status": "approved",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Full wings through 17\u201331, wave reaches flashing feet at 43\u201345, recovery by 60. End at 73."
+    }
+  ],
+  "dewpider-surf": [
+    {
+      "build": "4d2a995299fd8fb16e51e925b012b262835d78a1",
+      "status": "approved",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Bubble head clear alongside foam and red hit at 27\u201330, returns to stance by 44. End at 60."
+    }
+  ],
+  "mew-surf": [
+    {
+      "build": "d4800c59854d4f74a2d6d00eaca3de2e020d8746",
+      "status": "approved",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Mew hovers above the blue trail through the red flash at 42\u201345. End at 73 after recovery at 59."
+    }
+  ],
+  "gorebyss-surf": [
+    {
+      "build": "d4800c59854d4f74a2d6d00eaca3de2e020d8746",
+      "status": "approved",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Pink body separate from the wave and red hit in 43\u201345. End at 64 after recovery at 60 before moving behind the husk."
+    }
+  ]
+}

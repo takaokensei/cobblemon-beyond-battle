@@ -1,0 +1,6 @@
+gradle.taskGraph.whenReady { graph ->
+  graph.allTasks.findAll { it.hasProperty('useXVFB') }.each { t -> t.useXVFB.set(false) }
+}
+allprojects {
+ repositories { flatDir { dirs new File(gradle.gradleUserHomeDir.parentFile,'mods') } }
+}
