@@ -793,5 +793,33 @@
       "status": "redo",
       "reason": "Frames 1/14/28/40/45/48/52/60/91/116. Tail leaves the right edge at 28 and 60. Falling rocks clipped above the target."
     }
+  ],
+  "sandslash-scratch": [
+    {
+      "build": "876cc7f6ec55bc089fab0799d4c545463f488ac0",
+      "status": "redo",
+      "reason": "Frames 1/14/28/36/41/44/48/56/91/116. Extra frames 23/45/48 show small body difficult to distinguish from the scratch cloud. Try closer and lower."
+    }
+  ],
+  "dugtrio-mudbomb": [
+    {
+      "build": "876cc7f6ec55bc089fab0799d4c545463f488ac0",
+      "status": "approved",
+      "reason": "Frames 1/14/28/62/67/70/74/82/91/116. Extra frames 1/27/70/119 show heads, mud arc and burst, followed by recovery."
+    }
+  ],
+  "quagsire-mudbomb": [
+    {
+      "build": "876cc7f6ec55bc089fab0799d4c545463f488ac0",
+      "status": "approved",
+      "reason": "Frames 1/14/28/62/67/70/74/82/91/116. Clear throw, mud burst across the husk and return before walking."
+    }
+  ],
+  "meganium-razorleaf": [
+    {
+      "build": "876cc7f6ec55bc089fab0799d4c545463f488ac0",
+      "status": "approved",
+      "reason": "Frames 1/14/28/49/54/57/61/69/91/116. Windup, leaves scatter across the red husk and settle, full body visible."
+    }
   ]
 }

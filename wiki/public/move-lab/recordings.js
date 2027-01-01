@@ -75,5 +75,8 @@ const recordings = {
   "tauros-hornattack": "tauros-hornattack",
   "geodude-rockthrow": "geodude-rockthrow",
   "graveler-rockthrow": "graveler-rockthrow",
-  "sudowoodo-rockthrow": "sudowoodo-rockthrow"
+  "sudowoodo-rockthrow": "sudowoodo-rockthrow",
+  "dugtrio-mudbomb": "dugtrio-mudbomb",
+  "meganium-razorleaf": "meganium-razorleaf",
+  "quagsire-mudbomb": "quagsire-mudbomb"
 };

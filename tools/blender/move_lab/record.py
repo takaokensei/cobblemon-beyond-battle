@@ -94,7 +94,7 @@ def camera(actor, move, box, length, family):
         height, spread = 6, 3
     if actor in ("hypno", "talonflame"):
         depth, offset = 6, -.3
-    if actor == "mimikyu":
+    if actor in ("mimikyu", "sandslash"):
         depth, offset, rise = 6, -.5, 0
     if move == "leer":
         rise = 3
