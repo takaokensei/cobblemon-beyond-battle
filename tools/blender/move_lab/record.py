@@ -63,10 +63,12 @@ def frame_count(pair):
 
 def camera(actor, move, box, length, family):
     """Fit a 16:9 frustum around the body, husk and main effect in blocks."""
-    sky = {"thunder": 26, "dracometeor": 18, "blizzard": 12, "eruption": 12}.get(move)
+    sky = {"thunder": 26, "dracometeor": 18, "blizzard": 7, "eruption": 12}.get(move)
     close = move in ("quickattack", "drainpunch") or family in ("claws", "punch", "teeth", "dash")
     depth = 14 if sky else 9
     offset = 1.8 if move == "surf" else -2 if close else -.6
+    if actor == "eevee":
+        offset = .5
     if actor == "gyarados":
         # During the initial turn the tail can extend several blocks toward the lens.
         offset = 2
@@ -75,8 +77,12 @@ def camera(actor, move, box, length, family):
     radius = max(box["width"] * .65, length * (.95 if actor == "gyarados" else .5))
     if actor == "dragonite":
         radius = max(radius, 3.2)
+    if actor in ("articuno", "moltres"):
+        radius = max(radius, 5)
     spread = 1.65 if family in ("wave", "beam", "bolt") or move == "surf" else .85
     height = max(2.2, box["height"] * 1.15, sky or 2 * spread)
+    if actor == "moltres":
+        height = max(height, 6.5)
     eye = rise + 1.62
     left = (-2.45 - radius) / (depth + offset)
     right = (2.5 + spread) / depth

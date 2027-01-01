@@ -102,6 +102,11 @@
       "build": "5b9d06897aaaa98f6f0fc2a2fcc57ce74c82745e",
       "status": "redo",
       "reason": "Frames 1/2/30/50/60/80. Camera still turning at 1 clips Eevee at right. Keep published version until pan settles."
+    },
+    {
+      "build": "552695f80afa4899c998289af27f3a9963f7ff00",
+      "status": "redo",
+      "reason": "Frames 1/21/33/37-46/55/65. Improved start but the husk hides Eevee around 40-43. Try a more side-on view."
     }
   ],
   "gyarados-hydropump": [
@@ -119,6 +124,11 @@
       "build": "5b9d06897aaaa98f6f0fc2a2fcc57ce74c82745e",
       "status": "redo",
       "reason": "Frames 1/10/26/59/68/89. Jet and impact clear but the tail crosses the right and bottom edges before the turn."
+    },
+    {
+      "build": "552695f80afa4899c998289af27f3a9963f7ff00",
+      "status": "approved",
+      "reason": "Frames 1/20/44/57/61/66/75/90/120. Full tail on flat field, recognizable jet, red flash and splash with clear recovery."
     }
   ],
   "zapdos-thunder": [
@@ -158,6 +168,20 @@
       "build": "5b9d06897aaaa98f6f0fc2a2fcc57ce74c82745e",
       "status": "approved",
       "reason": "Frames 1/22/43/46/52/67/83/100. Clear approach and red target flash followed by yellow and green drain particles. Body remains visible through recovery."
+    }
+  ],
+  "articuno-blizzard": [
+    {
+      "build": "552695f80afa4899c998289af27f3a9963f7ff00",
+      "status": "redo",
+      "reason": "Frames 1/31/47/55/60/68/91/111. Full snowstorm and hit visible but too much sky makes the flakes difficult to see on mobile."
+    }
+  ],
+  "moltres-fireblast": [
+    {
+      "build": "552695f80afa4899c998289af27f3a9963f7ff00",
+      "status": "redo",
+      "reason": "Frames 1/11/31/51/71/81/111. Top of crest and tail outside the frame during the cast."
     }
   ]
 }

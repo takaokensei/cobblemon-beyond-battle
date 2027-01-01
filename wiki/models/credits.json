@@ -407,10 +407,10 @@
       "public/clips/gyarados-hydropump.mp4"
     ],
     "author": "Beyond Battle project, Cobblemon contributors and game asset owners",
-    "version": "Beyond Battle 1.0.0, commit 51aed0d7c093da9964afc7dd0d3d6f2e9f656876, Cobblemon 1.8.4",
+    "version": "Beyond Battle 1.0.0, commit 552695f80afa4899c998289af27f3a9963f7ff00, Cobblemon 1.8.4",
     "license": "Game footage. Original asset rights retained. Check individual permissions before reuse.",
     "source": "https://modrinth.com/mod/cobblemon/version/PdOzYHKU",
-    "changes": "Disposable Minecraft 1.21.1 client, real G order against a stationary 100 HP husk. Silent 960x540 H.264, CRF 20, 20 fps."
+    "changes": "Disposable Minecraft 1.21.1 client, real G order against a stationary 100 HP husk. Silent 960x540 H.264, CRF 23, 20 fps."
   },
   {
     "files": [
