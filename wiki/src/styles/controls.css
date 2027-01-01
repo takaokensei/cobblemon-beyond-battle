@@ -109,7 +109,7 @@
   margin: 0;
   font-weight: 650;
 }
-.catalog.moves details[open] summary {
+.catalog.moves details[open] > summary {
   list-style-type: disclosure-open;
 }
 .catalog.moves details :is(a, p) {

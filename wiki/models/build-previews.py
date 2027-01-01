@@ -22,18 +22,33 @@ from pokemon import Pokemon, bpy, FPS, Vector
 
 JAR = ROOT / "local/cobblemon.jar"
 SOURCE = ROOT / "src/main/resources/assets/companions/bedrock/animations"
+# The name that the page looks for. One bite serves eight moves.
+SHARED = "shared_bite"
+BITES = json.loads((SOURCE / "companions_bite.animation.json").read_text())["animations"]
 
 
 def model(pack, name):
-    folder = next(k.split("/")[-2] for k in pack if k.endswith(".geo.json")
+    folder = next(k.split("/")[-2] for k in sorted(pack) if k.endswith(".geo.json")
                   and k.split("/")[-2].endswith("_" + name))
     geo = f"assets/cobblemon/bedrock/pokemon/models/{folder}/"
     skin = f"assets/cobblemon/textures/pokemon/{folder}/"
-    stem = next(name+s for s in ("", "_male", "_midday", "_amped") if geo+name+s+".geo.json" in pack)
-    tex = next(s for s in (name, stem, name+"1", name+"_1", name+"_male") if skin+s+".png" in pack)
+    stem = next(name+s for s in ("", "_male", "_midday", "_amped", "_redstripe", "_two_segment") if geo+name+s+".geo.json" in pack)
+    tex = next((s for s in (name, stem, name+"1", name+"_1", name+"_male") if skin+s+".png" in pack), None) \
+        or next(Path(k).stem for k in sorted(pack) if k.startswith(skin) and k.endswith(".png")
+                and not any(w in k for w in ("alpha", "shiny", "female", "emissive")))
     idle = {"banette":"ground_idle_placeholder", "haxorus":"ground_idle_placeholder",
             "empoleon":"ground_idle_old", "cubone":"idle", "growlithe":"idle", "magneton":"air_idle"}
-    actor = Pokemon(JAR, folder, idle=idle.get(name,"ground_idle"), model=stem, texture=tex)
+    # Otherwise the same idle that the shared bite was fitted to.
+    with zipfile.ZipFile(JAR) as jar:
+        base = geo.replace("/models/", "/animations/")
+        path = next(base+s+".animation.json" for s in (stem, name) if base+s+".animation.json" in pack)
+        prefix = "animation."+Path(path).name.split(".")[0]+"."
+        clips = [k.removeprefix(prefix) for k, v in json.loads(jar.read(path))["animations"].items()
+                 if k.startswith(prefix) and v.get("bones")]
+    wanted = idle.get(name), "ground_idle", "water_idle", "air_idle", "battle_idle"
+    rest = next((k for k in wanted if k in clips), None) or next((k for k in clips if "idle" in k), None) \
+        or next(k for k in clips if k.startswith("blink"))
+    actor = Pokemon(JAR, folder, idle=rest, model=stem, texture=tex)
     return actor
 
 
@@ -83,7 +98,9 @@ def battle_pose(actor, clip, t):
 
 def bake(actor, track, original=None):
     stem = 'companions_' + ('habit_' if track == 'habit' else '') + actor.name
-    if original is None:
+    if track == SHARED:
+        clip = BITES["animation.companions_bite." + actor.name]
+    elif original is None:
         clips = json.loads((SOURCE / (stem + '.animation.json')).read_text())['animations']
         clip = next(c for k, c in clips.items() if k.endswith('.' + track))
     else:
@@ -177,13 +194,16 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--battle',action='store_true',help='Local comparison bake only')
     parser.add_argument('--species', nargs='+')
+    parser.add_argument('--part',type=int,default=0,help='Which share of the species, for parallel runs')
+    parser.add_argument('--parts',type=int,default=1)
     args = parser.parse_args()
     assert bpy.app.version[:3] == (5, 3, 1)
     pin = json.loads((ROOT/'reference/test-deps.json').read_text())
     with JAR.open('rb') as f:
         assert hashlib.file_digest(f, 'sha512').hexdigest() == pin['main']['cobblemon.jar']['sha512']
     records = json.loads(subprocess.check_output(['node','--input-type=module','-e',
-        "import {previews} from './src/data/mod.mjs'; console.log(JSON.stringify(previews))"], cwd=WIKI))
+        "import {previews,sharedBites,SHARED_BITE} from './src/data/mod.mjs';"
+        "console.log(JSON.stringify([...previews,...sharedBites.map(b=>({id:b.id,track:SHARED_BITE}))]))"], cwd=WIKI))
     library = defaultdict(list)
     for row in records:
         library[row['id']].append(row['track'])
@@ -198,7 +218,8 @@ if __name__ == '__main__':
         supplied[name][track] = json.loads(archive.read(row['animation']))['animations'][row['clip']]
     failures = []
     with tempfile.TemporaryDirectory() as folder:
-        for name in args.species or library:
+        names = args.species or sorted(library)
+        for name in names[args.part::args.parts]:
             try:
                 export(model(pack, name), library[name], Path(folder), supplied[name])
             except Exception:

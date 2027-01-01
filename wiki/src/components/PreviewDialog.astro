@@ -74,7 +74,7 @@ const phases = pt ? {
     game.hidden = isBody;
     dialog.querySelector<HTMLElement>('[data-contribute]')!.hidden = !isBody;
     dialog.querySelector('strong')!.textContent = isBody ? link.dataset.name! : link.dataset.title!;
-    related.hidden = !isBody || link.dataset.preview === 'study';
+    related.hidden = !isBody || link.dataset.preview === 'study' || !!link.dataset.shared;
     related.textContent = link.dataset.label ?? (pt?'Ver espécie':'View species');
     related.href = link.dataset.related ?? '#species-'+link.dataset.id;
     const error = (isBody ? body : game).querySelector<HTMLElement>('[role=status]')!;

@@ -43,10 +43,12 @@ if (fs.existsSync('dist/_astro')) {
   }
 }
 
-const { previews } = await import('../src/data/mod.mjs');
+const { previews, sharedBites, SHARED_BITE } = await import('../src/data/mod.mjs');
 const battle=JSON.parse(fs.readFileSync('src/data/battle.json'));
-const extra=Object.entries(battle).map(([track,b])=>({path:'previews/'+b.id+'.glb',track}));
-const expected = species.map(c => 'public/previews/' + c.id + '.glb');
+const shared=new Set(sharedBites.flatMap(b=>b.moves));
+const extra=Object.entries(battle).filter(([track])=>!shared.has(track)).map(([track,b])=>({path:'previews/'+b.id+'.glb',track}));
+const bites=sharedBites.flatMap(b=>b.moves.map(track=>({path:b.path,track})));
+const expected = [...new Set([...species, ...sharedBites].map(c => 'public/previews/' + c.id + '.glb'))];
 assert.deepEqual(files.filter(f => f.startsWith('public/previews/')).sort(), expected.sort());
 let total = 0;
 for (const path of expected) {
@@ -56,10 +58,12 @@ for (const path of expected) {
   assert.ok(!doc.images && !doc.textures && doc.asset.copyright.includes('CC BY-NC 3.0'),path);
   assert.ok(doc.extensionsRequired.includes('EXT_meshopt_compression'),path);
   const tracks = previews.filter(c=>'public/'+c.path===path).map(c=>c.track);
+  if(sharedBites.some(b=>'public/'+b.path===path))tracks.push(SHARED_BITE);
   assert.deepEqual(doc.animations.map(a=>a.name).sort(),tracks.sort(),path);
   assert.ok(doc.animations.every(a=>a.channels.length && a.samplers.length),path);
 }
-assert.ok(total <= 25000000);
+// Each file loads alone, when somebody opens that partner.
+assert.ok(total <= 55000000);
 assert.ok(fs.statSync('src/assets/logo-strip.webp').size < 30000);
 console.log(expected.length,'models,', previews.length, 'tracks,', total, 'bytes');
 
@@ -72,7 +76,7 @@ for (const locale of ['', 'pt-br/']) {
     const html = fs.readFileSync(page,'utf8');
     const links = [...html.matchAll(/href="[^"]*\/(previews\/[^"]+\.glb)"[^>]*data-track="([^"]+)"/g)].map(m => m[1]+'#'+m[2]);
     const required = previews.filter(c => route === 'species' || c.kind === 'attack');
-    if(route==='moves')required.push(...extra);
+    if(route==='moves')required.push(...extra,...bites);
     assert.deepEqual(links.sort(), required.map(c => c.path+'#'+c.track).sort(), page);
     assert.equal((html.match(/data-preview="game"/g) ?? []).length, route === 'species' ? 3 : 0);
     assert.ok(!/src="[^"]*\/previews\//.test(html), page);
