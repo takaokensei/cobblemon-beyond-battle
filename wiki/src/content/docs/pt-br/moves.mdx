@@ -5,6 +5,7 @@ description: Busque golpes por nome, tipo e alcance.
 
 import Clip from '../../../components/Clip.astro';
 import MoveTable from '../../../components/MoveTable.astro';
+import { sharedBites } from '../../../data/mod.mjs';
 import Scene from '../../../components/Scene.astro';
 
 [Consultar todos os golpes](#catalogo)
@@ -40,5 +41,7 @@ Escolha Hiper Raio na roda, deixe a linha de tiro livre e aguarde a recuperaçã
 <span id="catalogo"></span>
 
 ## Todos os golpes
+
+**Mordida, Mastigada, Hiperpresa, Superpresa, Presas de Fogo, Presa de Gelo, Presa Trovejante e Presa Venenosa** usam a mesma mordida. O mod a adapta a {sharedBites.length} Pokémon, cada um com as próprias pernas, pescoço e boca. Abra um desses golpes e escolha um Pokémon para ver. Quem tem uma animação feita só para aquele golpe usa a própria.
 
 <MoveTable />

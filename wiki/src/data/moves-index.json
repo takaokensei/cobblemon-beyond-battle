@@ -2336,7 +2336,6 @@
     "web": "beam"
   },
   "hyperfang": {
-    "effectOnly": true,
     "emitters": [
       [
         1.05,
@@ -2373,12 +2372,7 @@
     "source": "data/cobblemon/action_effects/moves/hyperfang.json",
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
-    "web": "Snowstorm",
-    "still": 1.333,
-    "framing": [
-      0.356,
-      1.356
-    ]
+    "web": "Snowstorm"
   },
   "hypnosis": {
     "emitters": [
@@ -3611,7 +3605,6 @@
     "web": "Snowstorm"
   },
   "poisonfang": {
-    "effectOnly": true,
     "emitters": [
       [
         1.05,
@@ -3662,12 +3655,7 @@
     "source": "data/cobblemon/action_effects/moves/poisonfang.json",
     "status": "Partially supported",
     "timing": "action timeline + contact estimate",
-    "web": "Snowstorm",
-    "still": 1.2,
-    "framing": [
-      0.332,
-      1.284
-    ]
+    "web": "Snowstorm"
   },
   "poisongas": {
     "effectOnly": true,

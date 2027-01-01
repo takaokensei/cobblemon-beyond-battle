@@ -6,10 +6,11 @@ description: Encontre animações de ataque, carga, hábitos e viagens.
 
 import Scene from '../../../components/Scene.astro';
 import SpeciesTable from '../../../components/SpeciesTable.astro';
+import { sharedBites } from '../../../data/mod.mjs';
 
 [Consultar espécies](#lista)
 
-A carga é a postura ao segurar <kbd>G</kbd>. Hábitos aparecem em repouso. Viagem indica decolagem ou galope. As demais espécies usam movimentos compartilhados ou do Cobblemon.
+A carga é a postura ao segurar <kbd>G</kbd>. Hábitos aparecem em repouso. Viagem indica decolagem ou galope. {sharedBites.length} Pokémon também usam a mesma [mordida](../moves/), adaptada a cada corpo. As demais espécies usam movimentos compartilhados ou do Cobblemon.
 
 <Scene autoplay={false} name="species" side={-1.15} label="Três parceiros em pedestais." />
 

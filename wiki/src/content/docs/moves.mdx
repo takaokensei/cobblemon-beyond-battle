@@ -5,7 +5,7 @@ description: Every move that works outside battle.
 
 import Clip from '../../components/Clip.astro';
 import MoveTable from '../../components/MoveTable.astro';
-import { count } from '../../data/mod.mjs';
+import { count, sharedBites } from '../../data/mod.mjs';
 import Scene from '../../components/Scene.astro';
 
 [Find a move](#all-moves)
@@ -46,6 +46,8 @@ Aim at a nearby hostile monster, open the wheel with <kbd>Y</kbd> and choose Hyp
 ## All moves
 
 *Close* means that your partner goes right up to the target.
+
+**Bite, Crunch, Hyper Fang, Super Fang** and the **Fire, Ice, Thunder and Poison Fang** share one bite. The mod fits it to {sharedBites.length} Pokémon, each with its own legs, neck and mouth. Open one of these moves and choose a Pokémon to see it. A Pokémon with an animation made only for that move uses that one instead.
 
 <MoveTable />
 
