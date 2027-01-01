@@ -23,13 +23,13 @@ before another cast. See record.RETAKES for the original history offsets.
 
 ## Current checkpoint
 
-113 of the original 195 are published. 10 are blocked. 70 have no take.
-Hyper Beam is an additional replacement. The 114 PR clips occupy 43,693,832 bytes,
-averaging 383,279 bytes. Four unregistered concepts remain outside the queue.
+119 of the original 195 are published. 10 are blocked. 64 have no take.
+Hyper Beam is an additional replacement. The 120 PR clips occupy 45,989,873 bytes,
+averaging 383,249 bytes. Four unregistered concepts remain outside the queue.
 
-Next eligible keys including replacements: garchomp-bulldoze, pikachu-thunderbolt, kingdra-aurorabeam, blastoise-bubble.
+Next eligible keys including replacements: pikachu-thunderbolt, greninja-doubleteam, charmander-dragonrage, charmander-flameburst.
 Use explicit keys for published replacements. The missing plan skips pending and
-exhausted pairs. Pending retries: garchomp-bulldoze, pikachu-thunderbolt.
+exhausted pairs. Pending retries: pikachu-thunderbolt, greninja-doubleteam.
 All current blocks: greninja-watershuriken, dragonite-dracometeor, tinkaton-playrough, weavile-iceshard, sableye-leer, machoke-seismictoss, furret-quickattack, clefairy-pound, grimmsnarl-playrough, walrein-icefang.
 Detailed per-take evidence and revision IDs are in [reviews.json](reviews.json).
 

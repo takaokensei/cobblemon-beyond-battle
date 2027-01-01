@@ -1122,6 +1122,11 @@
       "build": "ecff503ea5bec84d7b46cf03b61e118919cd0662",
       "status": "redo",
       "reason": "Frames 1/14/28/27/32/35/39/47/91/116. Raised fin touches the top edge at frame 28. Allow extra height and tail room."
+    },
+    {
+      "build": "37483855087d9caa72b82ecd8828898a51e4dc92",
+      "status": "approved",
+      "reason": "Frames 1/14/28/27/32/35/39/47/91/116. Full leap, ground crack and hit clear. End at frame 91 after recovery before walk to lens."
     }
   ],
   "gengar-shadowball": [
@@ -1150,6 +1155,11 @@
       "build": "ecff503ea5bec84d7b46cf03b61e118919cd0662",
       "status": "redo",
       "reason": "Frames 1/14/28/45/50/53/57/65/91/116. Pikachu too small to distinguish behind the main lightning branches. Bring the camera closer."
+    },
+    {
+      "build": "2e0fc6f96b2b474c188633d95949b6310c3933d2",
+      "status": "redo",
+      "reason": "Frames 1/14/28/45/50/53/57/65/91/116. Closer but lightning covers Pikachu against the bottom edge at 53\u201360. Raise camera for final attempt."
     }
   ],
   "ariados-acidspray": [
@@ -1164,6 +1174,48 @@
       "build": "ecff503ea5bec84d7b46cf03b61e118919cd0662",
       "status": "approved",
       "reason": "Frames 1/14/28/46/51/54/58/66/91/116. Blue thought cloud forms above Munchlax, pulses and fades. Self move with husk in view."
+    }
+  ],
+  "kingdra-aurorabeam": [
+    {
+      "build": "37483855087d9caa72b82ecd8828898a51e4dc92",
+      "status": "approved",
+      "reason": "Frames 1/14/28/48/53/56/60/68/91/116. Shifting colors connect to the husk before Kingdra recovers."
+    }
+  ],
+  "blastoise-bubble": [
+    {
+      "build": "37483855087d9caa72b82ecd8828898a51e4dc92",
+      "status": "approved",
+      "reason": "Frames 1/14/28/53/58/61/65/73/91/116. Bubbles hit, drift past and clear before reset."
+    }
+  ],
+  "scizor-bulletpunch": [
+    {
+      "build": "37483855087d9caa72b82ecd8828898a51e4dc92",
+      "status": "approved",
+      "reason": "Frames 1/14/28/36/41/44/48/56/91/116. Approach and metallic blow at the red flash visible. End at frame 91 after recovery before walk to lens."
+    }
+  ],
+  "ampharos-cottonguard": [
+    {
+      "build": "2e0fc6f96b2b474c188633d95949b6310c3933d2",
+      "status": "approved",
+      "reason": "Frames 1/14/28/20/25/28/32/40/91/116. Cotton forms around Ampharos and dissolves after the self buff. Full stance visible before and after."
+    }
+  ],
+  "sylveon-disarmingvoice": [
+    {
+      "build": "2e0fc6f96b2b474c188633d95949b6310c3933d2",
+      "status": "approved",
+      "reason": "Frames 1/14/28/64/69/72/76/84/91/116. Pink sound rings and heart reach the flashing husk before Sylveon resets."
+    }
+  ],
+  "greninja-doubleteam": [
+    {
+      "build": "2e0fc6f96b2b474c188633d95949b6310c3933d2",
+      "status": "redo",
+      "reason": "Frames 1/14/28/28/33/36/40/48/91/116. Frames 30\u201382 show hand gestures and a spin but no doubles. Try an elevated view to separate possible afterimages."
     }
   ]
 }

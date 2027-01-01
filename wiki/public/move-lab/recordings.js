@@ -116,5 +116,11 @@ const recordings = {
   "golem-rockslide": "golem-rockslide",
   "ariados-acidspray": "ariados-acidspray",
   "lapras-icebeam": "lapras-icebeam",
-  "munchlax-amnesia": "munchlax-amnesia"
+  "munchlax-amnesia": "munchlax-amnesia",
+  "blastoise-bubble": "blastoise-bubble",
+  "garchomp-bulldoze": "garchomp-bulldoze",
+  "kingdra-aurorabeam": "kingdra-aurorabeam",
+  "scizor-bulletpunch": "scizor-bulletpunch",
+  "ampharos-cottonguard": "ampharos-cottonguard",
+  "sylveon-disarmingvoice": "sylveon-disarmingvoice"
 };
