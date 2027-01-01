@@ -23,14 +23,14 @@ before another cast. See record.RETAKES for the original history offsets.
 
 ## Current checkpoint
 
-156 of the original 195 are published. 15 are blocked. 24 have no take.
+156 of the original 195 are published. 16 are blocked. 23 have no take.
 Hyper Beam is an additional replacement. The 157 PR clips occupy 59,208,581 bytes,
 averaging 377,125 bytes. Four unregistered concepts remain outside the queue.
 
-Next eligible keys including replacements: breloom-spore, venomoth-stunspore, dragonite-supersonic, rhyhorn-swordsdance.
+Next eligible keys including replacements: venomoth-stunspore, dragonite-supersonic, rhyhorn-swordsdance, blastoise-tackle.
 Use explicit keys for published replacements. The missing plan skips pending and
 exhausted pairs. Pending retries: none.
-All current blocks: greninja-watershuriken, dragonite-dracometeor, tinkaton-playrough, weavile-iceshard, sableye-leer, machoke-seismictoss, furret-quickattack, clefairy-pound, grimmsnarl-playrough, walrein-icefang, greninja-doubleteam, charmander-growl, ariados-infestation, cyndaquil-lavaplume, chansey-present.
+All current blocks: greninja-watershuriken, dragonite-dracometeor, tinkaton-playrough, weavile-iceshard, sableye-leer, machoke-seismictoss, furret-quickattack, clefairy-pound, grimmsnarl-playrough, walrein-icefang, greninja-doubleteam, charmander-growl, ariados-infestation, cyndaquil-lavaplume, chansey-present, breloom-spore.
 Detailed per-take evidence and revision IDs are in [reviews.json](reviews.json).
 
 Greninja Water Shuriken is blocked because the hand and tongue cross the
@@ -44,6 +44,9 @@ for each of the three previous blocks. Do not reset those budgets again.
 Two Infestation runs at 0568cba crashed in Cobblemon GradientParticleTinting.getTint
 at contact age 57. Blocked as a possible mod issue. Earlier completed takes were
 recovered. Alakazam and Cyndaquil had not started and lost no attempts.
+
+Spore crashed both times after frames 78 and 79 in DiscParticleEmitterShape.
+No incomplete clip is published. No other pair was charged for the interruption.
 
 The stalled Machoke take at 82e3ac1 is excluded. The final screenshot preceded the end of the order during a 6,329 ms server stall.
 

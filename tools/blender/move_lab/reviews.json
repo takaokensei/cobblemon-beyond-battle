@@ -1557,5 +1557,12 @@
       "status": "approved",
       "reason": "Frames 1/14/28/50/55/58/62/70/91/116. Concentric waves hit the red target and dissipate before Ariados resets."
     }
+  ],
+  "breloom-spore": [
+    {
+      "build": "3bfe0ae15cae4318bb004728f8d055420d200d09",
+      "status": "blocked",
+      "reason": "Two disposable clients crashed after frames 78 (aa46aa5) and 79 (3bfe0ae) in Cobblemon DiscParticleEmitterShape.getNewParticlePosition. Random bound must be finite and positive. No complete take. Possible mod defect."
+    }
   ]
 }
