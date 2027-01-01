@@ -343,6 +343,11 @@
       "build": "a54432033e6e28e35cce8cf21981371041d4fb84",
       "status": "redo",
       "reason": "Frames 1/14/28/62/67/70/74/78/82/91/116. Purple effect on target too faint at this scale."
+    },
+    {
+      "build": "18cd2b107553ebfbd700ad8685d8899abc2e7051",
+      "status": "approved",
+      "reason": "Frames 1/14/28/62/67/70/74/82/91/116. Purple halo reaches the husk clearly in the closer view."
     }
   ],
   "butterfree-sleeppowder": [
@@ -357,6 +362,11 @@
       "build": "a54432033e6e28e35cce8cf21981371041d4fb84",
       "status": "redo",
       "reason": "Frames 1/14/28/91/97/102/105/109/116/117. Tail clipped on right, DONE at age 119 leaves little recovery room."
+    },
+    {
+      "build": "18cd2b107553ebfbd700ad8685d8899abc2e7051",
+      "status": "approved",
+      "reason": "Frames 1/28/91/97/102/105/109/117/135/160/200. Full tails, blue flames around husk and recovery before walking."
     }
   ],
   "talonflame-aerialace": [
@@ -378,6 +388,20 @@
       "build": "6546b3b5a2abb2bb7cb5203e27ccb912973f4e45",
       "status": "approved",
       "reason": "Frames 1/14/28/58/63/66/70/78/91/116. Water pulse travels left and bursts around the red husk. Body and recovery visible."
+    }
+  ],
+  "sableye-leer": [
+    {
+      "build": "18cd2b107553ebfbd700ad8685d8899abc2e7051",
+      "status": "redo",
+      "reason": "Frames 1/14/28/48/53-58/61/64/67/71/76/91/116. Eye flash is tiny without a visible response from the target."
+    }
+  ],
+  "ariados-stringshot": [
+    {
+      "build": "18cd2b107553ebfbd700ad8685d8899abc2e7051",
+      "status": "approved",
+      "reason": "Frames 1/14/28/44/49/52/56/64/91/116. Visible web, stream and dissipation at target."
     }
   ]
 }

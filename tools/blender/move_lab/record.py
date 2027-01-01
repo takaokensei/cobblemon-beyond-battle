@@ -97,9 +97,9 @@ def camera(actor, move, box, length, family):
     if actor == "mimikyu":
         depth, offset, rise = 6, -.5, 0
     eye = rise + 1.62
-    if move == "sing":
+    if move in ("sing", "leer"):
         depth, offset = 5, -.3
-    actor_x = .55 if move == "sing" else -2.45
+    actor_x = .55 if move in ("sing", "leer") else -2.45
     left = (actor_x - radius) / (depth + offset)
     right = (2.5 + spread) / depth
     yaw = (math.atan(left) + math.atan(right)) / 2

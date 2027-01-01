@@ -22,5 +22,8 @@ const recordings = {
   "absol-suckerpunch": "absol-suckerpunch",
   "butterfree-sleeppowder": "butterfree-sleeppowder",
   "milotic-waterpulse": "milotic-waterpulse",
-  "mimikyu-shadowclaw": "mimikyu-shadowclaw"
+  "mimikyu-shadowclaw": "mimikyu-shadowclaw",
+  "ariados-stringshot": "ariados-stringshot",
+  "hypno-hypnosis": "hypno-hypnosis",
+  "ninetales-willowisp": "ninetales-willowisp"
 };
