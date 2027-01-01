@@ -60,5 +60,13 @@ const recordings = {
   "starmie-psybeam": "starmie-psybeam",
   "alakazam-psybeam": "alakazam-psybeam",
   "kadabra-confusion": "kadabra-confusion",
-  "noctowl-hypnosis": "noctowl-hypnosis"
+  "noctowl-hypnosis": "noctowl-hypnosis",
+  "banette-shadowball": "banette-shadowball",
+  "gastly-lick": "gastly-lick",
+  "misdreavus-shadowball": "misdreavus-shadowball",
+  "slowbro-watergun": "slowbro-watergun",
+  "arbok-acid": "arbok-acid",
+  "ekans-bite": "ekans-bite",
+  "kirlia-psybeam": "kirlia-psybeam",
+  "weezing-sludgebomb": "weezing-sludgebomb"
 };

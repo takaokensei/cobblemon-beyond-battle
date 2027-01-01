@@ -656,6 +656,11 @@
       "build": "279d72c07b0fbfe4935cf601b083bed7c4470395",
       "status": "redo",
       "reason": "Frames 1/14/28/50/55/58/62/70/91/116. Shell tip clipped on the right through the turn at 28 and recovery at 70."
+    },
+    {
+      "build": "006159c8c6dc86ebfe3d0d15338283d0f4e8b93f",
+      "status": "approved",
+      "reason": "Frames 1/14/28/50/55/58/62/70/91/116. Full shell, blue jet and red impact now visible through return."
     }
   ],
   "alakazam-psybeam": [
@@ -677,6 +682,11 @@
       "build": "279d72c07b0fbfe4935cf601b083bed7c4470395",
       "status": "redo",
       "reason": "Frames 1/14/28/48/53/56/60/68/91/116. Beam clear but Kirlia occupies too few pixels against the grass at this distance."
+    },
+    {
+      "build": "41f9653aad8111ee2ee5b21b55802884875a978f",
+      "status": "approved",
+      "reason": "Frames 1/14/28/48/53/56/60/68/91/116. Closer view and extra frames 46/59/70/85/120 show body and feet, beam contact and recovery."
     }
   ],
   "noctowl-hypnosis": [
@@ -684,6 +694,48 @@
       "build": "279d72c07b0fbfe4935cf601b083bed7c4470395",
       "status": "approved",
       "reason": "Frames 1/14/28/62/67/70/74/82/91/116. Pink charge and purple effect cross the husk, both bodies visible on return."
+    }
+  ],
+  "misdreavus-shadowball": [
+    {
+      "build": "006159c8c6dc86ebfe3d0d15338283d0f4e8b93f",
+      "status": "approved",
+      "reason": "Frames 1/14/28/59/64/67/71/79/91/116. Clear purple orb with black trail, hit burst and recovery."
+    }
+  ],
+  "banette-shadowball": [
+    {
+      "build": "006159c8c6dc86ebfe3d0d15338283d0f4e8b93f",
+      "status": "approved",
+      "reason": "Frames 1/14/28/59/64/67/71/79/91/116. Purple orb expands, travels and bursts at the red husk. Clear reset."
+    }
+  ],
+  "gastly-lick": [
+    {
+      "build": "006159c8c6dc86ebfe3d0d15338283d0f4e8b93f",
+      "status": "approved",
+      "reason": "Frames 1/14/28/32/37/40/44/52/91/116. Extra frames 37/40/42/43/45-47/49 show pink tongue effect against the red target and blue drops. Later walking allowed."
+    }
+  ],
+  "arbok-acid": [
+    {
+      "build": "41f9653aad8111ee2ee5b21b55802884875a978f",
+      "status": "approved",
+      "reason": "Frames 1/14/28/56/61/64/68/76/91/116. Orange spray arcs from the open hood to the husk. Tail fits on recovery."
+    }
+  ],
+  "ekans-bite": [
+    {
+      "build": "41f9653aad8111ee2ee5b21b55802884875a978f",
+      "status": "approved",
+      "reason": "Frames 1/14/28/32/37/40/44/52/91/116. Lunge and jaws visible around the red target. Slithering later is after recovery."
+    }
+  ],
+  "weezing-sludgebomb": [
+    {
+      "build": "41f9653aad8111ee2ee5b21b55802884875a978f",
+      "status": "approved",
+      "reason": "Frames 1/14/28/62/67/70/74/82/91/116. Purple projectile bursts across the red husk and disperses before reset."
     }
   ]
 }
