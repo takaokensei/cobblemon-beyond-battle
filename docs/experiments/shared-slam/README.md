@@ -1,18 +1,26 @@
-# Slam · six-body pilot
+# Shared slam
 
-[Watch the preview](slam.mp4) twice at game speed and once at one-third speed.
-Read the sheet from left to right at ticks 0, 6, 13, 18, 23, 24, 27, 32 and 44.
-Rows match the video in reading order: Mightyena, Feraligatr, Aerodactyl, Seviper, Sharpedo and Snorlax.
+531 of 534 physical learners passed on Cobblemon 1.8.4. The 3,521,239-byte resource covers the common models for Bulldoze, Seismic Toss, Mud Sport, Water Sport, Rock Slide, Stomp, Body Slam, Lava Plume and Eruption. Contact is at tick 24 (1.2 s). The reviewer will connect playback and adjust the other timings.
 
-![Six bodies gathering, rising, landing and recovering](slam.png)
+[Watch the video](slam.mp4) twice at game speed and once at one-third speed. The grid and sheet follow the command order below. Columns show rest, crouch, hang, descent, contact, compression, rebound and rest.
 
-One set of curves drives the jump. Watch the forefeet tuck and the arms lift during the pause. The feet return on tick 24 (1.2 s), then the chest folds and the tail catches up. Bodies without planted feet brake above the floor.
+![Twelve examples of the shared jump and landing](slam.png)
 
-After the first preview I reversed the arm swing, tucked the front paws higher and delayed the tail. After the second I kept the hands forward through contact, deepened the compression and added a clearance check for unsupported bodies. Aerodactyl's wing follow-through is still subtle in the ground pose.
+One set of curves drives all bodies. Forefeet tuck, the chest folds after contact and the tail catches up. Swimmers and floaters without planted feet brake above the floor. The first two preview passes changed arm swing, paw tuck, tail delay and clearance. The roster review caught angle wraps near rest and detached props. Parallel prop skeletons now follow the trunk.
 
-Quarter-tick sampling found a maximum foot target error of 0.131 block and maximum floor penetration of 0.029 block. From ticks 24 to 28, minimum clearance was 0.198 block for Seviper and 0.151 for Sharpedo (rounded). These are offline measurements over idle, without in-game blending.
+The exporter checks reduced keys every quarter tick. It tries a smaller fold and tuck without lowering the jump. 477 models kept full amplitude and 54 needed less. Across accepted models the conservative bounds were 0.147 block for foot target error and 0.062 block for floor penetration. These measurements use the idle snapshot. Alternate forms and in-game blending were not validated.
+
+## Left out
+
+- Kadabra exceeded the floor limit even at the smallest fold (0.0638 versus 0.0625).
+- Tangela has no usable idle clip in the shared loader.
+- Pyukumuku lacks the animation file expected by the shared loader.
+
+## Rebuild
+
+Run with the pinned local JAR and bpy 5.3.1. Passing model names to the generator replaces the output with only that subset.
 
 ```sh
-~/bpy/bin/python tools/blender/retarget/slam.py mightyena feraligatr aerodactyl seviper sharpedo snorlax
-~/bpy/bin/python tools/blender/retarget/preview.py companions_slam.animation.json build/look mightyena feraligatr aerodactyl seviper sharpedo snorlax --at 0,6,13,18,23,24,27,32,44
+~/bpy/bin/python tools/blender/retarget/slam.py
+~/bpy/bin/python tools/blender/retarget/preview.py companions_slam.animation.json build/final mightyena feraligatr aerodactyl seviper sharpedo snorlax conkeldurr krabby rayquaza abra haxorus mudsdale --at 0,7,17,23,24,27,33,44
 ```

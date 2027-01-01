@@ -1,10 +1,11 @@
-"""Shared vertical slam pilot. Pass six model identifiers on the command line."""
+"""Bake a shared vertical slam for all eligible learners, or preview named models."""
 import argparse
 import json
 from unittest.mock import patch
 
-from bite import ART, FPS, Vector, compact, curve, faults, learners, load, passes, prepare, solve, spin
+from bite import ART, FPS, Vector, compact, curve, faults, learners, load, passes, prepare, solve, spin, thin, PROBLEMS
 
+MOVES = set("bulldoze seismictoss mudsport watersport rockslide stomp bodyslam lavaplume eruption".split())
 HIT = 24
 END = HIT + 20
 
@@ -37,13 +38,14 @@ def step(rig, t):
     plants = []
     for tip, chain, _, level in rig.stand:
         tuck = .17 if tip in rig.lead else .07
-        offset = Vector((0, 0, height + tuck * rig.stride * flight(t)**2))
+        offset = Vector((0, 0, height + tuck * rig.stride * rig.amplitude * flight(t)**2))
         plants.append((tip, chain, offset, level))
     return plants
 
 
 def action(rig, t, gain=0, scale=1., response=None, rise=0.):
     free = not rig.stand and (rig.swims or rig.family == "flying")
+    scale *= rig.amplitude
     turns = {rig.body: spin((16 * rig.trunk * pulse(t), 0, 0), scale)}
     torso = rig.roles.get("torso")
     if torso and torso != rig.body:
@@ -55,7 +57,8 @@ def action(rig, t, gain=0, scale=1., response=None, rise=0.):
             turns[bone] = spin((angle * beat, 0, 0), scale / len(chain)**.75)
     for i, bone in enumerate(rig.coils):
         turns[bone] = spin((0, 0, (-1)**i * 14 * pulse(t, 3 + 4*i/len(rig.coils))), scale)
-    for bone in rig.limbs:
+    # A parallel skeleton holds props in the ground pose. Keep both grips together.
+    for bone in (() if "fbody" in rig.still else rig.limbs):
         side = -1 if "left" in bone else 1
         u, after = phase(t, 1.6 + side * .45)
         beat = (curve(((0, 0), (.28, -.23), (.73, 1), (1, .38)), u) if not after else
@@ -77,6 +80,9 @@ def action(rig, t, gain=0, scale=1., response=None, rise=0.):
         bottom = min(v.z for _, v, _ in rig.points(rig.solve(turns, moves)))
         clearance = .09 * rig.size * curve(((0, 0), (.4*HIT, 1), (HIT+4, 1), (END, 0)), t)
         moves[rig.body].z += max(0., rig.floor + clearance - bottom)
+    if "fbody" in rig.still:
+        turns["fbody"] = turns[rig.body]
+        moves["fbody"] = moves[rig.body]
     return turns, moves
 
 
@@ -96,47 +102,95 @@ def fit(rig, t, gain, previous, response):
     return best[1:]
 
 
+def continuous(channel, rest):
+    """Select equivalent XYZ rotations near the preceding key, including near gimbal lock."""
+    previous = [0., 0., 0.]
+    for time, delta in channel.items():
+        if max(abs(x-y) for x, y in zip(previous, delta)) > 160:
+            x, y, z = delta
+            alternate = (x+180, 180-2*rest[1]-y, z+180)
+            choices = [[round(a + 360*round((b-a)/360), 3) for a, b in zip(v, previous)]
+                       for v in (delta, alternate)]
+            channel[time] = min(choices, key=lambda v: sum((a-b)**2 for a, b in zip(v, previous)))
+        previous = channel[time]
+
+
 def bake(rig):
     with patch.multiple(solve, TICKS=END, action=action, corrected=fit):
         clip, _ = solve.bake(rig, 0, True)
-    return compact(clip)
+    for bone, tracks in clip["bones"].items():
+        if "rotation" in tracks:
+            continuous(tracks["rotation"], rig.still[bone][2])
+    clip = compact(clip)
+    # Keep the shared resource below 4 MB. Validate after reducing the keys.
+    for tracks in clip["bones"].values():
+        for kind, channel in tracks.items():
+            tracks[kind] = thin(channel, .9 if kind == "rotation" else .065)
+    return clip
 
 
 def check(rig, clip):
     worst = [0.] * 3
     previous = None
     jump = 0.
-    for i in range(2 * END + 1):
-        rig.plants = step(rig, i / 2)
-        state = rig.playback(clip["bones"], i / (2 * FPS))
+    for i in range(4 * END + 1):
+        rig.plants = step(rig, i / 4)
+        state = rig.playback(clip["bones"], i / (4 * FPS))
         worst = list(map(max, worst, faults(rig, state)))
         center = state[rig.body][1].copy()
         if previous is not None:
             jump = max(jump, (center - previous).length / rig.height)
         previous = center
-    return dict(zip(("miss", "sink", "overlap"), worst), jump=jump)
+    # faults normalizes by height. Enforce both the shared and absolute limits.
+    miss, sink, overlap = worst
+    units = max(1., rig.height)
+    for tracks in clip["bones"].values():
+        turns = list(tracks.get("rotation", {}).values())
+        if turns and (any(turns[-1]) or any(abs(x-y) > 150 for a, b in zip(turns, turns[1:])
+                                           for x, y in zip(a, b))):
+            jump = float("inf")
+    return dict(miss=miss * units, sink=sink * units, overlap=overlap, jump=jump)
+
+
+def build(row):
+    name, folder, models, family, _ = row
+    rig = load(folder, models[0], family)
+    prepare(rig)
+    # Preserve the jump height while reducing fold and leg tuck on constrained rigs.
+    for rig.amplitude in (1., .72, .48, .25, .18):
+        clip = bake(rig)
+        report = check(rig, clip)
+        if passes(report):
+            return clip, report
+    return None, report
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("models", nargs=6)
-    names = parser.parse_args().models
-    rows = {row[0]: row for row in learners(None, None)}
-    if len(set(names)) != 6 or set(names) - rows.keys():
-        parser.error("Expected six distinct known models")
+    parser.add_argument("models", nargs="*", help="Preview only these models instead of the full roster")
+    args = parser.parse_args()
+    rows = list(learners(None, None) if args.models else learners(MOVES, "physical"))
+    if args.models:
+        by_name = {row[0]: row for row in rows}
+        if set(args.models) - by_name.keys():
+            parser.error("Unknown model")
+        rows = [by_name[name] for name in args.models]
     clips = {}
-    for name in names:
-        _, folder, models, family, _ = rows[name]
-        rig = load(folder, models[0], family)
-        prepare(rig)
-        clip = bake(rig)
-        report = check(rig, clip)
-        print(name, report)
-        if not passes(report):
-            raise ValueError(f"{name} exceeds the ground or foot limits")
-        clips["animation.companions_slam." + name] = clip
-    output = ART / "companions_slam.animation.json"
-    output.write_text(json.dumps({"format_version": "1.8.0", "animations": clips}, separators=(",", ":")) + "\n")
+    for row in rows:
+        name = row[0]
+        try:
+            clip, report = build(row)
+        except PROBLEMS as error:
+            print("LEFT OUT", name, error, flush=True)
+            continue
+        print("OK" if clip else "LEFT OUT", name, report, flush=True)
+        if clip:
+            clips["animation.companions_slam." + name] = clip
+    text = json.dumps({"format_version": "1.8.0", "animations": clips}, separators=(",", ":")) + "\n"
+    if not clips or len(text.encode()) >= 4_000_000:
+        raise ValueError("Expected a nonempty slam resource under 4 MB")
+    (ART / "companions_slam.animation.json").write_text(text)
+    print(len(clips), "of", len(rows), "species,", len(text.encode()), "bytes")
 
 
 if __name__ == "__main__":
