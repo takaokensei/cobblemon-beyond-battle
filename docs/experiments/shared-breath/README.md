@@ -4,6 +4,10 @@
 
 The 33-move query finds 2,900 species–move pairs across 32 moves in Cobblemon 1.8.4. No eligible learner remains for Pyro Ball after filtering existing special clips.
 
+Hippowdon stands on a patch of sand that belongs to its body bone. A flat patch under the feet, wider than all of them, now stays on the floor while the body moves. The sheet above shows it before this change, and the strip below shows it now.
+
+![Hippowdon at ticks 0, 14, 20, 24, 30, 40 and 54](hippowdon.png)
+
 ## Rebuild with bpy 5.3.1
 
 ```sh

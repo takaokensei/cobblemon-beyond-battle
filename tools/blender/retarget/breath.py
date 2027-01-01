@@ -183,18 +183,54 @@ def step(rig, turns, moves):
         moves[chain[0]] = rig.base[tip][1]-state[tip][1]
 
 
+def ground_plates(rig):
+    """A flat patch of ground modeled under a standing body, wider than its feet, belongs to the floor."""
+    if not rig.feet:
+        return []
+    spans = {}
+    for obj in rig.p.scene.objects:
+        # Count hidden patches too. Another variant may show them.
+        if obj.type == "MESH" and obj.parent.name in rig.base:
+            turn, at = rig.base[obj.parent.name]
+            spans.setdefault(obj.parent.name, []).extend(at+turn @ Vector(v.co)/16 for v in obj.data.vertices)
+    feet = [v for bone, v, _ in rig.points(rig.base) if set(rig.path(bone)) & set(rig.feet)]
+    parents = {rig.parent(n) for n in rig.still}
+    return [n for n, points in spans.items()
+            if n not in parents and rig.body in rig.path(n)[1:]
+            and max(v.z for v in points) < rig.floor+1/4
+            and all(min(v[i] for v in points) < min(v[i] for v in feet) and
+                    max(v[i] for v in points) > max(v[i] for v in feet) for i in (0, 1))]
+
+
+def rest_plates(rig, turns, moves):
+    """Cancel everything that the parents pass on to the ground."""
+    if not rig.ground:
+        return
+    for name in rig.ground:
+        turns.pop(name, None)
+        moves.pop(name, None)
+    state = rig.solve(turns, moves)
+    for name in rig.ground:
+        parent = rig.parent(name)
+        turns[name] = rig.base[parent][0] @ state[parent][0].inverted()
+        moves[name] = rig.base[name][1]-state[name][1]
+
+
 def fit(rig, tick, tracks):
     turns, moves = action(rig, tick, tracks)
     step(rig, turns, moves)
+    rest_plates(rig, turns, moves)
     sink = rig.errors(rig.solve(turns, moves)).y*rig.height
     if sink > .005 and not rig.fixed_hips and not getattr(rig.p, "group", False):
         moves[rig.body].z += sink
         for root in rig.supports:
             moves[root].z -= sink
+        rest_plates(rig, turns, moves)
     return turns, moves
 
 
 def setup(rig):
+    rig.ground = ground_plates(rig)
     # A quadruped may have four actual legs and empty arm locators.
     arms = first(rig, r"arm_(left|right)")
     visible = {n for bone, _ in rig.boxes for n in rig.path(bone)}
@@ -255,7 +291,8 @@ def bake(rig, hold, locked=False, precise=False, fixed_hips=False):
     for name in rig.limbs:
         if extreme(clip["bones"].get(name, {})):
             clip["bones"].pop(name)
-    return clip if precise else shrink(clip)
+    # The edge of a wide patch of ground magnifies every rounding error in its parents.
+    return clip if precise or rig.ground else shrink(clip)
 
 
 def extreme(tracks):
