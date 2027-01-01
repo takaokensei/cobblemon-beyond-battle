@@ -1,0 +1,20 @@
+{
+  "inputs": "4e1de0d985d3070ab3f13677cf35fdcf6e1d434f6bee7341670fc2310ef54317",
+  "revision": "f26a5350f2d7c4a8f535ac5166f4ad01cceeaadf",
+  "primary": "D",
+  "fps": 40,
+  "source": "0062_poliwrath",
+  "seed": "surf-15-v1",
+  "solver": "Charge.reach",
+  "selection": "9 mechanical passes vs 2 for B and C. Offline screening only. No game judgments available.",
+  "limits": {
+    "slip": 0.045,
+    "sink": 0.025,
+    "overlap": 0.04,
+    "jump": 45,
+    "swing_min": 12,
+    "launch_tick": 8,
+    "tolerance_ticks": 1
+  },
+  "rubric": "0 broken/absent, 1 acceptable, 2 convincing for weight, timing, stability, character. Record tie, preference and veto separately. No visual verdict without game footage."
+}
