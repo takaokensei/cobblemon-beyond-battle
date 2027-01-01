@@ -124,6 +124,10 @@ def camera(actor, move, box, length, family):
         depth, offset, actor_x = 5, 3, -.8
     if move in ("lightscreen", "reflect"):
         depth, offset, actor_x = 5, 1.5, .5
+    if move == "mudsport":
+        height, radius, actor_x = 4.3, 2.8, -.8
+    if move == "present":
+        actor_x = -.7
     left = (actor_x - radius) / (depth + offset)
     right = (2.5 + spread) / depth
     yaw = (math.atan(left) + math.atan(right)) / 2

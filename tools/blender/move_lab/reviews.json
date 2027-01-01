@@ -1389,6 +1389,11 @@
       "build": "5a3b7550b492374ef3e2ee9bbc6364bbc7444fbd",
       "status": "redo",
       "reason": "Frames 1/14/28/39/44/47/51/59/91/116. Main mud spray crosses the top and right at 62. Center the area of effect and allow more height."
+    },
+    {
+      "build": "9a6cf781e46c1006b895a29cdae64ddab63cd15e",
+      "status": "redo",
+      "reason": "Frames 1/14/28/39/44/47/51/59/91/116. Spray fits but Treecko too small. Reduce the gap and split the difference in height."
     }
   ],
   "charizard-mysticalfire": [
@@ -1396,6 +1401,11 @@
       "build": "5a3b7550b492374ef3e2ee9bbc6364bbc7444fbd",
       "status": "redo",
       "reason": "Frames 1/14/28/69/74/77/81/89/91/116. Tail and wing cross the right edge during fire release. Reserve more space behind Charizard."
+    },
+    {
+      "build": "9a6cf781e46c1006b895a29cdae64ddab63cd15e",
+      "status": "approved",
+      "reason": "Frames 1/14/28/70/75/78/82/90/91/116. Tail flame and wings fully in view through fireball release, explosion and reset."
     }
   ],
   "pikachu-nastyplot": [
@@ -1431,6 +1441,20 @@
       "build": "10dce3062a3af9ed7bc791df7f1d0cb9fa492f40",
       "status": "approved",
       "reason": "Frames 1/14/28/57/62/65/69/77/91/116. Powder rises from the bulb and descends over the target before clearing."
+    }
+  ],
+  "vivillon-powder": [
+    {
+      "build": "9a6cf781e46c1006b895a29cdae64ddab63cd15e",
+      "status": "approved",
+      "reason": "Frames 1/14/28/42/47/50/54/62/91/116. Green wing charge and visible dust enveloping the head of the husk, then clear recovery."
+    }
+  ],
+  "chansey-present": [
+    {
+      "build": "9a6cf781e46c1006b895a29cdae64ddab63cd15e",
+      "status": "redo",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Husk takes damage at 42 before gift release at 54 and arrival around 64. Confirm timing in a closer view."
     }
   ]
 }

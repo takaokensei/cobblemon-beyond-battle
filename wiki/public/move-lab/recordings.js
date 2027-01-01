@@ -143,5 +143,7 @@ const recordings = {
   "arbok-poisonfang": "arbok-poisonfang",
   "bulbasaur-poisonpowder": "bulbasaur-poisonpowder",
   "clefairy-nightshade": "clefairy-nightshade",
-  "weezing-poisongas": "weezing-poisongas"
+  "weezing-poisongas": "weezing-poisongas",
+  "charizard-mysticalfire": "charizard-mysticalfire",
+  "vivillon-powder": "vivillon-powder"
 };
