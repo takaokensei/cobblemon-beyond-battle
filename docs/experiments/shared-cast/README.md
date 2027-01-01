@@ -1,4 +1,4 @@
-# Shared cast on 776 species
+# Shared cast on 777 species
 
 [Watch six body shapes](cast.mp4) twice at full speed and once at one third speed. Read the video across the top row first. The sheet runs down from Mightyena through Feraligatr, Aerodactyl, Seviper, Sharpedo and Snorlax.
 
@@ -8,19 +8,15 @@ Compare ticks 12 and 20 as the chin tucks and the body gathers. Head and chest o
 
 ## Coverage
 
-Of 786 implemented species that learn at least one of the 33 casts and lack a special attack clip, 776 passed. They include 327 bipeds, 166 quadrupeds, 161 floating bodies, 95 fliers and 27 serpentine bodies. The 2,676,068-byte file holds one clip per species. All 215 alternate models of included species passed with the same keys as their common form.
+Of 786 implemented species that learn at least one of the 33 casts and lack a special attack clip, 777 passed. The file holds one clip per species and 2,915,034 bytes. All 215 alternate models of included species passed with the same keys as their common form.
 
-The generator checks exported poses every half tick. It keeps the feet planted, can anchor a long tail, and lets a low jaw open from a shallower bow. Independent heads and trunks follow in sequence. Where the archive lacks a usable idle, the geometry supplies the rest pose. The largest measured slide was 0.1454 blocks and the deepest penetration was 0.06233 blocks. The limits are 0.15 and 0.0625 respectively.
+The first version was too quiet. In 263 species no bone turned by 15°. The gather and the opening are now wider and the legs fold while the power builds, which leaves 52. From the gather to the release, the outline of the median body travels 26% of its height instead of 16%.
 
-Ten species stay out. Every readable fit went too far into the floor. The table gives the smallest penetration measured in blocks for each common model.
+The generator asks for the full gesture first, then for less from the hips, then for a smaller arc. Among the fits that pass it keeps the one that shows the most. 33 species move less than before because their full gesture did not fit. Toxapex, Azumarill, Salazzle, Articuno and Magneton remain the quietest.
 
-| Species | Depth | Species | Depth |
-| --- | ---: | --- | ---: |
-| Azumarill | 0.0701 | Marill | 0.1009 |
-| Azurill | 0.1897 | Dusclops | 0.0626 |
-| Mawile | 0.2062 | Shiftry | 0.1187 |
-| Cinccino | 0.0845 | Stoutland | 0.1523 |
-| Swirlix | 0.0777 | Morgrem | 0.1168 |
+Poses are checked every half tick. The largest slide was 0.1459 blocks and the deepest penetration 0.0624. The limits are 0.15 and 0.0625.
+
+Nine species stay out because every readable fit went too far into the floor: Marill, Azurill, Dusclops, Mawile, Shiftry, Cinccino, Stoutland, Swirlix and Morgrem.
 
 ## Rebuild from the repository root
 

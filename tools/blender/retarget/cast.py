@@ -14,6 +14,7 @@ from anatomy import Rig
 
 HIT = 24
 END = HIT + 22
+CLEAR = .16  # Share of the body height that the outline travels on release.
 MOVES = set("""amnesia nastyplot shadowball cottonguard swordsdance kinesis protect doubleteam haze infestation
 mist waterpulse thundershock scaryface lightscreen reflect psybeam thunder solarbeam hypnosis thunderwave toxic
 dracometeor thunderbolt absorb confusion gigadrain hiddenpower megadrain psychic nightshade willowisp leer""".split())
@@ -21,8 +22,13 @@ dracometeor thunderbolt absorb confusion gigadrain hiddenpower megadrain psychic
 # Time before release is a fraction of the wind-up. Recovery always takes the same time.
 # Let the sternum rise under the tucked chin before the crown leads the opening.
 LIFT = (0, 0), (.15, -.06), (.53, .74), (.84, .91), (1, 1), (1.25, .67), (1.66, -.08), (2, 0)
-CHEST = (0, 0), (.16, -3), (.48, 6), (.81, -6), (1, 12), (1.25, 8), (1.68, -1), (2, 0)
-BOW = (0, 0), (.18, 3), (.55, -17), (.86, -24), (1, 16), (1.25, 9), (1.7, -3), (2, 0)
+CHEST = (0, 0), (.16, 3), (.48, -7), (.84, -14), (1, 17), (1.25, 12), (1.68, -2), (2, 0)
+BOW = (0, 0), (.16, 5), (.55, -27), (.86, -38), (1, 32), (1.25, 22), (1.7, -5), (2, 0)
+# Legs fold while the power builds and straighten on release.
+CROUCH = (0, 0), (.16, .01), (.53, -.055), (.86, -.085), (1, .012), (1.25, .006), (1.66, -.018), (2, 0)
+# A smaller arc for bodies whose chin, belly or wings have no room for the full one.
+CALM_CHEST = (0, 0), (.16, -3), (.48, 6), (.81, -6), (1, 12), (1.25, 8), (1.68, -1), (2, 0)
+CALM_BOW = (0, 0), (.18, 3), (.55, -17), (.86, -24), (1, 16), (1.25, 9), (1.7, -3), (2, 0)
 SPREAD = (0, 0), (.18, .08), (.53, -.84), (.86, -1), (1, 1), (1.26, .8), (1.75, -.06), (2, 0)
 
 
@@ -44,38 +50,39 @@ def step(rig, turns, moves):
 
 def action(rig, t, gain, response=None):
     turns, moves = {}, {}
+    chest_keys, bow_keys = (CALM_CHEST, CALM_BOW) if rig.calm else (CHEST, BOW)
     lift = curve(LIFT, phase(t))
-    chest = curve(CHEST, phase(t))
+    chest = curve(chest_keys, phase(t))
     if rig.group:
         # One planted stance per trunk. The same bow ripples through the formation.
         for i, torso in enumerate(rig.group):
             at = phase(t, .55*i)
-            turns[torso] = spin((curve(CHEST, at) + .46*curve(BOW, at), 0, 0), gain)
+            turns[torso] = spin((curve(chest_keys, at) + .46*curve(bow_keys, at), 0, 0), gain)
             for n in rig.still:
                 if rig.parent(n) == torso and re.fullmatch(r"head\d*", n):
-                    turns[n] = spin((.54*curve(BOW, at), 0, 0), gain)
+                    turns[n] = spin((.54*curve(bow_keys, at), 0, 0), gain)
         return turns, moves
     grounded = bool(rig.stand)
     if not rig.coils:
-        turns[rig.body] = spin((chest*(.15 if grounded and rig.chains["head"] else .95), 0, 0), gain)
-        moves[rig.body] = Vector((0, 0, lift*rig.size*(.012 if grounded else .12)))*gain
+        turns[rig.body] = spin((chest*(.4*rig.give if grounded and rig.chains["head"] else .95), 0, 0), gain)
+        moves[rig.body] = Vector((0, 0, curve(CROUCH, phase(t))*rig.stride*rig.give if grounded else .12*lift*rig.size))*gain
         if "torso" in rig.roles:
-            turns[rig.roles["torso"]] = spin((.7*curve(CHEST, phase(t, .35)), 0, 0), gain)
+            turns[rig.roles["torso"]] = spin((.7*curve(chest_keys, phase(t, .35)), 0, 0), gain)
 
-    for role, weight, delay in (("neck", .46, .3), ("head", .54, 0), ("tail", -.7, 2)):
+    for role, weight, delay in (("neck", .46, .3), ("head", .54, 0), ("tail", -.9, 2)):
         chain = rig.chains[role]
         for i, bone in enumerate(chain):
             at = phase(t, delay + .6*i)
-            bend = weight*curve(BOW, at)
+            bend = weight*curve(bow_keys, at)
             if role == "head" and not rig.chains["neck"] and grounded:
                 bend *= 1.55
             if role == "tail":
                 bend -= chest*.65
             if rig.coils and role == "neck":
-                bend = 12*curve(LIFT, at) + .62*curve(BOW, at)
+                bend = 12*curve(LIFT, at) + .62*curve(bow_keys, at)
             turns[bone] = spin((bend/len(chain), 0, 0), gain)
     for i, head in enumerate(rig.separate_heads):
-        turns[head] = spin((.85*curve(BOW, phase(t, .35*i)), 0, 0), gain)
+        turns[head] = spin((.85*curve(bow_keys, phase(t, .35*i)), 0, 0), gain)
     for i, bone in enumerate(rig.coils):
         turns[bone] = spin((0, 0, (-1)**i*5*curve(SPREAD, phase(t, 1+i*.45))), gain)
 
@@ -107,6 +114,8 @@ def fit(rig):
             rig.family = "biped"
     prepare(rig)
     rig.family = family
+    rig.calm = False
+    rig.give = 1.  # How much the hips take part. Stiff or short legs allow less.
     trunks = [n for n in rig.still if n.startswith("torso")
               and re.fullmatch(r"(body|baby)_?\d+", rig.parent(n) or "")]
     rig.group = trunks if len(trunks) > 1 else []
@@ -225,7 +234,7 @@ def variants(rig, original):
     candidates = [original]
     if rig.feet or rig.chains["tail"]:
         candidates.append(anchored(rig, original))
-    for gain in (1., .78, .56, .4):
+    for gain in (1., .78, .56, .4, .28):
         for index, candidate in enumerate(candidates):
             yield candidate, dict(gain=gain, anchored=bool(index))
 
@@ -246,7 +255,15 @@ def variants(rig, original):
         yield candidate, dict(gain=1., shallow=True)
 
 
+def reading(rig, clip):
+    """How much the outline changes from the gather to the release, as a share of the height."""
+    gather, release = ([v for _, v, _ in rig.points(rig.playback(clip["bones"], t/FPS))] for t in (.85*HIT, HIT+1))
+    return sum((a-b).length for a, b in zip(gather, release))/len(gather)/rig.height
+
+
 def choose(rig, original):
+    """Take the full performance if it fits. Otherwise take the fit that shows the most, not the first one."""
+    best = None
     for candidate, settings in variants(rig, original):
         gain = settings["gain"]
         shallow = settings.get("shallow", False)
@@ -258,7 +275,13 @@ def choose(rig, original):
             clip = buoyant(rig, clip)
             found = check(rig, clip)
         if passes(found):
-            return clip, dict(found, **settings)
+            seen = reading(rig, clip)
+            if best is None or seen > best[0]:
+                best = seen, clip, dict(found, reading=seen, **settings)
+            if seen >= CLEAR:
+                break
+    if best:
+        return best[1:]
     raise ValueError("no readable pose within floor and foot limits")
 
 
@@ -302,11 +325,36 @@ def load_cast(folder, model, family):
     return Rig(fold(Pokemon(rest, folder, model=model, texture=model)), family)
 
 
-def build(row):
+def build(row, calm=False):
     _, folder, models, family, _ = row
     rig = load_cast(folder, models[0], family)
     fit(rig)
-    clip, report = choose(rig, bake(rig, 1.))
+    # Ask less of the hips before giving up on them.
+    for give in (() if calm else (1., .5, .2) if rig.stand else (1.,)):
+        rig.p.keys.clear()
+        rig.give = give
+        clip = safe_tracks(rig, bake(rig, 1.))
+        found = check(rig, clip)
+        seen = reading(rig, clip)
+        if passes(found) and seen >= CLEAR:
+            return rig, clip, dict(found, reading=seen, gain=1., give=give)
+    options = []
+    for smaller in (True,) if calm else (False, True):
+        if smaller:
+            rig.p.keys.clear()
+            rig.calm = True
+            clip = bake(rig, 1.)
+        try:
+            clip, report = choose(rig, clip)
+        except ValueError as exc:
+            problem = exc
+            continue
+        options.append((report["reading"], clip, dict(report, give=rig.give, calm=smaller)))
+        if report["reading"] >= .5*CLEAR:
+            break
+    if not options:
+        raise problem
+    _, clip, report = max(options, key=lambda o: o[0])
     return rig, clip, report
 
 
@@ -338,7 +386,7 @@ def share(row, clip, report):
     fit(rig)
     upper = upper_chain(rig)
     bow = dict(clip, bones={n: v for n, v in clip["bones"].items() if n in upper})
-    options = [(reduce_pose(base, gain), {}) for base in (clip, bow) for gain in (1., .78, .56, .4)]
+    options = [(reduce_pose(base, gain), {}) for base in (clip, bow) for gain in (1., .78, .56, .4, .28)]
     for model in models:
         if model != models[0]:
             rig = load_cast(folder, model, family)
@@ -354,13 +402,20 @@ def share(row, clip, report):
         options = kept
     best, scores = options[0]
     main = scores.pop(models[0])
-    return name, best, dict(main, forms=scores, refitted=True)
+    rig = load_cast(folder, models[0], family)
+    fit(rig)
+    return name, best, dict(main, reading=reading(rig, best), forms=scores, refitted=True)
 
 
 def evaluate(row):
     try:
         _, clip, report = build(row)
-        return share(row, clip, report)
+        try:
+            return share(row, clip, report)
+        except ValueError:
+            # Some forms only have room for the smaller arc.
+            _, clip, report = build(row, calm=True)
+            return share(row, clip, report)
     except PROBLEMS as exc:
         return row[0], None, {"error": f"{type(exc).__name__}: {exc}"}
 
@@ -409,7 +464,8 @@ def main(args):
         rows = [r for r in learners(None, None) if r[0] in args]
         if len(rows) != len(args):
             sys.exit("Unknown or repeated preview body")
-        export([evaluate(row) for row in rows], Path("build/companions_cast.animation.json"))
+        reports = export(batch(rows), Path("build/companions_cast.animation.json"))
+        Path("build/cast-sample.json").write_text(json.dumps(reports, indent=1)+"\n")
         return
     results = batch(list(learners(MOVES, "special")))
     reports = export(results, ART/"companions_cast.animation.json")
