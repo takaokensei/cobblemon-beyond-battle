@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **One bite, 245 bodies.** Bite, Crunch, Hyper Fang, Super Fang and the Fire, Ice, Thunder and Poison Fang now play a real lunge and snap, fitted to the legs, neck and mouth of each Pokémon. Most of them only played their cry or a generic push before. See each one on the [moves page](https://takaokensei.github.io/cobblemon-beyond-battle/moves/).
+- An attack keeps its animation when the partner stops after a run.
+
 ## 1.0.0
 
 The biggest update so far: 204 joined pull requests. Settings and permissions of the beta are read as before, but back up your world first.
