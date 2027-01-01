@@ -120,6 +120,8 @@ def camera(actor, move, box, length, family):
         depth, offset, actor_x = 6, -.8, -1.2
     if actor == "unown":
         depth, offset, actor_x = 5, 3, -.8
+    if move == "lightscreen":
+        depth, offset, actor_x = 5, 1.5, .5
     left = (actor_x - radius) / (depth + offset)
     right = (2.5 + spread) / depth
     yaw = (math.atan(left) + math.atan(right)) / 2

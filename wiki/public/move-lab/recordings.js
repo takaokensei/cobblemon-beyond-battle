@@ -131,5 +131,8 @@ const recordings = {
   "treecko-gigadrain": "treecko-gigadrain",
   "raticate-hyperfang": "raticate-hyperfang",
   "squirtle-haze": "squirtle-haze",
-  "treecko-leafage": "treecko-leafage"
+  "treecko-leafage": "treecko-leafage",
+  "ariados-leechlife": "ariados-leechlife",
+  "treecko-leechseed": "treecko-leechseed",
+  "treecko-megadrain": "treecko-megadrain"
 };

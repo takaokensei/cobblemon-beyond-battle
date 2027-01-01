@@ -23,13 +23,13 @@ before another cast. See record.RETAKES for the original history offsets.
 
 ## Current checkpoint
 
-128 of the original 195 are published. 13 are blocked. 51 have no take.
-Hyper Beam is an additional replacement. The 129 PR clips occupy 49,614,523 bytes,
-averaging 384,609 bytes. Four unregistered concepts remain outside the queue.
+131 of the original 195 are published. 13 are blocked. 47 have no take.
+Hyper Beam is an additional replacement. The 132 PR clips occupy 50,303,167 bytes,
+averaging 381,085 bytes. Four unregistered concepts remain outside the queue.
 
-Next eligible keys including replacements: unown-hiddenpower, alakazam-kinesis, cyndaquil-lavaplume, ariados-leechlife.
+Next eligible keys including replacements: unown-hiddenpower, alakazam-kinesis, cyndaquil-lavaplume, pikachu-lightscreen.
 Use explicit keys for published replacements. The missing plan skips pending and
-exhausted pairs. Pending retries: unown-hiddenpower, alakazam-kinesis, cyndaquil-lavaplume.
+exhausted pairs. Pending retries: unown-hiddenpower, alakazam-kinesis, cyndaquil-lavaplume, pikachu-lightscreen.
 All current blocks: greninja-watershuriken, dragonite-dracometeor, tinkaton-playrough, weavile-iceshard, sableye-leer, machoke-seismictoss, furret-quickattack, clefairy-pound, grimmsnarl-playrough, walrein-icefang, greninja-doubleteam, charmander-growl, ariados-infestation.
 Detailed per-take evidence and revision IDs are in [reviews.json](reviews.json).
 

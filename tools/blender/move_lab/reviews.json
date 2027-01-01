@@ -1328,5 +1328,33 @@
       "status": "approved",
       "reason": "Frames 1/14/28/54/59/62/66/74/91/116. Green leaves travel to the red hit and clear while Treecko returns to idle."
     }
+  ],
+  "ariados-leechlife": [
+    {
+      "build": "0a2face40267ce2f9b9541fdabc83f27e5a8f8de",
+      "status": "approved",
+      "reason": "Frames 1/14/28/33/38/41/45/53/91/116. Approach, green drain and returning orange orbs after the hit. End at 91 after recovery."
+    }
+  ],
+  "treecko-leechseed": [
+    {
+      "build": "0a2face40267ce2f9b9541fdabc83f27e5a8f8de",
+      "status": "approved",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Frames 58/62/66/70/74/78/82/86 show seed arc and visible green sprout on the husk before recovery. No damage expected."
+    }
+  ],
+  "pikachu-lightscreen": [
+    {
+      "build": "0a2face40267ce2f9b9541fdabc83f27e5a8f8de",
+      "status": "redo",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Pink aura but no distinct screen from the side. Try a three-quarter view."
+    }
+  ],
+  "treecko-megadrain": [
+    {
+      "build": "0a2face40267ce2f9b9541fdabc83f27e5a8f8de",
+      "status": "approved",
+      "reason": "Frames 1/14/28/43/48/51/55/63/91/116. Green glow, red hit and returning lime orbs lead into reset."
+    }
   ]
 }
