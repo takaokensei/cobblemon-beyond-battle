@@ -1,16 +1,20 @@
-# Shared fling · Stage 1
+# One fling on 427 species
 
-[Watch two throws at speed and one in slow motion](fling.mp4) · [Compare the poses](fling.png)
+[Watch twelve bodies](fling.mp4) · [Compare all 427 in alphabetical order](fling.jpg)
 
-Read across at ticks 0, 16, 21, **24**, 27, 32 and 44. The rows follow the command below. The hips unwind before the chest. Watch the tail change sides at release (1.20 s), then trace the same beat through the fins and the turn of the heavy flank. The preview shows body motion only.
+Read each strip at ticks 0, 17, **24** and 27. Watch the hips unwind before the tail changes sides at 1.20 seconds. Compare the sweep of Chikorita's leaf with Omanyte's shell and Snorlax's flank. The video plays twice at speed and once at one-third speed. These are rendered previews of the exported body motion. The game does not play it yet.
 
-1. After the side view, I widened the tail arc and changed the wing sweep so the wings could clear the floor without shrinking the whole turn.
-2. After the front view, I added chest follow-through, turned the blade to keep its face visible and let the arm lead the elbow on bodies without a tail.
+## Fit
 
-Half-tick playback of the compact clips gave a maximum slide of 0.0696 block and a maximum sink of 0.0534 block. The floor check reduced Aerodactyl to 85% after the chest change. The other five kept the full turn.
+The 21 moves select 433 implemented learners without a special attack clip of their own. The final file contains 188 bipeds, 101 quadrupeds, 68 floating bodies, 57 fliers and 13 serpentine bodies. Forms share one clip. Sampling all 549 included models every half tick gave a maximum slide of 0.1486 block and maximum sink of 0.0613 block. The file takes 3,045,705 bytes.
 
-```sh
-set -- mightyena feraligatr aerodactyl seviper sharpedo snorlax
-~/bpy/bin/python tools/blender/retarget/fling.py "$@"
-~/bpy/bin/python tools/blender/retarget/preview.py companions_fling.animation.json docs/experiments/shared-fling/fling "$@" --front --at 0,16,21,24,27,32,44
-```
+The first two reviews widened the lash, adjusted the wing sweep, kept the blade visible and staggered the chest, arm and elbow. The full review exposed rotation jumps on the return to idle and stiff legs that could not follow the hips. The fitter now uses a short rotation for those joints and reduces travel through the support chain. If a low wing or a carried object still clips the floor, the feet stay still while the free trunk and tail turn.
+
+## Six exclusions
+
+- Tangela only has a cry. Bounsweet lacks a model animation file.
+- The shared loader cannot resolve the idle of Hisuian Decidueye because the animation keys use the common form's prefix.
+- Flabébé and Floette have a bone named `root` that conflicts with the scene root during the initial pose solve.
+- Maushold has several bodies and no single trunk the solver recognizes.
+
+Rebuild the full asset with `~/bpy/bin/python tools/blender/retarget/fling.py` using bpy 5.3.1 and the pinned local JAR. Passing species names instead replaces the asset with a preview subset.

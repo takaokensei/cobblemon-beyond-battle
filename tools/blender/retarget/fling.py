@@ -1,9 +1,11 @@
-"""Bake one lateral throw over an idle pose. Pass the preview models on the command line."""
+"""Bake one lateral throw over an idle pose. Pass names for a preview or run without arguments for all learners."""
 import json
+import math
 import re
 import sys
 
-from bite import ART, FPS, Vector, bpy, compact, curve, first, learners, load, passes, prepare, solve, spin
+from bite import (ART, FPS, PROBLEMS, Vector, bpy, compact, curve, first, learners,
+                  load, passes, prepare, solve, spin, thin)
 
 RELEASE = 24
 END = RELEASE + 20
@@ -34,9 +36,13 @@ def setup(rig):
         tail = rig.coils
     rig.whip = sorted(tail, key=lambda n: len(rig.path(n)))
     rig.chest = first(rig, r"chest|torso2|upper_torso")
+    rig.chest = [n for n in rig.chest if n != rig.body]
+    rig.leaves = first(rig, r"(leaf|leaves|petal|frond|shell|flower)_?\d*") if not tail else []
     rig.elbows = first(rig, r"arm_(left|right)2") if not tail else []
     rig.fans = first(rig, r"(fin|leaf|ear|wing_ground)_(left|right)")
     rig.anchor = bool(rig.feet)
+    rig.supports = {n for tip, _, _ in rig.feet.values() for n in rig.path(tip)}
+    rig.stance = "free"
     rig.blades = first(rig, "tail_blade")
 
 
@@ -54,6 +60,8 @@ def action(rig, tick, gain=1, response=None, rise=0):
     turns = {rig.body: spin((-5 * low, 5 * swing, body * hips), gain)}
     if "torso" in rig.roles:
         turns[rig.roles["torso"]] = spin((-7 * low, -6 * swing, shoulder * swing), gain)
+    else:
+        shoulder = 0
     # Stretch through the chest as the hips brake. Keep the gaze near the target.
     for bone in rig.chest:
         turns[bone] = spin((-6 * low, -8 * swing, 12 * beat(SWING, tick, .65)), gain)
@@ -69,6 +77,9 @@ def action(rig, tick, gain=1, response=None, rise=0):
     # A flat blade turns edge-on at the end of a big sweep. Show its broad face.
     for blade in rig.blades:
         turns[blade] = spin((-12 * low, 24 * swing, -42 * swing), gain)
+    for leaf in rig.leaves:
+        wave = beat(LASH, tick, .5)
+        turns[leaf] = spin((-12 * low, 25 * wave, 40 * wave), gain)
     for elbow in rig.elbows:
         side = -1 if "left" in elbow else 1
         follow = beat(LASH, tick, .8)
@@ -84,6 +95,22 @@ def action(rig, tick, gain=1, response=None, rise=0):
             turns[bone] = spin((-8*low, side * 21*low + 12*s, 20*s), gain)
     travel = .025 if rig.anchor else .09
     moves = {rig.body: rig.size * gain * Vector((-travel*swing, -travel*low, -.034*low)) + Vector((0, 0, rise))}
+    if rig.stance == "tail":
+        # A low wing or a long carried object can hit the ground on another
+        # form. Keep the feet still and turn the free trunk around vertical.
+        turns = {n: turns[n] for n in rig.whip if n not in rig.supports}
+        torso = rig.roles.get("torso")
+        if torso and torso not in rig.supports:
+            turns[torso] = spin((0, 0, shoulder * swing), gain)
+        return turns, {rig.body: Vector((0, 0, rise))}
+    if rig.stance == "braced":
+        # On short or rigid legs keep the sweep above the support joints.
+        moves[rig.body] *= .24
+        moves[rig.body].z += .76 * rise
+        for bone in turns.keys() & rig.supports:
+            q = turns[bone].to_quaternion()
+            q.angle *= .24
+            turns[bone] = q.to_matrix()
     rig.plants = step(rig)
     rig.reach(turns, moves, 1)
     return turns, moves
@@ -115,22 +142,91 @@ def check(rig, clip):
 def bake(row):
     _, folder, models, family, _ = row
     solve.TICKS, solve.action, solve.corrected = END, action, fit
-    for gain in (1., .85, .7, .55, .4):
-        rig = load(folder, models[0], family)
-        setup(rig)
-        clip = compact(solve.bake(rig, gain, True)[0])
+    # Every form plays the same clip. Cache its local transforms and bounds
+    # before loading the common model, which needs the live Blender scene.
+    forms = []
+    for model in models[1:]:
+        form = load(folder, model, family)
+        setup(form)
+        form.parent = {n: form.parent(n) for n in form.still}.get
+        forms.append(form)
+    rig = load(folder, models[0], family)
+    setup(rig)
+    attempts = [(gain, "free") for gain in (1., .85, .7, .55, .4)]
+    attempts.extend((gain, "braced") for gain in (.7, .5, .4))
+    if rig.whip:
+        attempts.append((.85, "tail"))
+    for gain, stance in attempts:
+        rig.stance = stance
+        if stance == "tail":
+            rig.p.keys.clear()  # Drop limb tracks keyed by the previous full-body attempt.
+        clip = pack(rig, solve.bake(rig, gain, True)[0])
         stats = check(rig, clip)
-        print(row[0], gain, {k: round(v, 4) for k, v in stats.items()}, flush=True)
-        if passes(stats):
+        print(row[0], stance, gain, {k: round(v, 4) for k, v in stats.items()}, flush=True)
+        if not passes(stats) or stats["jump"] >= .2:
+            continue
+        if any(abrupt(b.get("rotation", {})) for b in clip["bones"].values()):
+            continue
+        if all(passes(check(form, clip)) for form in forms):
             return clip
-    raise ValueError("Support limits exceeded")
+    raise ValueError("No stable fit within support and rotation limits")
+
+
+MOVES = set("""
+    iceshard razorleaf magicalleaf present tailwhip ragepowder powder leafstorm leafage rockthrow
+    sandattack watershuriken gust fairywind leechseed seedbomb eggbomb sleeppowder stunspore poisonpowder spore
+""".split())
+
+
+def abrupt(channel):
+    keys = list(channel.items())
+    return any(max(abs(x-y) for x, y in zip(v, w)) > 100 * FPS * (float(t)-float(u))
+               for (u, v), (t, w) in zip(keys, keys[1:]))
+
+
+def pack(rig, clip):
+    # An equivalent Euler solution can end one full turn away from idle.
+    # In that case express the short swing as local axis-angle components.
+    for bone, tracks in clip["bones"].items():
+        rotation = tracks.get("rotation", {})
+        if abrupt(rotation):
+            rest = rig.still[bone][2]
+            inverse = rig.p._euler(rest).inverted()
+            for t, delta in rotation.items():
+                target = rig.p._euler([a+b for a, b in zip(rest, delta)])
+                q = (target @ inverse).to_quaternion()
+                rotation[t] = list(q.axis * math.degrees(q.angle)) if any(delta) else [0, 0, 0]
+    clip = compact(clip)
+    for tracks in clip["bones"].values():
+        for kind, channel in tracks.items():
+            if kind == "rotation":
+                tracks[kind] = {t: [round(x, 1) for x in v] for t, v in thin(channel, .62).items()}
+    return clip
+
+
+def build(row):
+    try:
+        return bake(row)
+    except PROBLEMS as exc:
+        print("LEFT OUT", row[0], type(exc).__name__, str(exc), flush=True)
+        return None
+
+
+def save(clips):
+    lines = [json.dumps(key) + ":" + json.dumps(clip, separators=(",", ":")) for key, clip in clips.items()]
+    data = '{"format_version":"1.8.0","animations":{\n' + ",\n".join(lines) + "\n}}\n"
+    if len(data) >= 4_000_000:
+        sys.exit("Animation file exceeds 4 MB")
+    (ART / "companions_fling.animation.json").write_text(data)
+    print(len(clips), "clips,", len(data), "bytes")
 
 
 if __name__ == "__main__":
-    if bpy.app.version != (5, 3, 1) or len(sys.argv) < 2:
-        sys.exit("Use bpy 5.3.1 and pass the stage-one species")
-    rows = {row[0]: row for row in learners(None, None)}
-    clips = {"animation.companions_fling." + name: bake(rows[name]) for name in sys.argv[1:]}
-    lines = [json.dumps(key) + ":" + json.dumps(clip, separators=(",", ":")) for key, clip in clips.items()]
-    (ART / "companions_fling.animation.json").write_text(
-        '{"format_version":"1.8.0","animations":{\n' + ",\n".join(lines) + "\n}}\n")
+    if bpy.app.version != (5, 3, 1):
+        sys.exit("Use bpy 5.3.1")
+    if sys.argv[1:]:
+        rows = {row[0]: row for row in learners(None, None)}
+        selected = [rows[name] for name in sys.argv[1:]]
+    else:
+        selected = learners(MOVES, "special")
+    save({"animation.companions_fling." + row[0]: clip for row in selected if (clip := build(row))})
