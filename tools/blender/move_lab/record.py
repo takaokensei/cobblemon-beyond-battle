@@ -80,7 +80,7 @@ def camera(actor, move, box, length, family):
     rise = 3 if close else 0
     # Project the near corners to include tails and the impact beyond the husk.
     radius = max(box["width"] * .65, length * (.95 if actor == "gyarados" else .5))
-    if actor in ("dragonite", "volcarona", "ninetales"):
+    if actor in ("dragonite", "volcarona", "ninetales", "slowbro"):
         radius = max(radius, 3.2)
     if actor in ("articuno", "moltres", "flygon"):
         radius = max(radius, 5)

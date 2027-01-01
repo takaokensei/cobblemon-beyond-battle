@@ -51,5 +51,11 @@ const recordings = {
   "kingdra-hydropump": "kingdra-hydropump",
   "croconaw-bite": "croconaw-bite",
   "seadra-bubblebeam": "seadra-bubblebeam",
-  "wartortle-watergun": "wartortle-watergun"
+  "wartortle-watergun": "wartortle-watergun",
+  "empoleon-hydropump": "empoleon-hydropump",
+  "floatzel-icefang": "floatzel-icefang",
+  "flygon-dragonbreath": "flygon-dragonbreath",
+  "golduck-confusion": "golduck-confusion",
+  "inteleon-watergun": "inteleon-watergun",
+  "starmie-psybeam": "starmie-psybeam"
 };

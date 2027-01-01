@@ -541,6 +541,11 @@
       "build": "f3c48d3f1f356f58c6bf42676a0ba518fb20d796",
       "status": "redo",
       "reason": "Frames 1/14/28/29/34/37/41/49/91/116. Extra frames 31/33/40/47/55/62/70/77. Body disappears from 33 through 70 with no visible toss. Try sky framing."
+    },
+    {
+      "build": "bff3449afe700dbce9c5991b66079d25827b7fe9",
+      "status": "blocked",
+      "reason": "Frames 1/14/28/50/55/58/62/70/91/116. Two valid views plus extra frames 52/56/60/70/85/100/115/120. Body disappears during impact even with overhead clearance, returning at the end. No visible throw."
     }
   ],
   "zangoose-scratch": [
@@ -569,6 +574,11 @@
       "build": "f3c48d3f1f356f58c6bf42676a0ba518fb20d796",
       "status": "redo",
       "reason": "Frames 1/14/28/49/54/57/61/69/91/116. Wing and long tail cross right edge during the turn and breath."
+    },
+    {
+      "build": "bff3449afe700dbce9c5991b66079d25827b7fe9",
+      "status": "approved",
+      "reason": "Frames 1/14/28/50/55/58/62/70/91/116. Wings and tail fit around the purple breath and impact after moving back."
     }
   ],
   "altaria-dragonbreath": [
@@ -604,6 +614,48 @@
       "build": "82e3ac141604af26dc669fe64dd8af56e63f7395",
       "status": "approved",
       "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Lunge and paired white jaws on the red target followed by reset."
+    }
+  ],
+  "floatzel-icefang": [
+    {
+      "build": "bff3449afe700dbce9c5991b66079d25827b7fe9",
+      "status": "approved",
+      "reason": "Frames 1/14/28/33/38/41/45/53/91/116. Blue jaws and red flash visible with the body during contact."
+    }
+  ],
+  "empoleon-hydropump": [
+    {
+      "build": "bff3449afe700dbce9c5991b66079d25827b7fe9",
+      "status": "approved",
+      "reason": "Frames 1/14/28/50/55/58/62/70/91/116. Full crest in shot, stream connects and splashes over the husk."
+    }
+  ],
+  "inteleon-watergun": [
+    {
+      "build": "279d72c07b0fbfe4935cf601b083bed7c4470395",
+      "status": "approved",
+      "reason": "Frames 1/14/28/50/55/58/62/70/91/116. Raised hand and narrow blue stream hit the red husk, then stance returns."
+    }
+  ],
+  "starmie-psybeam": [
+    {
+      "build": "279d72c07b0fbfe4935cf601b083bed7c4470395",
+      "status": "approved",
+      "reason": "Frames 1/14/28/48/53/56/60/68/91/116. Color-changing beam reaches the red target and retracts, gem visible."
+    }
+  ],
+  "golduck-confusion": [
+    {
+      "build": "279d72c07b0fbfe4935cf601b083bed7c4470395",
+      "status": "approved",
+      "reason": "Frames 1/14/28/62/67/70/74/82/91/116. Purple pulse forms on the husk after the hit and fades during recovery."
+    }
+  ],
+  "slowbro-watergun": [
+    {
+      "build": "279d72c07b0fbfe4935cf601b083bed7c4470395",
+      "status": "redo",
+      "reason": "Frames 1/14/28/50/55/58/62/70/91/116. Shell tip clipped on the right through the turn at 28 and recovery at 70."
     }
   ]
 }

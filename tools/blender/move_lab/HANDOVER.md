@@ -23,14 +23,14 @@ before another cast. See record.RETAKES for the original history offsets.
 
 ## Current checkpoint
 
-48 of the original 195 are published. 5 are blocked. 140 have no take.
-Hyper Beam is an additional replacement. The 49 PR clips occupy 20,454,734 bytes,
-averaging 417,444 bytes. Four unregistered concepts remain outside the queue.
+54 of the original 195 are published. 6 are blocked. 134 have no take.
+Hyper Beam is an additional replacement. The 55 PR clips occupy 22,880,185 bytes,
+averaging 416,003 bytes. Four unregistered concepts remain outside the queue.
 
-Next eligible keys including replacements: machoke-seismictoss, flygon-dragonbreath, floatzel-icefang, empoleon-hydropump.
+Next eligible keys including replacements: slowbro-watergun, alakazam-psybeam, kadabra-confusion, kirlia-psybeam.
 Use explicit keys for published replacements. The missing plan skips pending and
-exhausted pairs. Pending retries: machoke-seismictoss, flygon-dragonbreath.
-All current blocks: greninja-watershuriken, dragonite-dracometeor, tinkaton-playrough, weavile-iceshard, sableye-leer.
+exhausted pairs. Pending retries: slowbro-watergun.
+All current blocks: greninja-watershuriken, dragonite-dracometeor, tinkaton-playrough, weavile-iceshard, sableye-leer, machoke-seismictoss.
 Detailed per-take evidence and revision IDs are in [reviews.json](reviews.json).
 
 Greninja Water Shuriken is blocked because the hand and tongue cross the
