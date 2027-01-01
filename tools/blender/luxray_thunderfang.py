@@ -1,12 +1,12 @@
-"""Luxray Thunder Fang pose blocking. Run with bpy 5.3.1 and a review directory."""
+"""Luxray Thunder Fang body clip. Run with bpy 5.3.1 and an optional preview directory."""
 import math
 from pathlib import Path
 import sys
 from typing import NamedTuple
 
-from luxray_hold import model
+from luxray_hold import CLIP, model
 from charge_rig import Charge, fold, spin
-from pokemon import bpy, WORLD
+from pokemon import bpy, FPS, WORLD
 from mathutils import Vector
 
 
@@ -81,6 +81,7 @@ def solve(rig, pose):
         turns["tail7"] = spin((-previous - 15, 0, 0)) @ spin((0, 0, -38))
 
     rig.plants = []
+    flex = min(1, math.sqrt(max(0, -pose.lift / .04)))
     for side, sign in (("left", 1), ("right", -1)):
         turns["head_fluff_top_" + side] = spin((pose.mane, sign * pose.mane * .5, 0))
         pitch("head_fluff_bottom_" + side, pose.mane * .7)
@@ -96,15 +97,16 @@ def solve(rig, pose):
             elif pose.time not in (0, 2):
                 chain = [leg, leg + "2"]
                 if end == "front":
-                    pitch(leg, -35)
-                    pitch(leg + "2", 68)
+                    pitch(leg, -35 * flex)
+                    pitch(leg + "2", 68 * flex)
                 else:
                     chain.append(foot)
-                    pitch(leg, 15)
-                    pitch(leg + "2", -28)
-                    pitch(foot, 19)
+                    pitch(leg, 15 * flex)
+                    pitch(leg + "2", -28 * flex)
+                    pitch(foot, 19 * flex)
                 rig.plants.append((tip, chain, (0, 0, 0), True))
-    rig.reach(turns, moves, 1)
+    for _ in range(4):
+        rig.reach(turns, moves, 1)
     solved = rig.solve(turns, moves)
     for tip, chain, _, _ in rig.plants:
         miss = rig.base[tip][1] - solved[tip][1]
@@ -117,35 +119,81 @@ def solve(rig, pose):
     return solved
 
 
-def apply(rig, pose):
+def between(a, b, t):
+    """Let the hips lead, then the chest, head, mane and the tip of the tail."""
+    u = (t - a.time) / (b.time - a.time)
+    ease = u * u * (3 - 2 * u)
+
+    def mix(x, y, lag):
+        return x + (y - x) * (ease - lag * u * (1 - u))
+
+    tail = ()
+    if a.tail and b.tail:
+        tail = tuple(mix(x, y, .38 + .1 * i) for i, (x, y) in enumerate(zip(a.tail, b.tail)))
+
+    # The jaw stays wide until the final tick. Airborne legs interpolate
+    # between their own keys. Only loaded limbs need a fresh solve each tick.
+    air = (0, 0, 0)
+    return Pose(t, mix(a.forward, b.forward, -.32), mix(a.lift, b.lift, -.32),
+                mix(a.hip, b.hip, -.55), mix(a.chest, b.chest, -.15),
+                mix(a.neck, b.neck, 0), mix(a.head, b.head, .18),
+                mix(a.gape, b.gape, 1.4 if b.time == 1.05 else .1),
+                mix(a.mane, b.mane, .4), tail,
+                air if a.front or b.front else (), air if (a.rear or b.rear) and t < 1.40 else ())
+
+
+def animate(rig):
     p = rig.p
-    solved = solve(rig, pose)
-    for name, (rot, pos) in solved.items():
-        parent = rig.parent(name)
-        frame, origin = solved[parent] if parent else (WORLD.to_3x3(), Vector())
-        bone = p.bones[name]
-        if name == "jaw":
-            bone.scale = (1, 1 + pose.gape / 108, 1 + pose.gape / 75)
-        elif name == "snout":
-            bone.scale = (1, 1, 1 + pose.gape / 115)
-        elif name in ("fang_left", "fang_right"):
-            bone.scale = (1, 1 + pose.gape / 33, 1)
-        bone.location = frame.inverted() @ (pos - origin) * 16
-        bone.rotation_euler = (frame.inverted() @ rot).to_euler()
-    bpy.context.view_layer.update()
-    bottom = min((o.matrix_world @ v.co).z for o in p.scene.objects
-                 if o.type == "MESH" and o.parent for v in o.data.vertices)
-    assert bottom >= GROUND, (pose.time, bottom)
-    print(f"{pose.time:.2f}s  lowest vertex {bottom:.5f}  bite {solved['locator_jaw_upper'][1]}")
+    rig.memory = {}
+    last = {}
+    for f in range(round(p.seconds * FPS) + 1):
+        t = f / FPS
+        i = next(i for i, pose in enumerate(POSES) if pose.time >= t)
+        key = POSES[i].time == t
+        pose = POSES[i] if key else between(POSES[i - 1], POSES[i], t)
+        solved = solve(rig, pose)
+        for name, (rot, pos) in solved.items():
+            if name not in ("body", "jaw", "hips", "neck", "head", "snout") and not name.startswith(
+                    ("leg_", "foot_", "torso", "ftorso", "head_fluff", "tail", "fang_")):
+                continue
+            # Clear the ground as the trailing hocks fold under the hips.
+            if name in ("leg_back_left", "leg_back_right") and t in (1.30, 1.35):
+                parent = solved[rig.parent(name)][0]
+                d = parent.inverted() @ Vector((0, 0, .55))
+                p.key(name, t, move=(d.x, -d.y, d.z))
+                continue
+            if not key and ((name.startswith("tail") and not pose.tail) or
+                            ("_front_" in name and pose.front) or
+                            ("_back_" in name and pose.rear)):
+                continue
+            place, _, start, _ = rig.still[name]
+            parent = rig.parent(name)
+            frame, origin = solved[parent] if parent else (WORLD.to_3x3(), Vector())
+            local = frame.inverted()
+            euler = (local @ rot).to_euler("XYZ", last.get(name) or p._euler(start).to_euler())
+            last[name] = euler
+            angles = rig.follow(name, [math.degrees(v) - s for v, s in zip(euler, start)])
+            d = local @ (pos - origin) * 16 - place
+            scale = None
+            if name == "jaw":
+                scale = (1, 1 + pose.gape / 108, 1 + pose.gape / 75)
+            elif name == "snout":
+                scale = (1, 1, 1 + pose.gape / 115)
+            elif name in ("fang_left", "fang_right"):
+                scale = (1, 1 + pose.gape / 33, 1)
+            p.key(name, t, turn=angles, move=(d.x, -d.y, d.z), scale=scale)
+    for f in range(round(p.seconds * FPS) + 1):
+        p.pose(f)
+        bottom = min((o.matrix_world @ v.co).z for o in p.scene.objects
+                     if o.type == "MESH" and o.parent for v in o.data.vertices)
+        assert bottom >= GROUND, (f, bottom)
+    return p
 
 
-def review(out):
-    assert bpy.app.version == (5, 3, 1)
+def review(p, out):
     out.mkdir(parents=True, exist_ok=True)
-    p = fold(model(2))
-    rig = Charge(p, {})
     p.stage(width=760, height=500)
-    p.scene.cycles.samples = 24
+    p.scene.cycles.samples = 8
     bpy.ops.mesh.primitive_plane_add(size=100, location=(0, 0, GROUND))
     plane = bpy.context.object
     mat = bpy.data.materials.new("Ground")
@@ -153,15 +201,19 @@ def review(out):
     plane.data.materials.append(mat)
     camera = p.scene.camera
     camera.data.type = "ORTHO"
-    for view, direction, size in (("side", (8, 1.85, .52), 5.15), ("player", (-6.3, -5, 4.3), 5.35)):
+    for view, direction, size in (("side", (8, 1.85, .52), 5.55), ("player", (-6.3, -5, 4.3), 5.65)):
         camera.data.ortho_scale = size
-        camera.location = Vector((0, -.61, 1.42)) + Vector(direction)
+        camera.location = Vector((0, -.61, 1.62)) + Vector(direction)
         camera.rotation_euler = (-Vector(direction)).to_track_quat("-Z", "Y").to_euler()
-        for i, pose in enumerate(POSES):
-            apply(rig, pose)
+        for i in range(round(p.seconds * FPS) + 1):
+            p.pose(i)
             p.scene.render.filepath = str(out / f"{view}_{i:02}.png")
             bpy.ops.render.render(write_still=True)
 
 
 if __name__ == "__main__":
-    review(Path(sys.argv[1]).resolve())
+    assert bpy.app.version == (5, 3, 1)
+    pokemon = animate(Charge(fold(model(2)), {}))
+    pokemon.write(CLIP, "animation.companions_luxray.thunderfang")
+    if len(sys.argv) > 1:
+        review(pokemon, Path(sys.argv[1]).resolve())
