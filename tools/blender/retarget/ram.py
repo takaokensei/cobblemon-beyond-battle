@@ -1,10 +1,11 @@
 """One ram, solved on any rig. Run with bpy 5.3.1 to rebuild companions_ram.animation.json.
 
-The whole body is the weapon: gather low with weight back on the hind legs, drive explosively forward into a head,
+The whole body is the weapon: gather low with weight back on the hind legs, drive horizontally forward into a head,
 shoulder or chest impact on HIT (tick 24 / 1.2 s), recoil off the blow and settle cleanly to rest.
 Change HIT to re-bake other impact times; every curve before HIT scales with it.
 """
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -23,7 +24,9 @@ from bite import (
     bpy,
     compact,
     curve,
+    first,
     learners,
+    links,
     load,
     passes,
     prepare,
@@ -49,168 +52,263 @@ def _post(d):
     return HIT + d
 
 
-# Whole-body translation (in body heights): deep gather back and low, explosive drive to HIT, brief crunch, recoil, settle.
+# Whole-body translation (in body heights): deep gather back and low, explosive horizontal drive to HIT,
+# crisp impact crunch, physical bounce-back recoil, damped settle to exact rest.
 DRIVE = (
     (0, 0.0),
-    (_pre(0.32), -0.10),
-    (_pre(0.68), -0.22),
-    (_pre(0.84), 0.14),
-    (HIT, 0.44),
-    (_post(2.5), 0.40),
-    (_post(7.0), 0.06),
-    (_post(13.0), -0.03),
+    (_pre(0.32), -0.14),
+    (_pre(0.68), -0.28),
+    (_pre(0.84), 0.18),
+    (HIT, 0.54),
+    (_post(2.5), 0.49),
+    (_post(7.0), 0.03),
+    (_post(13.0), -0.05),
     (END, 0.0),
 )
 LIFT = (
     (0, 0.0),
-    (_pre(0.34), -0.08),
-    (_pre(0.68), -0.14),
-    (_pre(0.84), -0.05),
-    (HIT, -0.08),
-    (_post(2.5), -0.10),
-    (_post(7.0), 0.03),
-    (_post(13.0), -0.02),
+    (_pre(0.34), -0.09),
+    (_pre(0.68), -0.16),
+    (_pre(0.84), -0.04),
+    (HIT, -0.06),
+    (_post(2.5), -0.08),
+    (_post(7.0), 0.04),
+    (_post(13.0), -0.01),
+    (END, 0.0),
+)
+# Flyers lift slightly off the ground during gather and swoop cleanly forward so ground-idle wings never scrape.
+FLY_LIFT = (
+    (0, 0.0),
+    (_pre(0.34), 0.02),
+    (_pre(0.68), 0.04),
+    (_pre(0.84), 0.07),
+    (HIT, 0.05),
+    (_post(2.5), 0.03),
+    (_post(7.5), 0.07),
+    (_post(14.0), 0.01),
     (END, 0.0),
 )
 
-# Trunk pitch (+x pitches up, -x pitches forward/down into the ram).
+# Trunk pitch (+x pitches up, -x pitches forward/down). Kept horizontal at impact so the body drives
+# straight forward into the target instead of bowing into the floor.
 PITCH = (
     (0, 0.0),
-    (_pre(0.34), 6.0),
-    (_pre(0.68), 11.0),
-    (_pre(0.84), -14.0),
-    (HIT, -24.0),
-    (_post(2.5), -20.0),
-    (_post(7.5), 14.0),
+    (_pre(0.34), 7.0),
+    (_pre(0.68), 13.0),
+    (_pre(0.84), -9.0),
+    (HIT, -15.0),
+    (_post(2.5), -13.0),
+    (_post(7.5), 13.0),
+    (_post(14.0), -2.5),
+    (END, 0.0),
+)
+# Quadrupeds drop low onto haunches in gather, then drive straight forward into HIT with minimal skyward recoil.
+QUAD_PITCH = (
+    (0, 0.0),
+    (_pre(0.34), -5.0),
+    (_pre(0.68), -9.0),
+    (_pre(0.84), -12.0),
+    (HIT, -16.0),
+    (_post(2.5), -13.0),
+    (_post(7.5), 8.0),
+    (_post(14.0), -2.0),
+    (END, 0.0),
+)
+# Extra torso pitch: wind back in gather, drive chest/shoulder forward on HIT, absorb shock on recoil.
+TORSO_PITCH = (
+    (0, 0.0),
+    (_pre(0.35), 4.5),
+    (_pre(0.68), 9.0),
+    (_pre(0.85), -6.5),
+    (HIT, -12.0),
+    (_post(2.5), -10.0),
+    (_post(7.5), 10.0),
+    (_post(14.0), -2.0),
+    (END, 0.0),
+)
+# Shoulder/chest yaw for upright bipeds (+z pulls left shoulder back in gather, -z drives left shoulder forward on HIT).
+SHOULDER = (
+    (0, 0.0),
+    (_pre(0.34), 15.0),
+    (_pre(0.68), 31.0),
+    (_pre(0.85), -18.0),
+    (HIT, -40.0),
+    (_post(2.5), -35.0),
+    (_post(8.0), 14.0),
     (_post(14.0), -3.0),
     (END, 0.0),
 )
-# Extra torso pitch to arch back in gather and fold hard into the blow.
-TORSO_PITCH = (
-    (0, 0.0),
-    (_pre(0.35), 5.0),
-    (_pre(0.68), 10.0),
-    (_pre(0.85), -10.0),
-    (HIT, -18.0),
-    (_post(2.5), -15.0),
-    (_post(7.5), 12.0),
-    (_post(14.0), -2.0),
-    (END, 0.0),
-)
-# Shoulder/chest yaw for upright/biped chargers (+z winds left shoulder back, -z drives left shoulder forward).
-SHOULDER = (
-    (0, 0.0),
-    (_pre(0.34), 10.0),
-    (_pre(0.68), 22.0),
-    (_pre(0.85), -12.0),
-    (HIT, -28.0),
-    (_post(2.5), -24.0),
-    (_post(8.0), 10.0),
-    (_post(14.0), -2.0),
-    (END, 0.0),
-)
-# Subtle body roll into the charging shoulder or torpedo surge.
+# Body roll into the charging shoulder or torpedo surge.
 ROLL = (
     (0, 0.0),
-    (_pre(0.68), 7.0),
-    (_pre(0.85), -6.0),
-    (HIT, -12.0),
-    (_post(2.5), -10.0),
-    (_post(8.0), 6.0),
+    (_pre(0.68), 8.0),
+    (_pre(0.85), -7.0),
+    (HIT, -15.0),
+    (_post(2.5), -12.0),
+    (_post(8.0), 8.0),
     (END, 0.0),
 )
 
-# Neck and head: draw back in gather, lower into a battering ram on HIT, kick back on recoil.
-NECK = (
+# Neck and head: quadrupeds/flyers lower into a horizontal battering-ram line; bipeds keep head up behind the shoulder.
+NECK_CHARGE = (
     (0, 0.0),
-    (_pre(0.35), 8.0),
-    (_pre(0.68), 14.0),
-    (_pre(0.85), -10.0),
-    (HIT, -22.0),
-    (_post(2.5), -16.0),
-    (_post(7.5), 15.0),
-    (_post(14.0), -3.0),
+    (_pre(0.35), 5.0),
+    (_pre(0.68), 9.0),
+    (_pre(0.85), -7.0),
+    (HIT, -12.0),
+    (_post(2.5), -9.0),
+    (_post(7.5), 7.0),
+    (_post(14.0), -2.0),
     (END, 0.0),
 )
-HEAD = (
+HEAD_CHARGE = (
     (0, 0.0),
-    (_pre(0.35), -6.0),
-    (_pre(0.68), -14.0),
-    (_pre(0.85), -10.0),
-    (HIT, -16.0),
-    (_post(2.5), -6.0),
-    (_post(7.5), 18.0),
-    (_post(14.0), -4.0),
+    (_pre(0.35), -4.0),
+    (_pre(0.68), -8.0),
+    (_pre(0.85), 6.0),
+    (HIT, 12.0),
+    (_post(2.5), 11.0),
+    (_post(7.5), 5.0),
+    (_post(14.0), -1.5),
+    (END, 0.0),
+)
+NECK_BIPED = (
+    (0, 0.0),
+    (_pre(0.35), -3.0),
+    (_pre(0.68), -6.0),
+    (_pre(0.85), 3.0),
+    (HIT, 6.0),
+    (_post(2.5), 5.0),
+    (_post(7.5), -4.0),
+    (_post(14.0), 1.0),
+    (END, 0.0),
+)
+HEAD_BIPED = (
+    (0, 0.0),
+    (_pre(0.35), -4.0),
+    (_pre(0.68), -8.0),
+    (_pre(0.85), 10.0),
+    (HIT, 17.0),
+    (_post(2.5), 15.0),
+    (_post(7.5), 5.0),
+    (_post(14.0), -2.0),
     (END, 0.0),
 )
 TAIL = (
     (0, 0.0),
-    (_pre(0.35), -12.0),
+    (_pre(0.35), -11.0),
     (_pre(0.68), -20.0),
-    (_pre(0.85), 16.0),
-    (HIT, 28.0),
-    (_post(3.0), 22.0),
-    (_post(8.5), -16.0),
-    (_post(15.0), 4.0),
+    (_pre(0.85), 14.0),
+    (HIT, 24.0),
+    (_post(3.0), 20.0),
+    (_post(8.5), -14.0),
+    (_post(15.0), 3.0),
     (END, 0.0),
 )
 
-# Limbs (arms/wings): load wide back in gather, tuck/sweep sharp back during charge, flare forward to brake on recoil.
+# Limbs (arms/wings/fins): +1 loads/flares in gather, -1 sweeps sharp back during charge, +0.75 flares to brake on recoil.
 LIMB = (
     (0, 0.0),
     (_pre(0.35), 0.55),
     (_pre(0.68), 1.0),
-    (_pre(0.85), -0.6),
+    (_pre(0.85), -0.68),
     (HIT, -1.0),
     (_post(2.5), -0.85),
-    (_post(7.5), 0.7),
+    (_post(7.5), 0.75),
     (_post(14.0), -0.15),
     (END, 0.0),
 )
-# Serpentine S-coil factor: tight coil in gather, straighten like a spear into HIT, recoil ripple.
+# Serpentine S-coil factor: tight horizontal/vertical coil in gather, uncoil straight like a spear into HIT, recoil ripple.
 COIL = (
     (0, 0.0),
-    (_pre(0.35), 0.6),
-    (_pre(0.68), 1.25),
-    (_pre(0.86), 0.15),
-    (HIT, -0.25),
-    (_post(3.0), 0.45),
-    (_post(9.0), -0.35),
+    (_pre(0.35), 0.7),
+    (_pre(0.68), 1.5),
+    (_pre(0.86), -0.25),
+    (HIT, -0.65),
+    (_post(3.0), 0.55),
+    (_post(9.0), -0.40),
     (_post(15.0), 0.12),
     (END, 0.0),
 )
+# Serpentine front-body pitch: subtle trunk tilt so coils never sink, while neck chain rears back like a cobra
+# in gather, lunges horizontally flat like a spear on HIT, and snaps back on recoil.
+SERPENT_BODY_PITCH = (
+    (0, 0.0),
+    (_pre(0.35), 3.0),
+    (_pre(0.68), 6.0),
+    (_pre(0.85), -4.0),
+    (HIT, -7.0),
+    (_post(2.5), -5.0),
+    (_post(7.5), 6.0),
+    (_post(14.0), -1.0),
+    (END, 0.0),
+)
+SERPENT_NECK = (
+    (0, 0.0),
+    (_pre(0.35), 14.0),
+    (_pre(0.68), 28.0),
+    (_pre(0.85), -24.0),
+    (HIT, -44.0),
+    (_post(2.5), -36.0),
+    (_post(7.5), 24.0),
+    (_post(14.0), -5.0),
+    (END, 0.0),
+)
+SERPENT_HEAD = (
+    (0, 0.0),
+    (_pre(0.35), -12.0),
+    (_pre(0.68), -24.0),
+    (_pre(0.85), 16.0),
+    (HIT, 32.0),
+    (_post(2.5), 26.0),
+    (_post(7.5), -12.0),
+    (_post(14.0), 3.0),
+    (END, 0.0),
+)
+# Tail-end pitch for serpentine rear coils: curl up slightly in gather, stream flat behind on HIT.
+SERPENT_TAIL = (
+    (0, 0.0),
+    (_pre(0.35), -6.0),
+    (_pre(0.68), -12.0),
+    (_pre(0.85), 16.0),
+    (HIT, 28.0),
+    (_post(3.0), 22.0),
+    (_post(8.5), -14.0),
+    (_post(15.0), 4.0),
+    (END, 0.0),
+)
 
-# Footwork: leading feet step forward to catch the charge on HIT; hind/trailing feet stay anchored to push off,
-# then follow slightly behind and reset cleanly during recoil.
+# Footwork: hind/trailing feet stay anchored through gather and launch to drive off; leading feet step forward
+# cleanly onto HIT to catch the charge, then reset during recoil.
 LEAD = (
     (0, 0.0),
-    (_pre(0.72), 0.0),
-    (HIT, 0.36),
-    (_post(5.0), 0.34),
+    (_pre(0.70), 0.0),
+    (HIT, 0.42),
+    (_post(4.5), 0.39),
     (_post(13.0), 0.0),
     (END, 0.0),
 )
 LEAD_UP = (
     (0, 0.0),
-    (_pre(0.72), 0.0),
-    (_pre(0.86), 0.13),
+    (_pre(0.70), 0.0),
+    (_pre(0.85), 0.14),
     (HIT, 0.0),
-    (_post(5.0), 0.0),
+    (_post(4.5), 0.0),
     (_post(9.0), 0.07),
     (_post(13.0), 0.0),
     (END, 0.0),
 )
 TRAIL = (
     (0, 0.0),
-    (_pre(0.82), 0.0),
-    (_post(2.0), 0.16),
-    (_post(7.0), 0.16),
+    (_pre(0.84), 0.0),
+    (_post(2.0), 0.18),
+    (_post(7.0), 0.18),
     (_post(15.0), 0.0),
     (END, 0.0),
 )
 TRAIL_UP = (
     (0, 0.0),
-    (_pre(0.82), 0.0),
+    (_pre(0.84), 0.0),
     (_pre(0.95), 0.06),
     (_post(2.0), 0.0),
     (_post(7.0), 0.0),
@@ -225,10 +323,54 @@ def late(t, lag):
     return max(0.0, t - lag) * END / (END - lag)
 
 
+def _visible(rig, bone):
+    return not any(not any(rig.p.bones[n].scale) for n in rig.path(bone))
+
+
 def prepare_ram(rig):
-    """Derive generic body traits from rig anatomy without naming any species."""
+    """Derive generic body traits and visible limbs/chains from rig anatomy without naming any species."""
     prepare(rig)
-    rig.has_wings = any("wing" in n for n in rig.limbs)
+    # Include numbered neck descendants even when an intermediate squish/helper bone sits between them.
+    if rig.chains["neck"]:
+        neck_root = rig.chains["neck"][0]
+        extra = [
+            n
+            for n in rig.still
+            if n not in rig.chains["neck"]
+            and neck_root in rig.path(n)[1:]
+            and re.fullmatch(r"neck_?\d+", n)
+            and _visible(rig, n)
+        ]
+        rig.chains["neck"] = rig.chains["neck"] + extra
+
+    used = {n for c in rig.chains.values() for n in c} | {n for _, c, _, _ in rig.plants for n in c}
+
+    # Catch tail chains rooted at tail_1 when anatomy.Rig only looked for tail/tail1.
+    if not rig.chains["tail"]:
+        tail_root = next(
+            (n for n in rig.still if re.fullmatch(r"tail_?1", n) and rig.body in rig.path(n) and _visible(rig, n)),
+            None,
+        )
+        if tail_root:
+            rig.roles["tail"] = tail_root
+            rig.chains["tail"] = links(rig, "tail")
+            used |= set(rig.chains["tail"])
+
+    # Prefer visible wings, arms and side fins (flyers often keep wing_air_* at scale 0 in ground_idle).
+    cand = first(rig, r"(wing|arm|fin)(_air|_ground|_upper|_open|_closed)?_(left|right)1?")
+    rig.ram_limbs = [n for n in cand if n not in used and _visible(rig, n)]
+    # Collect visible secondary wing/arm segments (e.g. wing_ground_left2, arm_left2) for snappy follow-through.
+    rig.limb_subs = {}
+    for top in rig.ram_limbs:
+        sub = [
+            n
+            for n in rig.still
+            if rig.parent(n) == top and _visible(rig, n) and re.fullmatch(re.escape(top) + r"_?2", n)
+        ]
+        if sub:
+            rig.limb_subs[top] = sub[0]
+
+    rig.has_wings = any("wing" in n for n in rig.ram_limbs)
     rig.is_quad = len(rig.stand) > 2
     rig.is_flyer = rig.family == "flying" or rig.has_wings
     rig.is_biped = len(rig.stand) == 2 and not rig.is_flyer
@@ -238,8 +380,8 @@ def prepare_ram(rig):
 
 def steps(rig, t, scale):
     plants = []
-    # Flyers and quadrupeds drive strongly; short-legged bipeds stay within stride.
-    step_gain = 1.0 if rig.is_quad else 0.9
+    # Keep foot steps proportionate to leg length so short-legged bipeds stay solidly planted.
+    step_gain = 1.05 if rig.is_quad else (0.76 if rig.is_biped else 0.90)
     for tip, chain, _, level in rig.stand:
         ahead, up = (LEAD, LEAD_UP) if tip in rig.lead else (TRAIL, TRAIL_UP)
         place = Vector((0, curve(ahead, t) * step_gain, curve(up, t))) * rig.stride * scale
@@ -248,63 +390,104 @@ def steps(rig, t, scale):
 
 
 def ram(rig, t, scale=1.0, rise=0.0):
-    pitch = curve(PITCH, t)
+    if rig.is_quad:
+        pitch = curve(QUAD_PITCH, t)
+    elif rig.is_serpent:
+        pitch = curve(SERPENT_BODY_PITCH, t)
+    else:
+        pitch = curve(PITCH, t)
     torso_pitch = curve(TORSO_PITCH, t)
     shoulder = curve(SHOULDER, t)
     roll = curve(ROLL, t)
 
-    # Bipeds lead with a shoulder/chest ram; quadrupeds, flyers and floaters drive straighter with head/chest.
-    yaw_body = shoulder * (0.55 if rig.is_biped else 0.0)
-    roll_body = roll * (0.75 if rig.is_biped else (0.65 if rig.is_floater else 0.25))
-    pitch_gain = rig.trunk * (0.85 if rig.is_quad else 1.0)
+    # Bipeds throw their shoulder and chest forward; quadrupeds, flyers and floaters drive straighter.
+    yaw_body = shoulder * (0.45 if rig.is_biped else 0.0)
+    roll_body = roll * (0.65 if rig.is_biped else (1.15 if rig.is_floater else 0.25))
+    # Cap trunk pitch gain so short-trunk floaters torpedo horizontally instead of nosediving into the floor.
+    if rig.is_serpent:
+        pitch_gain = 0.85
+    elif rig.is_floater:
+        pitch_gain = 1.05
+    else:
+        pitch_gain = min(rig.trunk, 1.05)
     turns = {rig.body: spin((pitch * pitch_gain, roll_body, yaw_body), scale)}
 
     if "torso" in rig.roles:
-        torso_yaw = shoulder * (0.75 if rig.is_biped else 0.0)
-        torso_roll = roll * (0.45 if rig.is_biped else 0.15)
-        turns[rig.roles["torso"]] = spin((torso_pitch * 0.75, torso_roll, torso_yaw), scale)
+        torso_yaw = shoulder * (0.62 if rig.is_biped else 0.0)
+        torso_roll = roll * (0.40 if rig.is_biped else 0.10)
+        torso_p = torso_pitch * (0.20 if rig.is_serpent else (0.75 if rig.is_biped else 0.45))
+        turns[rig.roles["torso"]] = spin((torso_p, torso_roll, torso_yaw), scale)
 
-    # Head counter-yaws slightly on a shoulder ram so the Pokémon keeps eyes on target while leading with its shoulder.
-    head_counter = -shoulder * 0.45 if rig.is_biped else 0.0
+    if rig.is_serpent:
+        neck_keys, head_keys = SERPENT_NECK, SERPENT_HEAD
+    elif rig.is_biped:
+        neck_keys, head_keys = NECK_BIPED, HEAD_BIPED
+    else:
+        neck_keys, head_keys = NECK_CHARGE, HEAD_CHARGE
+
+    # Counter-yaw head on a shoulder ram so eyes stay locked forward toward the target.
+    head_counter = -shoulder * 0.65 if rig.is_biped else 0.0
     for role, keys, lag, each, yaw_val in (
-        ("neck", NECK, 0.5, 0.5, head_counter * 0.35),
-        ("head", HEAD, 0.8, 0.4, head_counter * 0.65),
-        ("tail", TAIL, 1.5, 1.0, -yaw_body * 0.6),
+        ("neck", neck_keys, 0.4, 0.45, head_counter * 0.35),
+        ("head", head_keys, 0.7, 0.4, head_counter * 0.65),
+        ("tail", TAIL, 1.4, 0.9, -yaw_body * 0.7),
     ):
         chain = rig.chains[role]
         for i, n in enumerate(chain):
             at = late(t, lag + i * each)
-            # Quadrupeds drop neck/head lower into a charging battering-ram line.
-            role_gain = 1.15 if (rig.is_quad and role in ("neck", "head")) else 1.0
+            p_val = curve(keys, at) * (0.30 if (rig.is_floater and role == "head") else 1.0)
             turns[n] = spin(
-                (curve(keys, at) * role_gain, 0.0, yaw_val * (1.0 if role != "tail" else 1.2)),
+                (p_val, 0.0, yaw_val * (1.0 if role != "tail" else 1.15)),
                 scale / len(chain) ** 0.7,
             )
 
-    # Serpentine bodies coil into an S-spring during gather and snap straight like a spear into HIT.
+    # Serpentine bodies coil tightly in gather, uncoil straight forward into HIT, and stream rear coils behind.
+    n_coils = len(rig.coils)
     for i, n in enumerate(rig.coils):
-        at = late(t, i * 0.45)
-        amp = 22.0 * (1.0 - 0.35 * (i / max(1, len(rig.coils))))
-        turns[n] = spin((curve(PITCH, at) * 0.18, 0.0, (-1) ** i * amp * curve(COIL, at)), scale)
+        at = late(t, i * 0.35)
+        amp = 32.0 * (1.0 - 0.2 * (i / max(1, n_coils)))
+        tail_weight = max(0.0, (i - n_coils * 0.55) / max(1.0, n_coils * 0.45))
+        seg_pitch = curve(SERPENT_TAIL, at) * 0.45 * tail_weight
+        turns[n] = spin((seg_pitch, 0.0, (-1) ** i * amp * curve(COIL, at)), scale)
 
-    # Wings sweep hard back like a diving falcon on charge; arms draw back to expose chest/shoulder and flare on recoil.
+    # Wings lift/spread without dipping tips into the floor, then sweep sharply back into a dart on charge.
+    # Arms brace the leading shoulder and fling the trailing arm back; side fins flare to gather/brake and sweep sleek.
     limb_v = curve(LIMB, t)
-    for n in rig.limbs:
+    limb_sub_v = curve(LIMB, late(t, 1.2))
+    for n in rig.ram_limbs:
         side = -1 if "left" in n else 1
         if "wing" in n:
-            turns[n] = spin((-14.0 * limb_v, side * 38.0 * limb_v, side * 24.0 * limb_v), scale)
+            # Negative side*roll lifts wings UP; keep gather roll lifted too so ground-idle wingtips stay above floor.
+            wing_roll = side * (-14.0 - 20.0 * abs(limb_v)) if limb_v < 0 else side * (-10.0 * limb_v)
+            turns[n] = spin((-12.0 * limb_v, wing_roll, side * 36.0 * limb_v), scale)
+            if n in rig.limb_subs:
+                sub_roll = side * (-14.0 * abs(limb_sub_v))
+                turns[rig.limb_subs[n]] = spin((0.0, sub_roll, side * 24.0 * limb_sub_v), scale)
+        elif "fin" in n:
+            turns[n] = spin((0.0, side * 22.0 * limb_v, side * 46.0 * limb_v), scale)
         else:
-            # Leading arm tucks tightly across/back on impact; trailing arm sweeps back for momentum.
-            lead_arm = -1 if "left" in n else 1
-            turns[n] = spin((32.0 * limb_v, side * 22.0 * limb_v, (side * 18.0 + lead_arm * 8.0) * limb_v), scale)
+            # Leading left arm tucks tight against ribs/shoulder; trailing right arm sweeps further back on charge.
+            is_left = "left" in n
+            arm_pitch = (24.0 if is_left else 38.0) * limb_v
+            arm_yaw = (side * 28.0 if is_left else side * 18.0) * limb_v
+            turns[n] = spin((arm_pitch, side * 20.0 * limb_v, arm_yaw), scale)
+            if n in rig.limb_subs:
+                turns[rig.limb_subs[n]] = spin((-22.0 * abs(limb_sub_v), 0.0, side * 14.0 * limb_sub_v), scale)
 
-    # Swimmers, serpents and flyers have no ground stride limit and travel further on the charge.
-    far = 1.45 if (rig.swims or rig.is_flyer) else (1.15 if rig.is_quad else 0.92)
-    lift_gain = 0.65 if rig.swims else 1.0
-    # Short-legged bipeds translate proportionally to stride so feet stay planted without extreme lean.
-    travel = rig.size if (rig.swims or rig.is_flyer) else min(rig.size, max(rig.stride * 1.45, 0.55 * rig.size))
+    # Translation: bold horizontal lunge. Swimmers/serpents travel far; flyers swoop cleanly; ground rigs match stride.
+    if rig.is_floater:
+        far, lift_vec, travel = 1.72, curve(LIFT, t) * 0.55, rig.size
+    elif rig.is_serpent:
+        far, lift_vec, travel = 1.65, curve(LIFT, t) * 0.35, rig.size
+    elif rig.is_flyer:
+        far, lift_vec, travel = 1.15, curve(FLY_LIFT, t), min(rig.size, max(rig.stride * 1.05, 0.72 * rig.size))
+    elif rig.is_quad:
+        far, lift_vec, travel = 1.18, curve(LIFT, t) * 1.0, min(rig.size, max(rig.stride * 1.18, 0.68 * rig.size))
+    else:
+        far, lift_vec, travel = 0.96, curve(LIFT, t) * 0.85, min(rig.size, max(rig.stride * 1.12, 0.45 * rig.size))
+
     moves = {
-        rig.body: Vector((0.0, curve(DRIVE, t) * far * travel, curve(LIFT, t) * lift_gain * rig.size)) * scale
+        rig.body: Vector((0.0, curve(DRIVE, t) * far * travel, lift_vec * rig.size)) * scale
         + Vector((0.0, 0.0, rise))
     }
 
