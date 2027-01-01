@@ -26,7 +26,7 @@ public final class FlameProbe implements ClientModInitializer {
     private static final String REPLAYS = System.getenv("MOVE_LAB_CASTS");
     private static double[] framing(String pair) {
         String value = System.getenv("MOVE_LAB_VIEW_" + pair.replace('-', '_'));
-        if (value == null) return new double[]{8, 1.7, 120};
+        if (value == null) return new double[]{8, 1.7, 70, 0, -.6, 0, 120};
         return java.util.Arrays.stream(value.split(",")).mapToDouble(Double::parseDouble).toArray();
     }
 
@@ -36,10 +36,9 @@ public final class FlameProbe implements ClientModInitializer {
             String actor = pair.substring(0, pair.indexOf('-'));
             double[] view = framing(pair);
             double depth = view[0];
-            double offset = pair.endsWith("-surf") ? 1.8 : pair.endsWith("-quickattack") ? -2.6 : -.6;
-            var start = new class_243(-2.45, actor.equals("gyarados") ? 1 : 0, depth + offset);
+            var start = new class_243(-2.45, 0, depth + view[4]);
             return new Scene(pair, actor + " level=80", start,
-                new class_243(2.5, 1, depth), (int) view[2], "time set 6000", "weather clear",
+                new class_243(2.5, 1, depth), (int) view[6], "time set 6000", "weather clear",
                 "summon husk {3.0 0.0 " + (depth + .5) + "} {NoAI:1b,PersistenceRequired:1b}",
                 "attribute @e[type=husk,limit=1] minecraft:generic.max_health base set 100",
                 "data merge entity @e[type=husk,limit=1] {Health:100.0f}");
@@ -78,6 +77,7 @@ public final class FlameProbe implements ClientModInitializer {
                 entered = true;
                 // Apply to the disposable client after startup, before loading its world.
                 if (REPLAYS != null) {
+                    Cobblemon.INSTANCE.getConfig().setEnableSpawning(false);
                     var options = mc.field_1690;
                     options.method_42503().method_41748(4);
                     options.method_42510().method_41748(5);
@@ -99,13 +99,14 @@ public final class FlameProbe implements ClientModInitializer {
             var now = SCENES.get(scene);
             var p = mc.field_1724;
             if (REPLAYS != null && tick == 1) {
-                mc.field_1690.method_41808().method_41748(now.name.endsWith("-thunder") ? 105 : now.aim.field_1350 >= 13 ? 90 : 70);
+                mc.field_1690.method_41808().method_41748((int) framing(now.name)[2]);
             }
             // The order needs the crosshair on the target. After it, the view moves to show both ends of the jet.
             var focus = tick < (REPLAYS == null ? 61 : 60) ? now.aim : now.aim.method_35590(now.partner.method_1031(0, 1, 0), 0.5);
             if (REPLAYS != null && tick >= 60) {
                 // Finish the pan before the first screenshot, after the crosshair order.
-                focus = focus.method_1031(0, framing(now.name)[1] - 1, 0);
+                var view = framing(now.name);
+                focus = new class_243(view[3], view[1], view[0]);
             }
             var to = base.method_1019(focus).method_1020(p.method_33571());
             p.method_36456((float) Math.toDegrees(Math.atan2(-to.field_1352, to.field_1350)));
@@ -158,27 +159,26 @@ public final class FlameProbe implements ClientModInitializer {
         server.execute(() -> {
             var p = server.method_3760().method_14602(id);
             if (partner != null) partner.getPokemon().recall();
-            if (scene == 0) floorY = Math.floor(p.method_23318());
+            if (scene == 0) floorY = REPLAYS == null ? Math.floor(p.method_23318()) : 288;
             var at = new class_243(Math.floor(p.method_23317()) + 0.5, REPLAYS == null && scene > 0 ? p.method_23318() : floorY,
                 Math.floor(p.method_23321()) + 0.5);
             run(server, at, "gamerule doDaylightCycle false");
             run(server, at, "gamerule doMobSpawning false");
             if (REPLAYS != null) run(server, at, "gamerule doMobLoot false");
             run(server, at, "kill @e[type=!player]");
-            run(server, at, "fill {-14 0 -4} {14 9 20} air");
-            if (REPLAYS != null && now.aim.field_1350 >= 13) {
-                run(server, at, "fill {-14 10 -4} {14 30 20} air");
+            if (REPLAYS != null) {
+                // Above natural terrain, within the loaded chunks and below the build limit.
+                run(server, at, "fill {-48 -1 -32} {48 -1 48} grass_block");
+                run(server, at, "setblock {0 2 0} air");
+            } else {
+                run(server, at, "fill {-14 0 -4} {14 9 20} air");
+                run(server, at, "fill {-14 -1 -4} {14 -1 20} grass_block");
             }
-            run(server, at, "fill {-14 -1 -4} {14 -1 20} grass_block");
             for (var line : now.setup) run(server, at, line);
             p.method_7336(class_1934.field_9215);
             // Look down on close approaches to separate small bodies from the target.
-            int rise = REPLAYS != null && now.aim.field_1350 < 8 ? 3 : 0;
+            int rise = REPLAYS == null ? 0 : (int) framing(now.name)[5];
             if (rise > 0) run(server, at, "setblock {0 2 0} barrier");
-            if (REPLAYS != null && now.partner.field_1351 > 0) {
-                int z = (int) now.partner.field_1350;
-                run(server, at, "fill {-4 0 " + (z-1) + "} {-2 0 " + (z+1) + "} grass_block");
-            }
             p.field_13987.method_14363(at.field_1352, at.field_1351 + rise, at.field_1350, 0f, 10f);
             var mon = PokemonProperties.Companion.parse(now.species).create();
             mon.getMoveSet().clear();

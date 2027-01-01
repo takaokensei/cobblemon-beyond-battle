@@ -3,23 +3,39 @@
 Continue on `ai/move-lab`, targeting main. Keep the existing PR as a draft.
 No merge or force push. Use disposable Minecraft instances exclusively.
 
-## Stop point after 705f07e
+## Owner decision · bulk capture authorized
 
-**Bulk capture is paused at the owner's camera acceptance check.** Of the
-195 original missing pairs, four are now published on this branch, three
-are blocked after three attempts and 188 have no take. The replacement
-Dragonite Hyper Beam is additional. No background recording is running.
-The owner requires all camera cases to pass before bulk work and limits
-each pair to three tries. Do not attempt a fourth recording or proceed
-with the backlog without a change to those constraints.
+Do not wait for camera acceptance. Blocked pairs do not stop the queue.
+Keep the PR in draft until each of the original 195 is approved or blocked
+with a reason. Work in batches of up to four, with up to three casts per
+new pair. After every 20 pairs commit and push the ledger, this handover
+and approved files. During capture run only test_record.py and the wiki
+move-lab test. Run the full AGENTS.md and site checks including Playwright
+once at the end. Keep the average at or below 500,000 bytes per video.
 
-Run `python3 tools/blender/move_lab/record.py --missing --plan` to see
-191 unpublished registered pairs. Its first three entries are blocked.
-The next unattempted entries are Articuno Blizzard, Moltres Fire Blast,
-Sceptile Leaf Storm and Typhlosion Eruption. Four unregistered concepts
-remain separate. See [reviews.json](reviews.json) for ordered attempts,
-build SHAs, sampled frames, decisions and reasons. The original pilot
-counts as attempt one. No completed footage is awaiting review.
+Review frames of every take before approving. Require the correct actor
+and move, visible body, target and impact, recognizable effect, onset and
+recovery. Stray particles touching an edge and walking after recovery
+are acceptable. Only trim after recovery, always at the original 20 fps.
+Keep the published version until a better replacement passes review.
+Startup and machine failures cost no attempt. A pending take needs review
+before another cast. See record.RETAKES for the original history offsets.
+
+## Queue at camera reset
+
+The five published videos below each get three new attempts. Start with
+Eevee Quick Attack, Breloom Drain Punch, Blastoise Surf and Gyarados Hydro
+Pump, then Dragonite Hyper Beam (additional to the 195). Give Greninja
+Water Shuriken and Zapdos Thunder one more attempt each. Record Dragonite
+Draco Meteor through recovery (200 frames). If damage still precedes
+landing, block it as a possible mod defect without changing gameplay.
+Four of 195 are published, three historical blocks are reopened and 188
+are untouched. The first four untouched pairs are Articuno Blizzard,
+Moltres Fire Blast, Sceptile Leaf Storm and Typhlosion Eruption.
+Use explicit keys for replacements. The missing plan skips pending and
+exhausted pairs. Four unregistered concepts stay outside the plan.
+
+## Historical review before the reset
 
 | Decision | Pair and evidence |
 | --- | --- |
@@ -35,7 +51,7 @@ disposable 100 HP husk survives contact. c0a7294 placed its feet half a
 block above ground. 51aed0d corrected that for subsequent scenes.
 A possible gap between damage and visible impact is recorded in the ledger.
 Do not change mod rules or shipped animations here. The capture harness
-now budgets 160 frames for Thunder and Draco Meteor. This change was tested
+previously budgeted 160 frames for Thunder and Draco Meteor. This change was tested
 on Thunder only. Older 120-frame Draco Meteor footage remains blocked.
 
 Five final MP4s total 2,276,179 bytes (455,236 on average). No trimming
@@ -60,7 +76,7 @@ cp "$H/display.gradle" "$GRADLE_USER_HOME/init.d/"
 bash "$H/run.sh" bash gradlew --no-daemon build
 python3 tools/blender/move_lab/record.py --missing --plan
 export GRADLE_OPTS="-Dorg.gradle.daemon=false -Dorg.gradle.jvmargs=-Xmx950m"
-# Only after the camera gate has been cleared, supply up to four eligible keys.
+# Supply up to four eligible keys.
 # bash "$H/run.sh" python3 tools/blender/move_lab/record.py <pair> ...
 ```
 

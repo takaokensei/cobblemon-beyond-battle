@@ -1,6 +1,7 @@
 """Film selected field moves with the disposable Minecraft client. No auto-publication."""
 import argparse
 import json
+import math
 import os
 import re
 import zipfile
@@ -17,22 +18,37 @@ import lab
 LEDGER = Path(__file__).with_name("reviews.json")
 
 
+# History length at the owner's camera reset, and additional casts authorized.
+RETAKES = {
+    "blastoise-surf": (3, 3), "dragonite-hyperbeam": (3, 3),
+    "eevee-quickattack": (2, 3), "gyarados-hydropump": (2, 3),
+    "breloom-drainpunch": (2, 3), "greninja-watershuriken": (3, 1),
+    "dragonite-dracometeor": (3, 1), "zapdos-thunder": (3, 1),
+}
+
+
+def eligible(pair, reviews):
+    history = reviews.get(pair, [])
+    start, budget = RETAKES.get(pair, (0, 3))
+    return len(history) < start + budget and (
+        not history or len(history) == start or history[-1]["status"] == "redo")
+
+
 def check_queue(pairs, reviews):
-    if not 1 <= len(pairs) <= 4:
-        raise ValueError("Select one to four pairs")
+    if not 1 <= len(pairs) <= 4 or len(set(pairs)) != len(pairs):
+        raise ValueError("Select one to four distinct pairs")
     for pair in pairs:
-        history = reviews.get(pair, [])
-        if history and (history[-1]["status"] != "redo" or len(history) >= 3):
+        if not eligible(pair, reviews):
             raise RuntimeError(f"Check {pair} in {LEDGER} before another attempt")
 
 
-def save_attempts(reviews, pairs, build, text, error=None):
-    for pair in pairs:
-        if f"FLAME scene {pair}" not in text:
-            continue  # A startup failure is not a cast.
-        history = reviews.setdefault(pair, [])
-        status = ("blocked" if len(history) >= 2 else "redo") if error else "pending"
-        history.append(dict(build=build, status=status, reason=error or "Awaiting visual review"))
+def save_attempt(reviews, pair, build, error=None):
+    history = reviews.setdefault(pair, [])
+    entry = dict(build=build, status="redo" if error else "pending",
+                 reason=error or "Awaiting visual review")
+    history.append(entry)
+    if error and not eligible(pair, reviews):
+        entry["status"] = "blocked"
     tmp = LEDGER.with_suffix(".tmp")
     tmp.write_text(json.dumps(reviews, indent=2) + "\n")
     tmp.replace(LEDGER)
@@ -40,11 +56,37 @@ def save_attempts(reviews, pairs, build, text, error=None):
 
 def frame_count(pair):
     # Leave room for long airborne particles and the partner's initial turn.
-    return 160 if pair.endswith(("-thunder", "-dracometeor")) else 120
+    if pair.endswith("-dracometeor"):
+        return 200
+    return 160 if pair.endswith("-thunder") else 120
+
+
+def camera(actor, move, box, length, family):
+    """Fit a 16:9 frustum around the body, husk and main effect in blocks."""
+    sky = {"thunder": 26, "dracometeor": 18, "blizzard": 12, "eruption": 12}.get(move)
+    close = move in ("quickattack", "drainpunch") or family in ("claws", "punch", "teeth", "dash")
+    depth = 14 if sky else 9
+    offset = 1.8 if move == "surf" else -2 if close else -.6
+    rise = 3 if close else 0
+    # Project the near corners to include tails and the impact beyond the husk.
+    radius = max(box["width"] * .65, length * (.65 if actor == "gyarados" else .5))
+    spread = 1.65 if family in ("wave", "beam", "bolt") or move == "surf" else .85
+    height = max(2.2, box["height"] * 1.15, sky or 2 * spread)
+    eye = rise + 1.62
+    left = (-2.45 - radius) / (depth + offset)
+    right = (2.5 + spread) / depth
+    yaw = (math.atan(left) + math.atan(right)) / 2
+    half = math.atan(right) - yaw
+    near = min(depth, depth + offset)
+    low, high = math.atan(-eye / near), math.atan((height - eye) / near)
+    pitch = (low + high) / 2
+    # Minecraft takes vertical FOV. Aim for 70% width, reserving 15% vertically.
+    tangent = max(math.tan(half) / (16/9 * .70), math.tan(high - pitch) / .85)
+    fov = max(30, min(110, math.ceil(math.degrees(2 * math.atan(tangent)))))
+    return depth, eye + depth * math.tan(pitch), fov, depth * math.tan(yaw), offset, rise
 
 
 def framing(pairs):
-    """Pick depth and focus height in blocks. Stay inside the trainer's 16-block reach."""
     moves = read("moves-index")
     views = {}
     with zipfile.ZipFile(JAR) as jar:
@@ -52,15 +94,9 @@ def framing(pairs):
         for pair in pairs:
             actor, move = pair.split("-")
             data = json.loads(jar.read(species[actor]))
-            box = data["hitbox"]
-            size = max(box["height"], box["width"], data["height"] / 10)
-            depth = min(12, 5 + size)
-            focus = min(3, max(1, size * .55))
-            if move in ("dracometeor", "thunder", "blizzard", "eruption"):
-                depth, focus = (15, 13) if move == "thunder" else (14, 9)
-            elif moves[move]["family"] in ("wave", "beam", "bolt") or move == "surf":
-                depth = max(9, depth)
-            views["MOVE_LAB_VIEW_" + pair.replace("-", "_")] = f"{depth},{focus},{frame_count(pair)}"
+            view = camera(actor, move, data["hitbox"], data["height"] / 10, moves[move]["family"])
+            key = "MOVE_LAB_VIEW_" + pair.replace("-", "_")
+            views[key] = ",".join(map(str, (*view, frame_count(pair))))
     return views
 
 
@@ -69,22 +105,26 @@ def validate(text, pairs):
     if parts[1::2] != pairs or "FLAME finished" not in parts[-1]:
         raise RuntimeError("Incomplete or unexpected scenes")
     for pair, part in zip(pairs, parts[2::2]):
-        move = pair.split("-")[1]
-        events = re.findall(r"FieldLab (\S+) event=(\S+) (.*)", part)
-        if len({event[0] for event in events}) != 1:
-            raise RuntimeError(f"{pair}: missing or mixed sessions")
-        kinds = [kind for _, kind, _ in events]
-        # Session can log the initial approach destination before announcing the move.
-        if (kinds.count("begin") != 1 or "FIRE" not in kinds or
-                kinds.index("begin") >= kinds.index("FIRE") or
-                not re.search(rf"\bmove={move}\b", events[kinds.index("begin")][2]) or
-                kinds.count("end") != 1 or kinds[-1] != "end" or
-                not events[-1][2].strip().endswith("phase=DONE fim") or
-                any("cancel" in kind.lower() for kind in kinds)):
-            raise RuntimeError(f"{pair}: wrong, canceled or unfinished order")
-        for _, kind, detail in events:
-            if kind == "contact" and not re.search(rf"phase=FIRE {move}\b", detail):
-                raise RuntimeError(f"{pair}: unexpected contact")
+        validate_scene(pair, part)
+
+
+def validate_scene(pair, part):
+    move = pair.split("-")[1]
+    events = re.findall(r"FieldLab (\S+) event=(\S+) (.*)", part)
+    if len({event[0] for event in events}) != 1:
+        raise RuntimeError(f"{pair}: missing or mixed sessions")
+    kinds = [kind for _, kind, _ in events]
+    # Session can log the initial approach destination before announcing the move.
+    if (kinds.count("begin") != 1 or "FIRE" not in kinds or
+            kinds.index("begin") >= kinds.index("FIRE") or
+            not re.search(rf"\bmove={move}\b", events[kinds.index("begin")][2]) or
+            kinds.count("end") != 1 or kinds[-1] != "end" or
+            not events[-1][2].strip().endswith("phase=DONE fim") or
+            any("cancel" in kind.lower() for kind in kinds)):
+        raise RuntimeError(f"{pair}: wrong, canceled or unfinished order")
+    for _, kind, detail in events:
+        if kind == "contact" and not re.search(rf"phase=FIRE {move}\b", detail):
+            raise RuntimeError(f"{pair}: unexpected contact")
 
 
 def encode(shots, pair, out):
@@ -95,9 +135,44 @@ def encode(shots, pair, out):
     output = out / f"{pair}.mp4"
     subprocess.run(["ffmpeg", "-loglevel", "error", "-xerror", "-n", "-framerate", "20", "-start_number", "1",
                     "-i", str(shots / f"flame_{pair}_%03d.png"), "-frames:v", str(len(frames)),
-                    "-vf", "scale=960:540", "-an", "-c:v", "libx264", "-crf", "19",
+                    "-vf", "scale=960:540", "-an", "-c:v", "libx264", "-preset", "slow", "-crf", "23",
                     "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(output)], check=True)
     print("Review the order, body, impact and recovery before publishing", output)
+
+
+def collect(temp, reviews, pairs, build, text, interrupted=False):
+    """Salvage completed takes even when a later scene or the client fails."""
+    parts = re.split(r"FLAME scene ([a-z0-9_-]+)", text)
+    names = parts[1::2]
+    failures = []
+    for pair in pairs:
+        if names.count(pair) != 1:
+            failures.append(f"{pair}: missing or ambiguous scene")
+            continue
+        i = names.index(pair)
+        part = parts[2*i+2]
+        closed = i+1 < len(names) or "FLAME finished" in part
+        shots = temp / "run/screenshots"
+        if not closed and (not interrupted or not all(
+                (shots / f"flame_{pair}_{j:03d}.png").is_file()
+                for j in range(1, frame_count(pair)+1))):
+            failures.append(f"{pair}: interrupted capture")
+            continue
+        try:
+            validate_scene(pair, part)
+        except RuntimeError as exc:
+            if closed:
+                save_attempt(reviews, pair, build, str(exc))
+            failures.append(str(exc))
+            continue
+        try:
+            encode(shots, pair, temp)
+        except (OSError, subprocess.SubprocessError, RuntimeError) as exc:
+            # Missing frames, disk and encoder failures say nothing about the cast.
+            failures.append(f"{pair}: {exc}")
+            continue
+        save_attempt(reviews, pair, build)
+    return failures
 
 
 def record(pairs):
@@ -115,15 +190,12 @@ def record(pairs):
         with log.open("wb") as stream:
             subprocess.run([*gradle, "flameClient", "-PprobeDir="+str(temp)], env=env, cwd=ROOT,
                            stdout=stream, stderr=subprocess.STDOUT, timeout=600, check=True)
-        text = log.read_text(errors="replace")
-        validate(text, pairs)
-        for pair in pairs:
-            encode(temp / "run/screenshots", pair, temp)
-    except (subprocess.SubprocessError, RuntimeError) as exc:
-        reason = str(exc).replace(str(temp), "<disposable>") if isinstance(exc, RuntimeError) else type(exc).__name__
-        save_attempts(reviews, pairs, build, log.read_text(errors="replace"), "Batch failed: " + reason)
+    except (subprocess.SubprocessError, OSError):
+        collect(temp, reviews, pairs, build, log.read_text(errors="replace"), interrupted=True)
         raise
-    save_attempts(reviews, pairs, build, text)
+    errors = collect(temp, reviews, pairs, build, log.read_text(errors="replace"))
+    if errors:
+        raise RuntimeError("\n".join(errors))
 
 
 def main():
@@ -136,7 +208,8 @@ def main():
     published = json.loads((SITE / "recordings.js").read_text().split("=", 1)[1].strip().rstrip(";"))
     if args.missing == bool(args.pairs):
         parser.error("Specify either pairs or --missing")
-    pairs = [k for k in keys if k not in published] if args.missing else list(dict.fromkeys(args.pairs))
+    reviews = json.loads(LEDGER.read_text())
+    pairs = [k for k in keys if k not in published and eligible(k, reviews)] if args.missing else list(dict.fromkeys(args.pairs))
     for pair in pairs:
         if pair not in keys:
             parser.error(f"Unknown or unregistered pair {pair}")

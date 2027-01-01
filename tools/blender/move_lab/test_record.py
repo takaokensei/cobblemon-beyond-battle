@@ -41,22 +41,53 @@ class CaptureTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, self.assertRaisesRegex(RuntimeError, "Missing frame"):
             record.encode(Path(tmp), self.pairs[0], Path(tmp))
 
-    def test_review_limits(self):
+    def test_isolated_failure(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(record, "LEDGER", Path(tmp) / "reviews.json"), \
+                patch.object(record, "encode") as encode:
+            bad, good = self.pairs
+            errors = record.collect(Path(tmp), {}, self.pairs, "abc", self.log.replace("move=surf", "move=waterfall"))
+            self.assertEqual(len(errors), 1)
+            reviews = json.loads(record.LEDGER.read_text())
+            self.assertEqual(reviews[bad][0]["status"], "redo")
+            self.assertEqual(reviews[good][0]["status"], "pending")
+            encode.assert_called_once_with(Path(tmp) / "run/screenshots", good, Path(tmp))
+
+    def test_machine_failure(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(record, "LEDGER", Path(tmp) / "reviews.json"):
             reviews = {}
+            for log in ("startup failed", self.log.split("FieldLab")[0]):
+                record.collect(Path(tmp), reviews, self.pairs, "abc", log, interrupted=True)
+                self.assertEqual(reviews, {})
+            with patch.object(record, "encode", side_effect=[OSError("disk full"), None]):
+                record.collect(Path(tmp), reviews, self.pairs, "abc", self.log)
+            self.assertEqual(list(reviews), [self.pairs[1]])
+            with patch.object(record, "encode"):
+                reviews = {}
+                record.collect(Path(tmp), reviews, self.pairs, "abc", self.log.split("FLAME finished")[0], True)
+                self.assertEqual(list(reviews), [self.pairs[0]])
+
+    def test_review_limits(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(record, "LEDGER", Path(tmp) / "reviews.json"):
             with self.assertRaises(ValueError):
-                record.check_queue(self.pairs * 3, reviews)
-            for status in ("redo", "redo", "blocked"):
-                record.check_queue(self.pairs, reviews)
-                record.save_attempts(reviews, self.pairs, "a"*40, self.log, "off screen")
-                reviews = json.loads(record.LEDGER.read_text())
-                self.assertEqual(status, reviews[self.pairs[0]][-1]["status"])
-            with self.assertRaises(RuntimeError):
-                record.check_queue(self.pairs, reviews)
-            reviews.clear()
-            record.save_attempts(reviews, self.pairs, "b"*40, self.log)
-            with self.assertRaises(RuntimeError):
-                record.check_queue(self.pairs, reviews)
+                record.check_queue(self.pairs * 3, {})
+            for pair, (start, budget) in {**record.RETAKES, "articuno-blizzard": (0, 3)}.items():
+                reviews = {pair: [{"status": "approved"}] * start}
+                for i in range(budget):
+                    record.check_queue([pair], reviews)
+                    record.save_attempt(reviews, pair, "abc", "off screen")
+                    self.assertEqual(reviews[pair][-1]["status"], "blocked" if i+1 == budget else "redo")
+                with self.assertRaises(RuntimeError):
+                    record.check_queue([pair], reviews)
+            self.assertFalse(record.eligible("articuno-blizzard", {"articuno-blizzard": [{"status": "pending"}]}))
+
+    def test_projection(self):
+        box = dict(height=1, width=.9)
+        small = record.camera("eevee", "quickattack", box, .3, "dash")
+        large = record.camera("gyarados", "hydropump", box, 6.5, "beam")
+        sky = record.camera("zapdos", "thunder", box, 1.6, "bolt")
+        self.assertLess(small[2], large[2])
+        self.assertGreater(sky[1], large[1])
+        self.assertGreater(record.frame_count("dragonite-dracometeor"), 160)
 
 
 if __name__ == "__main__":
