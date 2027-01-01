@@ -77,7 +77,7 @@ public class IntentBench {
         cases.add(new Case("conversation", "não coletei madeira", Intent.IGNORE));
 
         for (String who : List.of("", "Chama, ")) {
-            for (String order : List.of("usa choque do trovão", "usa Thunderbolt", "use thunderbolt ali", "solta bola sombria no alvo",
+            for (String order : List.of("usa choque do trovão", "usa Thunderbolt", "use thunderbolt ali", "solta bola sombria no alvo", "usa esfera de aura", "use aura sphere ali",
                 "usa jato d'água", "manda um jato de água", "ataca com investida", "usa mordida aqui", "faz um ataque rápido",
                 "solta tempestade de folhas ali na frente", "usa rajada de fogo", "usa fogo fátuo", "ataque de areia"))
                 cases.add(new Case("official", who + order, Intent.EXECUTE, true, 0.90f));

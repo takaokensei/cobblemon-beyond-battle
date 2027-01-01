@@ -1,5 +1,6 @@
 import {solar} from '../../effects/renderers/solar.js';
 import {psychic} from '../../effects/renderers/psychic.js';
+import {aura} from '../../effects/renderers/aura.js';
 import {bolt} from '../../effects/renderers/bolt.js';
 import {snowstorm} from '../../effects/renderers/snowstorm.js';
 import {water} from '../../effects/renderers/water.js';
@@ -73,7 +74,10 @@ export function stageEffects(pivot,world,redraw,signal,solarStudy,sources){
       light.intensity=t<cut+.2?.42:.28*clamp((3.6-t)/1.8);
       return fire(origin,end,t,true,world.normal);
     }
-    if(family==='solar'){
+    if(name==='aurasphere'){
+      aura(put,chance,origin,end,m,t);
+      light.intensity=impact<0?.3:.5*flash;
+    }else if(family==='solar'){
       solar(put,segment,origin,end,m,t);
     }else if(family==='bolt'){
       if(name==='thunderbolt'){

@@ -6,7 +6,7 @@ The idea: Pokémon feel alive outside battle. They follow you, attack what you p
 
 | Idea | Status |
 |---|---|
-| Order an attack on a block or mob | Works for Flamethrower and 126 moves with Cobblemon's own effects, as a visual effect without damage |
+| Order an attack on a block or mob | Works for Flamethrower, Aura Sphere and 126 moves with Cobblemon's own effects, as a visual effect without damage |
 | Turn, open the mouth, jet from the mouth | Works in the automated client. Charmeleon and Charizard have their own clips |
 | Simple keys and cancel | Backspace and `/companions stop` cancel. Text and voice also recognize negated move and gathering verbs, such as “não dispare” and “não colete” |
 | Fetch and follow | **Done.** Aim at the ground and say or type `busca`. The partner carries one visible stack per trip and hands it over. [Controls and limits](Windows.md#partner-orders) |
