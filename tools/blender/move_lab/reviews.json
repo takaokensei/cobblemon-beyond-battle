@@ -197,6 +197,11 @@
       "build": "6e1abec9a4be485f84e63aad94a51f40ee3a024c",
       "status": "redo",
       "reason": "Frames 1/14/28/63/68/71/75/83/91/116. Crest now fits but tail dips through bottom at 1 and 14."
+    },
+    {
+      "build": "29cd0abfb18d6908992f328e44ed3435b59ce2e1",
+      "status": "approved",
+      "reason": "Frames 1/14/28/64/69/72/76/84/91/116. Crest and tail fit, flame travels to target, red hit and recovery clear."
     }
   ],
   "sceptile-leafstorm": [
@@ -230,6 +235,11 @@
       "build": "6e1abec9a4be485f84e63aad94a51f40ee3a024c",
       "status": "redo",
       "reason": "Frames 1/14/28/43/48/51/55/63/91/116. Hammer crosses top and sides, body disappears in hit cloud."
+    },
+    {
+      "build": "29cd0abfb18d6908992f328e44ed3435b59ce2e1",
+      "status": "redo",
+      "reason": "Frames 1/14/28/60/64-68/70/76/82/91/116. Hammer fits but the body disappears before impact and returns after the pink cloud. Check whether the animation hides it."
     }
   ],
   "jigglypuff-sing": [
@@ -237,6 +247,11 @@
       "build": "6e1abec9a4be485f84e63aad94a51f40ee3a024c",
       "status": "redo",
       "reason": "Frames 1/28/67/72/75/78/80/85/95/116. Notes visible but no visible impact at the target. Zero damage status move."
+    },
+    {
+      "build": "29cd0abfb18d6908992f328e44ed3435b59ce2e1",
+      "status": "redo",
+      "reason": "Frames 1/14/28/66/71/74/78/87/97/106/120. Notes reach near the husk but no clear impact and too much empty space."
     }
   ],
   "volcarona-firespin": [
@@ -258,6 +273,13 @@
       "build": "68e997b51b503ae2e34e44ab6eec44968eeed002",
       "status": "redo",
       "reason": "Frames 1/14/28/35/40/43/47/55/91/116. The husk masks the face and claws during the approach and slash."
+    }
+  ],
+  "luxray-thunderfang": [
+    {
+      "build": "29cd0abfb18d6908992f328e44ed3435b59ce2e1",
+      "status": "approved",
+      "reason": "Frames 1/14/28/31/36/39/43/51/91/116. Sparks and bite with red hit. Walking out after recovery is allowed."
     }
   ]
 }

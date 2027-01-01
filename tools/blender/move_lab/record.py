@@ -69,7 +69,9 @@ def camera(actor, move, box, length, family):
     offset = 1.8 if move == "surf" else -2 if close else -.6
     if actor in ("eevee", "garchomp"):
         offset = .5
-    if actor in ("moltres", "tinkaton"):
+    if actor == "tinkaton":
+        rise, offset = 3, -.6
+    if actor == "moltres":
         # Keep long tails and raised props away from the near plane.
         offset = 2
     if actor == "gyarados":
@@ -91,7 +93,9 @@ def camera(actor, move, box, length, family):
     if actor == "tinkaton":
         height, spread = 6, 3
     eye = rise + 1.62
-    actor_x = .15 if move == "sing" else -2.45
+    if move == "sing":
+        depth, offset = 5, -.3
+    actor_x = .55 if move == "sing" else -2.45
     left = (actor_x - radius) / (depth + offset)
     right = (2.5 + spread) / depth
     yaw = (math.atan(left) + math.atan(right)) / 2

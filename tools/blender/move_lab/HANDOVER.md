@@ -23,13 +23,13 @@ before another cast. See record.RETAKES for the original history offsets.
 
 ## Current checkpoint
 
-10 of the original 195 are published. 2 are blocked. 178 have no take.
-Hyper Beam is an additional replacement. The 11 PR clips occupy 4,900,102 bytes,
-averaging 445,464 bytes. Four unregistered concepts remain outside the queue.
+12 of the original 195 are published. 2 are blocked. 177 have no take.
+Hyper Beam is an additional replacement. The 13 PR clips occupy 5,870,386 bytes,
+averaging 451,568 bytes. Four unregistered concepts remain outside the queue.
 
-Next eligible keys including replacements: eevee-quickattack, moltres-fireblast, tinkaton-playrough, jigglypuff-sing.
+Next eligible keys including replacements: eevee-quickattack, tinkaton-playrough, jigglypuff-sing, volcarona-firespin.
 Use explicit keys for published replacements. The missing plan skips pending and
-exhausted pairs. Pending retries: eevee-quickattack, moltres-fireblast, tinkaton-playrough, jigglypuff-sing, volcarona-firespin, garchomp-dragonclaw.
+exhausted pairs. Pending retries: eevee-quickattack, tinkaton-playrough, jigglypuff-sing, volcarona-firespin, garchomp-dragonclaw.
 Detailed per-take evidence and revision IDs are in [reviews.json](reviews.json).
 
 Greninja Water Shuriken is blocked because the hand and tongue cross the
