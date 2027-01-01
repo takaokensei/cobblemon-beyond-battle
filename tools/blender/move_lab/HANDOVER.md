@@ -23,11 +23,11 @@ before another cast. See record.RETAKES for the original history offsets.
 
 ## Current checkpoint
 
-136 of the original 195 are published. 14 are blocked. 43 have no take.
-Hyper Beam is an additional replacement. The 137 PR clips occupy 52,093,018 bytes,
-averaging 380,241 bytes. Four unregistered concepts remain outside the queue.
+140 of the original 195 are published. 14 are blocked. 39 have no take.
+Hyper Beam is an additional replacement. The 141 PR clips occupy 53,424,242 bytes,
+averaging 378,895 bytes. Four unregistered concepts remain outside the queue.
 
-Next eligible keys including replacements: treecko-mudsport, charizard-mysticalfire, clefairy-nightshade, arbok-poisonfang.
+Next eligible keys including replacements: treecko-mudsport, charizard-mysticalfire, vivillon-powder, chansey-present.
 Use explicit keys for published replacements. The missing plan skips pending and
 exhausted pairs. Pending retries: treecko-mudsport, charizard-mysticalfire.
 All current blocks: greninja-watershuriken, dragonite-dracometeor, tinkaton-playrough, weavile-iceshard, sableye-leer, machoke-seismictoss, furret-quickattack, clefairy-pound, grimmsnarl-playrough, walrein-icefang, greninja-doubleteam, charmander-growl, ariados-infestation, cyndaquil-lavaplume.

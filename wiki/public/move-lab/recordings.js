@@ -139,5 +139,9 @@ const recordings = {
   "unown-hiddenpower": "unown-hiddenpower",
   "wartortle-mist": "wartortle-mist",
   "pikachu-lightscreen": "pikachu-lightscreen",
-  "pikachu-nastyplot": "pikachu-nastyplot"
+  "pikachu-nastyplot": "pikachu-nastyplot",
+  "arbok-poisonfang": "arbok-poisonfang",
+  "bulbasaur-poisonpowder": "bulbasaur-poisonpowder",
+  "clefairy-nightshade": "clefairy-nightshade",
+  "weezing-poisongas": "weezing-poisongas"
 };

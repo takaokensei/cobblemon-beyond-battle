@@ -90,7 +90,7 @@ def camera(actor, move, box, length, family):
         offset, rise, depth = -3.5, 5, 11
     if actor == "mamoswine":
         offset, rise = 1, 0
-    if move == "mudsport":
+    if move in ("mudsport", "watersport"):
         radius, sky = 3.5, 5
     if move == "bulldoze":
         radius, sky = max(radius, 3.5), 5
@@ -122,7 +122,7 @@ def camera(actor, move, box, length, family):
         depth, offset, actor_x = 6, -.8, -1.2
     if actor == "unown":
         depth, offset, actor_x = 5, 3, -.8
-    if move == "lightscreen":
+    if move in ("lightscreen", "reflect"):
         depth, offset, actor_x = 5, 1.5, .5
     left = (actor_x - radius) / (depth + offset)
     right = (2.5 + spread) / depth

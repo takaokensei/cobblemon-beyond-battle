@@ -1404,5 +1404,33 @@
       "status": "approved",
       "reason": "Frames 1/14/28/19/24/27/31/39/91/116. Dark thought bubble changes to a red exclamation mark before Pikachu resets."
     }
+  ],
+  "clefairy-nightshade": [
+    {
+      "build": "10dce3062a3af9ed7bc791df7f1d0cb9fa492f40",
+      "status": "approved",
+      "reason": "Frames 1/14/28/44/49/52/56/64/91/116. Blue flames and dark ray connect to the flashing target and fade."
+    }
+  ],
+  "arbok-poisonfang": [
+    {
+      "build": "10dce3062a3af9ed7bc791df7f1d0cb9fa492f40",
+      "status": "approved",
+      "reason": "Frames 1/14/28/31/36/39/43/51/91/116. Purple bite ring over the flashing husk, full snake visible until recovery."
+    }
+  ],
+  "weezing-poisongas": [
+    {
+      "build": "10dce3062a3af9ed7bc791df7f1d0cb9fa492f40",
+      "status": "approved",
+      "reason": "Frames 1/14/28/56/61/64/68/76/91/116. Purple gas cloud crosses the gap and envelops the husk before Weezing resets."
+    }
+  ],
+  "bulbasaur-poisonpowder": [
+    {
+      "build": "10dce3062a3af9ed7bc791df7f1d0cb9fa492f40",
+      "status": "approved",
+      "reason": "Frames 1/14/28/57/62/65/69/77/91/116. Powder rises from the bulb and descends over the target before clearing."
+    }
   ]
 }
