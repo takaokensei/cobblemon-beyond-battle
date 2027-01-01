@@ -300,17 +300,17 @@ LEAD_UP = (
 )
 TRAIL = (
     (0, 0.0),
-    (_pre(0.84), 0.0),
-    (_post(2.0), 0.18),
-    (_post(7.0), 0.18),
+    (_pre(0.76), 0.0),
+    (_post(1.0), 0.25),
+    (_post(7.0), 0.25),
     (_post(15.0), 0.0),
     (END, 0.0),
 )
 TRAIL_UP = (
     (0, 0.0),
-    (_pre(0.84), 0.0),
-    (_pre(0.95), 0.06),
-    (_post(2.0), 0.0),
+    (_pre(0.76), 0.0),
+    (_pre(0.90), 0.07),
+    (_post(1.0), 0.0),
     (_post(7.0), 0.0),
     (_post(11.0), 0.05),
     (_post(15.0), 0.0),
@@ -482,7 +482,7 @@ def ram(rig, t, scale=1.0, rise=0.0):
     elif rig.is_flyer:
         far, lift_vec, travel = 1.15, curve(FLY_LIFT, t), min(rig.size, max(rig.stride * 1.05, 0.72 * rig.size))
     elif rig.is_quad:
-        far, lift_vec, travel = 1.18, curve(LIFT, t) * 1.0, min(rig.size, max(rig.stride * 1.18, 0.68 * rig.size))
+        far, lift_vec, travel = 1.04, curve(LIFT, t) * 0.92, min(rig.size, max(rig.stride * 1.12, 0.65 * rig.size))
     else:
         far, lift_vec, travel = 0.96, curve(LIFT, t) * 0.85, min(rig.size, max(rig.stride * 1.12, 0.45 * rig.size))
 
@@ -506,9 +506,9 @@ def faults(rig, state):
 def fitted(rig, t, _gain, previous, _response):
     """Keep feet on their steps and body above the floor, reducing scale only where geometry demands it."""
     best = None
-    for scale in (1.0, 0.88, 0.76, 0.62, 0.48):
+    for scale in (1.0, 0.88, 0.76, 0.62, 0.48, 0.36):
         rise = 0.0
-        for _ in range(3):
+        for _ in range(4):
             turns, moves = ram(rig, t, scale, rise)
             miss, sink, overlap = faults(rig, rig.solve(turns, moves))
             loss = (
@@ -516,6 +516,7 @@ def fitted(rig, t, _gain, previous, _response):
                 + 0.06 * (scale - previous) ** 2
                 + 4.0 * max(0.0, miss - 0.03) ** 2
                 + 4.0 * sink ** 2
+                + 24.0 * max(0.0, sink - 0.035) ** 2
                 + 6.0 * overlap ** 2
             )
             if best is None or loss < best[0]:
@@ -526,12 +527,108 @@ def fitted(rig, t, _gain, previous, _response):
     return best[1:]
 
 
+def _num(x, digits):
+    v = round(x, digits)
+    if abs(v) < 1e-6:
+        return 0
+    return int(v) if v == int(v) else v
+
+
+def _thin_ram(channel, slack, digits):
+    """Drop keys that linear interpolation already hits within `slack`, keeping endpoints exact."""
+    keys = [(float(t), v) for t, v in channel.items()]
+    keep = {0, len(keys) - 1}
+
+    def split(a, b):
+        (t0, u), (t1, v) = keys[a], keys[b]
+        off, i = max(
+            (
+                (max(abs(w - x - (y - x) * (t - t0) / (t1 - t0)) for w, x, y in zip(at, u, v)), i)
+                for i, (t, at) in enumerate(keys[a + 1 : b], a + 1)
+            ),
+            default=(0.0, 0),
+        )
+        if off > slack:
+            keep.add(i)
+            split(a, i)
+            split(i, b)
+
+    split(0, len(keys) - 1)
+    return {str(_num(keys[i][0], 3)): [_num(x, digits) for x in keys[i][1]] for i in sorted(keep)}
+
+
+def _wrap180(a):
+    return (a + 180.0) % 360.0 - 180.0
+
+
+def _unwrap_rotation(channel, base_angles):
+    """Keep XYZ Euler deltas on one zero-winding branch that begins and ends cleanly at [0, 0, 0]."""
+    items = [(t, list(v)) for t, v in channel.items()]
+    if len(items) <= 2:
+        return channel
+    bx, by, bz = base_angles
+
+    def solve_branch(anchor_weight):
+        prev = [0.0, 0.0, 0.0]
+        out = [items[0]]
+        for idx in range(1, len(items) - 1):
+            t, (dx, dy, dz) = items[idx]
+            ax, ay, az = bx + dx, by + dy, bz + dz
+            # Both (ax, ay, az) and (ax+180, 180-ay, az+180) yield the exact same XYZ rotation matrix.
+            candidates = (
+                (dx, dy, dz),
+                (ax + 180.0 - bx, 180.0 - ay - by, az + 180.0 - bz),
+            )
+            best = None
+            for cx, cy, cz in candidates:
+                for mode in (0, 1):
+                    if mode == 0:
+                        cand = [
+                            prev[0] + _wrap180(cx - prev[0]),
+                            prev[1] + _wrap180(cy - prev[1]),
+                            prev[2] + _wrap180(cz - prev[2]),
+                        ]
+                    else:
+                        cand = [_wrap180(cx), _wrap180(cy), _wrap180(cz)]
+                    score = sum((a - b) ** 2 for a, b in zip(cand, prev)) + anchor_weight * sum(a * a for a in cand)
+                    if best is None or score < best[0]:
+                        best = score, cand
+            prev = best[1]
+            out.append((t, prev))
+        out.append(items[-1])
+        return out
+
+    fixed = solve_branch(0.04)
+    # If any axis wound up by ±360° and would snap on the final half-tick, re-solve anchored to rest [0, 0, 0].
+    if any(abs(a) > 180.0 for a in fixed[-2][1]):
+        fixed = solve_branch(0.6)
+    return dict(fixed)
+
+
+def compact_ram(clip, rig=None, rot_slack=1.5, pos_slack=0.10):
+    """Compact Bedrock tracks so 700+ ram species fit well under the 4 MB asset budget."""
+    bones = {}
+    for name, tracks in clip["bones"].items():
+        small = {}
+        for kind, channel in tracks.items():
+            if kind == "rotation" and rig is not None and name in rig.still:
+                channel = _unwrap_rotation(channel, rig.still[name][2])
+            peak = max(abs(x) for v in channel.values() for x in v)
+            if kind == "rotation" and peak > 0.35:
+                small[kind] = _thin_ram(channel, rot_slack, 1)
+            elif kind != "rotation" and peak > 0.04:
+                small[kind] = _thin_ram(channel, pos_slack, 1)
+        if small:
+            bones[name] = small
+    return dict(clip, bones=bones)
+
+
 def bake(rig):
     solve.TICKS = END
     solve.action = lambda r, t, *_args, **_named: ram(r, t)
     solve.corrected = fitted
     clip, least = solve.bake(rig, 0, True)
-    return compact(clip), least
+    return compact_ram(clip, rig), least
 
 
 def check(rig, clip):
@@ -612,11 +709,19 @@ def main():
     args = sys.argv[1:]
     if args[:1] == ["--part"]:
         rows = list(learners(MOVES, "physical"))
-        part, out = int(args[1]), Path(args[2])
-        out.write_text(json.dumps([build(row) for row in rows[part::PARTS]]))
+        spec, out = args[1], Path(args[2])
+        part, total = (int(x) for x in spec.split("/")) if "/" in spec else (int(spec), PARTS)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps([build(row) for row in rows[part::total]]))
         return
 
-    if args[:1] == ["--stage1"]:
+    if args[:1] == ["--merge"]:
+        rows = list(learners(MOVES, "physical"))
+        done = [x for path in args[1:] for x in json.loads(Path(path).read_text())]
+        order = [row[0] for row in rows]
+        done.sort(key=lambda x: order.index(x[0]))
+        should_write = True
+    elif args[:1] == ["--stage1"]:
         by_name = {row[0]: row for row in learners(None, None)}
         rows = [by_name[name] for name in STAGE1]
         done = [build(row) for row in rows]
