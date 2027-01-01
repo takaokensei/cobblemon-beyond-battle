@@ -14,6 +14,11 @@
       "build": "c0a7294d884ad1108fbe4d03ec9568b395371c14",
       "status": "approved",
       "reason": "Frames 1/22/29/46/68/120. Full body, blue wave and husk visible. Red hit and water at the feet in 46 confirm the expected untraced Surf contact."
+    },
+    {
+      "build": "5b9d06897aaaa98f6f0fc2a2fcc57ce74c82745e",
+      "status": "approved",
+      "reason": "Frames 1/26/40/45/50/72/111. Larger shell clear on the level field, wave and red hit visible at 45 without a contact event, full recovery."
     }
   ],
   "greninja-watershuriken": [
@@ -77,6 +82,11 @@
       "build": "51aed0d7c093da9964afc7dd0d3d6f2e9f656876",
       "status": "approved",
       "reason": "Frames 1/23/60/66/69/74/89/120. Raised view separates the approach, leap, hit flash and return from the husk."
+    },
+    {
+      "build": "5b9d06897aaaa98f6f0fc2a2fcc57ce74c82745e",
+      "status": "redo",
+      "reason": "Frames 1/2/30/50/60/80. Camera still turning at 1 clips Eevee at right. Keep published version until pan settles."
     }
   ],
   "gyarados-hydropump": [
@@ -89,6 +99,11 @@
       "build": "51aed0d7c093da9964afc7dd0d3d6f2e9f656876",
       "status": "approved",
       "reason": "Frames 1/26/51/59/62/72/80/120. Full tail on ledge. Water jet connects, spray fills the contact point and clears."
+    },
+    {
+      "build": "5b9d06897aaaa98f6f0fc2a2fcc57ce74c82745e",
+      "status": "redo",
+      "reason": "Frames 1/10/26/59/68/89. Jet and impact clear but the tail crosses the right and bottom edges before the turn."
     }
   ],
   "zapdos-thunder": [
@@ -118,6 +133,11 @@
       "build": "51aed0d7c093da9964afc7dd0d3d6f2e9f656876",
       "status": "approved",
       "reason": "Frames 1/25/49/64/69/78/94/120. Both bodies, impact sparks and returning green particles fit. Wild spawns in background remain clear of the cast."
+    },
+    {
+      "build": "5b9d06897aaaa98f6f0fc2a2fcc57ce74c82745e",
+      "status": "approved",
+      "reason": "Frames 1/22/43/46/52/67/83/100. Clear approach and red target flash followed by yellow and green drain particles. Body remains visible through recovery."
     }
   ]
 }

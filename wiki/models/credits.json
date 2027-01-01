@@ -387,10 +387,10 @@
       "public/clips/blastoise-surf.mp4"
     ],
     "author": "Beyond Battle project, Cobblemon contributors and game asset owners",
-    "version": "Beyond Battle 1.0.0, commit c0a7294d884ad1108fbe4d03ec9568b395371c14, Cobblemon 1.8.4",
+    "version": "Beyond Battle 1.0.0, commit 5b9d06897aaaa98f6f0fc2a2fcc57ce74c82745e, Cobblemon 1.8.4",
     "license": "Game footage. Original asset rights retained. Check individual permissions before reuse.",
     "source": "https://modrinth.com/mod/cobblemon/version/PdOzYHKU",
-    "changes": "Disposable Minecraft 1.21.1 client, real G order against a stationary 100 HP husk. Silent 960x540 H.264, CRF 20, 20 fps."
+    "changes": "Disposable Minecraft 1.21.1 client, real G order against a stationary 100 HP husk. Silent 960x540 H.264, CRF 23, 20 fps."
   },
   {
     "files": [
@@ -417,9 +417,9 @@
       "public/clips/breloom-drainpunch.mp4"
     ],
     "author": "Beyond Battle project, Cobblemon contributors and game asset owners",
-    "version": "Beyond Battle 1.0.0, commit 51aed0d7c093da9964afc7dd0d3d6f2e9f656876, Cobblemon 1.8.4",
+    "version": "Beyond Battle 1.0.0, commit 5b9d06897aaaa98f6f0fc2a2fcc57ce74c82745e, Cobblemon 1.8.4",
     "license": "Game footage. Original asset rights retained. Check individual permissions before reuse.",
     "source": "https://modrinth.com/mod/cobblemon/version/PdOzYHKU",
-    "changes": "Disposable Minecraft 1.21.1 client, real G order against a stationary 100 HP husk. Silent 960x540 H.264, CRF 20, 20 fps."
+    "changes": "Disposable Minecraft 1.21.1 client, real G order against a stationary 100 HP husk. Silent 960x540 H.264, CRF 23, 20 fps."
   }
 ]
