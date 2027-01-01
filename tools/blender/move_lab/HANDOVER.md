@@ -23,14 +23,14 @@ before another cast. See record.RETAKES for the original history offsets.
 
 ## Current checkpoint
 
-92 of the original 195 are published. 6 are blocked. 95 have no take.
-Hyper Beam is an additional replacement. The 93 PR clips occupy 35,390,091 bytes,
-averaging 380,539 bytes. Four unregistered concepts remain outside the queue.
+98 of the original 195 are published. 7 are blocked. 89 have no take.
+Hyper Beam is an additional replacement. The 99 PR clips occupy 37,985,224 bytes,
+averaging 383,689 bytes. Four unregistered concepts remain outside the queue.
 
-Next eligible keys including replacements: furret-quickattack, clefairy-pound, togekiss-fairywind, mawile-crunch.
+Next eligible keys including replacements: clefairy-pound, incineroar-firefang, grimmsnarl-playrough, toxtricity-thundershock.
 Use explicit keys for published replacements. The missing plan skips pending and
-exhausted pairs. Pending retries: furret-quickattack, clefairy-pound.
-All current blocks: greninja-watershuriken, dragonite-dracometeor, tinkaton-playrough, weavile-iceshard, sableye-leer, machoke-seismictoss.
+exhausted pairs. Pending retries: clefairy-pound.
+All current blocks: greninja-watershuriken, dragonite-dracometeor, tinkaton-playrough, weavile-iceshard, sableye-leer, machoke-seismictoss, furret-quickattack.
 Detailed per-take evidence and revision IDs are in [reviews.json](reviews.json).
 
 Greninja Water Shuriken is blocked because the hand and tongue cross the

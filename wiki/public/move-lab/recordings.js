@@ -95,5 +95,11 @@ const recordings = {
   "persian-scratch": "persian-scratch",
   "ursaring-scratch": "ursaring-scratch",
   "chansey-eggbomb": "chansey-eggbomb",
-  "wigglytuff-bodyslam": "wigglytuff-bodyslam"
+  "wigglytuff-bodyslam": "wigglytuff-bodyslam",
+  "mawile-crunch": "mawile-crunch",
+  "staraptor-closecombat": "staraptor-closecombat",
+  "swellow-aerialace": "swellow-aerialace",
+  "togekiss-fairywind": "togekiss-fairywind",
+  "fearow-aerialace": "fearow-aerialace",
+  "lycanroc-crunch": "lycanroc-crunch"
 };

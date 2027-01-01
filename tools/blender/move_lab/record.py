@@ -104,7 +104,7 @@ def camera(actor, move, box, length, family):
     if move in ("sing", "leer"):
         depth, offset = 5, -.3
     actor_x = .55 if move in ("sing", "leer") else -2.45
-    if actor == "kirlia":
+    if actor in ("kirlia", "clefairy"):
         depth, offset, actor_x = 5, -.4, -.45
     left = (actor_x - radius) / (depth + offset)
     right = (2.5 + spread) / depth

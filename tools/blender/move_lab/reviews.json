@@ -898,6 +898,11 @@
       "build": "1e7782ddb9d88ed9955c987c9e53dc3fdeb36e2b",
       "status": "redo",
       "reason": "Frames 1/14/28/61/66/69/73/81/91/116. Frames 67/68/70/72 still show a shadow without a body. Widen for the last attempt."
+    },
+    {
+      "build": "b68b62d84c0c0a6ba690684b606940506fedc9bd",
+      "status": "blocked",
+      "reason": "Frames 1/14/28/40/45/48/52/60/91/116. Third take keeps the body in frame but Furret sits still through frames 39/41/43\u201352, with only generic hit sparks and no recognizable dash. Earlier angles lost the body at impact."
     }
   ],
   "kangaskhan-pound": [
@@ -940,6 +945,11 @@
       "build": "1e7782ddb9d88ed9955c987c9e53dc3fdeb36e2b",
       "status": "redo",
       "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Frames 36/40/42/45 show Clefairy almost buried in white particles. Move closer and lower."
+    },
+    {
+      "build": "b68b62d84c0c0a6ba690684b606940506fedc9bd",
+      "status": "redo",
+      "reason": "Frames 1/14/28/58/63/66/70/78/91/116. White cloud still hides most of Clefairy during the hit. Shorten the approach for the final take."
     }
   ],
   "wigglytuff-bodyslam": [
@@ -954,6 +964,48 @@
       "build": "1e7782ddb9d88ed9955c987c9e53dc3fdeb36e2b",
       "status": "approved",
       "reason": "Frames 1/14/28/55/60/63/67/75/91/116. Egg arcs into the red husk, bursts and clears before Chansey resets."
+    }
+  ],
+  "togekiss-fairywind": [
+    {
+      "build": "1e7782ddb9d88ed9955c987c9e53dc3fdeb36e2b",
+      "status": "approved",
+      "reason": "Frames 1/14/28/52/57/60/64/72/91/116. Pink sparkles sweep from Togekiss to the flashing husk and dissipate."
+    }
+  ],
+  "mawile-crunch": [
+    {
+      "build": "1e7782ddb9d88ed9955c987c9e53dc3fdeb36e2b",
+      "status": "approved",
+      "reason": "Frames 1/14/28/30/35/38/42/50/91/116. Jaws close around the husk, red hit and release visible before walking."
+    }
+  ],
+  "swellow-aerialace": [
+    {
+      "build": "1e7782ddb9d88ed9955c987c9e53dc3fdeb36e2b",
+      "status": "approved",
+      "reason": "Frames 1/14/28/35/40/43/47/55/91/116. Approach and hit visible. Additional frames 41\u201346 and 50/52/54/56/60 show the short blue diagonal slash over the hit fading before reset."
+    }
+  ],
+  "staraptor-closecombat": [
+    {
+      "build": "1e7782ddb9d88ed9955c987c9e53dc3fdeb36e2b",
+      "status": "approved",
+      "reason": "Frames 1/14/28/42/47/50/54/62/91/116. Fist flurry surrounds the husk, red hit and finisher clear before recovery."
+    }
+  ],
+  "fearow-aerialace": [
+    {
+      "build": "b68b62d84c0c0a6ba690684b606940506fedc9bd",
+      "status": "approved",
+      "reason": "Frames 1/14/28/36/41/44/48/56/91/116. Frames 48\u201355 confirm the blue slash across the red target beside the beak, followed by recovery."
+    }
+  ],
+  "lycanroc-crunch": [
+    {
+      "build": "b68b62d84c0c0a6ba690684b606940506fedc9bd",
+      "status": "approved",
+      "reason": "Frames 1/14/28/51/56/59/63/71/91/116. Purple jaws clamp over the husk and release into the hit flash with Lycanroc clear."
     }
   ]
 }
