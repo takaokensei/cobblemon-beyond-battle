@@ -42,6 +42,17 @@ def setup(rig):
     rig.fans = first(rig, r"(fin|leaf|ear|wing_ground)_(left|right)")
     rig.anchor = bool(rig.feet)
     rig.supports = {n for tip, _, _ in rig.feet.values() for n in rig.path(tip)}
+    # Some quadrupeds attach all four legs directly to the body. Swinging
+    # the torso around a rear pivot then pulls the chest away from the paws.
+    rig.split = (rig.family == "quadruped" and bool(rig.whip) and len(rig.feet) >= 4
+                 and "torso" in rig.roles and rig.roles["torso"] not in rig.supports)
+    rig.upright = (rig.split and len(rig.whip) > 1 and
+                   rig.base[rig.whip[-1]][1].z - rig.base[rig.whip[0]][1].z > .22 * rig.height)
+    rig.crest = []
+    if rig.split:
+        rig.crest = [n for n in rig.still if re.fullmatch(r"(forehead_|head_)?leaf_?\d*", n)
+                     and rig.roles.get("head") in rig.path(n)]
+        rig.crest.sort(key=lambda n: len(rig.path(n)))
     rig.stance = "free"
     rig.blades = first(rig, "tail_blade")
 
@@ -57,22 +68,30 @@ def action(rig, tick, gain=1, response=None, rise=0):
     low = beat(LOAD, tick)
     body = 10 if rig.anchor else 38
     shoulder = 24 if rig.whip else 46
-    turns = {rig.body: spin((-5 * low, 5 * swing, body * hips), gain)}
+    spine = .16 if rig.split else 1.
+    shoulder *= spine
+    weight = .55 if rig.split else 1.
+    body *= weight
+    turns = {rig.body: spin((-5 * low * weight, 5 * swing * weight, body * hips), gain)}
     if "torso" in rig.roles:
-        turns[rig.roles["torso"]] = spin((-7 * low, -6 * swing, shoulder * swing), gain)
+        turns[rig.roles["torso"]] = spin((-7 * low * spine, -6 * swing * spine, shoulder * swing), gain)
     else:
         shoulder = 0
     # Stretch through the chest as the hips brake. Keep the gaze near the target.
     for bone in rig.chest:
-        turns[bone] = spin((-6 * low, -8 * swing, 12 * beat(SWING, tick, .65)), gain)
+        turns[bone] = spin((-6 * low, -8 * swing, 12 * beat(SWING, tick, .65)), gain * spine)
     for role, delay, share in (("neck", .5, .32), ("head", 1, .42)):
         chain = rig.chains[role]
         for i, bone in enumerate(chain):
             s = beat(SWING, tick, delay + .4*i)
-            turns[bone] = spin((5 * low, 3 * s, -share * (body + shoulder + 12 * bool(rig.chest)) * s), gain / len(chain))
+            turns[bone] = spin((5 * low, 3 * s, -share * (body + shoulder + 12 * bool(rig.chest) * spine) * s), gain / len(chain))
     for i, bone in enumerate(rig.whip):
         u = i / max(1, len(rig.whip)-1)
         whip = beat(LASH, tick, 1.6 * u - .9)
+        if rig.upright:
+            # Sweep an upright tail sideways from the base instead of twisting its tip.
+            turns[bone] = spin((-12 * abs(whip), 57 * whip, 14 * whip), gain / len(rig.whip))
+            continue
         turns[bone] = spin((-23 * abs(whip), 12 * whip, 108 * whip), gain / len(rig.whip))
     # A flat blade turns edge-on at the end of a big sweep. Show its broad face.
     for blade in rig.blades:
@@ -80,6 +99,10 @@ def action(rig, tick, gain=1, response=None, rise=0):
     for leaf in rig.leaves:
         wave = beat(LASH, tick, .5)
         turns[leaf] = spin((-12 * low, 25 * wave, 40 * wave), gain)
+    for i, bone in enumerate(rig.crest):
+        u = i / max(1, len(rig.crest)-1)
+        wave = beat(LASH, tick, 1.8 * u - .8)
+        turns[bone] = spin((-18 * abs(wave), 23 * wave, 80 * wave), gain * (.25 if rig.upright else 1.) / len(rig.crest))
     for elbow in rig.elbows:
         side = -1 if "left" in elbow else 1
         follow = beat(LASH, tick, .8)
@@ -92,9 +115,9 @@ def action(rig, tick, gain=1, response=None, rise=0):
         elif "arm" in bone:
             turns[bone] = spin((side * 63 * s, side * 27 * abs(s), 33 * s), gain)
         else:
-            turns[bone] = spin((-8*low, side * 21*low + 12*s, 20*s), gain)
+            turns[bone] = spin((-8*low, side * 21*low + 12*s, 20*s), gain * (.3 if rig.split else 1.))
     travel = .025 if rig.anchor else .09
-    moves = {rig.body: rig.size * gain * Vector((-travel*swing, -travel*low, -.034*low)) + Vector((0, 0, rise))}
+    moves = {rig.body: rig.size * gain * weight * Vector((-travel*swing, -travel*low, -.034*low)) + Vector((0, 0, rise))}
     if rig.stance == "tail":
         # A low wing or a long carried object can hit the ground on another
         # form. Keep the feet still and turn the free trunk around vertical.

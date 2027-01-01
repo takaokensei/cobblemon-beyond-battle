@@ -6,9 +6,11 @@ Read each strip at ticks 0, 17, **24** and 27. Watch the hips unwind before the 
 
 ## Fit
 
-The 21 moves select 433 implemented learners without a special attack clip of their own. The final file contains 188 bipeds, 101 quadrupeds, 68 floating bodies, 57 fliers and 13 serpentine bodies. Forms share one clip. Sampling all 549 included models every half tick gave a maximum slide of 0.1486 block and maximum sink of 0.0613 block. The file takes 3,045,705 bytes.
+The 21 moves select 433 implemented learners without a special attack clip of their own. The final file contains 188 bipeds, 101 quadrupeds, 68 floating bodies, 57 fliers and 13 serpentine bodies. Forms share one clip. Sampling all 549 included models every half tick gave a maximum slide of 0.1486 block and maximum sink of 0.0621 block. The file takes 2,906,596 bytes.
 
 The first two reviews widened the lash, adjusted the wing sweep, kept the blade visible and staggered the chest, arm and elbow. The full review exposed rotation jumps on the return to idle and stiff legs that could not follow the hips. The fitter now uses a short rotation for those joints and reduces travel through the support chain. If a low wing or a carried object still clips the floor, the feet stay still while the free trunk and tail turn.
+
+On 63 quadrupeds the leg joints do not follow the torso. Keeping the chest closer to the forelegs lets the head leaf or upright tail carry the sweep. The maximum drift between the front leg roots and the corresponding points on the torso fell from 0.256 to 0.041 block on Chikorita and from 0.249 to 0.040 on Leafeon.
 
 ## Six exclusions
 
