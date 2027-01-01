@@ -1268,6 +1268,39 @@
       "build": "983bcc33cd00de3a49184de79dcecde7cf626d6e",
       "status": "redo",
       "reason": "Frames 1/14/28/21/26/29/33/41/91/116. No visible effect at target in frames 30\u201356. Try close view for the vocalization."
+    },
+    {
+      "build": "0568cba8f6625d3b81303c0f18779afc4ebb3247",
+      "status": "blocked",
+      "reason": "Frames 1/14/28/21/26/29/33/41/91/116. Close view confirms the head tilt and mouth movement, but no visible effect or response on the target around contact or through frames 30\u201354."
+    }
+  ],
+  "squirtle-haze": [
+    {
+      "build": "983bcc33cd00de3a49184de79dcecde7cf626d6e",
+      "status": "approved",
+      "reason": "Frames 1/14/28/36/41/44/48/56/91/116. White vapor darkens into a spreading black haze before Squirtle turns and recovers."
+    }
+  ],
+  "unown-hiddenpower": [
+    {
+      "build": "983bcc33cd00de3a49184de79dcecde7cf626d6e",
+      "status": "redo",
+      "reason": "Frames 1/14/28/43/48/51/55/63/91/116. Frames 46\u201366 show the blue charge and hit but Unown is nearly invisible edge-on. Shift and tighten."
+    }
+  ],
+  "raticate-hyperfang": [
+    {
+      "build": "983bcc33cd00de3a49184de79dcecde7cf626d6e",
+      "status": "approved",
+      "reason": "Frames 1/14/28/30/35/38/42/50/91/116. Body visible through white particles at contact, paired golden fang marks appear over the hit and clear."
+    }
+  ],
+  "ariados-infestation": [
+    {
+      "build": "0568cba8f6625d3b81303c0f18779afc4ebb3247",
+      "status": "blocked",
+      "reason": "Two disposable clients crashed at Infestation contact age 57, immediately after infestation_targetflyengulf. Cobblemon GradientParticleTinting.getTint:141 reports no gradient nodes. No complete take. Possible mod defect, no gameplay fix here."
     }
   ]
 }

@@ -23,14 +23,14 @@ before another cast. See record.RETAKES for the original history offsets.
 
 ## Current checkpoint
 
-125 of the original 195 are published. 11 are blocked. 58 have no take.
-Hyper Beam is an additional replacement. The 126 PR clips occupy 48,530,462 bytes,
-averaging 385,162 bytes. Four unregistered concepts remain outside the queue.
+127 of the original 195 are published. 13 are blocked. 54 have no take.
+Hyper Beam is an additional replacement. The 128 PR clips occupy 49,396,119 bytes,
+averaging 385,907 bytes. Four unregistered concepts remain outside the queue.
 
-Next eligible keys including replacements: charmander-growl, squirtle-haze, unown-hiddenpower, raticate-hyperfang.
+Next eligible keys including replacements: unown-hiddenpower, alakazam-kinesis, cyndaquil-lavaplume, treecko-leafage.
 Use explicit keys for published replacements. The missing plan skips pending and
-exhausted pairs. Pending retries: charmander-growl.
-All current blocks: greninja-watershuriken, dragonite-dracometeor, tinkaton-playrough, weavile-iceshard, sableye-leer, machoke-seismictoss, furret-quickattack, clefairy-pound, grimmsnarl-playrough, walrein-icefang, greninja-doubleteam.
+exhausted pairs. Pending retries: unown-hiddenpower.
+All current blocks: greninja-watershuriken, dragonite-dracometeor, tinkaton-playrough, weavile-iceshard, sableye-leer, machoke-seismictoss, furret-quickattack, clefairy-pound, grimmsnarl-playrough, walrein-icefang, greninja-doubleteam, charmander-growl, ariados-infestation.
 Detailed per-take evidence and revision IDs are in [reviews.json](reviews.json).
 
 Greninja Water Shuriken is blocked because the hand and tongue cross the
@@ -40,6 +40,10 @@ defect. The full 200-frame take shows damage at 84, before landing around
 Zapdos Thunder passed under the revised edge rule. The original authorizations
 were three new attempts per published camera case and one additional take
 for each of the three previous blocks. Do not reset those budgets again.
+
+Two Infestation runs at 0568cba crashed in Cobblemon GradientParticleTinting.getTint
+at contact age 57. Blocked as a possible mod issue. Earlier completed takes were
+recovered. Alakazam and Cyndaquil had not started and lost no attempts.
 
 The stalled Machoke take at 82e3ac1 is excluded. The final screenshot preceded the end of the order during a 6,329 ms server stall.
 

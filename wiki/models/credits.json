@@ -1631,5 +1631,25 @@
     "license": "Game footage. Original asset rights retained. Check individual permissions before reuse.",
     "source": "https://modrinth.com/mod/cobblemon/version/PdOzYHKU",
     "changes": "Disposable Minecraft 1.21.1 client, real G order against a stationary 100 HP husk. Silent 960x540 H.264, CRF 23, 20 fps."
+  },
+  {
+    "files": [
+      "public/clips/raticate-hyperfang.mp4"
+    ],
+    "author": "Beyond Battle project, Cobblemon contributors and game asset owners",
+    "version": "Beyond Battle 1.0.0, commit 983bcc33cd00de3a49184de79dcecde7cf626d6e, Cobblemon 1.8.4",
+    "license": "Game footage. Original asset rights retained. Check individual permissions before reuse.",
+    "source": "https://modrinth.com/mod/cobblemon/version/PdOzYHKU",
+    "changes": "Disposable Minecraft 1.21.1 client, real G order against a stationary 100 HP husk. Silent 960x540 H.264, CRF 23, 20 fps."
+  },
+  {
+    "files": [
+      "public/clips/squirtle-haze.mp4"
+    ],
+    "author": "Beyond Battle project, Cobblemon contributors and game asset owners",
+    "version": "Beyond Battle 1.0.0, commit 983bcc33cd00de3a49184de79dcecde7cf626d6e, Cobblemon 1.8.4",
+    "license": "Game footage. Original asset rights retained. Check individual permissions before reuse.",
+    "source": "https://modrinth.com/mod/cobblemon/version/PdOzYHKU",
+    "changes": "Disposable Minecraft 1.21.1 client, real G order against a stationary 100 HP husk. Silent 960x540 H.264, CRF 23, 20 fps."
   }
 ]

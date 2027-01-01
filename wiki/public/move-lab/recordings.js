@@ -128,5 +128,7 @@ const recordings = {
   "lapras-frostbreath": "lapras-frostbreath",
   "lopunny-frustration": "lopunny-frustration",
   "pikachu-thunderbolt": "pikachu-thunderbolt",
-  "treecko-gigadrain": "treecko-gigadrain"
+  "treecko-gigadrain": "treecko-gigadrain",
+  "raticate-hyperfang": "raticate-hyperfang",
+  "squirtle-haze": "squirtle-haze"
 };
