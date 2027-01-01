@@ -5,6 +5,7 @@ shoulder or chest impact on HIT (tick 24 / 1.2 s), recoil off the blow and settl
 Change HIT to re-bake other impact times; every curve before HIT scales with it.
 """
 import json
+import math
 import re
 import subprocess
 import sys
@@ -37,6 +38,8 @@ from bite import (
 # Impact tick (24 = 1.20 s at 20 FPS). Pre-hit keys scale with HIT so other timings can be re-baked cleanly.
 HIT = 24
 END = HIT + 22
+TWITCH = 0.08  # Same, for a corner that jumps away and back in a single tick.
+SNAP = 0.06  # Most that any corner may move per half tick while the body settles, in heights.
 MOVES = set(
     "suckerpunch pursuit frustration horndrill tackle flamecharge flamewheel "
     "aerialace quickattack playrough return hornattack".split()
@@ -458,7 +461,9 @@ def ram(rig, t, scale=1.0, rise=0.0):
         side = -1 if "left" in n else 1
         if "wing" in n:
             # Negative side*roll lifts wings UP; keep gather roll lifted too so ground-idle wingtips stay above floor.
-            wing_roll = side * (-14.0 - 20.0 * abs(limb_v)) if limb_v < 0 else side * (-10.0 * limb_v)
+            # The clearance fades in and out with the sweep. A constant would snap off at rest.
+            clear = 14.0 * min(1.0, 4.0 * abs(limb_v))
+            wing_roll = side * (-clear - 20.0 * abs(limb_v)) if limb_v < 0 else side * (-10.0 * limb_v)
             turns[n] = spin((-12.0 * limb_v, wing_roll, side * 36.0 * limb_v), scale)
             if n in rig.limb_subs:
                 sub_roll = side * (-14.0 * abs(limb_sub_v))
@@ -561,58 +566,94 @@ def _wrap180(a):
     return (a + 180.0) % 360.0 - 180.0
 
 
-def _unwrap_rotation(channel, base_angles):
-    """Keep XYZ Euler deltas on one zero-winding branch that begins and ends cleanly at [0, 0, 0]."""
+def _unwrap_rotation(channel, base_angles, power):
+    """Write every pose with the angles that make the whole track shortest, from rest and back to rest.
+
+    The same pose has two sets of XYZ angles and any number of full turns. Choosing tick by tick can end half a turn
+    away from [0, 0, 0] and snap back on the last tick, so this looks at all the ticks together.
+    A higher power prefers many small steps over one large one."""
     items = [(t, list(v)) for t, v in channel.items()]
     if len(items) <= 2:
         return channel
     bx, by, bz = base_angles
 
-    def solve_branch(anchor_weight):
-        prev = [0.0, 0.0, 0.0]
-        out = [items[0]]
-        for idx in range(1, len(items) - 1):
-            t, (dx, dy, dz) = items[idx]
-            ax, ay, az = bx + dx, by + dy, bz + dz
-            # Both (ax, ay, az) and (ax+180, 180-ay, az+180) yield the exact same XYZ rotation matrix.
-            candidates = (
-                (dx, dy, dz),
-                (ax + 180.0 - bx, 180.0 - ay - by, az + 180.0 - bz),
-            )
-            best = None
-            for cx, cy, cz in candidates:
-                for mode in (0, 1):
-                    if mode == 0:
-                        cand = [
-                            prev[0] + _wrap180(cx - prev[0]),
-                            prev[1] + _wrap180(cy - prev[1]),
-                            prev[2] + _wrap180(cz - prev[2]),
-                        ]
-                    else:
-                        cand = [_wrap180(cx), _wrap180(cy), _wrap180(cz)]
-                    score = sum((a - b) ** 2 for a, b in zip(cand, prev)) + anchor_weight * sum(a * a for a in cand)
-                    if best is None or score < best[0]:
-                        best = score, cand
-            prev = best[1]
-            out.append((t, prev))
-        out.append(items[-1])
-        return out
+    def options(d):
+        dx, dy, dz = d
+        # (x, y, z) and (x+180, 180-y, z+180) give the same rotation matrix.
+        twins = (dx, dy, dz), (dx + 180.0, 180.0 - 2.0 * by - dy, dz + 180.0)
+        near = [[_wrap180(a) for a in twin] for twin in twins]
+        return [
+            (x + i, y + j, z + k)
+            for x, y, z in near
+            for i in (-360.0, 0.0, 360.0)
+            for j in (-360.0, 0.0, 360.0)
+            for k in (-360.0, 0.0, 360.0)
+            if max(abs(x + i), abs(y + j), abs(z + k)) <= 270.0
+        ]
 
-    fixed = solve_branch(0.04)
-    # If any axis wound up by ±360° and would snap on the final half-tick, re-solve anchored to rest [0, 0, 0].
-    if any(abs(a) > 180.0 for a in fixed[-2][1]):
-        fixed = solve_branch(0.6)
-    return dict(fixed)
+    rest = (0.0, 0.0, 0.0)
+    layers = [[rest], *(options(v) for _, v in items[1:-1]), [rest]]
+    cost, back = [0.0], []
+    for before, now in zip(layers, layers[1:]):
+        fresh, origin = [], []
+        for b in now:
+            step, k = min((c + sum(abs(x - y) ** power for x, y in zip(a, b)), k) for k, (a, c) in enumerate(zip(before, cost)))
+            fresh.append(step)
+            origin.append(k)
+        cost = fresh
+        back.append(origin)
+    path, k = [], 0
+    for layer, origin in zip(reversed(layers[1:]), reversed(back)):
+        path.append(list(layer[k]))
+        k = origin[k]
+    return {t: v for (t, _), v in zip(items, [list(rest), *reversed(path)])}
 
 
-def compact_ram(clip, rig=None, rot_slack=1.5, pos_slack=0.10):
+def calm_legs(rig, clip):
+    """The leg solver can find another knee for a single tick. Pass through that tick between its neighbors."""
+    bones = dict(clip["bones"])
+    for tip, chain, _, _ in rig.stand:
+        limb = [n for n in (*chain, tip) if bones.get(n, {}).get("rotation")]
+        turns = {
+            n: [
+                rig.p._euler([a + b for a, b in zip(rig.still[n][2], v)]).to_quaternion()
+                for v in bones[n]["rotation"].values()
+            ]
+            for n in limb
+        }
+        ticks = min(map(len, turns.values()), default=0)
+        odd = set()
+        for _ in range(3):
+            for t in range(1, ticks - 1):
+                middles = {n: q[t - 1].slerp(q[t + 1], 0.5) for n, q in turns.items()}
+                if any(
+                    _apart(q[t], middles[n]) > max(18.0, _apart(q[t - 1], q[t + 1])) for n, q in turns.items()
+                ):
+                    odd.add(t)
+                    for n, q in turns.items():
+                        q[t] = middles[n]
+        for n in limb if odd else ():
+            angles = {}
+            for t, ((stamp, old), q) in enumerate(zip(bones[n]["rotation"].items(), turns[n])):
+                base = rig.still[n][2]
+                angles[stamp] = [math.degrees(a) - b for a, b in zip(q.to_euler("XYZ"), base)] if t in odd else old
+            bones[n] = dict(bones[n], rotation=angles)
+    return dict(clip, bones=bones)
+
+
+def _apart(a, b):
+    """Degrees between two rotations."""
+    return math.degrees(2 * math.acos(min(1.0, abs(a.dot(b)))))
+
+
+def compact_ram(clip, rig=None, rot_slack=1.5, pos_slack=0.10, power=2):
     """Compact Bedrock tracks so 700+ ram species fit well under the 4 MB asset budget."""
     bones = {}
     for name, tracks in clip["bones"].items():
         small = {}
         for kind, channel in tracks.items():
             if kind == "rotation" and rig is not None and name in rig.still:
-                channel = _unwrap_rotation(channel, rig.still[name][2])
+                channel = _unwrap_rotation(channel, rig.still[name][2], power)
             peak = max(abs(x) for v in channel.values() for x in v)
             if kind == "rotation" and peak > 0.35:
                 small[kind] = _thin_ram(channel, rot_slack, 1)
@@ -628,13 +669,14 @@ def bake(rig):
     solve.action = lambda r, t, *_args, **_named: ram(r, t)
     solve.corrected = fitted
     clip, least = solve.bake(rig, 0, True)
-    return compact_ram(clip, rig), least
+    return clip, least
 
 
 def check(rig, clip):
     """Read the exported clip back, including half-ticks between keys."""
     worst = [0.0, 0.0, 0.0]
     jump, before = 0.0, None
+    snap, outline = 0.0, None
     for i in range(2 * END + 1):
         rig.plants = steps(rig, i / 2, 1.0)
         state = rig.playback(clip["bones"], i / 2 / FPS)
@@ -643,7 +685,29 @@ def check(rig, clip):
         if before is not None:
             jump = max(jump, (head - before).length / rig.height)
         before = head
-    return dict(zip(("miss", "sink", "overlap"), (round(x, 3) for x in worst)), jump=round(jump, 3))
+        # Every corner has to settle. The head alone can hide a wing or a toe that snaps into place.
+        if i / 2 >= END - 4:
+            points = [v for _, v, _ in rig.points(state)]
+            if outline:
+                snap = max(snap, max((a - b).length for a, b in zip(points, outline)) / rig.height)
+            outline = points
+    return dict(
+        zip(("miss", "sink", "overlap"), (round(x, 3) for x in worst)), jump=round(jump, 3), snap=round(snap, 3)
+    )
+
+
+def twitch(rig, clip):
+    """How far a corner leaves its path for a single tick and comes back, in heights."""
+    frames = [[v for _, v, _ in rig.points(rig.playback(clip["bones"], t / FPS))] for t in range(END + 1)]
+    return max(
+        min((b - a).length, (b - c).length) - (c - a).length
+        for before, now, after in zip(frames, frames[1:], frames[2:])
+        for a, b, c in zip(before, now, after)
+    ) / rig.height
+
+
+def settled(found):
+    return passes(found) and found["snap"] <= SNAP
 
 
 def build(row):
@@ -656,9 +720,29 @@ def build(row):
                 rig = load(folder, models[0], family)
                 prepare_ram(rig)
             rig.pride = pride
-            clip, least = bake(rig)
+            raw, least = bake(rig)
+            # Keep more keys only on the bodies that need them.
+            tried = None
+            smooth = calm_legs(rig, raw)
+            for source, *options in (
+                (smooth, 1.6, 0.11),
+                (smooth, 0.4, 0.04),
+                (raw, 1.6, 0.11),
+                (raw, 1.6, 0.11, 4),
+                (raw, 0.4, 0.04),
+                (raw, 0.4, 0.04, 1),
+            ):
+                clip = compact_ram(source, rig, *options)
+                result = check(rig, clip)
+                result["twitch"] = round(twitch(rig, clip), 3)
+                fits = not settled(result), max(0.0, result["twitch"] - TWITCH)
+                if tried is None or fits < tried[0]:
+                    tried = fits, clip, result
+                if not any(fits):
+                    break
+            _, clip, result = tried
             found = dict(
-                check(rig, clip),
+                result,
                 least=round(least, 2),
                 pride=pride,
                 family=family,
@@ -677,7 +761,7 @@ def build(row):
             except PROBLEMS as e:
                 found["others"][model] = {"error": f"{type(e).__name__}: {e}"}
         rank = (
-            not passes(found),
+            not settled(found),
             round(
                 sum(
                     max(0.0, o["sink"] - 1 / 16) + max(0.0, o["miss"] - 0.15)
@@ -686,6 +770,7 @@ def build(row):
                 ),
                 3,
             ),
+            max(0.0, found["twitch"] - TWITCH),
         )
         if best is None or rank < best[0]:
             best = rank, clip, found
@@ -746,7 +831,7 @@ def main():
 
     clips, report = {}, {}
     for name, clip, found in done:
-        good = clip is not None and passes(found)
+        good = clip is not None and settled(found)
         print("" if good else "LEFT OUT", name, found, flush=True)
         report[name] = found
         if good:
