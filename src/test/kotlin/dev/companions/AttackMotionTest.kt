@@ -41,6 +41,53 @@ class AttackMotionTest {
             AttackMotion.candidates(setOf("crunch", "physical"), "tyranitar", true, "crunch").first())
     }
 
+    @Test fun everyKindOfMovePlaysTheMotionOfTheBodyAtItsOwnTick() {
+        fun names(move: String, species: String, contact: Boolean, vararg asked: String) =
+            AttackMotion.candidates(linkedSetOf(*asked), species, contact, move).toList()
+        // A clip of the species for the asked category comes first, then ours, and the cry after it.
+        val powder = names("sleeppowder", "ivysaur", false, "sleeppowder", "powder", "status", "cry")
+        val ours = "companions_fling:animation.companions_fling.ivysaur_at25"
+        assertTrue(powder.indexOf("ivysaur:animation.ivysaur.status") in 0 until powder.indexOf(ours))
+        assertTrue(powder.indexOf(ours) < powder.indexOf("cry"))
+        val tackle = names("tackle", "rattata", true, "tackle", "physical")
+        assertEquals("companions_ram:animation.companions_ram.rattata_at25",
+            tackle[tackle.indexOf("rattata:animation.rattata.physical") + 1])
+        // The clip without a suffix is the one that already hits at the tick of the move.
+        assertTrue("companions_ram:animation.companions_ram.rattata" in names("frustration", "rattata", true, "physical"))
+        assertEquals(SharedMotion(SharedKind.BREATH, Timing.EMIT, Timing.FIRE_TICKS), SharedMotion.of("flamethrower"))
+        // Growl is the cry itself, and these three have a show of their own.
+        for (move in listOf("growl", "surf", "waterfall", "withdraw")) assertEquals(null, SharedMotion.of(move))
+    }
+
+    @Test fun everySharedMotionNamesAMoveAndLeavesTheBodyTimeToMove() {
+        val known = dev.companions.action.MoveCatalog.all().map { it.id }.toSet()
+        for ((move, motion) in SharedMotion.all) {
+            assertTrue(move in known, "$move is not a move of the mod")
+            assertTrue(motion.tick in 6..36, "$move at ${motion.tick}")
+        }
+        // Amnesia has no body step in Cobblemon, and Cut mows the grass.
+        assertEquals(setOf("growl", "surf", "waterfall", "withdraw", "amnesia", "cut"), known - SharedMotion.all.keys)
+    }
+
+    @Test fun sharedClipsStartAndEndAtRest() {
+        for (kind in SharedKind.entries) {
+            val path = "/assets/companions/bedrock/animations/${kind.group}.animation.json"
+            val clips = checkNotNull(javaClass.getResourceAsStream(path)).reader().use {
+                com.google.gson.JsonParser.parseReader(it).asJsonObject.getAsJsonObject("animations")
+            }
+            assertTrue(clips.size() > 200 && clips.size() == kind.species.size, "$kind has ${clips.size()}")
+            for ((name, clip) in clips.entrySet()) for ((bone, tracks) in clip.asJsonObject.getAsJsonObject("bones").entrySet()) {
+                for ((channel, track) in tracks.asJsonObject.entrySet()) {
+                    val rest = if (channel == "scale") 1.0 else 0.0
+                    val keys = track.asJsonObject.entrySet().sortedBy { it.key.toDouble() }
+                    for (edge in listOf(keys.first(), keys.last())) {
+                        assertTrue(edge.value.asJsonArray.all { kotlin.math.abs(it.asDouble - rest) < 0.02 }, "$name $bone $channel ${edge.key}")
+                    }
+                }
+            }
+        }
+    }
+
     @Test fun sharedBitesCloseWithTheHitAndEndAtRest() {
         val path = "/assets/companions/bedrock/animations/companions_bite.animation.json"
         val clips = checkNotNull(javaClass.getResourceAsStream(path)).reader().use {

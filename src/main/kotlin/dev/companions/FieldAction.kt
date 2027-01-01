@@ -83,6 +83,19 @@ object RangePolicy {
     val PARTNER_CONTROL_RANGE: Double get() = ServerSettings.now.partnerControlBlocks
     const val BLOCK_PARALLAX_TOLERANCE = 0.9
 
+    /** Distance between two centers at which a body that lunges reaches the other. The lunge follows the width. */
+    fun touch(partnerWidth: Double, targetWidth: Double, move: String = "", scale: Double = 1.0): Double {
+        val lunge = (partnerWidth * 0.55).coerceIn(0.45, 1.2)
+        val carried = CARRIED[move]?.let { it / 16 * scale } ?: 0.0
+        return (partnerWidth + targetWidth) / 2 + if (carried > 0) carried + lunge / 2 else lunge
+    }
+
+    /** Model pixels that Cobblemon itself moves the whole body forward in these moves, on top of the attack clip. */
+    private val CARRIED = mapOf(
+        "tackle" to 12.5, "suckerpunch" to 12.5, "quickattack" to 40.0, "flamecharge" to 25.0, "flamewheel" to 45.0,
+        "seismictoss" to 30.0, "aerialace" to 7.0,
+    )
+
     fun classify(
         partnerToTarget: Double,
         trainerToPartner: Double,

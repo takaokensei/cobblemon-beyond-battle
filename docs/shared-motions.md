@@ -2,6 +2,12 @@
 
 One performance, written once as curves and fitted to every body. The bite works like this on [245 species](experiments/body-bite/README.md). This page is the brief for the other kinds of attack. One agent takes one kind, and no two agents change the same file.
 
+## In the game
+
+All seven kinds play since #28. `SharedMotion.kt` says which move uses which kind and at which tick after the start it hits or lets go. The files hold one clip for each body. When a move needs another tick, the server asks for `<clip>_at<tick>` and the client speeds up or slows down the wind-up (`RetimedClips.kt`). A clip of the species itself, from us or from Cobblemon, comes first. 59 older clips for one species left the game because the shared motion looked better, and [an archive](experiments/first-strikes/README.md) keeps them. Growl keeps the cry, and Amnesia has no body step.
+
+The table below is the brief of the six PRs. The ticks in the game differ for moves in which the first event is only a charge.
+
 ## The kinds
 
 The number is the second in which the blow lands or the shot leaves.
@@ -32,7 +38,7 @@ Only these, with your kind in place of `<kind>`:
 - `src/main/resources/assets/companions/bedrock/animations/companions_<kind>.animation.json`, with clips named `animation.companions_<kind>.<species>`
 - `docs/experiments/shared-<kind>/`, with a short README, one sheet and one video
 
-Do not change `bite.py`, `anatomy.py`, `solve.py`, `charge_rig.py`, `AttackMotion.kt`, the wiki or the changelog. If one of them blocks you, write what you need in the PR and work around it in your own file. The names of the six files are already registered in the wiki build. **The game does not play your clips yet.** The reviewer connects all kinds at once, films them in the client, fits the other times and adds them to the wiki.
+Do not change `bite.py`, `anatomy.py`, `solve.py`, `charge_rig.py`, `AttackMotion.kt`, the wiki or the changelog. If one of them blocks you, write what you need in the PR and work around it in your own file. The names of the six files are already registered in the wiki build. The reviewer connects new kinds in the game.
 
 ## How
 

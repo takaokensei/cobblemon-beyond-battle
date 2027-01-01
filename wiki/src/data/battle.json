@@ -224,17 +224,6 @@
     "species": "data/cobblemon/species/generation1/rhyhorn.json",
     "track": "battle_status"
   },
-  "hyperfang": {
-    "animation": "assets/cobblemon/bedrock/pokemon/animations/0020_raticate/raticate.animation.json",
-    "choice": "cry",
-    "clip": "animation.raticate.cry",
-    "id": "raticate",
-    "kind": "generic",
-    "learned": "16:hyperfang",
-    "socket": "mouth",
-    "species": "data/cobblemon/species/generation1/raticate.json",
-    "track": "battle_cry"
-  },
   "iceshard": {
     "animation": "assets/cobblemon/bedrock/pokemon/animations/0131_lapras/lapras.animation.json",
     "choice": "status",
@@ -410,15 +399,6 @@
     "socket": "mouth",
     "species": "data/cobblemon/species/generation1/clefairy.json",
     "track": "battle_cry"
-  },
-  "poisonfang": {
-    "clip": "anticipation",
-    "id": "arbok",
-    "kind": "procedural",
-    "learned": "egg:poisonfang",
-    "socket": "mouth",
-    "species": "data/cobblemon/species/generation1/arbok.json",
-    "track": "anticipation"
   },
   "poisongas": {
     "clip": "anticipation",
@@ -615,15 +595,15 @@
     "track": "anticipation"
   },
   "suckerpunch": {
-    "animation": "assets/cobblemon/bedrock/pokemon/animations/0075_graveler/graveler.animation.json",
-    "choice": "physical",
-    "clip": "animation.graveler.physical",
-    "id": "graveler",
+    "animation": "assets/cobblemon/bedrock/pokemon/animations/0115_kangaskhan/kangaskhan.animation.json",
+    "choice": "cry",
+    "clip": "animation.kangaskhan.cry",
+    "id": "kangaskhan",
     "kind": "generic",
-    "learned": "tm:suckerpunch",
-    "socket": "head",
-    "species": "data/cobblemon/species/generation1/graveler.json",
-    "track": "battle_physical"
+    "learned": "28:suckerpunch",
+    "socket": "mouth",
+    "species": "data/cobblemon/species/generation1/kangaskhan.json",
+    "track": "battle_cry"
   },
   "supersonic": {
     "animation": "assets/cobblemon/bedrock/pokemon/animations/0149_dragonite/dragonite.animation.json",

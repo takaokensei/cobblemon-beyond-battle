@@ -8,12 +8,14 @@ pin = json.loads(Path('../reference/test-deps.json').read_text())['main'][jar.na
 with jar.open('rb') as stream:
     assert hashlib.file_digest(stream, 'sha512').hexdigest() == pin['sha512']
 z = zipfile.ZipFile(jar)
-moves = json.loads(subprocess.check_output(['node','--input-type=module','-e',
-    "import {moves} from './src/data/mod.mjs';console.log(JSON.stringify(moves))"]))
+# The demo links to a row of the species page, so it needs a listed species.
+moves, listed = json.loads(subprocess.check_output(['node','--input-type=module','-e',
+    "import {moves,species} from './src/data/mod.mjs';console.log(JSON.stringify([moves,species.map(s=>s.id)]))"]))
 effects = json.loads(Path('src/data/moves-index.json').read_text())
 data = {}
 for path in sorted(Path('public/previews').glob('*.glb')):
     name = path.stem
+    if name not in listed: continue
     species = next((k for k in z.namelist() if k.startswith('data/cobblemon/species/') and k.endswith('/'+name+'.json')), None)
     if not species: continue
     # Do not conflate a regional form's moves with the default model.

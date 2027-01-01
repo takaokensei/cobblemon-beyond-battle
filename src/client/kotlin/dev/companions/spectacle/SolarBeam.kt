@@ -169,7 +169,8 @@ private class Ray(val actor: PokemonEntity, val level: ClientLevel) {
         if (clip == null) {
             val current = actor.delegate as? PosableState
             if (current?.currentModel != null) {
-                val animation = BedrockAnimationRepository.tryGetAnimation("companions_solar", "animation.companions_solar.solarbeam")
+                val animation = RetimedClips.of(spec.id, actor.pokemon.species.showdownId())
+                    ?: BedrockAnimationRepository.tryGetAnimation("companions_solar", "animation.companions_solar.solarbeam")
                 if (animation != null) {
                     val active = BedrockActiveAnimation(animation)
                     current.addActiveAnimation(active)

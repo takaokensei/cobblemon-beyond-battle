@@ -3,6 +3,9 @@
 ## Unreleased
 
 - **One bite, 245 bodies.** Bite, Crunch, Hyper Fang, Super Fang and the Fire, Ice, Thunder and Poison Fang now play a real lunge and snap, fitted to the legs, neck and mouth of each Pokémon. Most of them only played their cry or a generic push before. See each one on the [moves page](https://takaokensei.github.io/cobblemon-beyond-battle/moves/).
+- **Six more motions for every body.** Rams, strikes, slams, breaths, throws and casts are now real gestures, fitted to the legs, arms, wings, tail and mouth of up to 777 Pokémon. Each one hits or lets go at the moment of its move. Before, most Pokémon only played their cry or a generic push.
+- **Contact moves make contact.** A partner walks up to its target and stops where its own body reaches it. Before, a small one could hit from three blocks away.
+- 59 older attacks made for one species gave way to these motions. The best ones stay, such as the finger shot of Inteleon and the stomp of Ponyta.
 - An attack keeps its animation when the partner stops after a run.
 
 ## 1.0.0

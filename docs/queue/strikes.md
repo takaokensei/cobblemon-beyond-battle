@@ -1,5 +1,7 @@
 # Strike bodies
 
+> Closed. Attacks now use the [shared motions](../shared-motions.md), and 59 of these clips moved to [the archive](../experiments/first-strikes/README.md). The paths of their scripts below are the old ones.
+
 For a fast, cheap model. One agent takes one row. Read [the queue rules](README.md) first.
 
 Many moves already have Cobblemon's particles and sound, but the species uses a generic body for them. Here one species gets its own body for one move: it gathers, strikes and recovers. The game shows it when the player gives the order with G, and when the partner defends its trainer.
