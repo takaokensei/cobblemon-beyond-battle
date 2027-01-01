@@ -115,7 +115,7 @@ def bake(actor, track, original=None):
     stem = 'companions_' + ('habit_' if track == 'habit' else '') + actor.name
     if track == SHARED:
         clip = BITES["animation.companions_bite." + actor.name]
-    elif original is None and SHARED_MOVES["shown"].get(actor.name) == track:
+    elif original is None and track in SHARED_MOVES["shown"].get(actor.name, "").split():
         clip = shared_clip(actor, track)
     elif original is None:
         clips = json.loads((SOURCE / (stem + '.animation.json')).read_text())['animations']

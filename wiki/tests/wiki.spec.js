@@ -53,10 +53,10 @@ test.describe('Guides', () => {
   test('mobile species and filters', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 740 });
     await page.goto('species/');
-    await page.locator('.finder input[type=search]').fill(' AMPHAROS ');
+    await page.locator('.finder input[type=search]').fill(' BLAZIKEN ');
     await page.locator('[name=charge]').check();
-    await expect(page.locator('#species-ampharos')).toBeVisible();
-    await expect(page.locator('#species-ampharos [data-label="Charge"] a')).toHaveText(['Yes','Release']);
+    await expect(page.locator('#species-blaziken')).toBeVisible();
+    await expect(page.locator('#species-blaziken [data-label="Charge"] a')).toHaveText(['Yes','Release']);
     expect(await page.locator('.catalog').evaluate((t) => t.scrollWidth <= t.clientWidth)).toBeTruthy();
     await page.locator('[name=attack]').check();
     await expect(page.locator('output')).toContainText('0 species');
@@ -548,7 +548,7 @@ test('catalog fallbacks keep mobile and wide layouts without JavaScript or WebGL
 test('single clip title and keyboard picker keep focus inside the viewer',async({page})=>{
   await page.goto('species/');
   const dialog=page.locator('dialog.preview');
-  await page.locator('#species-bayleef [data-track=razorleaf]').click();
+  await page.locator('#species-leafeon [data-track=razorleaf]').click();
   await expect(dialog.locator('[data-single]')).toHaveText('Razor Leaf');
   await expect(dialog.locator('[data-pick]')).toBeHidden();
   await expect(dialog.locator('canvas')).toHaveAttribute('data-family','leaves');
@@ -760,7 +760,7 @@ test('effect-only studies render without fetching a species rig',async({page})=>
   page.on('request',r=>{if(r.url().endsWith('.glb'))rigs.push(r.url())});
   await page.route('https://cdn.modrinth.com/**',r=>r.abort());
   await page.goto('pt-br/moves/');
-  for(const name of ['solarbeam','fireblast','tailwhip','growl']){
+  for(const name of ['amnesia','withdraw','growl']){
     await page.locator('#move-'+name+' summary').click();
     await page.locator('#move-'+name+' .study').click();
     const canvas=page.locator('dialog canvas');

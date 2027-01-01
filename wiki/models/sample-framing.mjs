@@ -31,7 +31,7 @@ function entry(data,key){
 const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 for(const {id:name,type} of moves){
   if(!selected.has(name))continue;
-  const m=index[name],demo=battle[name];
+  const m=index[name],demo=m.effectOnly ? battle[name] : undefined;
   const actors=demo?[demo]:previews.filter(p=>p.track===name);
   for(const {id} of actors){
     const raw=readFileSync('public/previews/'+id+'.glb');

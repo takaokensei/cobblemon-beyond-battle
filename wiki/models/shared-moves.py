@@ -27,9 +27,10 @@ for name, *_, known in learners(None, None):
         if move in moves and name in clips[moves[move]['kind']]:
             count[move] += 1
 path = Path('src/data/shared-moves.json')
-# The bodies whose preview model shows the shared motion of one move. This list is written by hand.
+# The bodies whose preview model shows the shared motion of some moves. This list is written by hand.
+# Choose bodies without a `physical` or `special` clip from Cobblemon, because the game plays that one first.
 shown = json.loads(path.read_text())['shown']
-for name, move in shown.items():
+for name, move in ((n, m) for n, names in shown.items() for m in names.split()):
     assert name in clips[moves[move]['kind']], name
 for name, info in moves.items():
     info['count'] = count[name]

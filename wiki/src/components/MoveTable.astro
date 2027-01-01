@@ -9,7 +9,7 @@ import Type from './Type.astro';
 import Finder from './Finder.astro';
 const pt = Astro.locals.starlightRoute.locale === 'pt-br';
 const kinds: Record<string, string[]> = {
-  ram: ['charge', 'Investida', 'a'], strike: ['strike', 'Golpe', 'o'], slam: ['slam', 'Impacto no chão', 'o'],
+  bite: ['bite', 'Mordida', 'a'], ram: ['charge', 'Investida', 'a'], strike: ['strike', 'Golpe', 'o'], slam: ['slam', 'Impacto no chão', 'o'],
   breath: ['breath', 'Sopro', 'o'], fling: ['throw', 'Arremesso', 'o'], cast: ['cast', 'Concentração', 'a'],
 };
 ---
@@ -32,13 +32,13 @@ const kinds: Record<string, string[]> = {
   <tbody>
     {moves.map((move) => {
       const biters = sharedBites.filter((one) => one.moves.includes(move.id));
-      // The game plays the shared bite there, not the gesture that Cobblemon uses in battle.
-      const demo = biters.length ? undefined : battle[move.id as keyof typeof battle];
-      const learner = demo && species.find(one=>one.id===demo.id);
       const all = species.filter((one) => one.moves.includes(move.name));
       const actors = all.filter((one) => !isShared(one.id, move.id));
       const fitted = all.filter((one) => isShared(one.id, move.id));
       const shared = motion(move.id);
+      // The game plays the shared motion there, not the gesture that Cobblemon uses in battle.
+      const demo = biters.length || fitted.length ? undefined : battle[move.id as keyof typeof battle];
+      const learner = demo && species.find(one=>one.id===demo.id);
       return (
         <tr
           id={'move-' + move.id}
@@ -94,7 +94,7 @@ const kinds: Record<string, string[]> = {
                   ))}
                 </p>
               )}
-              {shared && shared.kind !== 'bite' && shared.count > 0 && (
+              {shared && !biters.length && shared.count > 0 && (
                 <p>
                   {pt
                     ? `${kinds[shared.kind][1]} adaptad${kinds[shared.kind][2]} a cada corpo · ${shared.count} Pokémon`
