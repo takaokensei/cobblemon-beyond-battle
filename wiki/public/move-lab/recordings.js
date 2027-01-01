@@ -105,5 +105,7 @@ const recordings = {
   "incineroar-firefang": "incineroar-firefang",
   "toxtricity-thundershock": "toxtricity-thundershock",
   "froslass-icywind": "froslass-icywind",
-  "venomoth-psybeam": "venomoth-psybeam"
+  "venomoth-psybeam": "venomoth-psybeam",
+  "galvantula-stringshot": "galvantula-stringshot",
+  "vikavolt-thunderbolt": "vikavolt-thunderbolt"
 };
