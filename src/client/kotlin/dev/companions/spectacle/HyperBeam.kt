@@ -163,6 +163,7 @@ object HyperBeam {
             val species = actor.pokemon.species.showdownId()
             val group = "companions_$species"
             val own = BedrockAnimationRepository.tryGetAnimation(group, "animation.$group.${spec.id}")
+                ?: RetimedClips.of(spec.id, species)
             // All generic ranged clips peak at 0.30 s and last 0.80 s. Align that peak with contact.
             val age = if (own != null) elapsed else elapsed - (spec.contactOffsetFromCharge - 6)
             if (own == null && (age < 0 || age >= 16)) return

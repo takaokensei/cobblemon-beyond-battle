@@ -49,6 +49,9 @@ internal class Session(
 ) {
     companion object {
         private const val TALL_PITCH = 12f
+
+        /** A partner in range spends at most this long to get closer before a contact move. */
+        private const val CLOSER_TICKS = 40
         const val STOP_DONE = "fim"
         const val STOP_CANCELED = "cancelado"
 
@@ -313,6 +316,17 @@ internal class Session(
         }
     }
 
+    /** Where the body of a contact move touches the target. Attack clips move it forward by about this gap. */
+    private fun touch(): Double? {
+        if (spec.mechanism != MoveMechanism.CONTACT || partner == null || victim == null || mounted) return null
+        return RangePolicy.touch(partner.bbWidth.toDouble(), victim.bbWidth.toDouble()).coerceAtMost(spec.maxRange)
+    }
+
+    private fun stepsCloser(): Boolean {
+        val near = touch() ?: return false
+        return end.subtract(source.position()).horizontalDistance() > near + 0.3
+    }
+
     private fun pickApproachPoint(blockedByTrainer: Boolean): Vec3 {
         val toTarget = end.subtract(source.position()).let { Vec3(it.x, 0.0, it.z) }
         val horizDir = if (toTarget.lengthSqr() > 1e-4) toTarget.normalize() else Vec3(0.0, 0.0, 1.0)
@@ -339,7 +353,7 @@ internal class Session(
         // Move closer along the line to ~75% of maxRange (or 2.4 blocks for Cut).
         // Contact moves have little room for error, and a walk can end almost a block early.
         val share = if (spec.maxRange < 5.0) 0.55 else 0.72
-        val desiredDist = (spec.maxRange * share).coerceAtLeast(spec.minRange + 1.0)
+        val desiredDist = touch() ?: (spec.maxRange * share).coerceAtLeast(spec.minRange + 1.0)
         return end.subtract(horizDir.scale(desiredDist)).let { Vec3(it.x, source.y, it.z) }
     }
 
@@ -439,7 +453,7 @@ internal class Session(
 
     private fun startMotion(now: Long) {
         val (verdict, _, blockedByTrainer) = checkLineAndRange(useSustain = false)
-        if (verdict == RangeVerdict.NEED_APPROACH && partner != null) {
+        if (partner != null && (verdict == RangeVerdict.NEED_APPROACH || verdict == RangeVerdict.IN_RANGE && stepsCloser())) {
             state.enterPhase(Phase.APPROACH, now)
             walkToward(partner, pickApproachPoint(blockedByTrainer))
             trace("approach", now, "dest=$desiredApproachPoint blockedByTrainer=$blockedByTrainer")
@@ -470,7 +484,10 @@ internal class Session(
                 if (verdict == RangeVerdict.TOO_CLOSE || verdict == RangeVerdict.TOO_FAR || verdict == RangeVerdict.TRAINER_TOO_FAR) {
                     return stop(now, fatal ?: "msg.companions.session.out_of_range_plain")
                 }
-                if (verdict == RangeVerdict.IN_RANGE) {
+                // The move reaches from here. Walk on to touch the target, but never lose the order over it.
+                val walked = state.phaseAge(now)
+                val closer = stepsCloser() && walked < CLOSER_TICKS && (walked < 5 || partner?.navigation?.isDone == false)
+                if (verdict == RangeVerdict.IN_RANGE && !closer) {
                     partner?.navigation?.stop()
                     state.enterPhase(Phase.AIM, now)
                     applySmoothOrientation(startingAim = true)

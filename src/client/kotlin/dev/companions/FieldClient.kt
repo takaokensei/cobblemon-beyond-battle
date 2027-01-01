@@ -15,6 +15,7 @@ import dev.companions.action.MoveCatalog
 import dev.companions.spectacle.AttackHold
 import dev.companions.spectacle.ChargeUp
 import dev.companions.spectacle.FlameShow
+import dev.companions.spectacle.RetimedClips
 import dev.companions.spectacle.Stage
 import net.fabricmc.api.ClientModInitializer
 import net.fabricmc.loader.api.FabricLoader
@@ -49,6 +50,11 @@ private fun ownMotion(speciesPath: String) =
 private fun fallbackMotion(speciesPath: String) =
     BedrockAnimationRepository.tryGetAnimation(speciesPath, "animation.$speciesPath.special")
         ?: BedrockAnimationRepository.tryGetAnimation(speciesPath, "animation.$speciesPath.cry")
+
+/** The clip of this body alone, or else the breath that we fitted to it, when Cobblemon has no special one. */
+private fun addedMotion(speciesPath: String) = ownMotion(speciesPath) ?: RetimedClips.of(MOVE, speciesPath)?.takeIf {
+    BedrockAnimationRepository.tryGetAnimation(speciesPath, "animation.$speciesPath.special") == null
+}
 
 private class Visual(val level: ClientLevel, var frame: CastFrame, mc: Minecraft) {
     private val playback = Playback()
@@ -118,7 +124,7 @@ private class Visual(val level: ClientLevel, var frame: CastFrame, mc: Minecraft
         }
         if (current.currentModel == null) return
         val species = actor.pokemon.species.resourceIdentifier.path
-        val own = ownMotion(species)
+        val own = addedMotion(species)
         val anim = own ?: fallbackMotion(species)
         if (anim != null) {
             val elapsedTicks = if (phase == Phase.CHARGE) {
@@ -327,8 +333,11 @@ class FieldClient : ClientModInitializer {
     private fun stopOwnMotion(actor: PokemonEntity?, move: String) {
         val state = actor?.delegate as? PosableState ?: return
         val group = "companions_${actor.pokemon.species.showdownId()}"
-        val own = BedrockAnimationRepository.tryGetAnimation(group, "animation.$group.$move") ?: return
-        state.activeAnimations.removeIf { it is BedrockActiveAnimation && it.animation === own }
+        val ours = listOfNotNull(
+            BedrockAnimationRepository.tryGetAnimation(group, "animation.$group.$move"),
+            RetimedClips.of(move, actor.pokemon.species.showdownId()),
+        )
+        state.activeAnimations.removeIf { it is BedrockActiveAnimation && it.animation in ours }
     }
 
     override fun onInitializeClient() {
