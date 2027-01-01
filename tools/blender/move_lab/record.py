@@ -63,7 +63,7 @@ def frame_count(pair):
 
 def camera(actor, move, box, length, family):
     """Fit a 16:9 frustum around the body, husk and main effect in blocks."""
-    sky = {"thunder": 26, "dracometeor": 18, "blizzard": 7, "eruption": 12, "pyroball": 5.5}.get(move)
+    sky = {"thunder": 26, "dracometeor": 18, "blizzard": 7, "eruption": 12, "pyroball": 5.5, "horndrill": 6}.get(move)
     close = move in ("quickattack", "drainpunch") or family in ("claws", "punch", "teeth", "dash")
     depth = 14 if sky else 9
     offset = 1.8 if move == "surf" else -2 if close else -.6
@@ -92,7 +92,7 @@ def camera(actor, move, box, length, family):
         height = max(height, 6.5)
     if actor == "tinkaton":
         height, spread = 6, 3
-    if actor == "hypno":
+    if actor in ("hypno", "talonflame"):
         depth, offset = 6, -.3
     if actor == "mimikyu":
         depth, offset, rise = 6, -.5, 0

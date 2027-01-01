@@ -23,13 +23,13 @@ before another cast. See record.RETAKES for the original history offsets.
 
 ## Current checkpoint
 
-17 of the original 195 are published. 4 are blocked. 171 have no take.
-Hyper Beam is an additional replacement. The 18 PR clips occupy 7,740,678 bytes,
-averaging 430,038 bytes. Four unregistered concepts remain outside the queue.
+19 of the original 195 are published. 4 are blocked. 168 have no take.
+Hyper Beam is an additional replacement. The 20 PR clips occupy 8,366,179 bytes,
+averaging 418,309 bytes. Four unregistered concepts remain outside the queue.
 
-Next eligible keys including replacements: mimikyu-shadowclaw, hypno-hypnosis, ninetales-willowisp, talonflame-aerialace.
+Next eligible keys including replacements: hypno-hypnosis, ninetales-willowisp, talonflame-aerialace, excadrill-horndrill.
 Use explicit keys for published replacements. The missing plan skips pending and
-exhausted pairs. Pending retries: mimikyu-shadowclaw, hypno-hypnosis, ninetales-willowisp.
+exhausted pairs. Pending retries: hypno-hypnosis, ninetales-willowisp, talonflame-aerialace, excadrill-horndrill.
 All current blocks: greninja-watershuriken, dragonite-dracometeor, tinkaton-playrough, weavile-iceshard.
 Detailed per-take evidence and revision IDs are in [reviews.json](reviews.json).
 

@@ -331,6 +331,11 @@
       "build": "e6ca2744ffd368bc69370b2b2f3b9efc6f50b943",
       "status": "redo",
       "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Purple claw hit clear but body is hard to recognize on mobile against grass."
+    },
+    {
+      "build": "6546b3b5a2abb2bb7cb5203e27ccb912973f4e45",
+      "status": "approved",
+      "reason": "Frames 1/14/28/54/59/62/66/74/91/116. Closer view separates disguise and claw from grass, purple impact clear."
     }
   ],
   "hypno-hypnosis": [
@@ -352,6 +357,27 @@
       "build": "a54432033e6e28e35cce8cf21981371041d4fb84",
       "status": "redo",
       "reason": "Frames 1/14/28/91/97/102/105/109/116/117. Tail clipped on right, DONE at age 119 leaves little recovery room."
+    }
+  ],
+  "talonflame-aerialace": [
+    {
+      "build": "6546b3b5a2abb2bb7cb5203e27ccb912973f4e45",
+      "status": "redo",
+      "reason": "Frames 1/14/28/38/46/50/55/60/65/70/80/90/116. Body hardly moves and only a small white flash appears at the husk. Check the slash at closer range."
+    }
+  ],
+  "excadrill-horndrill": [
+    {
+      "build": "6546b3b5a2abb2bb7cb5203e27ccb912973f4e45",
+      "status": "redo",
+      "reason": "Frames 1/14/28/42/47/50/54/62/91/116. Drill jump exits the upper edge before diving."
+    }
+  ],
+  "milotic-waterpulse": [
+    {
+      "build": "6546b3b5a2abb2bb7cb5203e27ccb912973f4e45",
+      "status": "approved",
+      "reason": "Frames 1/14/28/58/63/66/70/78/91/116. Water pulse travels left and bursts around the red husk. Body and recovery visible."
     }
   ]
 }

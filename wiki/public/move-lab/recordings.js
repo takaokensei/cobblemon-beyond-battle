@@ -20,5 +20,7 @@ const recordings = {
   "volcarona-firespin": "volcarona-firespin",
   "jigglypuff-sing": "jigglypuff-sing",
   "absol-suckerpunch": "absol-suckerpunch",
-  "butterfree-sleeppowder": "butterfree-sleeppowder"
+  "butterfree-sleeppowder": "butterfree-sleeppowder",
+  "milotic-waterpulse": "milotic-waterpulse",
+  "mimikyu-shadowclaw": "mimikyu-shadowclaw"
 };
