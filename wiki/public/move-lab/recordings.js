@@ -122,5 +122,11 @@ const recordings = {
   "kingdra-aurorabeam": "kingdra-aurorabeam",
   "scizor-bulletpunch": "scizor-bulletpunch",
   "ampharos-cottonguard": "ampharos-cottonguard",
-  "sylveon-disarmingvoice": "sylveon-disarmingvoice"
+  "sylveon-disarmingvoice": "sylveon-disarmingvoice",
+  "charmander-dragonrage": "charmander-dragonrage",
+  "charmander-flameburst": "charmander-flameburst",
+  "lapras-frostbreath": "lapras-frostbreath",
+  "lopunny-frustration": "lopunny-frustration",
+  "pikachu-thunderbolt": "pikachu-thunderbolt",
+  "treecko-gigadrain": "treecko-gigadrain"
 };

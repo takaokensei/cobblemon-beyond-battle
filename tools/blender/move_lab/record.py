@@ -111,9 +111,9 @@ def camera(actor, move, box, length, family):
     if actor == "pikachu" or move == "doubleteam":
         rise = 2
     eye = rise + 1.62
-    if move in ("sing", "leer"):
+    if move in ("sing", "leer", "growl"):
         depth, offset = 5, -.3
-    actor_x = .55 if move in ("sing", "leer") else -2.45
+    actor_x = .55 if move in ("sing", "leer", "growl") else -2.45
     if actor in ("kirlia", "clefairy"):
         depth, offset, actor_x = 5, -.4, -.45
     if actor == "pikachu":

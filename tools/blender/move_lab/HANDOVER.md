@@ -23,14 +23,14 @@ before another cast. See record.RETAKES for the original history offsets.
 
 ## Current checkpoint
 
-119 of the original 195 are published. 10 are blocked. 64 have no take.
-Hyper Beam is an additional replacement. The 120 PR clips occupy 45,989,873 bytes,
-averaging 383,249 bytes. Four unregistered concepts remain outside the queue.
+125 of the original 195 are published. 11 are blocked. 58 have no take.
+Hyper Beam is an additional replacement. The 126 PR clips occupy 48,530,462 bytes,
+averaging 385,162 bytes. Four unregistered concepts remain outside the queue.
 
-Next eligible keys including replacements: pikachu-thunderbolt, greninja-doubleteam, charmander-dragonrage, charmander-flameburst.
+Next eligible keys including replacements: charmander-growl, squirtle-haze, unown-hiddenpower, raticate-hyperfang.
 Use explicit keys for published replacements. The missing plan skips pending and
-exhausted pairs. Pending retries: pikachu-thunderbolt, greninja-doubleteam.
-All current blocks: greninja-watershuriken, dragonite-dracometeor, tinkaton-playrough, weavile-iceshard, sableye-leer, machoke-seismictoss, furret-quickattack, clefairy-pound, grimmsnarl-playrough, walrein-icefang.
+exhausted pairs. Pending retries: charmander-growl.
+All current blocks: greninja-watershuriken, dragonite-dracometeor, tinkaton-playrough, weavile-iceshard, sableye-leer, machoke-seismictoss, furret-quickattack, clefairy-pound, grimmsnarl-playrough, walrein-icefang, greninja-doubleteam.
 Detailed per-take evidence and revision IDs are in [reviews.json](reviews.json).
 
 Greninja Water Shuriken is blocked because the hand and tongue cross the

@@ -1160,6 +1160,11 @@
       "build": "2e0fc6f96b2b474c188633d95949b6310c3933d2",
       "status": "redo",
       "reason": "Frames 1/14/28/45/50/53/57/65/91/116. Closer but lightning covers Pikachu against the bottom edge at 53\u201360. Raise camera for final attempt."
+    },
+    {
+      "build": "983bcc33cd00de3a49184de79dcecde7cf626d6e",
+      "status": "approved",
+      "reason": "Frames 1/14/28/45/50/53/57/65/91/116. Frame 53 at phone size confirms body and tail below the arc, red target and surrounding bolts visible. Reset clear."
     }
   ],
   "ariados-acidspray": [
@@ -1216,6 +1221,53 @@
       "build": "2e0fc6f96b2b474c188633d95949b6310c3933d2",
       "status": "redo",
       "reason": "Frames 1/14/28/28/33/36/40/48/91/116. Frames 30\u201382 show hand gestures and a spin but no doubles. Try an elevated view to separate possible afterimages."
+    },
+    {
+      "build": "983bcc33cd00de3a49184de79dcecde7cf626d6e",
+      "status": "blocked",
+      "reason": "Frames 1/14/28/28/33/36/40/48/91/116. Even from above, only one Greninja gestures and turns through 37/43/47/50/55/59/65/70. No recognizable doubles or afterimages."
+    }
+  ],
+  "charmander-dragonrage": [
+    {
+      "build": "2e0fc6f96b2b474c188633d95949b6310c3933d2",
+      "status": "approved",
+      "reason": "Frames 1/14/28/56/61/64/68/76/91/116. Pink dragon fire travels into the flashing husk and dissipates."
+    }
+  ],
+  "charmander-flameburst": [
+    {
+      "build": "2e0fc6f96b2b474c188633d95949b6310c3933d2",
+      "status": "approved",
+      "reason": "Frames 1/14/28/62/67/70/74/82/91/116. Fireball explodes into orange embers and smoke around the red target, clear recovery."
+    }
+  ],
+  "lapras-frostbreath": [
+    {
+      "build": "2e0fc6f96b2b474c188633d95949b6310c3933d2",
+      "status": "approved",
+      "reason": "Frames 1/14/28/50/55/58/62/70/91/116. Frost plume connects with the flashing target and clears before Lapras turns."
+    }
+  ],
+  "lopunny-frustration": [
+    {
+      "build": "2e0fc6f96b2b474c188633d95949b6310c3933d2",
+      "status": "approved",
+      "reason": "Frames 1/14/28/59/64/67/71/79/91/116. Approach and hit clear. Additional frames 73\u201378/80/81/82 confirm red anger symbols around the head after the flash, gone by 85."
+    }
+  ],
+  "treecko-gigadrain": [
+    {
+      "build": "983bcc33cd00de3a49184de79dcecde7cf626d6e",
+      "status": "approved",
+      "reason": "Frames 1/14/28/43/48/51/55/63/91/116. Green charge, target hit and returning white orbs visible before Treecko resets."
+    }
+  ],
+  "charmander-growl": [
+    {
+      "build": "983bcc33cd00de3a49184de79dcecde7cf626d6e",
+      "status": "redo",
+      "reason": "Frames 1/14/28/21/26/29/33/41/91/116. No visible effect at target in frames 30\u201356. Try close view for the vocalization."
     }
   ]
 }
