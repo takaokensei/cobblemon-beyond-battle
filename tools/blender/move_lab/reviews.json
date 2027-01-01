@@ -556,5 +556,33 @@
       "status": "approved",
       "reason": "Frames 1/14/28/58/63/66/70/78/91/116. Dust and bright claw streaks visible at red hit. Stance restored."
     }
+  ],
+  "haxorus-dragonclaw": [
+    {
+      "build": "f3c48d3f1f356f58c6bf42676a0ba518fb20d796",
+      "status": "approved",
+      "reason": "Frames 1/14/28/35/40/43/47/55/91/116. Claw arc, red impact and recovery clear. Only stray streaks at the top."
+    }
+  ],
+  "flygon-dragonbreath": [
+    {
+      "build": "f3c48d3f1f356f58c6bf42676a0ba518fb20d796",
+      "status": "redo",
+      "reason": "Frames 1/14/28/49/54/57/61/69/91/116. Wing and long tail cross right edge during the turn and breath."
+    }
+  ],
+  "altaria-dragonbreath": [
+    {
+      "build": "f3c48d3f1f356f58c6bf42676a0ba518fb20d796",
+      "status": "approved",
+      "reason": "Frames 1/14/28/49/54/57/61/69/91/116. Plumes fit through windup, purple breath reaches the red husk, then cloud clears."
+    }
+  ],
+  "kingdra-hydropump": [
+    {
+      "build": "f3c48d3f1f356f58c6bf42676a0ba518fb20d796",
+      "status": "approved",
+      "reason": "Frames 1/14/28/50/55/58/62/70/91/116. Blue stream and splash over red husk then visible recovery before walking."
+    }
   ]
 }

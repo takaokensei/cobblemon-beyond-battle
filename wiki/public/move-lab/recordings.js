@@ -45,5 +45,8 @@ const recordings = {
   "primeape-closecombat": "primeape-closecombat",
   "bisharp-scratch": "bisharp-scratch",
   "gallade-aerialace": "gallade-aerialace",
-  "zangoose-scratch": "zangoose-scratch"
+  "zangoose-scratch": "zangoose-scratch",
+  "altaria-dragonbreath": "altaria-dragonbreath",
+  "haxorus-dragonclaw": "haxorus-dragonclaw",
+  "kingdra-hydropump": "kingdra-hydropump"
 };
