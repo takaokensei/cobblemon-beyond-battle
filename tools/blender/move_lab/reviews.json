@@ -893,6 +893,11 @@
       "build": "53e933193cd0f6f6f170f36d922e4df88f7f5a63",
       "status": "redo",
       "reason": "Frames 1/14/28/61/66/69/73/81/91/116. Frames 68\u201374 show only the shadow during the dash hit. Retry from the opposite side of the dash path."
+    },
+    {
+      "build": "1e7782ddb9d88ed9955c987c9e53dc3fdeb36e2b",
+      "status": "redo",
+      "reason": "Frames 1/14/28/61/66/69/73/81/91/116. Frames 67/68/70/72 still show a shadow without a body. Widen for the last attempt."
     }
   ],
   "kangaskhan-pound": [
@@ -900,6 +905,55 @@
       "build": "53e933193cd0f6f6f170f36d922e4df88f7f5a63",
       "status": "approved",
       "reason": "Frames 1/14/28/36/41/44/48/56/91/116. Full arm strike, white burst, red hit and return before walking."
+    }
+  ],
+  "ursaring-scratch": [
+    {
+      "build": "22dddf086b806ac06bcf1734aad70e69d8874f43",
+      "status": "approved",
+      "reason": "Frames 1/14/28/35/40/43/47/55/91/116. Approach, claw burst against the red husk and reset clear before walking."
+    }
+  ],
+  "persian-scratch": [
+    {
+      "build": "22dddf086b806ac06bcf1734aad70e69d8874f43",
+      "status": "approved",
+      "reason": "Frames 1/14/28/35/40/43/47/55/91/116. Additional frames 50/55/60/65/70/75/80/85 show the actual second Scratch contact at 65, visible body, red flash and clearing particles."
+    }
+  ],
+  "lopunny-pound": [
+    {
+      "build": "22dddf086b806ac06bcf1734aad70e69d8874f43",
+      "status": "approved",
+      "reason": "Frames 1/14/28/38/43/46/50/58/91/116. White strike connects with the husk and clears before the turn."
+    }
+  ],
+  "bibarel-superfang": [
+    {
+      "build": "22dddf086b806ac06bcf1734aad70e69d8874f43",
+      "status": "approved",
+      "reason": "Frames 1/14/28/32/37/40/44/52/91/116. Bite and target flash visible. Recovery precedes the walk offscreen."
+    }
+  ],
+  "clefairy-pound": [
+    {
+      "build": "1e7782ddb9d88ed9955c987c9e53dc3fdeb36e2b",
+      "status": "redo",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Frames 36/40/42/45 show Clefairy almost buried in white particles. Move closer and lower."
+    }
+  ],
+  "wigglytuff-bodyslam": [
+    {
+      "build": "1e7782ddb9d88ed9955c987c9e53dc3fdeb36e2b",
+      "status": "approved",
+      "reason": "Frames 1/14/28/35/40/43/47/55/91/116. Body lunge, ground burst and husk hit clear, returns to standing."
+    }
+  ],
+  "chansey-eggbomb": [
+    {
+      "build": "1e7782ddb9d88ed9955c987c9e53dc3fdeb36e2b",
+      "status": "approved",
+      "reason": "Frames 1/14/28/55/60/63/67/75/91/116. Egg arcs into the red husk, bursts and clears before Chansey resets."
     }
   ]
 }

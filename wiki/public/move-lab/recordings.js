@@ -89,5 +89,11 @@ const recordings = {
   "sandslash-scratch": "sandslash-scratch",
   "kangaskhan-pound": "kangaskhan-pound",
   "raticate-superfang": "raticate-superfang",
-  "rillaboom-razorleaf": "rillaboom-razorleaf"
+  "rillaboom-razorleaf": "rillaboom-razorleaf",
+  "bibarel-superfang": "bibarel-superfang",
+  "lopunny-pound": "lopunny-pound",
+  "persian-scratch": "persian-scratch",
+  "ursaring-scratch": "ursaring-scratch",
+  "chansey-eggbomb": "chansey-eggbomb",
+  "wigglytuff-bodyslam": "wigglytuff-bodyslam"
 };

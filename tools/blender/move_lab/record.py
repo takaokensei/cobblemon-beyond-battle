@@ -86,6 +86,8 @@ def camera(actor, move, box, length, family):
         radius = max(radius, 5)
     if actor == "tinkaton":
         radius = 5
+    if actor == "furret":
+        radius, rise, depth = 5, 1, 13
     spread = 1.65 if family in ("wave", "beam", "bolt") or move == "surf" else .85
     height = max(2.2, box["height"] * 1.15, sky or 2 * spread)
     if actor in ("moltres", "flygon", "aggron"):
@@ -94,7 +96,7 @@ def camera(actor, move, box, length, family):
         height, spread = 6, 3
     if actor in ("hypno", "talonflame"):
         depth, offset = 6, -.3
-    if actor in ("mimikyu", "sandslash"):
+    if actor in ("mimikyu", "sandslash", "clefairy"):
         depth, offset, rise = 6, -.5, 0
     if move == "leer":
         rise = 3

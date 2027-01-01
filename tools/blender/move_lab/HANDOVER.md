@@ -23,13 +23,13 @@ before another cast. See record.RETAKES for the original history offsets.
 
 ## Current checkpoint
 
-86 of the original 195 are published. 6 are blocked. 102 have no take.
-Hyper Beam is an additional replacement. The 87 PR clips occupy 33,243,575 bytes,
-averaging 382,110 bytes. Four unregistered concepts remain outside the queue.
+92 of the original 195 are published. 6 are blocked. 95 have no take.
+Hyper Beam is an additional replacement. The 93 PR clips occupy 35,390,091 bytes,
+averaging 380,539 bytes. Four unregistered concepts remain outside the queue.
 
-Next eligible keys including replacements: furret-quickattack, ursaring-scratch, persian-scratch, lopunny-pound.
+Next eligible keys including replacements: furret-quickattack, clefairy-pound, togekiss-fairywind, mawile-crunch.
 Use explicit keys for published replacements. The missing plan skips pending and
-exhausted pairs. Pending retries: furret-quickattack.
+exhausted pairs. Pending retries: furret-quickattack, clefairy-pound.
 All current blocks: greninja-watershuriken, dragonite-dracometeor, tinkaton-playrough, weavile-iceshard, sableye-leer, machoke-seismictoss.
 Detailed per-take evidence and revision IDs are in [reviews.json](reviews.json).
 
