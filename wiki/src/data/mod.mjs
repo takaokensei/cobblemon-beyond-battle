@@ -79,7 +79,7 @@ const moveNames = Object.fromEntries(moves.map((move) => [move.id, move.name]));
 const title = (name) => name[0].toUpperCase() + name.slice(1);
 
 // Shared clips have names of body shapes, not of species. They have no charge pose or listed move of their own.
-const shared = new Set(['body', 'dance', 'edge', 'flight', 'joy', 'mood', 'solar', 'surf', 'wake']);
+const shared = new Set(['bite', 'body', 'dance', 'edge', 'flight', 'joy', 'mood', 'solar', 'surf', 'wake']);
 
 // Two shipped body clips are not registered as field moves in this release.
 // Keep them out of search and require review if another unmatched clip appears.
