@@ -23,14 +23,14 @@ before another cast. See record.RETAKES for the original history offsets.
 
 ## Current checkpoint
 
-28 of the original 195 are published. 4 are blocked. 162 have no take.
-Hyper Beam is an additional replacement. The 29 PR clips occupy 12,057,322 bytes,
-averaging 415,770 bytes. Four unregistered concepts remain outside the queue.
+35 of the original 195 are published. 5 are blocked. 155 have no take.
+Hyper Beam is an additional replacement. The 36 PR clips occupy 14,397,534 bytes,
+averaging 399,932 bytes. Four unregistered concepts remain outside the queue.
 
-Next eligible keys including replacements: sableye-leer, magmar-firepunch, growlithe-flamewheel, vulpix-ember.
+Next eligible keys including replacements: hitmonchan-icepunch, hitmonlee-closecombat, primeape-closecombat, poliwrath-bodyslam.
 Use explicit keys for published replacements. The missing plan skips pending and
-exhausted pairs. Pending retries: sableye-leer.
-All current blocks: greninja-watershuriken, dragonite-dracometeor, tinkaton-playrough, weavile-iceshard.
+exhausted pairs. Pending retries: none.
+All current blocks: greninja-watershuriken, dragonite-dracometeor, tinkaton-playrough, weavile-iceshard, sableye-leer.
 Detailed per-take evidence and revision IDs are in [reviews.json](reviews.json).
 
 Greninja Water Shuriken is blocked because the hand and tongue cross the

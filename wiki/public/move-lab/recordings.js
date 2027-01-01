@@ -31,5 +31,12 @@ const recordings = {
   "raichu-thunderbolt": "raichu-thunderbolt",
   "talonflame-aerialace": "talonflame-aerialace",
   "electivire-thunderpunch": "electivire-thunderpunch",
-  "manectric-thunderfang": "manectric-thunderfang"
+  "manectric-thunderfang": "manectric-thunderfang",
+  "growlithe-flamewheel": "growlithe-flamewheel",
+  "magmar-firepunch": "magmar-firepunch",
+  "ponyta-stomp": "ponyta-stomp",
+  "vulpix-ember": "vulpix-ember",
+  "ceruledge-shadowclaw": "ceruledge-shadowclaw",
+  "combusken-flamecharge": "combusken-flamecharge",
+  "quilava-flamewheel": "quilava-flamewheel"
 };

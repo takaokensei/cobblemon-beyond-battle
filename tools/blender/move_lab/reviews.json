@@ -410,6 +410,11 @@
       "build": "e3b9f10fcc4edae7f611ddf0c218182c594319da",
       "status": "redo",
       "reason": "Frames 1/14/28/48/53/56/60/68/91/116. Close view and extra frames 55-76 show a clear eye glint but no visible response at the husk. Try another angle."
+    },
+    {
+      "build": "2111180cee155570cc61f4762e26174ca4227d0a",
+      "status": "blocked",
+      "reason": "Frames 1/14/28/48/53/56/60/68/91/116. Third take. Raised view confirms eye glint only. No visible impact or status effect at the husk through recovery."
     }
   ],
   "ariados-stringshot": [
@@ -445,6 +450,55 @@
       "build": "e3b9f10fcc4edae7f611ddf0c218182c594319da",
       "status": "approved",
       "reason": "Frames 1/14/28/32/37/40/44/52/91/116. Bite and yellow sparks meet the red husk. Walk after recovery allowed."
+    }
+  ],
+  "magmar-firepunch": [
+    {
+      "build": "e3b9f10fcc4edae7f611ddf0c218182c594319da",
+      "status": "approved",
+      "reason": "Frames 1/14/28/37/42/45/49/57/91/116. Approach, punch, flash and recovery visible before walking."
+    }
+  ],
+  "growlithe-flamewheel": [
+    {
+      "build": "e3b9f10fcc4edae7f611ddf0c218182c594319da",
+      "status": "approved",
+      "reason": "Frames 1/14/28/36/41/44/48/56/91/116. Flame wheel wraps the body and bursts at the red target before clearing."
+    }
+  ],
+  "vulpix-ember": [
+    {
+      "build": "e3b9f10fcc4edae7f611ddf0c218182c594319da",
+      "status": "approved",
+      "reason": "Frames 1/14/28/54/59/62/66/74/91/116. Flame stream connects with a visible orange burst and clear return."
+    }
+  ],
+  "ponyta-stomp": [
+    {
+      "build": "e3b9f10fcc4edae7f611ddf0c218182c594319da",
+      "status": "approved",
+      "reason": "Frames 1/14/28/57/62/65/69/77/91/116. Rears up, strikes and settles as dust clears at the target."
+    }
+  ],
+  "quilava-flamewheel": [
+    {
+      "build": "2111180cee155570cc61f4762e26174ca4227d0a",
+      "status": "approved",
+      "reason": "Frames 1/14/28/41/46/49/53/61/91/116. Wheel of flames and impact at the husk then a visible return."
+    }
+  ],
+  "combusken-flamecharge": [
+    {
+      "build": "2111180cee155570cc61f4762e26174ca4227d0a",
+      "status": "approved",
+      "reason": "Frames 1/14/28/35/40/43/47/55/91/116. Charge in flames reaches the red target and clears before walking."
+    }
+  ],
+  "ceruledge-shadowclaw": [
+    {
+      "build": "2111180cee155570cc61f4762e26174ca4227d0a",
+      "status": "approved",
+      "reason": "Frames 1/14/28/59/64/67/71/79/91/116. Full swing, purple burst around the red husk and clear recovery."
     }
   ]
 }
