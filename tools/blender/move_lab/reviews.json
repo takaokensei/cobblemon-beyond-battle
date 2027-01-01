@@ -1007,5 +1007,33 @@
       "status": "approved",
       "reason": "Frames 1/14/28/51/56/59/63/71/91/116. Purple jaws clamp over the husk and release into the hit flash with Lycanroc clear."
     }
+  ],
+  "incineroar-firefang": [
+    {
+      "build": "b68b62d84c0c0a6ba690684b606940506fedc9bd",
+      "status": "approved",
+      "reason": "Frames 1/14/28/56/61/64/68/76/91/116. Flaming windup, bite at the red husk and flames around its feet clear before reset."
+    }
+  ],
+  "grimmsnarl-playrough": [
+    {
+      "build": "b68b62d84c0c0a6ba690684b606940506fedc9bd",
+      "status": "redo",
+      "reason": "Frames 1/14/28/38/43/46/50/58/91/116. Body disappears during the pink impact. Widen to check the leap."
+    }
+  ],
+  "toxtricity-thundershock": [
+    {
+      "build": "b68b62d84c0c0a6ba690684b606940506fedc9bd",
+      "status": "approved",
+      "reason": "Frames 1/14/28/43/48/51/55/63/91/116. Yellow charge, electric arc to the flashing husk and recovery clear."
+    }
+  ],
+  "walrein-icefang": [
+    {
+      "build": "b68b62d84c0c0a6ba690684b606940506fedc9bd",
+      "status": "redo",
+      "reason": "Frames 1/14/28/52/57/60/64/72/91/116. Walrein covers the husk at impact. Shift the actor away from the lens for a side view."
+    }
   ]
 }

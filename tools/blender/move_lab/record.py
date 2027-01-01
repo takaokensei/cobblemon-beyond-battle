@@ -86,6 +86,10 @@ def camera(actor, move, box, length, family):
         radius = max(radius, 5)
     if actor == "tinkaton":
         radius = 5
+    if actor == "walrein":
+        offset, rise = 1, 0
+    if actor == "grimmsnarl":
+        radius, sky = 5, 7
     if actor == "furret":
         radius, rise, depth = 5, 1, 13
     spread = 1.65 if family in ("wave", "beam", "bolt") or move == "surf" else .85

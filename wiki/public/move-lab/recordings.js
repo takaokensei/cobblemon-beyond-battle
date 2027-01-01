@@ -101,5 +101,7 @@ const recordings = {
   "swellow-aerialace": "swellow-aerialace",
   "togekiss-fairywind": "togekiss-fairywind",
   "fearow-aerialace": "fearow-aerialace",
-  "lycanroc-crunch": "lycanroc-crunch"
+  "lycanroc-crunch": "lycanroc-crunch",
+  "incineroar-firefang": "incineroar-firefang",
+  "toxtricity-thundershock": "toxtricity-thundershock"
 };
