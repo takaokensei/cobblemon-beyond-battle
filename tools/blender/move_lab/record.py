@@ -179,8 +179,7 @@ def collect(temp, reviews, pairs, build, text, interrupted=False):
 
 
 def record(pairs):
-    reviews = json.loads(LEDGER.read_text())
-    check_queue(pairs, reviews)
+    check_queue(pairs, json.loads(LEDGER.read_text()))
     build = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     temp = lab.run("probe")
     env = dict(os.environ, MOVE_LAB_CASTS=",".join(pairs), **framing(pairs))
@@ -194,9 +193,10 @@ def record(pairs):
             subprocess.run([*gradle, "flameClient", "-PprobeDir="+str(temp)], env=env, cwd=ROOT,
                            stdout=stream, stderr=subprocess.STDOUT, timeout=600, check=True)
     except (subprocess.SubprocessError, OSError):
-        collect(temp, reviews, pairs, build, log.read_text(errors="replace"), interrupted=True)
+        collect(temp, json.loads(LEDGER.read_text()), pairs, build, log.read_text(errors="replace"), interrupted=True)
         raise
-    errors = collect(temp, reviews, pairs, build, log.read_text(errors="replace"))
+    # Preserve decisions on earlier takes made while this client was running.
+    errors = collect(temp, json.loads(LEDGER.read_text()), pairs, build, log.read_text(errors="replace"))
     if errors:
         raise RuntimeError("\n".join(errors))
 
