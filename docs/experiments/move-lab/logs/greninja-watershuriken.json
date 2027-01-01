@@ -1,0 +1,17 @@
+{
+  "pair": "greninja-watershuriken",
+  "tag": "pilot",
+  "cast": "watershuriken",
+  "impact": "watershuriken",
+  "frame": 11,
+  "count": 120,
+  "events": [
+    "[19:57:32] [Server thread/INFO]: FieldLab 1e37a730-53bd-441c-8a09-0c93774181db event=begin age=0 phase=AIM phase=AIM move=watershuriken",
+    "[19:57:33] [Server thread/INFO]: FieldLab 1e37a730-53bd-441c-8a09-0c93774181db event=CHARGE age=4 phase=CHARGE aligned head=-35.07297 body=-35.07297 held=0 power=0.0",
+    "[19:57:33] [Server thread/INFO]: FieldLab 1e37a730-53bd-441c-8a09-0c93774181db event=CHARGE age=4 phase=CHARGE ",
+    "[19:57:35] [Server thread/INFO]: FieldLab 1e37a730-53bd-441c-8a09-0c93774181db event=contact age=13 phase=FIRE watershuriken husk damage=11.95",
+    "[19:57:35] [Server thread/INFO]: FieldLab 1e37a730-53bd-441c-8a09-0c93774181db event=FIRE age=13 phase=FIRE ",
+    "[19:57:37] [Server thread/INFO]: FieldLab 1e37a730-53bd-441c-8a09-0c93774181db event=REST age=21 phase=REST ",
+    "[19:57:39] [Server thread/INFO]: FieldLab 1e37a730-53bd-441c-8a09-0c93774181db event=end age=29 phase=DONE fim"
+  ]
+}

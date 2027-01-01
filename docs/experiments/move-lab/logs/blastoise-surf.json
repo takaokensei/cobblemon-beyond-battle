@@ -1,0 +1,16 @@
+{
+  "pair": "blastoise-surf",
+  "tag": "pilot",
+  "cast": "surf",
+  "impact": null,
+  "frame": 38,
+  "count": 120,
+  "events": [
+    "[19:56:18] [Server thread/INFO]: FieldLab 42d94348-a25b-499c-b594-997b1b8fe736 event=begin age=0 phase=AIM phase=AIM move=surf",
+    "[19:56:18] [Server thread/INFO]: FieldLab 42d94348-a25b-499c-b594-997b1b8fe736 event=CHARGE age=4 phase=CHARGE aligned head=-31.155317 body=-31.155317 held=0 power=0.0",
+    "[19:56:18] [Server thread/INFO]: FieldLab 42d94348-a25b-499c-b594-997b1b8fe736 event=CHARGE age=4 phase=CHARGE ",
+    "[19:56:20] [Server thread/INFO]: FieldLab 42d94348-a25b-499c-b594-997b1b8fe736 event=FIRE age=12 phase=FIRE ",
+    "[19:56:25] [Server thread/INFO]: FieldLab 42d94348-a25b-499c-b594-997b1b8fe736 event=REST age=32 phase=REST ",
+    "[19:56:28] [Server thread/INFO]: FieldLab 42d94348-a25b-499c-b594-997b1b8fe736 event=end age=44 phase=DONE fim"
+  ]
+}

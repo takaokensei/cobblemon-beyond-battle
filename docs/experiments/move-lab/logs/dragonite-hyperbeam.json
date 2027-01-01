@@ -1,0 +1,17 @@
+{
+  "pair": "dragonite-hyperbeam",
+  "tag": "pilot",
+  "cast": "hyperbeam",
+  "impact": "hyperbeam",
+  "frame": 34,
+  "count": 120,
+  "events": [
+    "[19:56:55] [Server thread/INFO]: FieldLab 1ebaff79-2c59-4b76-aefd-d13d77f19c3a event=begin age=0 phase=AIM phase=AIM move=hyperbeam",
+    "[19:56:56] [Server thread/INFO]: FieldLab 1ebaff79-2c59-4b76-aefd-d13d77f19c3a event=CHARGE age=4 phase=CHARGE aligned head=-71.17529 body=-71.17529 held=0 power=0.0",
+    "[19:56:56] [Server thread/INFO]: FieldLab 1ebaff79-2c59-4b76-aefd-d13d77f19c3a event=CHARGE age=4 phase=CHARGE ",
+    "[19:57:03] [Server thread/INFO]: FieldLab 1ebaff79-2c59-4b76-aefd-d13d77f19c3a event=FIRE age=33 phase=FIRE ",
+    "[19:57:04] [Server thread/INFO]: FieldLab 1ebaff79-2c59-4b76-aefd-d13d77f19c3a event=contact age=36 phase=FIRE hyperbeam husk damage=29.75",
+    "[19:57:06] [Server thread/INFO]: FieldLab 1ebaff79-2c59-4b76-aefd-d13d77f19c3a event=REST age=44 phase=REST ",
+    "[19:57:08] [Server thread/INFO]: FieldLab 1ebaff79-2c59-4b76-aefd-d13d77f19c3a event=end age=54 phase=DONE fim"
+  ]
+}
