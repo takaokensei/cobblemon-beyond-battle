@@ -36,6 +36,11 @@
       "build": "c0a7294d884ad1108fbe4d03ec9568b395371c14",
       "status": "blocked",
       "reason": "Frames 1/27/33/40/63. Throw and recovery fit. Hit flash precedes the splash. Follow AI walks toward the camera after recovery and clips the feet at 105\u2013120. Removing that walk would cut moving footage."
+    },
+    {
+      "build": "117ce6f169a0177fda6a10782229f75b3eded75d",
+      "status": "blocked",
+      "reason": "Final authorized take. Frames 1/21/28/33/34/37/41/42/54/68/114. Rear hand and tongue cross the right edge during the throw. Post-recovery walking is acceptable."
     }
   ],
   "dragonite-dracometeor": [
@@ -53,6 +58,11 @@
       "build": "c0a7294d884ad1108fbe4d03ec9568b395371c14",
       "status": "blocked",
       "reason": "Frames 1/27/62/76/84/107/120. Sky fits, but damage at 84 precedes visible impact near 107. Possible mod timing issue. Last frame still shows active meteors, REST starts at age 127. No recovery to review."
+    },
+    {
+      "build": "117ce6f169a0177fda6a10782229f75b3eded75d",
+      "status": "blocked",
+      "reason": "Possible mod timing defect. Captured all 200 frames. Damage 29.9 and red flash at 84 while meteors are still overhead. Descent at 94, landing around 100-107. REST at age 127, DONE at 135 and recovery visible at 160. No mod changes."
     }
   ],
   "dragonite-hyperbeam": [
@@ -70,6 +80,11 @@
       "build": "c0a7294d884ad1108fbe4d03ec9568b395371c14",
       "status": "approved",
       "reason": "Frames 1/20/32/36/46/58/120. Full tail and natural turn. Beam connects with the visible husk and clears before recovery."
+    },
+    {
+      "build": "117ce6f169a0177fda6a10782229f75b3eded75d",
+      "status": "redo",
+      "reason": "Frames 1/35/43/52/61/70. Clear beam and hit but the tail leaves the right edge at 43 and 70."
     }
   ],
   "eevee-quickattack": [
@@ -121,6 +136,11 @@
       "build": "bd86ebad7125d0a56686bc3267560f2479064d58",
       "status": "blocked",
       "reason": "Frames 1/29/63/81/88/107/145/160. Bolt and recovery fit. Outer storm particles still cross the top edge at frame 107, despite a 105-degree field of view. Both subjects are small."
+    },
+    {
+      "build": "117ce6f169a0177fda6a10782229f75b3eded75d",
+      "status": "approved",
+      "reason": "Frames 1/35/55/61/70/98/107/129/145/160. Clear storm, lightning, target flash and recovery. Only loose cloud particles touch the edge."
     }
   ],
   "breloom-drainpunch": [

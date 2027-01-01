@@ -390,7 +390,7 @@
     "version": "Beyond Battle 1.0.0, commit 5b9d06897aaaa98f6f0fc2a2fcc57ce74c82745e, Cobblemon 1.8.4",
     "license": "Game footage. Original asset rights retained. Check individual permissions before reuse.",
     "source": "https://modrinth.com/mod/cobblemon/version/PdOzYHKU",
-    "changes": "Disposable Minecraft 1.21.1 client, real G order against a stationary 100 HP husk. Silent 960x540 H.264, CRF 23, 20 fps."
+    "changes": "Disposable Minecraft 1.21.1 client, real G order against a stationary 100 HP husk. Silent 960x540 H.264, CRF 25, 20 fps, trimmed after recovery."
   },
   {
     "files": [
@@ -418,6 +418,16 @@
     ],
     "author": "Beyond Battle project, Cobblemon contributors and game asset owners",
     "version": "Beyond Battle 1.0.0, commit 5b9d06897aaaa98f6f0fc2a2fcc57ce74c82745e, Cobblemon 1.8.4",
+    "license": "Game footage. Original asset rights retained. Check individual permissions before reuse.",
+    "source": "https://modrinth.com/mod/cobblemon/version/PdOzYHKU",
+    "changes": "Disposable Minecraft 1.21.1 client, real G order against a stationary 100 HP husk. Silent 960x540 H.264, CRF 25, 20 fps, trimmed after recovery."
+  },
+  {
+    "files": [
+      "public/clips/zapdos-thunder.mp4"
+    ],
+    "author": "Beyond Battle project, Cobblemon contributors and game asset owners",
+    "version": "Beyond Battle 1.0.0, commit 117ce6f169a0177fda6a10782229f75b3eded75d, Cobblemon 1.8.4",
     "license": "Game footage. Original asset rights retained. Check individual permissions before reuse.",
     "source": "https://modrinth.com/mod/cobblemon/version/PdOzYHKU",
     "changes": "Disposable Minecraft 1.21.1 client, real G order against a stationary 100 HP husk. Silent 960x540 H.264, CRF 23, 20 fps."

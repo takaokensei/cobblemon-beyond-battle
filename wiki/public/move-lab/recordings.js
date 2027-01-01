@@ -7,5 +7,6 @@ const recordings = {
   "blastoise-surf": "blastoise-surf",
   "eevee-quickattack": "eevee-quickattack",
   "gyarados-hydropump": "gyarados-hydropump",
-  "breloom-drainpunch": "breloom-drainpunch"
+  "breloom-drainpunch": "breloom-drainpunch",
+  "zapdos-thunder": "zapdos-thunder"
 };
