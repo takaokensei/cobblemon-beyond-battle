@@ -23,11 +23,11 @@ before another cast. See record.RETAKES for the original history offsets.
 
 ## Current checkpoint
 
-26 of the original 195 are published. 4 are blocked. 164 have no take.
-Hyper Beam is an additional replacement. The 27 PR clips occupy 10,999,997 bytes,
-averaging 407,407 bytes. Four unregistered concepts remain outside the queue.
+28 of the original 195 are published. 4 are blocked. 162 have no take.
+Hyper Beam is an additional replacement. The 29 PR clips occupy 12,057,322 bytes,
+averaging 415,770 bytes. Four unregistered concepts remain outside the queue.
 
-Next eligible keys including replacements: sableye-leer, electivire-thunderpunch, manectric-thunderfang, magmar-firepunch.
+Next eligible keys including replacements: sableye-leer, magmar-firepunch, growlithe-flamewheel, vulpix-ember.
 Use explicit keys for published replacements. The missing plan skips pending and
 exhausted pairs. Pending retries: sableye-leer.
 All current blocks: greninja-watershuriken, dragonite-dracometeor, tinkaton-playrough, weavile-iceshard.

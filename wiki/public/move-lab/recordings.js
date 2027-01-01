@@ -29,5 +29,7 @@ const recordings = {
   "excadrill-horndrill": "excadrill-horndrill",
   "pidgeot-gust": "pidgeot-gust",
   "raichu-thunderbolt": "raichu-thunderbolt",
-  "talonflame-aerialace": "talonflame-aerialace"
+  "talonflame-aerialace": "talonflame-aerialace",
+  "electivire-thunderpunch": "electivire-thunderpunch",
+  "manectric-thunderfang": "manectric-thunderfang"
 };

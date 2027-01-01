@@ -96,6 +96,8 @@ def camera(actor, move, box, length, family):
         depth, offset = 6, -.3
     if actor == "mimikyu":
         depth, offset, rise = 6, -.5, 0
+    if move == "leer":
+        rise = 3
     eye = rise + 1.62
     if move in ("sing", "leer"):
         depth, offset = 5, -.3

@@ -405,6 +405,11 @@
       "build": "18cd2b107553ebfbd700ad8685d8899abc2e7051",
       "status": "redo",
       "reason": "Frames 1/14/28/48/53-58/61/64/67/71/76/91/116. Eye flash is tiny without a visible response from the target."
+    },
+    {
+      "build": "e3b9f10fcc4edae7f611ddf0c218182c594319da",
+      "status": "redo",
+      "reason": "Frames 1/14/28/48/53/56/60/68/91/116. Close view and extra frames 55-76 show a clear eye glint but no visible response at the husk. Try another angle."
     }
   ],
   "ariados-stringshot": [
@@ -426,6 +431,20 @@
       "build": "a53fa704a6119f33d161ec1ab2fc37a9e7d53001",
       "status": "approved",
       "reason": "Frames 1/14/28/45/50/53/57/65/91/116. Full bolt connects, outer sparks at edge only."
+    }
+  ],
+  "electivire-thunderpunch": [
+    {
+      "build": "e3b9f10fcc4edae7f611ddf0c218182c594319da",
+      "status": "approved",
+      "reason": "Frames 1/14/28/33/38/41/45/53/91/116. Raised fist, electric burst and red husk visible before the return."
+    }
+  ],
+  "manectric-thunderfang": [
+    {
+      "build": "e3b9f10fcc4edae7f611ddf0c218182c594319da",
+      "status": "approved",
+      "reason": "Frames 1/14/28/32/37/40/44/52/91/116. Bite and yellow sparks meet the red husk. Walk after recovery allowed."
     }
   ]
 }
