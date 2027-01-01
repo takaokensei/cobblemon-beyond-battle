@@ -19,9 +19,29 @@ Bite against a husk, partner already beside it. One capture per client tick, one
 | Seviper | serpentine | its cry | shared bite | 42 |
 | Sharpedo | floating | floating_contact | shared bite | 41 |
 
+## After a run-up
+
+The client still moves the partner for a few ticks after the server starts the attack. The pose then changes between standing and walking. Cobblemon blends the two poses as a main animation, and a main animation drops every clip that is not marked to survive it. `AttackHold` keeps the clips through a pose change while the attack lasts. A faint still replaces them.
+
+Ticks the attack clip played, three casts per cell, same world and order. A full bite has 42, the generic contact clip has 16.
+
+| Partner and move | Distance | Before | After |
+| --- | --- | --- | --- |
+| Mightyena, Bite | 2 blocks | 42, 42, 42 | 42, 42, 42 |
+| | 5 blocks | 4, 4, 4 | 42, 42, 42 |
+| | 10 blocks | 4, 4, 3 | 42, 42, 42 |
+| Arcanine, Fire Fang | 2 blocks | 42, 42, 42 | 42, 42, 42 |
+| | 5 blocks | 42, 42, 5 | 42, 42, 42 |
+| | 10 blocks | 5, 5, 5 | 42, 42, 42 |
+| Luxray, Thunder Fang (generic clip) | 2 blocks | 16, 16, 16 | 16, 16, 16 |
+| | 5 blocks | 5, 16, 16 | 16, 16, 16 |
+| | 10 blocks | 5, 16, 16 | 16, 16, 16 |
+
+[Video, the same run before and after](run-up.mp4).
+
 ## Known limits
 
-- **After a run-up the clip can be cut.** One cast each from about 5.5 blocks: Mightyena kept it for 5 of 42 ticks, Feraligatr and Seviper for all 42. #18 reports the same for Luxray. The cause is not fixed here.
+- A small partner can stop too far to touch the target. After a run, Mightyena closes its jaws almost a block short, although the hit lands.
 - A partner that already overlaps the target bites past it. Seen with Seviper and Aerodactyl.
 - Feet can miss their planned step by up to 0.12 of the body height, worst on Feraligatr.
 - Psychic Fangs is not in the official move catalog, and Leech Life connects later, so neither uses the clip.

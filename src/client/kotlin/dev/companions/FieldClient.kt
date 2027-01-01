@@ -12,6 +12,7 @@ import com.cobblemon.mod.common.client.render.models.blockbench.bedrock.animatio
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.mojang.blaze3d.platform.InputConstants
 import dev.companions.action.MoveCatalog
+import dev.companions.spectacle.AttackHold
 import dev.companions.spectacle.ChargeUp
 import dev.companions.spectacle.FlameShow
 import dev.companions.spectacle.Stage
@@ -356,6 +357,7 @@ class FieldClient : ClientModInitializer {
             val client = ctx.client()
             val world = client.level ?: return@registerGlobalReceiver
             AimPreview.receive(world, message)
+            AttackHold.receive(message)
             if (message.moveId == SurfCourse.ID) {
                 SurfWake.receive(world, message)
                 return@registerGlobalReceiver

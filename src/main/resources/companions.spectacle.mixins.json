@@ -6,7 +6,8 @@
   "client": [
     "CameraMixin",
     "SurfLiftMixin",
-    "QuickAttackOffsetMixin"
+    "QuickAttackOffsetMixin",
+    "AttackHoldMixin"
   ],
   "injectors": {
     "defaultRequire": 1
