@@ -57,5 +57,8 @@ const recordings = {
   "flygon-dragonbreath": "flygon-dragonbreath",
   "golduck-confusion": "golduck-confusion",
   "inteleon-watergun": "inteleon-watergun",
-  "starmie-psybeam": "starmie-psybeam"
+  "starmie-psybeam": "starmie-psybeam",
+  "alakazam-psybeam": "alakazam-psybeam",
+  "kadabra-confusion": "kadabra-confusion",
+  "noctowl-hypnosis": "noctowl-hypnosis"
 };

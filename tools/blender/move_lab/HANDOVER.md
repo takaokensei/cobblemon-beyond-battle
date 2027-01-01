@@ -23,13 +23,13 @@ before another cast. See record.RETAKES for the original history offsets.
 
 ## Current checkpoint
 
-54 of the original 195 are published. 6 are blocked. 134 have no take.
-Hyper Beam is an additional replacement. The 55 PR clips occupy 22,880,185 bytes,
-averaging 416,003 bytes. Four unregistered concepts remain outside the queue.
+57 of the original 195 are published. 6 are blocked. 130 have no take.
+Hyper Beam is an additional replacement. The 58 PR clips occupy 23,692,169 bytes,
+averaging 408,486 bytes. Four unregistered concepts remain outside the queue.
 
-Next eligible keys including replacements: slowbro-watergun, alakazam-psybeam, kadabra-confusion, kirlia-psybeam.
+Next eligible keys including replacements: slowbro-watergun, kirlia-psybeam, misdreavus-shadowball, banette-shadowball.
 Use explicit keys for published replacements. The missing plan skips pending and
-exhausted pairs. Pending retries: slowbro-watergun.
+exhausted pairs. Pending retries: slowbro-watergun, kirlia-psybeam.
 All current blocks: greninja-watershuriken, dragonite-dracometeor, tinkaton-playrough, weavile-iceshard, sableye-leer, machoke-seismictoss.
 Detailed per-take evidence and revision IDs are in [reviews.json](reviews.json).
 
