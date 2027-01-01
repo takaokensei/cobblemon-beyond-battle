@@ -21,19 +21,30 @@ Keep the published version until a better replacement passes review.
 Startup and machine failures cost no attempt. A pending take needs review
 before another cast. See record.RETAKES for the original history offsets.
 
-## Queue at camera reset
+## Current checkpoint
 
-The five published videos below each get three new attempts. Start with
-Eevee Quick Attack, Breloom Drain Punch, Blastoise Surf and Gyarados Hydro
-Pump, then Dragonite Hyper Beam (additional to the 195). Give Greninja
-Water Shuriken and Zapdos Thunder one more attempt each. Record Dragonite
-Draco Meteor through recovery (200 frames). If damage still precedes
-landing, block it as a possible mod defect without changing gameplay.
-Four of 195 are published, three historical blocks are reopened and 188
-are untouched. The first four untouched pairs are Articuno Blizzard,
-Moltres Fire Blast, Sceptile Leaf Storm and Typhlosion Eruption.
-Use explicit keys for replacements. The missing plan skips pending and
-exhausted pairs. Four unregistered concepts stay outside the plan.
+8 of the original 195 are published. 2 are blocked. 181 have no take.
+Hyper Beam is an additional replacement. The 9 PR clips occupy 4,346,157 bytes,
+averaging 482,906 bytes. Four unregistered concepts remain outside the queue.
+
+Next eligible keys including replacements: eevee-quickattack, moltres-fireblast, cinderace-pyroball, tinkaton-playrough.
+Use explicit keys for published replacements. The missing plan skips pending and
+exhausted pairs. Pending retries: eevee-quickattack, moltres-fireblast, cinderace-pyroball, tinkaton-playrough, jigglypuff-sing.
+Detailed per-take evidence and revision IDs are in [reviews.json](reviews.json).
+
+Greninja Water Shuriken is blocked because the hand and tongue cross the
+edge during release. Dragonite Draco Meteor is blocked as a possible mod
+defect. The full 200-frame take shows damage at 84, before landing around
+100–107, and recovery after REST at 127. Do not change the mod here.
+Zapdos Thunder passed under the revised edge rule. The original authorizations
+were three new attempts per published camera case and one additional take
+for each of the three previous blocks. Do not reset those budgets again.
+
+The Java 21 build passed (13 tasks). Seven recorder tests and the wiki
+move-lab check passed. Run final verification after the queue is resolved.
+Disposable setup uses only a level grass platform at Y=288, with vanilla
+and Cobblemon spawning off. The field-of-view estimate targets 70% width
+with vertical priority. A tick of settling avoids the initial targeting pan.
 
 ## Historical review before the reset
 
