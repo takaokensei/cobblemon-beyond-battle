@@ -1,6 +1,6 @@
 # PR 17 capture handover
 
-Continue on `ai/move-lab`, targeting main. Keep the existing PR as a draft.
+Continue on `ai/move-lab`, targeting main. The capture queue is closed and the PR is ready for independent review.
 No merge or force push. Use disposable Minecraft instances exclusively.
 
 ## Owner decision · bulk capture authorized
@@ -21,67 +21,59 @@ Keep the published version until a better replacement passes review.
 Startup and machine failures cost no attempt. A pending take needs review
 before another cast. See record.RETAKES for the original history offsets.
 
-## Current checkpoint
+## Final capture results
 
-179 of the original 195 are published. 16 are blocked. 0 have no take.
-Hyper Beam is an additional replacement. The 180 PR clips occupy 65,624,634 bytes,
-averaging 364,581 bytes. Four unregistered concepts remain outside the queue.
+All 195 requested pairs have a decision. **179 approved, 16 blocked, 0 pending.**
+Dragonite Hyper Beam is an extra replacement. These 180 approved MP4s
+total 65,624,634 bytes and average 364,581 bytes. The player has 183 recordings
+including three unchanged guide clips (67,399,883 bytes total). Four
+unregistered concepts remain outside the recording queue.
 
-Next eligible keys including replacements: .
-Use explicit keys for published replacements. The missing plan skips pending and
-exhausted pairs. Pending retries: none.
-All current blocks: greninja-watershuriken, dragonite-dracometeor, tinkaton-playrough, weavile-iceshard, sableye-leer, machoke-seismictoss, furret-quickattack, clefairy-pound, grimmsnarl-playrough, walrein-icefang, greninja-doubleteam, charmander-growl, ariados-infestation, cyndaquil-lavaplume, chansey-present, breloom-spore.
-Detailed per-take evidence and revision IDs are in [reviews.json](reviews.json).
+The five replacement views passed, as did Zapdos Thunder under the revised
+edge rule. The camera projects the combined bounds of the actor, husk and
+effect, targeting 70% width with vertical priority for falling effects.
+The disposable grass platform is at Y=288 with wild and vanilla spawning
+disabled. The target is a stationary 100 HP husk. Every promoted clip had
+its frames inspected. Surf was checked against the visible wave and hit
+even when no contact event was logged. Frame numbers refer to the raw takes.
+Selected clips end after recovery to omit walking. Playback stays at 20 fps.
 
-Greninja Water Shuriken is blocked because the hand and tongue cross the
-edge during release. Dragonite Draco Meteor is blocked as a possible mod
-defect. The full 200-frame take shows damage at 84, before landing around
-100–107, and recovery after REST at 127. Do not change the mod here.
-Zapdos Thunder passed under the revised edge rule. The original authorizations
-were three new attempts per published camera case and one additional take
-for each of the three previous blocks. Do not reset those budgets again.
+### Blocked pairs
 
-Two Infestation runs at 0568cba crashed in Cobblemon GradientParticleTinting.getTint
-at contact age 57. Blocked as a possible mod issue. Earlier completed takes were
-recovered. Alakazam and Cyndaquil had not started and lost no attempts.
-
-Spore crashed both times after frames 78 and 79 in DiscParticleEmitterShape.
-No incomplete clip is published. No other pair was charged for the interruption.
-
-The stalled Machoke take at 82e3ac1 is excluded. The final screenshot preceded the end of the order during a 6,329 ms server stall.
-
-The Java 21 build passed (13 tasks). Eight recorder tests and the wiki
-move-lab check passed. Run final verification after the queue is resolved.
-Disposable setup uses only a level grass platform at Y=288, with vanilla
-and Cobblemon spawning off. The field-of-view estimate targets 70% width
-with vertical priority. A tick of settling avoids the initial targeting pan.
-
-## Historical review before the reset
-
-| Decision | Pair and evidence |
+| Pair | Evidence |
 | --- | --- |
-| Approved at c0a7294 | Blastoise Surf. Visible wave and red hit at frame 46 without a contact trace. Replacement Dragonite Hyper Beam shows the whole tail and a visible beam hit at 36. |
-| Approved at 51aed0d | Eevee Quick Attack, Gyarados Hydro Pump and Breloom Drain Punch. Raised close view, ledge for the long body and grounded husk. |
-| Blocked at c0a7294 | Greninja Water Shuriken fits through recovery but walks into the bottom edge by frame 105. Removing the walk would cut moving footage. |
-| Blocked at c0a7294 | Dragonite Draco Meteor fits overhead but reports damage before visible landing. Frame 120 still has falling meteors. REST starts at age 127. This take lacks recovery. |
-| Blocked at bd86eba | Zapdos Thunder has recovery at 160 but outer storm particles still cross the top at 107 with a 105-degree field of view. |
+| Greninja Water Shuriken | The hand and tongue cross the edge at release, before recovery. |
+| Dragonite Draco Meteor | Damage at 84 precedes landing at 100–107. The full 200 frames include recovery after REST at 127. |
+| Weavile Ice Shard | Damage at 28 precedes ice contact at 60–66. |
+| Cyndaquil Lava Plume | Damage at 69 precedes falling fire at 82–86. |
+| Chansey Present | Damage at 42 precedes release at 54–55, even at shorter range. |
+| Tinkaton Play Rough and Grimmsnarl Play Rough | Both vanish at impact even in wide shots. |
+| Machoke Seismic Toss | The body vanishes during the throw despite overhead clearance. |
+| Clefairy Pound | White particles hide most of the body through contact in three takes. |
+| Walrein Ice Fang | Three angles still obscure the target during the bite. |
+| Sableye Leer and Charmander Growl | Eye glint or mouth movement alone, with no visible target effect. |
+| Furret Quick Attack | Body absent at contact or no recognizable dash. |
+| Greninja Double Team | Gestures and a spin without visible doubles. |
+| Ariados Infestation | Two crashes in Cobblemon GradientParticleTinting.getTint at contact age 57. |
+| Breloom Spore | Two crashes in Cobblemon DiscParticleEmitterShape after frames 78 and 79. |
 
-The real G order logs show `held=true` with horizontal drift below 1e-12
-blocks at release. Frames show turning and action after release. The
-disposable 100 HP husk survives contact. c0a7294 placed its feet half a
-block above ground. 51aed0d corrected that for subsequent scenes.
-A possible gap between damage and visible impact is recorded in the ledger.
-Do not change mod rules or shipped animations here. The capture harness
-previously budgeted 160 frames for Thunder and Draco Meteor. This change was tested
-on Thunder only. Older 120-frame Draco Meteor footage remains blocked.
+The timing gaps and renderer crashes are possible mod issues. No gameplay
+or animation fixes were made. Complete siblings of interrupted scenes were
+recovered. The 6,329 ms stall during Machoke at 82e3ac1 was excluded.
+The owner granted three new tries for each replacement and one more for
+each previous block. Those allowances have been applied. No retries remain
+in the plan. Consult the ledger before any future capture work.
 
-Five final MP4s total 2,276,179 bytes (455,236 on average). No trimming
-was needed. Compared x264 slow CRF 20 through 26 on the same raw Surf
-sequence. Sizes in bytes were 358611, 326690, 297906, 270540, 243287,
-220928 and 198772. Chose 20 for detail after comparing the impact crops.
-Each final file contains 120 frames, 960×540, 20 fps, yuv420p and faststart.
-Only approved MP4s were added or replaced. Older evidence in the PR predates
-this work. Never commit raw or rejected output.
+## Verification at 5eac8f5
+
+The follow-up removes three superseded pilot MP4s from the PR and updates this handover. Their original trace JSON files remain available.
+
+- **Domain** — `python3 tools/lab.py prepare` → Cobblemon 1.8.4 verified. `bash gradlew build` → BUILD SUCCESSFUL, 13 tasks up-to-date. `python3 -m unittest discover -v -s tools -p 'test_*.py'` → 17 tests, OK. `python3 tools/blender/move_lab/test_record.py` → 8 tests, OK.
+- **Server GameTests** — `python3 tools/lab.py A` → 209/210 on the first run. `mindchecks.firepartnerrestsnearmagmathenwakes` reported “fire partner ignored magma”. Isolated server rerun with no code changes → A 210/210 GameTests.
+- **Automated client** — `python3 tools/lab.py client` → 25/28 initially. The disposable JVM lacked proxy settings for the speech model download. First-press setup, spoken order and Quick Attack completion failed. With the proxy passed to the game JVM, 28/28 passed including spoken Quick Attack. Inspected the 70 initial and 77 successful run screenshots. Final repeat body/head difference 0.0 degrees.
+- **Manual in-game testing** — None. The footage and client checks are automated. The microphone and output were virtual. No physical microphone or listening test.
+- **Wiki** — `npm run build` → 30 pages. `node tests/move-lab.mjs` → 203 cases, 135 moves, 51 sheets, 1,421 frames. `node tests/effects.mjs` → 51 actor-specific casts fit 12 angles at three aspect ratios. `node tests/integrity.mjs` → 499 credited assets, 131 moves, 191 species and 59 habits in both languages. `node models/check-partners.mjs` → distinct poses across 240 samples. `python3 tests/links.py` → 31 documents, 2,235 references. `CHROME=/usr/bin/chromium npx playwright test` → 41 passed (3.5m).
+- **Media** — Cross-checked all 180 approvals against the registry, exact build credits and ffprobe. H.264, yuv420p, 960×540, 20 fps, faststart, no audio. `python3 tools/blender/move_lab/publish.py --offline` → local HTML rebuilt (112,808,800 bytes). No live Pages deployment.
 
 ## Disposable setup
 
