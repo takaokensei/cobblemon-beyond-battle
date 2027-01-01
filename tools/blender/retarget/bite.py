@@ -304,8 +304,10 @@ def check(rig, clip):
     return dict(zip(("miss", "sink", "overlap"), (round(x, 3) for x in worst)), jump=round(jump, 3))
 
 
-def learners():
-    """Species that learn a bite, can appear in the game and have no physical clip of their own."""
+def learners(wanted=MOVES, clip="physical"):
+    """Species that learn one of the moves, can appear in the game and have no clip of that kind of their own.
+
+    Without `wanted` every species counts, and without `clip` the ones with their own clip stay."""
     shapes = {n: f.stem for f in (ART.parents[3]/"data/companions/companions/motion").glob("*.txt")
               for n in f.read_text().split()}
     with zipfile.ZipFile(JAR) as jar:
@@ -320,13 +322,14 @@ def learners():
                 continue
             data = json.loads(jar.read(f))
             number = data["nationalPokedexNumber"]
-            moves = sorted(MOVES & {m.split(":")[-1] for m in data.get("moves", [])})
+            known = {m.split(":")[-1] for m in data.get("moves", [])}
+            moves = sorted(known if wanted is None else wanted & known)
             if not (data.get("implemented") and moves and number in folders):
                 continue
             name = re.sub("[^a-z0-9]", "", data["name"].lower())
             posers = "".join(jar.read(x).decode() for x in files if x.startswith(f"{BASE}posers/{number:04d}_"))
             clips = "".join(jar.read(x).decode() for x in files if x.startswith(f"{BASE}animations/{number:04d}_"))
-            if '"physical"' in posers or f'"animation.{name}.physical"' in clips:
+            if clip and (f'"{clip}"' in posers or f'"animation.{name}.{clip}"' in clips):
                 continue
             for folder, models in folders[number].items():
                 stem = folder.split("_", 1)[1]
