@@ -67,9 +67,12 @@ def camera(actor, move, box, length, family):
     close = move in ("quickattack", "drainpunch") or family in ("claws", "punch", "teeth", "dash")
     depth = 14 if sky else 9
     offset = 1.8 if move == "surf" else -2 if close else -.6
+    if actor == "gyarados":
+        # During the initial turn the tail can extend several blocks toward the lens.
+        offset = 2
     rise = 3 if close else 0
     # Project the near corners to include tails and the impact beyond the husk.
-    radius = max(box["width"] * .65, length * (.65 if actor == "gyarados" else .5))
+    radius = max(box["width"] * .65, length * (.95 if actor == "gyarados" else .5))
     spread = 1.65 if family in ("wave", "beam", "bolt") or move == "surf" else .85
     height = max(2.2, box["height"] * 1.15, sky or 2 * spread)
     eye = rise + 1.62
