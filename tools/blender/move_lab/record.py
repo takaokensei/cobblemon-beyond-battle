@@ -63,7 +63,7 @@ def frame_count(pair):
 
 def camera(actor, move, box, length, family):
     """Fit a 16:9 frustum around the body, husk and main effect in blocks."""
-    sky = {"thunder": 26, "dracometeor": 18, "blizzard": 7, "eruption": 12, "pyroball": 5.5, "horndrill": 6, "seismictoss": 14, "rockslide": 9}.get(move)
+    sky = {"thunder": 26, "dracometeor": 18, "blizzard": 7, "eruption": 12, "lavaplume": 9, "pyroball": 5.5, "horndrill": 6, "seismictoss": 14, "rockslide": 9}.get(move)
     close = move in ("quickattack", "drainpunch") or family in ("claws", "punch", "teeth", "dash")
     depth = 14 if sky else 9
     offset = 1.8 if move == "surf" else -2 if close else -.6
@@ -111,13 +111,15 @@ def camera(actor, move, box, length, family):
     if actor == "pikachu" or move == "doubleteam":
         rise = 2
     eye = rise + 1.62
-    if move in ("sing", "leer", "growl"):
+    if move in ("sing", "leer", "growl", "kinesis"):
         depth, offset = 5, -.3
-    actor_x = .55 if move in ("sing", "leer", "growl") else -2.45
-    if actor in ("kirlia", "clefairy", "unown"):
+    actor_x = .55 if move in ("sing", "leer", "growl", "kinesis") else -2.45
+    if actor in ("kirlia", "clefairy"):
         depth, offset, actor_x = 5, -.4, -.45
     if actor == "pikachu":
         depth, offset, actor_x = 6, -.8, -1.2
+    if actor == "unown":
+        depth, offset, actor_x = 5, 3, -.8
     left = (actor_x - radius) / (depth + offset)
     right = (2.5 + spread) / depth
     yaw = (math.atan(left) + math.atan(right)) / 2

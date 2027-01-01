@@ -1287,6 +1287,11 @@
       "build": "983bcc33cd00de3a49184de79dcecde7cf626d6e",
       "status": "redo",
       "reason": "Frames 1/14/28/43/48/51/55/63/91/116. Frames 46\u201366 show the blue charge and hit but Unown is nearly invisible edge-on. Shift and tighten."
+    },
+    {
+      "build": "0a2face40267ce2f9b9541fdabc83f27e5a8f8de",
+      "status": "redo",
+      "reason": "Frames 1/14/28/43/48/51/55/63/91/116. Still edge-on throughout the hit. Try a three-quarter view to make the eye recognizable."
     }
   ],
   "raticate-hyperfang": [
@@ -1301,6 +1306,27 @@
       "build": "0568cba8f6625d3b81303c0f18779afc4ebb3247",
       "status": "blocked",
       "reason": "Two disposable clients crashed at Infestation contact age 57, immediately after infestation_targetflyengulf. Cobblemon GradientParticleTinting.getTint:141 reports no gradient nodes. No complete take. Possible mod defect, no gameplay fix here."
+    }
+  ],
+  "alakazam-kinesis": [
+    {
+      "build": "0a2face40267ce2f9b9541fdabc83f27e5a8f8de",
+      "status": "redo",
+      "reason": "Frames 1/14/28/21/26/29/33/41/91/116. Purple spirals stay beside Alakazam through 37\u201370 without reaching the husk. Reduce the gap."
+    }
+  ],
+  "cyndaquil-lavaplume": [
+    {
+      "build": "0a2face40267ce2f9b9541fdabc83f27e5a8f8de",
+      "status": "redo",
+      "reason": "Frames 1/14/28/61/66/69/73/81/91/116. Main plume extends above the frame and fire appears at husk well after damage. Prioritize height."
+    }
+  ],
+  "treecko-leafage": [
+    {
+      "build": "0a2face40267ce2f9b9541fdabc83f27e5a8f8de",
+      "status": "approved",
+      "reason": "Frames 1/14/28/54/59/62/66/74/91/116. Green leaves travel to the red hit and clear while Treecko returns to idle."
     }
   ]
 }

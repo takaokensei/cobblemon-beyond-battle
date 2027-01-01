@@ -130,5 +130,6 @@ const recordings = {
   "pikachu-thunderbolt": "pikachu-thunderbolt",
   "treecko-gigadrain": "treecko-gigadrain",
   "raticate-hyperfang": "raticate-hyperfang",
-  "squirtle-haze": "squirtle-haze"
+  "squirtle-haze": "squirtle-haze",
+  "treecko-leafage": "treecko-leafage"
 };
