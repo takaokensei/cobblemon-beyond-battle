@@ -23,13 +23,13 @@ before another cast. See record.RETAKES for the original history offsets.
 
 ## Current checkpoint
 
-35 of the original 195 are published. 5 are blocked. 155 have no take.
-Hyper Beam is an additional replacement. The 36 PR clips occupy 14,397,534 bytes,
-averaging 399,932 bytes. Four unregistered concepts remain outside the queue.
+42 of the original 195 are published. 5 are blocked. 147 have no take.
+Hyper Beam is an additional replacement. The 43 PR clips occupy 17,712,357 bytes,
+averaging 411,915 bytes. Four unregistered concepts remain outside the queue.
 
-Next eligible keys including replacements: hitmonchan-icepunch, hitmonlee-closecombat, primeape-closecombat, poliwrath-bodyslam.
+Next eligible keys including replacements: machoke-seismictoss, haxorus-dragonclaw, flygon-dragonbreath, altaria-dragonbreath.
 Use explicit keys for published replacements. The missing plan skips pending and
-exhausted pairs. Pending retries: none.
+exhausted pairs. Pending retries: machoke-seismictoss.
 All current blocks: greninja-watershuriken, dragonite-dracometeor, tinkaton-playrough, weavile-iceshard, sableye-leer.
 Detailed per-take evidence and revision IDs are in [reviews.json](reviews.json).
 

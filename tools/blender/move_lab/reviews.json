@@ -500,5 +500,61 @@
       "status": "approved",
       "reason": "Frames 1/14/28/59/64/67/71/79/91/116. Full swing, purple burst around the red husk and clear recovery."
     }
+  ],
+  "hitmonchan-icepunch": [
+    {
+      "build": "2111180cee155570cc61f4762e26174ca4227d0a",
+      "status": "approved",
+      "reason": "Frames 1/14/28/35/40/43/47/55/91/116. Ice builds by the glove, bursts at the red target and clears after the punch."
+    }
+  ],
+  "hitmonlee-closecombat": [
+    {
+      "build": "2111180cee155570cc61f4762e26174ca4227d0a",
+      "status": "approved",
+      "reason": "Frames 1/14/28/41/46/49/53/61/91/116. White fists, red hit and orange finishing burst visible through recovery."
+    }
+  ],
+  "primeape-closecombat": [
+    {
+      "build": "2111180cee155570cc61f4762e26174ca4227d0a",
+      "status": "approved",
+      "reason": "Frames 1/14/28/41/46/49/53/61/91/116. Fists converge at the husk, followed by the red flash, burst and recovery."
+    }
+  ],
+  "poliwrath-bodyslam": [
+    {
+      "build": "2111180cee155570cc61f4762e26174ca4227d0a",
+      "status": "approved",
+      "reason": "Frames 1/14/28/36/41/44/48/56/91/116. Approach and impact visible above dust, target survives and actor returns."
+    }
+  ],
+  "gallade-aerialace": [
+    {
+      "build": "f3c48d3f1f356f58c6bf42676a0ba518fb20d796",
+      "status": "approved",
+      "reason": "Frames 1/14/28/35/40/43/47/55/91/116. Extra frames 46-53 show the diagonal slash across the red husk and its fade."
+    }
+  ],
+  "machoke-seismictoss": [
+    {
+      "build": "f3c48d3f1f356f58c6bf42676a0ba518fb20d796",
+      "status": "redo",
+      "reason": "Frames 1/14/28/29/34/37/41/49/91/116. Extra frames 31/33/40/47/55/62/70/77. Body disappears from 33 through 70 with no visible toss. Try sky framing."
+    }
+  ],
+  "zangoose-scratch": [
+    {
+      "build": "f3c48d3f1f356f58c6bf42676a0ba518fb20d796",
+      "status": "approved",
+      "reason": "Frames 1/14/28/58/63/66/70/78/91/116. Charge, orange slashes on the red target and recovery clearly separated."
+    }
+  ],
+  "bisharp-scratch": [
+    {
+      "build": "f3c48d3f1f356f58c6bf42676a0ba518fb20d796",
+      "status": "approved",
+      "reason": "Frames 1/14/28/58/63/66/70/78/91/116. Dust and bright claw streaks visible at red hit. Stance restored."
+    }
   ]
 }

@@ -38,5 +38,12 @@ const recordings = {
   "vulpix-ember": "vulpix-ember",
   "ceruledge-shadowclaw": "ceruledge-shadowclaw",
   "combusken-flamecharge": "combusken-flamecharge",
-  "quilava-flamewheel": "quilava-flamewheel"
+  "quilava-flamewheel": "quilava-flamewheel",
+  "hitmonchan-icepunch": "hitmonchan-icepunch",
+  "hitmonlee-closecombat": "hitmonlee-closecombat",
+  "poliwrath-bodyslam": "poliwrath-bodyslam",
+  "primeape-closecombat": "primeape-closecombat",
+  "bisharp-scratch": "bisharp-scratch",
+  "gallade-aerialace": "gallade-aerialace",
+  "zangoose-scratch": "zangoose-scratch"
 };
