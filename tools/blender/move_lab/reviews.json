@@ -312,6 +312,11 @@
       "build": "889f3b5afe63b308a038b177deca5ba5c37feaff",
       "status": "redo",
       "reason": "Frames 1/14/28/32/40/45/50/55/60/65/70/75/91/116. Damage at 28 before the ice travels at 55 and hits at 65. Check repeatability."
+    },
+    {
+      "build": "a54432033e6e28e35cce8cf21981371041d4fb84",
+      "status": "blocked",
+      "reason": "Timing gap repeated on two takes. Red damage at 28 and DONE age 42 precede ice flight at 52-55 and visible impact at 60-66. Possible mod timing defect, not a framing issue."
     }
   ],
   "absol-suckerpunch": [
@@ -326,6 +331,27 @@
       "build": "e6ca2744ffd368bc69370b2b2f3b9efc6f50b943",
       "status": "redo",
       "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Purple claw hit clear but body is hard to recognize on mobile against grass."
+    }
+  ],
+  "hypno-hypnosis": [
+    {
+      "build": "a54432033e6e28e35cce8cf21981371041d4fb84",
+      "status": "redo",
+      "reason": "Frames 1/14/28/62/67/70/74/78/82/91/116. Purple effect on target too faint at this scale."
+    }
+  ],
+  "butterfree-sleeppowder": [
+    {
+      "build": "a54432033e6e28e35cce8cf21981371041d4fb84",
+      "status": "approved",
+      "reason": "Frames 1/14/28/57/62/65/69/77/91/116. Green powder travels to and envelops the husk, then clears."
+    }
+  ],
+  "ninetales-willowisp": [
+    {
+      "build": "a54432033e6e28e35cce8cf21981371041d4fb84",
+      "status": "redo",
+      "reason": "Frames 1/14/28/91/97/102/105/109/116/117. Tail clipped on right, DONE at age 119 leaves little recovery room."
     }
   ]
 }

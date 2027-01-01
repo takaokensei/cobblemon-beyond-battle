@@ -56,7 +56,7 @@ def save_attempt(reviews, pair, build, error=None):
 
 def frame_count(pair):
     # Leave room for long airborne particles and the partner's initial turn.
-    if pair.endswith("-dracometeor"):
+    if pair.endswith(("-dracometeor", "-willowisp")):
         return 200
     return 160 if pair.endswith("-thunder") else 120
 
@@ -80,7 +80,7 @@ def camera(actor, move, box, length, family):
     rise = 3 if close else 0
     # Project the near corners to include tails and the impact beyond the husk.
     radius = max(box["width"] * .65, length * (.95 if actor == "gyarados" else .5))
-    if actor in ("dragonite", "volcarona"):
+    if actor in ("dragonite", "volcarona", "ninetales"):
         radius = max(radius, 3.2)
     if actor in ("articuno", "moltres"):
         radius = max(radius, 5)
@@ -92,6 +92,8 @@ def camera(actor, move, box, length, family):
         height = max(height, 6.5)
     if actor == "tinkaton":
         height, spread = 6, 3
+    if actor == "hypno":
+        depth, offset = 6, -.3
     if actor == "mimikyu":
         depth, offset, rise = 6, -.5, 0
     eye = rise + 1.62
