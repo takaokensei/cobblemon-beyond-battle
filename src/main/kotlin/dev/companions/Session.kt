@@ -321,8 +321,9 @@ internal class Session(
         if (spec.mechanism != MoveMechanism.CONTACT || partner == null || victim == null || mounted) return null
         // Eevee keeps its own run in Quick Attack, see OfficialEffect.
         val carried = if (spec.id == "quickattack" && partner.pokemon.species.showdownId() == "eevee") "" else spec.id
-        return RangePolicy.touch(partner.bbWidth.toDouble(), victim.bbWidth.toDouble(), carried,
-            (partner.pokemon.form.baseScale * partner.pokemon.scaleModifier).toDouble())
+        val scale = (partner.pokemon.form.baseScale * partner.pokemon.scaleModifier).toDouble()
+        val scene = SignatureScene.of(partner.pokemon.species.showdownId(), spec.id)
+        return (scene?.let { it.room * scale } ?: RangePolicy.touch(partner.bbWidth.toDouble(), victim.bbWidth.toDouble(), carried, scale))
             .coerceIn(spec.minRange + 0.25, spec.maxRange)
     }
 
