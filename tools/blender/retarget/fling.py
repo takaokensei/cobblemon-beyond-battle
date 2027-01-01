@@ -46,6 +46,30 @@ def setup(rig):
     # the torso around a rear pivot then pulls the chest away from the paws.
     rig.split = (rig.family == "quadruped" and bool(rig.whip) and len(rig.feet) >= 4
                  and "torso" in rig.roles and rig.roles["torso"] not in rig.supports)
+    # A tail group (or a trimmed tail) still has a useful common pivot.
+    quad = rig.family == "quadruped" and len(rig.feet) >= 2
+    rig.brush = first(rig, r"tails|tail_medium") if quad and not rig.whip else []
+    if rig.brush:
+        rig.whip = rig.brush
+    rig.fan_width = sum(rig.parent(n) in rig.brush for n in rig.still if n.startswith("tail"))
+    rig.free_parts = []
+    rig.spine = .16 if rig.split else 1.
+    if quad and not rig.split:
+        torso = rig.roles.get("torso")
+        # Bound the arc at the leg sockets, including rigs where only the
+        # hind legs live outside the torso. Long, low bodies need less yaw.
+        if torso:
+            radius = max(((rig.base[n][1] - rig.base[torso][1]).length
+                          for n in rig.feet if torso not in rig.path(n)), default=0.)
+            if radius:
+                angle = 24 if rig.whip else 46
+                rig.spine = min(1., .065 * rig.height / (math.radians(angle) * radius))
+        rig.free_parts = [n for n in first(rig, r"bulb_master|bulb|foliage|stinger|ice|mushrooms|claw_(left|right)")
+                          if n not in rig.supports]
+    rig.low = quad and len(rig.feet) == 2 and "arms" in rig.still
+    if rig.low:
+        # On a prone body the forelimbs rest along the floor.
+        rig.limbs = [n for n in rig.limbs if "arms" not in rig.path(n)]
     rig.upright = (rig.split and len(rig.whip) > 1 and
                    rig.base[rig.whip[-1]][1].z - rig.base[rig.whip[0]][1].z > .22 * rig.height)
     rig.crest = []
@@ -68,9 +92,9 @@ def action(rig, tick, gain=1, response=None, rise=0):
     low = beat(LOAD, tick)
     body = 10 if rig.anchor else 38
     shoulder = 24 if rig.whip else 46
-    spine = .16 if rig.split else 1.
+    spine = rig.spine
     shoulder *= spine
-    weight = .55 if rig.split else 1.
+    weight = .55 if spine < 1. else 1.
     body *= weight
     turns = {rig.body: spin((-5 * low * weight, 5 * swing * weight, body * hips), gain)}
     if "torso" in rig.roles:
@@ -80,14 +104,31 @@ def action(rig, tick, gain=1, response=None, rise=0):
     # Stretch through the chest as the hips brake. Keep the gaze near the target.
     for bone in rig.chest:
         turns[bone] = spin((-6 * low, -8 * swing, 12 * beat(SWING, tick, .65)), gain * spine)
+    gaze = body + shoulder + 12 * bool(rig.chest) * spine
     for role, delay, share in (("neck", .5, .32), ("head", 1, .42)):
         chain = rig.chains[role]
         for i, bone in enumerate(chain):
             s = beat(SWING, tick, delay + .4*i)
-            turns[bone] = spin((5 * low, 3 * s, -share * (body + shoulder + 12 * bool(rig.chest) * spine) * s), gain / len(chain))
+            yaw = -share * gaze * s
+            if role == "head" and spine < 1 and not (rig.whip or rig.free_parts):
+                yaw += 18 * beat(LASH, tick, .4)
+            turns[bone] = spin((5 * low, 3 * s, yaw), gain / len(chain))
+    if rig.low:
+        turns["arms"] = spin((0, 0, 18 * beat(LASH, tick, .5)), gain)
+    for bone in rig.free_parts:
+        wave = beat(LASH, tick, .35)
+        turns[bone] = spin((-4 * low, 12 * wave, 29 * wave), gain)
     for i, bone in enumerate(rig.whip):
         u = i / max(1, len(rig.whip)-1)
         whip = beat(LASH, tick, 1.6 * u - .9)
+        if rig.low:
+            turns[bone] = spin((0, 0, 74 * whip), gain / len(rig.whip))
+            continue
+        if rig.brush:
+            # Keep the outside of a wide fan behind the shoulders.
+            yaw = min(49, 165 / max(1, rig.fan_width))
+            turns[bone] = spin((-9 * abs(whip), 8 * whip, yaw * whip), gain)
+            continue
         if rig.upright:
             # Sweep an upright tail sideways from the base instead of twisting its tip.
             turns[bone] = spin((-12 * abs(whip), 57 * whip, 14 * whip), gain / len(rig.whip))
@@ -151,15 +192,24 @@ def fit(rig, tick, gain, previous, response):
 def check(rig, clip):
     worst = [0.] * 3
     last, jump = None, 0.
+    lift = 0.
     for half in range(2*END+1):
         state = rig.playback(clip["bones"], half / (2*FPS))
         slip, sink, overlap = rig.errors(state)
+        if rig.family == "quadruped":
+            for tip, v, local in rig.feet.values():
+                rot, pos = state[tip]
+                lift = max(lift, (pos + rot @ local - v).z / rig.height)
         worst = [max(a, b) for a, b in zip(worst, (slip*rig.height, sink*rig.height, overlap))]
         head = state[rig.roles.get("head", rig.body)][1]
         if last is not None:
             jump = max(jump, (head-last).length/rig.height)
         last = head
-    return dict(zip(("miss", "sink", "overlap"), worst), jump=jump)
+    return dict(zip(("miss", "sink", "overlap"), worst), jump=jump, lift=lift)
+
+
+def grounded(stats):
+    return passes(stats) and stats["lift"] <= .07
 
 
 def bake(row):
@@ -186,11 +236,11 @@ def bake(row):
         clip = pack(rig, solve.bake(rig, gain, True)[0])
         stats = check(rig, clip)
         print(row[0], stance, gain, {k: round(v, 4) for k, v in stats.items()}, flush=True)
-        if not passes(stats) or stats["jump"] >= .2:
+        if not grounded(stats) or stats["jump"] >= .2:
             continue
         if any(abrupt(b.get("rotation", {})) for b in clip["bones"].values()):
             continue
-        if all(passes(check(form, clip)) for form in forms):
+        if all(grounded(check(form, clip)) for form in forms):
             return clip
     raise ValueError("No stable fit within support and rotation limits")
 
