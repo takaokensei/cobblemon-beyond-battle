@@ -148,7 +148,7 @@ for move in catalog:
         hit=max(1,int(hit*20+.5))/20
         release=min([e[0] for e in emitters if not e[3]]+[hit])
         end=max([e[0] for e in emitters]+[hit])+.3
-        if name in active and not audio and name!='rockslide' and move['type'] and name not in ('hypnosis','stringshot'):
+        if name in active and not audio and not move['status'] and name!='rockslide' and move['type'] and name not in ('hypnosis','stringshot'):
             cue(hit,'impact.'+move['type'].lower())
         if name=='hydropump' and abs(hit-1.55)<.05: release,end=1.25,2.1
         if name=='psychic': end=hit+2.2
@@ -189,7 +189,7 @@ for move in catalog:
         'web':'stringshot','orb':'shadowball','spike':'hornattack','quake':'bulldoze',
         'dust':'playrough','dash':'seismictoss','cut':'aerialace','tongue':'lick',
     }.items() if name in ids.split()),None)
-    if name not in active:
+    if name not in active or not family:
         family={'solarbeam':'solar','growl':'recoil'}.get(name,'snowstorm' if definitions else None)
     supported=family and name not in uncertain
     status='Partially supported' if supported else 'Unsupported'

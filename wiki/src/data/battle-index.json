@@ -1,40 +1,10 @@
 {
   "assets": {
-    "alakazam": [
-      34231159,
-      34236490,
+    "bidoof": [
+      35732658,
+      35735047,
       8,
-      "07c00d97859ee088bdacea77d5e3e911c5592edf40d0678b7c9b9096697ebeb3"
-    ],
-    "ariados": [
-      34803243,
-      34811767,
-      8,
-      "2e765950d47aac2a32f61fdc5247a0304d7bfaae928212909c49cec904e4f0fd"
-    ],
-    "blastoise": [
-      33768837,
-      33784206,
-      8,
-      "8248cb607db44955ef7b2ead85232de8dae8008c1ab48cfa38d512a9cf5da739"
-    ],
-    "bulbasaur": [
-      33653189,
-      33656162,
-      8,
-      "05326cb558259367b92681618d57ba4574d064f6340219d9c07a0f4581720dde"
-    ],
-    "chansey": [
-      34502941,
-      34516772,
-      8,
-      "e3dbae44993f64599dc61af675746675eda4e0fb82eb11e877d5265c5cde1aef"
-    ],
-    "charizard": [
-      33683193,
-      33752470,
-      8,
-      "bb6784345fb05d7dea3a023f64ec4bfb2662f466c4eb20c0415ea1fea0e8f695"
+      "27d435db4ae6415c745f31c19f5063813c5077d6b7ca766d0702fc895a9eea47"
     ],
     "charmander": [
       33675099,
@@ -42,107 +12,11 @@
       8,
       "d4eb2df1a6162710bfded77156074f7d541922409c18566726ec8f5d3d30a484"
     ],
-    "clefairy": [
-      34076410,
-      34080543,
-      8,
-      "3622a2ce72eb1481bd9a4560e3c0a06cc73fa3d3344b53d0010f6b819aa85e5a"
-    ],
-    "cyndaquil": [
-      34735495,
-      34738821,
-      8,
-      "6cd941ee9b128d19f9bac4ac945b61b651a69f50129a4e81b8ec163230536fdc"
-    ],
-    "dragonite": [
-      34717184,
-      34723201,
-      8,
-      "cb4ded715dd20c6fdb801f8200d1a0c961352d9f20aa51ced1f458ed508b8446"
-    ],
-    "garchomp": [
-      35906542,
-      35954973,
-      8,
-      "a80b1531b2f224ec188084da267c8e400a1c313cff7edaeec76f9e414c9115b5"
-    ],
-    "greninja": [
-      36803281,
-      36873471,
-      8,
-      "f9728d33fd1f94793793457a5c8d11d0a7722a41bc150c3358cc5791c6d9b65a"
-    ],
-    "ivysaur": [
-      33656393,
-      33661520,
-      8,
-      "60d93ccc578cb47506e1c919af708935ed4f4c5c668e7f8146559537cd937e15"
-    ],
-    "kangaskhan": [
-      34517345,
-      34520966,
-      8,
-      "ca8417bc9b9f3ff45670537c492d0f9efcbbf5e5a6d77f4eea4166a8853676b7"
-    ],
-    "lapras": [
-      34619060,
-      34638843,
-      8,
-      "dd2b9c189b8f60d7008319066ca83be59f086e71a2e2efbdd3fbeff23741a175"
-    ],
-    "lopunny": [
-      35864255,
-      35869287,
-      8,
-      "f4c80c0803d182c91a06ac21d543d77672d515b70c3a580af3093171b9733702"
-    ],
-    "munchlax": [
-      35955207,
-      35958483,
-      8,
-      "c20ee81bf197cd3596fb17df275174cb2764aaeefca25d240c011e6250731f65"
-    ],
-    "nidoking": [
-      34043786,
-      34076176,
-      8,
-      "28e68a83b226cbb4ddb9f67d61dd3cf23a43e729215d0f559ec32cd56706168f"
-    ],
-    "pikachu": [
-      33857395,
-      33885431,
-      8,
-      "db076b11685be51fbff990daf99f05c746902280525630071cc058304f3ef4d7"
-    ],
-    "primeape": [
-      34169352,
-      34175896,
-      8,
-      "8b9efbc0a69c0b8e5cf65f247f0b33a460d0a92e6f21033340947ad02ae894a3"
-    ],
-    "rhyhorn": [
-      34482611,
-      34493909,
-      8,
-      "d5d67e35dc722ccac653d9a5be21dcd185fb5d21ec92d02f91ca2a9d4f5819b6"
-    ],
     "squirtle": [
       33752704,
       33760819,
       8,
       "bc6defbd965884d2801141b71b5f64e61937f00c7d75288bbc6b8f84ad7ab24d"
-    ],
-    "treecko": [
-      35170864,
-      35194608,
-      8,
-      "209c8810d1b7bac4e3155e7a8e97f7bee0d959b5724fb1f8a2f65e8878ba7e5f"
-    ],
-    "wartortle": [
-      33761056,
-      33768600,
-      8,
-      "59ee0b919b7aa37c79d2697c2f88f720f684e28a337e73cfda6665c4b48f7687"
     ]
   },
   "url": "https://cdn.modrinth.com/data/MdwFAVRL/versions/PdOzYHKU/Cobblemon-fabric-1.8.4%2B1.21.1.jar"

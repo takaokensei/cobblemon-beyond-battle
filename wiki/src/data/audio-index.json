@@ -18,11 +18,29 @@
       8,
       "62a928f2e8649b4b1b7bfd850214e5dbf3b7cd7e37b0e51111d55c721cdbef42"
     ],
+    "impact.fire": [
+      60341588,
+      60364167,
+      8,
+      "8a0ec4150abc60655d8a0ef5ad14a00a12dec064e56d920ac2ec5bd7dbc3e2a7"
+    ],
+    "impact.flying": [
+      60522237,
+      60541526,
+      8,
+      "92695e63ddfab62a16317d1a22c598c42460ac88519db9c224264a0094362336"
+    ],
     "impact.ghost": [
       60676686,
       60703067,
       8,
       "1282132e2732c04e954d1c3273919f7c82b5b4ca9489c1fdc1e563ba601b4a9b"
+    ],
+    "impact.grass": [
+      60888292,
+      60914378,
+      8,
+      "14914d03ac1db5a6240da54d9747f850252c0ab69c8f3f146819a3927eee8810"
     ],
     "impact.ice": [
       61292055,
@@ -36,11 +54,23 @@
       8,
       "f0e7c0723fa0fefe8fef16d89afe349c7b1c99190db999863abc8b5f8c63d8df"
     ],
+    "impact.poison": [
+      61476566,
+      61493190,
+      8,
+      "783aef3dccd4028a112d9d29f3a7a1860dc15cf77e2a006b6e4ca7d1ddf29582"
+    ],
     "impact.psychic": [
       61614799,
       61639242,
       8,
       "0da454ffb1b5935286f05e1767c28a14654c9bec1120cae88f52cea25e63661e"
+    ],
+    "impact.water": [
+      62143744,
+      62161900,
+      8,
+      "6da73d3c0e82b8a5d216ac156484d18ca9e08d7ea6c0eee61e8562f06530ceba"
     ],
     "move.absorb.actor": [
       56939016,
@@ -288,18 +318,6 @@
       8,
       "bd4a3068d097a73e492eaeb1f89624103eec669a3a36708a406fcd030fa3b860"
     ],
-    "move.fireblast.actor": [
-      58383468,
-      58414343,
-      8,
-      "22af7be722bf0c2806d78c3f0d9855f775a139b518d5fb8d230a9208c239496f"
-    ],
-    "move.fireblast.target": [
-      58414449,
-      58459742,
-      8,
-      "0143bea4ad1fcdd56a39e561fa61ab94aeca1c5d870e072a6c46dcce1318b757"
-    ],
     "move.firepunch.actor": [
       58459934,
       58492277,
@@ -371,18 +389,6 @@
       58847796,
       8,
       "066df5b0b3cca6e6ebad6ef42d957157e4fa06ae6a8d6e033ca88c728b848b21"
-    ],
-    "move.gust.actor": [
-      58847973,
-      58863979,
-      8,
-      "5a0d5c7015abfe5410085c59536359b36384e7c6d0f3b032231ade9beb2de0e7"
-    ],
-    "move.gust.target": [
-      58864075,
-      58883041,
-      8,
-      "737164ed77047b00d719c802b0807f08bd882056039fbb52b533b34217f92117"
     ],
     "move.haze.actor": [
       58883218,

@@ -115,6 +115,9 @@
     "files": [
       "src/assets/logo-strip.webp",
       "public/previews/absol.glb",
+      "public/previews/cutiefly.glb",
+      "public/previews/amoonguss.glb",
+      "public/previews/accelgor.glb",
       "public/previews/aerodactyl.glb",
       "public/previews/aggron.glb",
       "public/previews/alakazam.glb",

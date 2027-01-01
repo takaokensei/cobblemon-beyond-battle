@@ -98,15 +98,16 @@ for (const [actor, tracks] of Object.entries(clips)) {
   }
 }
 
-// Some bodies show the shared motion of one move in 3D. The file has the clip under the name of that move.
+// Some bodies show the shared motion of a few moves in 3D. The file has the clip under the name of each move.
 const own = new Set(Object.entries(clips).filter(([id, names]) => !shared.has(id) && names.some((name) => moveNames[name])).map(([id]) => id));
-for (const [id, move] of Object.entries(sharedMoves.shown)) {
+const fits = Object.entries(sharedMoves.shown).flatMap(([id, list]) => list.split(' ').map((move) => [id, move]));
+for (const [id, move] of fits) {
   if (!sharedMoves.moves[move] || clips[id]?.includes(move)) throw Error('Invalid shared preview ' + id + '.' + move);
   clips[id] = [...(clips[id] ?? []), move];
 }
 /** The motion of a move that is the same performance on every body: its kind, and how many species use it. */
 export const motion = (move) => sharedMoves.moves[move];
-export const isShared = (id, move) => sharedMoves.shown[id] === move;
+export const isShared = (id, move) => (sharedMoves.shown[id] ?? '').split(' ').includes(move);
 
 export const species = [...new Set([...Object.keys(clips).filter((name) => !shared.has(name)), ...habits])]
   .sort()
