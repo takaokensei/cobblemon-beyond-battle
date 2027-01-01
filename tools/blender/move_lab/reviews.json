@@ -112,6 +112,11 @@
       "build": "552695f80afa4899c998289af27f3a9963f7ff00",
       "status": "redo",
       "reason": "Frames 1/21/33/37-46/55/65. Improved start but the husk hides Eevee around 40-43. Try a more side-on view."
+    },
+    {
+      "build": "889f3b5afe63b308a038b177deca5ba5c37feaff",
+      "status": "approved",
+      "reason": "Frames 1/14/28/36/40/42/44/46/48/56/91/116. Body visible crossing the husk during the dash and red impact. Clear recovery before later walking."
     }
   ],
   "gyarados-hydropump": [
@@ -259,6 +264,11 @@
       "build": "68e997b51b503ae2e34e44ab6eec44968eeed002",
       "status": "redo",
       "reason": "Frames 1/14/28/51/56/59-73/91/116. Wing crosses the right edge at 66-71 before recovery."
+    },
+    {
+      "build": "889f3b5afe63b308a038b177deca5ba5c37feaff",
+      "status": "approved",
+      "reason": "Frames 1/14/28/51/56/59/63/71/91/116. Wings now fit through the fire spiral and recovery."
     }
   ],
   "heracross-hornattack": [
@@ -273,6 +283,11 @@
       "build": "68e997b51b503ae2e34e44ab6eec44968eeed002",
       "status": "redo",
       "reason": "Frames 1/14/28/35/40/43/47/55/91/116. The husk masks the face and claws during the approach and slash."
+    },
+    {
+      "build": "889f3b5afe63b308a038b177deca5ba5c37feaff",
+      "status": "approved",
+      "reason": "Frames 1/14/28/55/60/63/67/75/91/116. Side view shows slashes, body, red target flash and recovery."
     }
   ],
   "luxray-thunderfang": [
@@ -280,6 +295,13 @@
       "build": "29cd0abfb18d6908992f328e44ed3435b59ce2e1",
       "status": "approved",
       "reason": "Frames 1/14/28/31/36/39/43/51/91/116. Sparks and bite with red hit. Walking out after recovery is allowed."
+    }
+  ],
+  "weavile-iceshard": [
+    {
+      "build": "889f3b5afe63b308a038b177deca5ba5c37feaff",
+      "status": "redo",
+      "reason": "Frames 1/14/28/32/40/45/50/55/60/65/70/75/91/116. Damage at 28 before the ice travels at 55 and hits at 65. Check repeatability."
     }
   ]
 }

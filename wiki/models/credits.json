@@ -397,10 +397,10 @@
       "public/clips/eevee-quickattack.mp4"
     ],
     "author": "Beyond Battle project, Cobblemon contributors and game asset owners",
-    "version": "Beyond Battle 1.0.0, commit 51aed0d7c093da9964afc7dd0d3d6f2e9f656876, Cobblemon 1.8.4",
+    "version": "Beyond Battle 1.0.0, commit 889f3b5afe63b308a038b177deca5ba5c37feaff, Cobblemon 1.8.4",
     "license": "Game footage. Original asset rights retained. Check individual permissions before reuse.",
     "source": "https://modrinth.com/mod/cobblemon/version/PdOzYHKU",
-    "changes": "Disposable Minecraft 1.21.1 client, real G order against a stationary 100 HP husk. Silent 960x540 H.264, CRF 20, 20 fps."
+    "changes": "Disposable Minecraft 1.21.1 client, real G order against a stationary 100 HP husk. Silent 960x540 H.264, CRF 23, 20 fps."
   },
   {
     "files": [
@@ -498,6 +498,26 @@
     ],
     "author": "Beyond Battle project, Cobblemon contributors and game asset owners",
     "version": "Beyond Battle 1.0.0, commit 29cd0abfb18d6908992f328e44ed3435b59ce2e1, Cobblemon 1.8.4",
+    "license": "Game footage. Original asset rights retained. Check individual permissions before reuse.",
+    "source": "https://modrinth.com/mod/cobblemon/version/PdOzYHKU",
+    "changes": "Disposable Minecraft 1.21.1 client, real G order against a stationary 100 HP husk. Silent 960x540 H.264, CRF 23, 20 fps."
+  },
+  {
+    "files": [
+      "public/clips/garchomp-dragonclaw.mp4"
+    ],
+    "author": "Beyond Battle project, Cobblemon contributors and game asset owners",
+    "version": "Beyond Battle 1.0.0, commit 889f3b5afe63b308a038b177deca5ba5c37feaff, Cobblemon 1.8.4",
+    "license": "Game footage. Original asset rights retained. Check individual permissions before reuse.",
+    "source": "https://modrinth.com/mod/cobblemon/version/PdOzYHKU",
+    "changes": "Disposable Minecraft 1.21.1 client, real G order against a stationary 100 HP husk. Silent 960x540 H.264, CRF 23, 20 fps."
+  },
+  {
+    "files": [
+      "public/clips/volcarona-firespin.mp4"
+    ],
+    "author": "Beyond Battle project, Cobblemon contributors and game asset owners",
+    "version": "Beyond Battle 1.0.0, commit 889f3b5afe63b308a038b177deca5ba5c37feaff, Cobblemon 1.8.4",
     "license": "Game footage. Original asset rights retained. Check individual permissions before reuse.",
     "source": "https://modrinth.com/mod/cobblemon/version/PdOzYHKU",
     "changes": "Disposable Minecraft 1.21.1 client, real G order against a stationary 100 HP husk. Silent 960x540 H.264, CRF 23, 20 fps."

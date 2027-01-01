@@ -15,5 +15,7 @@ const recordings = {
   "cinderace-pyroball": "cinderace-pyroball",
   "heracross-hornattack": "heracross-hornattack",
   "moltres-fireblast": "moltres-fireblast",
-  "luxray-thunderfang": "luxray-thunderfang"
+  "luxray-thunderfang": "luxray-thunderfang",
+  "garchomp-dragonclaw": "garchomp-dragonclaw",
+  "volcarona-firespin": "volcarona-firespin"
 };
