@@ -107,5 +107,11 @@ const recordings = {
   "froslass-icywind": "froslass-icywind",
   "venomoth-psybeam": "venomoth-psybeam",
   "galvantula-stringshot": "galvantula-stringshot",
-  "vikavolt-thunderbolt": "vikavolt-thunderbolt"
+  "vikavolt-thunderbolt": "vikavolt-thunderbolt",
+  "blastoise-hydropump": "blastoise-hydropump",
+  "electrode-thundershock": "electrode-thundershock",
+  "magneton-thundershock": "magneton-thundershock",
+  "mamoswine-powdersnow": "mamoswine-powdersnow",
+  "gengar-shadowball": "gengar-shadowball",
+  "golem-rockslide": "golem-rockslide"
 };

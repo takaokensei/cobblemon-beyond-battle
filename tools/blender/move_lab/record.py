@@ -90,6 +90,8 @@ def camera(actor, move, box, length, family):
         offset, rise, depth = -3.5, 5, 11
     if actor == "mamoswine":
         offset, rise = 1, 0
+    if move == "bulldoze":
+        radius, sky = max(radius, 3.5), 5
     if actor == "grimmsnarl":
         radius, sky = 5, 7
     if actor == "furret":
