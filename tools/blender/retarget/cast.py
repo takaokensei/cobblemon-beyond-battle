@@ -1,11 +1,22 @@
 """Bake one gathering and opening gesture on the requested bodies with bpy 5.3.1."""
+import io
 import json
+import re
+import subprocess
 import sys
+import tempfile
+import zipfile
+from pathlib import Path
 
-from bite import ART, FPS, Vector, bpy, compact, curve, first, learners, links, load, passes, prepare, solve, spin
+from bite import (ART, BASE, FPS, JAR, PROBLEMS, Pokemon, Vector, bpy, compact, curve, first,
+                  fold, learners, links, load, passes, prepare, solve, spin, thin)
+from anatomy import Rig
 
 HIT = 24
 END = HIT + 22
+MOVES = set("""amnesia nastyplot shadowball cottonguard swordsdance kinesis protect doubleteam haze infestation
+mist waterpulse thundershock scaryface lightscreen reflect psybeam thunder solarbeam hypnosis thunderwave toxic
+dracometeor thunderbolt absorb confusion gigadrain hiddenpower megadrain psychic nightshade willowisp leer""".split())
 
 # Time before release is a fraction of the wind-up. Recovery always takes the same time.
 # Let the sternum rise under the tucked chin before the crown leads the opening.
@@ -35,9 +46,18 @@ def action(rig, t, gain, response=None):
     turns, moves = {}, {}
     lift = curve(LIFT, phase(t))
     chest = curve(CHEST, phase(t))
+    if rig.group:
+        # One planted stance per trunk. The same bow ripples through the formation.
+        for i, torso in enumerate(rig.group):
+            at = phase(t, .55*i)
+            turns[torso] = spin((curve(CHEST, at) + .46*curve(BOW, at), 0, 0), gain)
+            for n in rig.still:
+                if rig.parent(n) == torso and re.fullmatch(r"head\d*", n):
+                    turns[n] = spin((.54*curve(BOW, at), 0, 0), gain)
+        return turns, moves
     grounded = bool(rig.stand)
     if not rig.coils:
-        turns[rig.body] = spin((chest*(.15 if grounded else .95), 0, 0), gain)
+        turns[rig.body] = spin((chest*(.15 if grounded and rig.chains["head"] else .95), 0, 0), gain)
         moves[rig.body] = Vector((0, 0, lift*rig.size*(.012 if grounded else .12)))*gain
         if "torso" in rig.roles:
             turns[rig.roles["torso"]] = spin((.7*curve(CHEST, phase(t, .35)), 0, 0), gain)
@@ -47,11 +67,15 @@ def action(rig, t, gain, response=None):
         for i, bone in enumerate(chain):
             at = phase(t, delay + .6*i)
             bend = weight*curve(BOW, at)
+            if role == "head" and not rig.chains["neck"] and grounded:
+                bend *= 1.55
             if role == "tail":
                 bend -= chest*.65
             if rig.coils and role == "neck":
                 bend = 12*curve(LIFT, at) + .62*curve(BOW, at)
             turns[bone] = spin((bend/len(chain), 0, 0), gain)
+    for i, head in enumerate(rig.separate_heads):
+        turns[head] = spin((.85*curve(BOW, phase(t, .35*i)), 0, 0), gain)
     for i, bone in enumerate(rig.coils):
         turns[bone] = spin((0, 0, (-1)**i*5*curve(SPREAD, phase(t, 1+i*.45))), gain)
 
@@ -75,7 +99,21 @@ def action(rig, t, gain, response=None):
 
 
 def fit(rig):
+    # Empty arm pivots cannot support the forequarters. Let prepare use real feet only.
+    family = rig.family
+    if family == "quadruped":
+        arms = first(rig, r"arm_(left|right)")
+        if any(not any(arm in rig.path(n) for n, _ in rig.boxes) for arm in arms):
+            rig.family = "biped"
     prepare(rig)
+    rig.family = family
+    trunks = [n for n in rig.still if n.startswith("torso")
+              and re.fullmatch(r"(body|baby)_?\d+", rig.parent(n) or "")]
+    rig.group = trunks if len(trunks) > 1 else []
+    heads = first(rig, r"head\d*")
+    rig.separate_heads = heads if len(heads) > 1 else []
+    # A root whose name contains "paw" is not a hip joint and has no parent frame.
+    rig.plants = rig.stand = [plant for plant in rig.stand if rig.parent(plant[1][0])]
     rig.limbs += first(rig, r"(fin|wing_ground)_(left|right)")
     rig.limbs = [n for n in rig.limbs if all(any(rig.p.bones[b].scale) for b in rig.path(n))]
     if not rig.chains["tail"] and "tail_1" in rig.still:
@@ -87,7 +125,12 @@ def bake(rig, gain):
     solve.TICKS = END
     solve.action = action
     clip, _ = solve.bake(rig, gain)
-    return compact(clip)
+    clip = compact(clip)
+    for tracks in clip["bones"].values():
+        for kind, channel in tracks.items():
+            keys = thin(channel, .65 if kind == "rotation" else .045)
+            tracks[kind] = {t: [int(x) if x == int(x) else x for x in v] for t, v in keys.items()}
+    return clip
 
 
 def check(rig, clip):
@@ -105,27 +148,273 @@ def check(rig, clip):
     return worst
 
 
-def main(names):
-    if bpy.app.version != (5, 3, 1) or len(names) != 6 or len(set(names)) != 6:
-        sys.exit("Use bpy 5.3.1 and supply the six stage-one bodies")
-    clips = {}
-    for name, folder, models, family, _ in learners(None, None):
-        if name not in names:
+def reduce_pose(clip, gain, shallow=False):
+    def scale(t, xyz):
+        weight = gain
+        if shallow:
+            weight = .25 + .75*curve(((.88, 0), (1, 1)), phase(float(t)*FPS))
+        return [round(v*weight, 3) if v else 0 for v in xyz]
+
+    return dict(clip, bones={
+        bone: {kind: {t: scale(t, xyz) for t, xyz in keys.items()} for kind, keys in tracks.items()}
+        for bone, tracks in clip["bones"].items()})
+
+
+def unstable(tracks):
+    """Some idle Euler bases wrap by half a turn as soon as the bone moves."""
+    keys = list(tracks.get("rotation", {}).values())
+    return any(abs(x-y) > 90 for a, b in zip(keys, keys[1:]) for x, y in zip(a, b))
+
+
+def safe_tracks(rig, clip):
+    bones = clip["bones"]
+    bad = {n for n, tracks in bones.items() if unstable(tracks)}
+    if not bad:
+        return clip
+    # Keep both sides of a pair together. An unstable leg invalidates the hip correction too.
+    support = {n for tip, chain, _, _ in rig.stand for n in [tip, *chain]}
+    if support & bad:
+        bad.update(support | {rig.body})
+    bad.update(n.replace("right", "left") if "right" in n
+               else n.replace("left", "right") for n in list(bad))
+    return dict(clip, bones={n: tracks for n, tracks in bones.items() if n not in bad})
+
+
+def anchored(rig, clip):
+    """A long tail or low hands can pin the hips. Let the upper body lead instead."""
+    fixed = {rig.body, *rig.chains["tail"]}
+    for tip, chain, _, _ in rig.stand:
+        fixed.update([tip, *chain])
+    fixed.update(n for foot in rig.feet for n in rig.path(foot))
+    return dict(clip, bones={n: v for n, v in clip["bones"].items() if n not in fixed})
+
+
+def visible(clip):
+    # A face plate can turn inside a round body without changing its outline.
+    return any(abs(x) >= 6 for bone, tracks in clip["bones"].items() if bone != "face"
+               for xyz in tracks.get("rotation", {}).values() for x in xyz)
+
+
+def buoyant(rig, clip):
+    """Support a swimming body at its lowest moving point without a large vertical leap."""
+    from pokemon import WORLD, sample
+    from motion import vector
+    tracks = clip["bones"].get(rig.body, {})
+    parent = rig.parent(rig.body)
+    frame = rig.base[parent][0] if parent else WORLD.to_3x3()
+    up = frame.inverted() @ Vector((0, 0, 16))
+    keys = {}
+    for tick in range(END+1):
+        t = tick/FPS
+        state = rig.playback(clip["bones"], t)
+        depth = rig.floor - min(v.z for _, v, _ in rig.points(state))
+        delta = min(.13*rig.size, max(0, depth)) if 0 < tick < END else 0
+        local = rig.p._point(vector(tracks.get("position"), t, sample)) + up*delta
+        keys[str(t)] = [local.x, -local.y, local.z]
+    body = dict(tracks, position=thin(keys, .04))
+    return dict(clip, bones={**clip["bones"], rig.body: body})
+
+
+def upper_chain(rig):
+    return set(rig.chains["head"] + rig.chains["neck"] + rig.separate_heads) - {"face"}
+
+
+def variants(rig, original):
+    """Prefer a full opening, then a fixed stance, before reducing the gesture."""
+    original = safe_tracks(rig, original)
+    candidates = [original]
+    if rig.feet or rig.chains["tail"]:
+        candidates.append(anchored(rig, original))
+    for gain in (1., .78, .56, .4):
+        for index, candidate in enumerate(candidates):
+            yield candidate, dict(gain=gain, anchored=bool(index))
+
+    # Low appendages can pin the hips. First try the upper chain on its own,
+    # then keep the planted chest and remove the sweeping appendages.
+    upper = upper_chain(rig) or {rig.roles.get("torso", rig.body)}
+    bow = dict(original, bones={n: v for n, v in original["bones"].items() if n in upper})
+    core = {rig.body, rig.roles.get("torso"), *upper}
+    core.update(n for tip, chain, _, _ in rig.stand for n in [tip, *chain])
+    trunk = dict(original, bones={n: v for n, v in original["bones"].items() if n in core})
+    for gain in (1., .78, .56):
+        yield bow, dict(gain=gain, anchored=True, bow=True)
+    for gain in (1., .78, .56):
+        yield trunk, dict(gain=gain, trunk=True)
+
+    # A low jaw may have room to rise but almost none to bow.
+    for candidate in (bow, trunk):
+        yield candidate, dict(gain=1., shallow=True)
+
+
+def choose(rig, original):
+    for candidate, settings in variants(rig, original):
+        gain = settings["gain"]
+        shallow = settings.get("shallow", False)
+        clip = reduce_pose(candidate, gain, shallow) if gain != 1 or shallow else candidate
+        if not visible(clip):
             continue
-        rig = load(folder, models[0], family)
-        fit(rig)
-        clip = bake(rig, 1.)
         found = check(rig, clip)
-        print(name, passes(found), {k: round(v, 4) for k, v in found.items()}, flush=True)
-        if not passes(found):
-            sys.exit(f"Rejected {name}")
-        clips["animation.companions_cast."+name] = clip
-        if len(clips) == len(names):
+        if not rig.feet and found["sink"] > 1/16:
+            clip = buoyant(rig, clip)
+            found = check(rig, clip)
+        if passes(found):
+            return clip, dict(found, **settings)
+    raise ValueError("no readable pose within floor and foot limits")
+
+
+def load_cast(folder, model, family):
+    """Use the common loader first. Keep the model's own rest pose when no idle exists."""
+    try:
+        return load(folder, model, family)
+    except KeyError as exc:
+        if exc.args == ("root",):
+            # A real bone called root can shadow the Blender scene parent in Charge.parent.
+            actor = Pokemon(JAR, folder, model=model, texture=model)
+            actor.bones[next(iter(actor.bones))].parent.name = "scene_origin"
+            actor.bones["root"].name = "root"
+            return Rig(fold(actor), family)
+        if ".animation.json" not in str(exc):
+            raise
+    except ValueError as exc:
+        if str(exc) == "unresolved trunk":
+            actor = Pokemon(JAR, folder, model=model, texture=folder.split("_", 1)[1])
+            if "bodies" not in actor.bones:
+                raise
+            # Rig needs a singular trunk to resolve the hierarchy. This helper
+            # pivot stays fixed and is never exported as an animation target.
+            actor.bones["bodies"].name = "body"
+            actor.bones = {("body" if n == "bodies" else n): bone for n, bone in actor.bones.items()}
+            actor.rest["body"] = actor.rest.pop("bodies")
+            actor.idle["body"] = actor.idle.pop("bodies", {})
+            return Rig(fold(actor), family)
+        if str(exc) != "no idle clip":
+            raise
+
+    # Pokemon expects an animation file even for an unposed rig. Supply an empty
+    # channel map in memory, leaving the pinned archive and shared loader alone.
+    rest = io.BytesIO()
+    with zipfile.ZipFile(JAR) as source, zipfile.ZipFile(rest, "w") as pack:
+        for key in (f"{BASE}models/{folder}/{model}.geo.json",
+                    f"assets/cobblemon/textures/pokemon/{folder}/{model}.png"):
+            pack.writestr(key, source.read(key))
+        idle = {f"animation.{model}.ground_idle": {"bones": {}}}
+        pack.writestr(f"{BASE}animations/{folder}/{model}.animation.json", json.dumps({"animations": idle}))
+    return Rig(fold(Pokemon(rest, folder, model=model, texture=model)), family)
+
+
+def build(row):
+    _, folder, models, family, _ = row
+    rig = load_cast(folder, models[0], family)
+    fit(rig)
+    clip, report = choose(rig, bake(rig, 1.))
+    return rig, clip, report
+
+
+def form_check(rig, clip):
+    known = {n: tracks for n, tracks in clip["bones"].items() if n in rig.still}
+    if not visible(dict(clip, bones=known)):
+        return None
+    result = check(rig, clip)
+    return result if passes(result) else None
+
+
+def share(row, clip, report):
+    """Every form plays the common keys. Keep the strongest fit all can use."""
+    name, folder, models, family, _ = row
+    report["forms"] = {}
+    for model in models[1:]:
+        form = load_cast(folder, model, family)
+        fit(form)
+        result = form_check(form, clip)
+        if result is None:
             break
-    if len(clips) != len(names):
-        sys.exit("Incomplete cast")
-    rows = [json.dumps(k)+":"+json.dumps(v, separators=(",", ":")) for k, v in clips.items()]
-    (ART/"companions_cast.animation.json").write_text('{"format_version":"1.8.0","animations":{\n'+",\n".join(rows)+"\n}}\n")
+        report["forms"][model] = result
+    else:
+        return name, clip, report
+
+    # Try smaller arcs, then keep only the shared upper chain. Loading a model
+    # clears Blender's scene, so test the remaining options together per form.
+    rig = load_cast(folder, models[0], family)
+    fit(rig)
+    upper = upper_chain(rig)
+    bow = dict(clip, bones={n: v for n, v in clip["bones"].items() if n in upper})
+    options = [(reduce_pose(base, gain), {}) for base in (clip, bow) for gain in (1., .78, .56, .4)]
+    for model in models:
+        if model != models[0]:
+            rig = load_cast(folder, model, family)
+            fit(rig)
+        kept = []
+        for test, scores in options:
+            result = form_check(rig, test)
+            if result is not None:
+                scores[model] = result
+                kept.append((test, scores))
+        if not kept:
+            raise ValueError(f"no shared pose within limits for {model}")
+        options = kept
+    best, scores = options[0]
+    main = scores.pop(models[0])
+    return name, best, dict(main, forms=scores, refitted=True)
+
+
+def evaluate(row):
+    try:
+        _, clip, report = build(row)
+        return share(row, clip, report)
+    except PROBLEMS as exc:
+        return row[0], None, {"error": f"{type(exc).__name__}: {exc}"}
+
+
+def batch(rows):
+    # Isolate Blender state in four processes. Send the learner list only once.
+    with tempfile.TemporaryDirectory() as tmp:
+        parts = [Path(tmp)/str(i) for i in range(4)]
+        for i, path in enumerate(parts):
+            path.write_text(json.dumps(rows[i::len(parts)]))
+        jobs = [subprocess.Popen([sys.executable, __file__, "--part", path]) for path in parts]
+        if any([job.wait() for job in jobs]):
+            sys.exit("A cast worker failed")
+        results = {n: (clip, report) for path in parts for n, clip, report in json.loads(path.read_text())}
+        return [(row[0], *results[row[0]]) for row in rows]
+
+
+def export(results, output):
+    lines, reports = [], {}
+    for name, clip, report in results:
+        reports[name] = report
+        if clip is None:
+            print("LEFT OUT", name, report["error"])
+            continue
+        lines.append(json.dumps("animation.companions_cast."+name)+":"+json.dumps(clip, separators=(",", ":"), allow_nan=False))
+    data = '{"format_version":"1.8.0","animations":{\n'+",\n".join(lines)+"\n}}\n"
+    if not lines or len(data.encode()) >= 4_000_000:
+        sys.exit("Empty or oversized cast library")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(data)
+    print(len(lines), "of", len(results), "species,", len(data.encode()), "bytes")
+    return reports
+
+
+def main(args):
+    if bpy.app.version != (5, 3, 1):
+        sys.exit("Use bpy 5.3.1")
+    if args[:1] == ["--part"]:
+        path = Path(args[1])
+        results = []
+        for row in json.loads(path.read_text()):
+            results.append(evaluate(row))
+        path.write_text(json.dumps(results))
+        return
+    if args:
+        rows = [r for r in learners(None, None) if r[0] in args]
+        if len(rows) != len(args):
+            sys.exit("Unknown or repeated preview body")
+        export([evaluate(row) for row in rows], Path("build/companions_cast.animation.json"))
+        return
+    results = batch(list(learners(MOVES, "special")))
+    reports = export(results, ART/"companions_cast.animation.json")
+    Path("build").mkdir(exist_ok=True)
+    Path("build/cast-report.json").write_text(json.dumps(reports, indent=1)+"\n")
 
 
 if __name__ == "__main__":

@@ -1,21 +1,34 @@
-# Shared cast · Stage 1
+# Shared cast on 776 species
 
-[Watch the six casts](cast.mp4) twice at full speed and once at one third speed. The video reads across the top row first. The sheet reads down from Mightyena through Feraligatr, Aerodactyl, Seviper, Sharpedo and Snorlax.
+[Watch six body shapes](cast.mp4) twice at full speed and once at one third speed. Read the video across the top row first. The sheet runs down from Mightyena through Feraligatr, Aerodactyl, Seviper, Sharpedo and Snorlax.
 
 ![Rest, rise, gather, release, follow-through, recovery and rest](cast.png)
 
-Compare ticks 12 and 20. The chin tucks as the body gathers. Head and chest open at tick 24 (1.20 s), followed by the arms, wings, fins and tail. The feet keep their idle targets and the coils turn around a fixed base. The last column shows the return to rest at tick 46.
+Compare ticks 12 and 20 as the chin tucks and the body gathers. Head and chest open at tick 24 (1.20 s). Arms, wings, fins and tails follow. The last column shows the return to rest at tick 46.
 
-The first pass dragged wing tips and a tail below the floor. Sweeping the wings back and countering chest pitch with the tail fixed that. A front view prompted a wider opening with delayed elbows and wing tips. The last pass deepened the neck fold on coiled bodies and lifted the hands so the gesture reads in profile.
+## Coverage
 
-## Reproduce from the repository root
+Of 786 implemented species that learn at least one of the 33 casts and lack a special attack clip, 776 passed. They include 327 bipeds, 166 quadrupeds, 161 floating bodies, 95 fliers and 27 serpentine bodies. The 2,676,068-byte file holds one clip per species. All 215 alternate models of included species passed with the same keys as their common form.
+
+The generator checks exported poses every half tick. It keeps the feet planted, can anchor a long tail, and lets a low jaw open from a shallower bow. Independent heads and trunks follow in sequence. Where the archive lacks a usable idle, the geometry supplies the rest pose. The largest measured slide was 0.1454 blocks and the deepest penetration was 0.06233 blocks. The limits are 0.15 and 0.0625 respectively.
+
+Ten species stay out. Every readable fit went too far into the floor. The table gives the smallest penetration measured in blocks for each common model.
+
+| Species | Depth | Species | Depth |
+| --- | ---: | --- | ---: |
+| Azumarill | 0.0701 | Marill | 0.1009 |
+| Azurill | 0.1897 | Dusclops | 0.0626 |
+| Mawile | 0.2062 | Shiftry | 0.1187 |
+| Cinccino | 0.0845 | Stoutland | 0.1523 |
+| Swirlix | 0.0777 | Morgrem | 0.1168 |
+
+## Rebuild from the repository root
 
 Use Python with bpy 5.3.1, the pinned local Cobblemon JAR, g++ and FFmpeg.
 
 ```sh
-bodies="mightyena feraligatr aerodactyl seviper sharpedo snorlax"
-python tools/blender/retarget/cast.py $bodies
-python tools/blender/retarget/preview.py companions_cast.animation.json docs/experiments/shared-cast/cast $bodies --at 0,12,20,24,27,34,46
+python tools/blender/retarget/cast.py
+python tools/blender/retarget/preview.py companions_cast.animation.json docs/experiments/shared-cast/cast mightyena feraligatr aerodactyl seviper sharpedo snorlax --at 0,12,20,24,27,34,46
 ```
 
-These are Blender previews of the exported additive tracks. Game playback and other species await review.
+The full bake writes measurements to `build/cast-report.json`. Passing species names to `cast.py` writes a separate sample to `build/companions_cast.animation.json`. These previews show additive tracks in Blender. The reviewer connects game playback and other release times during integration.
