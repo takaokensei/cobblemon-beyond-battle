@@ -4,7 +4,7 @@ One performance, written once as curves and fitted to every body. The bite works
 
 ## In the game
 
-All seven kinds play since #28. `SharedMotion.kt` says which move uses which kind and at which tick after the start it hits or lets go. The files hold one clip for each body. When a move needs another tick, the server asks for `<clip>_at<tick>` and the client speeds up or slows down the wind-up (`RetimedClips.kt`). A clip of the species itself, from us or from Cobblemon, comes first. Growl keeps the cry, and Amnesia has no body step.
+All seven kinds play since #28. `SharedMotion.kt` says which move uses which kind and at which tick after the start it hits or lets go. The files hold one clip for each body. When a move needs another tick, the server asks for `<clip>_at<tick>` and the client speeds up or slows down the wind-up (`RetimedClips.kt`). A clip of the species itself, from us or from Cobblemon, comes first. 59 older clips for one species left the game because the shared motion looked better, and [an archive](experiments/first-strikes/README.md) keeps them. Growl keeps the cry, and Amnesia has no body step.
 
 The table below is the brief of the six PRs. The ticks in the game differ for moves in which the first event is only a charge.
 

@@ -27,14 +27,14 @@ const aliases = new Map(moves.map((m) => [m.name, m.alias]));
 
 <p>
   {pt
-    ? 'A lista indica animações próprias. Ela não determina quais golpes podem ser aprendidos. Qualquer espécie pode ser parceira.'
-    : 'These are custom animations. They do not determine which moves a Pokémon can learn. Unlisted species can still be partners.'}
+    ? 'A lista indica animações feitas para este mod, próprias ou adaptadas ao corpo. Ela não determina quais golpes podem ser aprendidos. Qualquer espécie pode ser parceira.'
+    : 'These are animations made for this mod, either for one species or fitted to its body. They do not determine which moves a Pokémon can learn. Unlisted species can still be partners.'}
 </p>
 <Invite/>
 <Finder kind="species" />
 <table class="catalog species" data-pagefind-ignore>
   <caption>
-    {species.length}{' '}{pt ? 'espécies' : 'listed'} · {count.attacks}{' '}{pt ? 'com ataques próprios' : 'with custom attacks'}
+    {species.length}{' '}{pt ? 'espécies' : 'listed'} · {count.attacks}{' '}{pt ? 'com um ataque só seu' : 'with an attack of their own'}
   </caption>
   <thead>
     <tr>

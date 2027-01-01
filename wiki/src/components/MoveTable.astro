@@ -4,10 +4,14 @@ import index from '../data/moves-index.json';
 import Invite from './Invite.astro';
 import PreviewDialog from './PreviewDialog.astro';
 import BodyPreview from './BodyPreview.astro';
-import { moves, species, previews, sharedBites } from '../data/mod.mjs';
+import { moves, species, previews, sharedBites, motion, isShared } from '../data/mod.mjs';
 import Type from './Type.astro';
 import Finder from './Finder.astro';
 const pt = Astro.locals.starlightRoute.locale === 'pt-br';
+const kinds: Record<string, string[]> = {
+  ram: ['charge', 'Investida', 'a'], strike: ['strike', 'Golpe', 'o'], slam: ['slam', 'Impacto no chão', 'o'],
+  breath: ['breath', 'Sopro', 'o'], fling: ['throw', 'Arremesso', 'o'], cast: ['cast', 'Concentração', 'a'],
+};
 ---
 
 <Invite/>
@@ -31,7 +35,10 @@ const pt = Astro.locals.starlightRoute.locale === 'pt-br';
       // The game plays the shared bite there, not the gesture that Cobblemon uses in battle.
       const demo = biters.length ? undefined : battle[move.id as keyof typeof battle];
       const learner = demo && species.find(one=>one.id===demo.id);
-      const actors = species.filter((one) => one.moves.includes(move.name));
+      const all = species.filter((one) => one.moves.includes(move.name));
+      const actors = all.filter((one) => !isShared(one.id, move.id));
+      const fitted = all.filter((one) => isShared(one.id, move.id));
+      const shared = motion(move.id);
       return (
         <tr
           id={'move-' + move.id}
@@ -70,7 +77,7 @@ const pt = Astro.locals.starlightRoute.locale === 'pt-br';
                     destination={(pt ? 'Ver espécie · ' : 'View species · ')+learner.name}>{learner.name}</BodyPreview>
                 </p>
               )}
-              {index[move.id as keyof typeof index]?.family && !actors.length && !biters.length && (
+              {index[move.id as keyof typeof index]?.family && !all.length && !biters.length && (
                 <button type="button" class="study" hidden data-preview="study" data-track={move.id}
                   data-name={pt ? move.alias : move.name}>
                   {pt ? 'Ver efeito sem Pokémon' : 'Preview effect without Pokémon'}
@@ -80,6 +87,20 @@ const pt = Astro.locals.starlightRoute.locale === 'pt-br';
                 <p>
                   {pt ? 'Animações próprias' : 'Custom animations'} ·{' '}
                   {actors.map((one) => (
+                    <BodyPreview clip={previews.find(c => c.id===one.id && c.track===move.id)}
+                      name={one.name} label={pt ? move.alias : move.name}
+                      related={'../species/#species-' + one.id}
+                      destination={(pt ? 'Ver espécie · ' : 'View species · ') + one.name}>{one.name}</BodyPreview>
+                  ))}
+                </p>
+              )}
+              {shared && shared.kind !== 'bite' && shared.count > 0 && (
+                <p>
+                  {pt
+                    ? `${kinds[shared.kind][1]} adaptad${kinds[shared.kind][2]} a cada corpo · ${shared.count} Pokémon`
+                    : `One ${kinds[shared.kind][0]} fitted to each body · ${shared.count} Pokémon`}
+                  {fitted.length > 0 && ' · '}
+                  {fitted.map((one) => (
                     <BodyPreview clip={previews.find(c => c.id===one.id && c.track===move.id)}
                       name={one.name} label={pt ? move.alias : move.name}
                       related={'../species/#species-' + one.id}

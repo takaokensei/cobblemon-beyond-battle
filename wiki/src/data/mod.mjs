@@ -50,6 +50,7 @@ const table = (name) => {
 };
 
 const bites = JSON.parse(read('wiki/src/data/bites.json'));
+const sharedMoves = JSON.parse(read('wiki/src/data/shared-moves.json'));
 const clips = {};
 const habits = [];
 for (const file of fs.readdirSync(path.join(root, animations))) {
@@ -96,6 +97,16 @@ for (const [actor, tracks] of Object.entries(clips)) {
     if (!dormant.has(actor + '.' + clip)) throw Error('Unregistered animation ' + actor + '.' + clip);
   }
 }
+
+// Some bodies show the shared motion of one move in 3D. The file has the clip under the name of that move.
+const own = new Set(Object.entries(clips).filter(([id, names]) => !shared.has(id) && names.some((name) => moveNames[name])).map(([id]) => id));
+for (const [id, move] of Object.entries(sharedMoves.shown)) {
+  if (!sharedMoves.moves[move] || clips[id]?.includes(move)) throw Error('Invalid shared preview ' + id + '.' + move);
+  clips[id] = [...(clips[id] ?? []), move];
+}
+/** The motion of a move that is the same performance on every body: its kind, and how many species use it. */
+export const motion = (move) => sharedMoves.moves[move];
+export const isShared = (id, move) => sharedMoves.shown[id] === move;
 
 export const species = [...new Set([...Object.keys(clips).filter((name) => !shared.has(name)), ...habits])]
   .sort()
@@ -171,7 +182,7 @@ export const boosts = (type) =>
 
 export const count = {
   moves: moves.length,
-  attacks: species.filter((one) => one.moves.length).length,
+  attacks: own.size,
   habits: habits.length,
   charge: species.filter((one) => one.charge).length,
 };

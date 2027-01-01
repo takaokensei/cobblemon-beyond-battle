@@ -24,6 +24,7 @@ JAR = ROOT / "local/cobblemon.jar"
 SOURCE = ROOT / "src/main/resources/assets/companions/bedrock/animations"
 # The name that the page looks for. One bite serves eight moves.
 SHARED = "shared_bite"
+SHARED_MOVES = json.loads((WIKI / "src/data/shared-moves.json").read_text())
 BITES = json.loads((SOURCE / "companions_bite.animation.json").read_text())["animations"]
 
 
@@ -96,10 +97,26 @@ def battle_pose(actor, clip, t):
     actor.pose(0)
 
 
+def shared_clip(actor, move):
+    """The shared motion moved in time as RetimedClips.kt does it, with the blow or the release on the tick of the move."""
+    info = SHARED_MOVES["moves"][move]
+    group, beat = "companions_" + info["kind"], SHARED_MOVES["beats"][info["kind"]] / 20
+    clip = json.loads((SOURCE / (group + ".animation.json")).read_text())["animations"][f"animation.{group}.{actor.name}"]
+    tick = info["tick"] / 20
+
+    def at(t):
+        return t * tick / beat if t <= beat else t - beat + tick
+    bones = {bone: {channel: {str(round(at(float(t)), 4)): v for t, v in keys.items()} if isinstance(keys, dict) else keys
+                    for channel, keys in props.items()} for bone, props in clip["bones"].items()}
+    return dict(clip, animation_length=at(clip["animation_length"]), bones=bones)
+
+
 def bake(actor, track, original=None):
     stem = 'companions_' + ('habit_' if track == 'habit' else '') + actor.name
     if track == SHARED:
         clip = BITES["animation.companions_bite." + actor.name]
+    elif original is None and SHARED_MOVES["shown"].get(actor.name) == track:
+        clip = shared_clip(actor, track)
     elif original is None:
         clips = json.loads((SOURCE / (stem + '.animation.json')).read_text())['animations']
         clip = next(c for k, c in clips.items() if k.endswith('.' + track))
