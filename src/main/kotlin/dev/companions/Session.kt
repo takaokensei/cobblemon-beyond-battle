@@ -319,12 +319,35 @@ internal class Session(
     /** Where the body of a contact move touches the target. Attack clips move it forward by about this gap. */
     private fun touch(): Double? {
         if (spec.mechanism != MoveMechanism.CONTACT || partner == null || victim == null || mounted) return null
-        return RangePolicy.touch(partner.bbWidth.toDouble(), victim.bbWidth.toDouble()).coerceAtMost(spec.maxRange)
+        return RangePolicy.touch(partner.bbWidth.toDouble(), victim.bbWidth.toDouble()).coerceIn(spec.minRange + 0.25, spec.maxRange)
     }
 
     private fun stepsCloser(): Boolean {
         val near = touch() ?: return false
-        return end.subtract(source.position()).horizontalDistance() > near + 0.3
+        return end.subtract(source.position()).horizontalDistance() > near + 0.15
+    }
+
+    private var steps = 0
+    private var stuck = 0
+    private var lastStep: Vec3? = null
+
+    /** A path ends up to a block early, so the last steps go straight to the target. False when it is time to attack. */
+    private fun stepCloser(): Boolean {
+        val actor = partner ?: return false
+        if (!stepsCloser() || ++steps > CLOSER_TICKS) return false
+        val at = actor.position()
+        stuck = if (lastStep?.let { it.distanceToSqr(at) < 4e-4 } == true) stuck + 1 else 0
+        lastStep = at
+        if (stuck > 8) return false
+        // It still moves during the next tick, so it stops early by that much.
+        val goal = pickApproachPoint(false)
+        if (goal.subtract(at).horizontalDistance() < actor.deltaMovement.horizontalDistance()) return false
+        // Never off an edge: the ground has to hold halfway and at the end.
+        if (!actor.isNoGravity && listOf(goal, at.lerp(goal, 0.5)).any { !actor.navigation.isStableDestination(BlockPos.containing(it)) }) return false
+        actor.navigation.stop()
+        actor.brain.eraseMemory(MemoryModuleType.WALK_TARGET)
+        actor.moveControl.setWantedPosition(goal.x, goal.y, goal.z, 1.3)
+        return true
     }
 
     private fun pickApproachPoint(blockedByTrainer: Boolean): Vec3 {
@@ -485,10 +508,14 @@ internal class Session(
                     return stop(now, fatal ?: "msg.companions.session.out_of_range_plain")
                 }
                 // The move reaches from here. Walk on to touch the target, but never lose the order over it.
-                val walked = state.phaseAge(now)
-                val closer = stepsCloser() && walked < CLOSER_TICKS && (walked < 5 || partner?.navigation?.isDone == false)
+                val closer = verdict == RangeVerdict.IN_RANGE && stepCloser()
                 if (verdict == RangeVerdict.IN_RANGE && !closer) {
                     partner?.navigation?.stop()
+                    // The last step must not slide on, into the target.
+                    if (steps > 0) partner?.let {
+                        it.moveControl.setWantedPosition(it.x, it.y, it.z, 0.0)
+                        it.deltaMovement = Vec3(0.0, it.deltaMovement.y, 0.0)
+                    }
                     state.enterPhase(Phase.AIM, now)
                     applySmoothOrientation(startingAim = true)
                     trace("AIM", now, "approach complete")
@@ -501,7 +528,7 @@ internal class Session(
                         }
                         return stop(now, reason)
                     }
-                    if (partner != null && age % 10 == 0) {
+                    if (partner != null && !closer && age % 10 == 0) {
                         walkToward(partner, pickApproachPoint(blockedByTrainer))
                     }
                 }

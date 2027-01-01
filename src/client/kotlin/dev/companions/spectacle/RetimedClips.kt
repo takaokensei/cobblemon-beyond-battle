@@ -66,6 +66,6 @@ object RetimedClips {
         val bones = clip.boneTimelines.mapValues { (_, bone) ->
             BedrockBoneTimeline(bone.position.moved(), bone.rotation.moved(), bone.scale.moved())
         }
-        return BedrockAnimation(clip.shouldLoop, at(clip.animationLength), clip.effects, bones)
+        return BedrockAnimation(clip.shouldLoop, at(clip.animationLength), clip.effects, bones).also { it.name = clip.name }
     }
 }

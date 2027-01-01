@@ -85,7 +85,7 @@ object RangePolicy {
 
     /** Distance between two centers at which a body that lunges reaches the other. The lunge follows the width. */
     fun touch(partnerWidth: Double, targetWidth: Double): Double =
-        (partnerWidth + targetWidth) / 2 + (partnerWidth * 0.55).coerceIn(0.35, 1.2)
+        (partnerWidth + targetWidth) / 2 + (partnerWidth * 0.55).coerceIn(0.45, 1.2)
 
     fun classify(
         partnerToTarget: Double,
