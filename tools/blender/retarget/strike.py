@@ -2,10 +2,13 @@
 import json
 import re
 import sys
+import zipfile
+from io import BytesIO
 from pathlib import Path
 from unittest.mock import patch
 
-from bite import ART, FPS, Vector, bpy, compact, curve, learners, load, passes, prepare, solve, spin
+from bite import (ART, BASE, FPS, JAR, PROBLEMS, Pokemon, Vector, bpy, compact, curve, fold,
+                  learners, load, passes, prepare, solve, spin)
 from mathutils import Quaternion
 
 MOVES = set("firepunch icepunch thunderpunch scratch dragonclaw shadowclaw drainpunch pound bulletpunch closecombat".split())
@@ -260,10 +263,130 @@ def bake(rig):
     return clip, found
 
 
+def load_form(folder, model, family):
+    """Read explicit empty idles and model files keyed by the base species."""
+    try:
+        return load(folder, model, family)
+    except ValueError as exc:
+        if str(exc) != 'no idle clip':
+            raise
+
+    # Keep the original geometry, texture and idle data. Normalize only
+    # the two keys expected by Pokemon, in memory and before folding.
+    from anatomy import Rig
+    stem = folder.split('_', 1)[1]
+    source = f'{BASE}animations/{folder}/{model}.animation.json'
+    geo = f'{BASE}models/{folder}/{model}.geo.json'
+    textures = f'assets/cobblemon/textures/pokemon/{folder}/'
+    data = BytesIO()
+    with zipfile.ZipFile(JAR) as jar, zipfile.ZipFile(data, 'w') as pack:
+        clips = json.loads(jar.read(source))['animations']
+        idle = next((clips[f'animation.{prefix}.ground_idle'] for prefix in (model, stem)
+                     if f'animation.{prefix}.ground_idle' in clips), None)
+        if idle is None:
+            raise ValueError('no ground idle')
+        key = f'animation.{model}.ground_idle'
+        pack.writestr(source, json.dumps({'animations': {key: {'bones': idle.get('bones', {})}}}))
+        pack.writestr(geo, jar.read(geo))
+        texture = next(t for t in (model, stem) if textures+t+'.png' in jar.namelist())
+        pack.writestr(textures+texture+'.png', jar.read(textures+texture+'.png'))
+    return Rig(fold(Pokemon(data, folder, model=model, texture=texture)), family)
+
+
+def snapshot(folder, model, family):
+    rig = load_form(folder, model, family)
+    setup(rig)
+    # Loading the next Blender scene destroys the previous parent objects.
+    rig.parent = {n: rig.parent(n) for n in rig.still}.__getitem__
+    return rig
+
+
+def shared_poses(clip, rigs):
+    """Try the same weapon on the joints that exist in every model."""
+    source = rigs[0]
+    common = set.intersection(*(set(r.still) for r in rigs))
+    bones = {n: tracks for n, tracks in clip['bones'].items() if n in common}
+    for root in source.weapons:
+        if root in common:
+            continue
+        # A wrist can be the first shared joint on a shorter arm.
+        joint = next((n for n in source.strikers.get(root, [])
+                      if n in common and 'hand' in n and not n.startswith('locator')), None)
+        if not joint:
+            return
+        bones[joint] = clip['bones'][root]
+
+    limbs = {n for n in bones if any(w in source.path(n) for w in source.weapons)}
+    if any(r.weapons and not any(w in r.path(n) for w in r.weapons for n in limbs) for r in rigs):
+        return
+    if bones != clip['bones']:
+        yield dict(clip, bones=bones), 1.
+
+    # A long object held in a wing can sweep below the floor during wind-up.
+    high = dict(bones)
+    for wing in source.weapons:
+        if 'wing' in wing and wing in bones:
+            rotation = {}
+            for t, (x, y, z) in bones[wing]['rotation'].items():
+                cock = pulse(float(t)*FPS, 3, HIT-7, HIT-3, HIT)
+                rotation[t] = [round(x+90*cock, 3), y, z]
+            high[wing] = dict(bones[wing], rotation=rotation)
+    if high != bones:
+        yield dict(clip, bones=high), 1.
+
+    # A longer hand can overshoot a tick early. Keep the shoulder drive
+    # and reduce wrist rotation before trying a shorter step.
+    wrists = {n for n in limbs if 'hand' in n and n not in source.weapons}
+    for gain, wrist in ((1., .55), (.85, 1.), (.7, 1.), (.55, 1.), (.4, 1.)):
+        if wrist != 1. and not wrists:
+            continue
+        pose = {}
+        for name, tracks in bones.items():
+            weight = 1. if name in limbs else gain
+            if name in wrists:
+                weight = wrist
+            pose[name] = {kind: {t: [round(x*weight, 3) for x in key] for t, key in channel.items()}
+                          for kind, channel in tracks.items()}
+        yield dict(clip, bones=pose), gain
+
+
+def fit_forms(folder, models, family, clip, found):
+    """Keep one species key. Never trade a passing model for a different one."""
+    rigs, errors = {}, {}
+    for model in models:
+        try:
+            rigs[model] = snapshot(folder, model, family)
+        except PROBLEMS as exc:
+            errors[model] = dict(ok=False, error=str(exc))
+    scale = found['scale']
+
+    def measure(candidate, gain):
+        results = dict(errors)
+        for model, rig in rigs.items():
+            metrics = check(rig, candidate, scale*gain)
+            metrics['missing'] = sorted(candidate['bones'].keys()-rig.still.keys())
+            metrics['ok'] = accepted(metrics) and not metrics['missing']
+            results[model] = metrics
+        return results
+
+    results = measure(clip, 1.)
+    if not errors and not all(v['ok'] for v in results.values()):
+        for candidate, gain in shared_poses(clip, list(rigs.values())):
+            trial = measure(candidate, gain)
+            if all(v['ok'] for v in trial.values()):
+                clip, results = candidate, trial
+                found = dict(found, **results[models[0]], step_gain=gain)
+                break
+    return clip, dict(found, forms=results)
+
+
 def build(row):
     _, folder, models, family, _ = row
     rig = load(folder, models[0], family)
-    return bake(rig)
+    clip, found = bake(rig)
+    if len(models) > 1 and accepted(found):
+        return fit_forms(folder, models, family, clip, found)
+    return clip, found
 
 
 def main(names):
@@ -279,7 +402,7 @@ def main(names):
             clip, found = build(row)
             if accepted(found):
                 clips['animation.companions_strike.'+name] = clip
-        except (ValueError, KeyError, IndexError, StopIteration, ZeroDivisionError) as exc:
+        except PROBLEMS as exc:
             found = dict(error=str(exc))
         report[name] = found
         print(name, found, flush=True)
