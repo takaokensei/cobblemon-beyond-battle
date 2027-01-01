@@ -20,6 +20,16 @@ test.describe('Guides', () => {
     await expect(page.locator('main a[href$="/#guides"]').first()).toBeVisible();
     await expect(page.locator('site-search button[data-open-modal]')).toBeEnabled();
   });
+  test('one bite shown on the body that the reader picks', async ({ page }) => {
+    await page.goto('moves/');
+    const row = page.locator('#move-hyperfang');
+    await row.locator('summary').first().click();
+    await row.locator('.biters summary').click();
+    await row.getByRole('link', { name: /^Raticate/ }).click();
+    const canvas = page.locator('dialog.preview canvas');
+    await expect(canvas).toHaveAttribute('data-track', 'hyperfang');
+    await expect(canvas).toHaveAttribute('data-animation', 'dedicated');
+  });
   test('moves filter, empty state, history, alias', async ({ page }) => {
     await page.goto('moves/');
     const input = page.locator('.finder input');

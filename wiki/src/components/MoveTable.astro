@@ -4,7 +4,7 @@ import index from '../data/moves-index.json';
 import Invite from './Invite.astro';
 import PreviewDialog from './PreviewDialog.astro';
 import BodyPreview from './BodyPreview.astro';
-import { moves, species, previews } from '../data/mod.mjs';
+import { moves, species, previews, sharedBites } from '../data/mod.mjs';
 import Type from './Type.astro';
 import Finder from './Finder.astro';
 const pt = Astro.locals.starlightRoute.locale === 'pt-br';
@@ -27,7 +27,9 @@ const pt = Astro.locals.starlightRoute.locale === 'pt-br';
   </thead>
   <tbody>
     {moves.map((move) => {
-      const demo = battle[move.id as keyof typeof battle];
+      const biters = sharedBites.filter((one) => one.moves.includes(move.id));
+      // The game plays the shared bite there, not the gesture that Cobblemon uses in battle.
+      const demo = biters.length ? undefined : battle[move.id as keyof typeof battle];
       const learner = demo && species.find(one=>one.id===demo.id);
       const actors = species.filter((one) => one.moves.includes(move.name));
       return (
@@ -68,7 +70,7 @@ const pt = Astro.locals.starlightRoute.locale === 'pt-br';
                     destination={(pt ? 'Ver espécie · ' : 'View species · ')+learner.name}>{learner.name}</BodyPreview>
                 </p>
               )}
-              {index[move.id as keyof typeof index]?.family && !actors.length && (
+              {index[move.id as keyof typeof index]?.family && !actors.length && !biters.length && (
                 <button type="button" class="study" hidden data-preview="study" data-track={move.id}
                   data-name={pt ? move.alias : move.name}>
                   {pt ? 'Ver efeito sem Pokémon' : 'Preview effect without Pokémon'}
@@ -84,6 +86,21 @@ const pt = Astro.locals.starlightRoute.locale === 'pt-br';
                       destination={(pt ? 'Ver espécie · ' : 'View species · ') + one.name}>{one.name}</BodyPreview>
                   ))}
                 </p>
+              )}
+              {biters.length > 0 && (
+                <details class="biters">
+                  <summary>
+                    {pt
+                      ? `Mordida adaptada a cada corpo · ${biters.length} Pokémon`
+                      : `One bite fitted to each body · ${biters.length} Pokémon`}
+                  </summary>
+                  <p>
+                    {biters.map((one) => (
+                      <BodyPreview clip={{ id: one.id, track: move.id, path: one.path, shared: true }}
+                        name={one.name} label={pt ? move.alias : move.name}>{one.name}</BodyPreview>
+                    ))}
+                  </p>
+                </details>
               )}
             </details>
           </th>
@@ -107,6 +124,9 @@ const pt = Astro.locals.starlightRoute.locale === 'pt-br';
   }
 </script>
 <style>
+  .biters {margin-top:.75rem}
+  .biters summary {cursor:pointer;font-weight:600;min-height:44px;align-content:center}
+  .biters p {display:flex;flex-wrap:wrap;gap:.35rem 1rem;max-height:22rem;overflow-y:auto}
   .study {padding:.5rem .85rem;min-height:44px;border-radius:1.5rem;border:1px solid var(--line);font:inherit;font-weight:600;color:var(--leaf);background:var(--paper);cursor:pointer}
   .study::before {content:'✦';margin-right:.5rem}
   .study:hover {border-color:currentColor}

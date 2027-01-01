@@ -49,6 +49,7 @@ const table = (name) => {
     .map((line) => line.trim().split('|'));
 };
 
+const bites = JSON.parse(read('wiki/src/data/bites.json'));
 const clips = {};
 const habits = [];
 for (const file of fs.readdirSync(path.join(root, animations))) {
@@ -174,6 +175,25 @@ export const count = {
   habits: habits.length,
   charge: species.filter((one) => one.charge).length,
 };
+
+// One bite fitted to many bodies. A clip made for the species and the move plays instead where there is one.
+const fitted = new Set(clips.bite);
+export const sharedBites = Object.entries(bites)
+  .map(([id, learned]) => ({
+    id,
+    name: title(id),
+    moves: learned.split(' ').filter((move) => !clips[id]?.includes(move)),
+    path: 'previews/' + id + '.glb',
+  }))
+  .filter((one) => one.moves.length)
+  .sort((a, b) => a.name.localeCompare(b.name));
+for (const id of fitted) if (!bites[id]) throw Error('No learner data for the bite of ' + id);
+for (const { id, moves: learned } of sharedBites) {
+  if (!fitted.has(id)) throw Error('Missing bite clip ' + id);
+  for (const move of learned) if (!moveNames[move]) throw Error('Unknown bite ' + move);
+}
+/** Name of the shared clip inside the preview models. */
+export const SHARED_BITE = 'shared_bite';
 
 // One canonical key per active Bedrock track, shared by the renderer and both tables.
 export const previews = species.flatMap(({id, habit}) =>

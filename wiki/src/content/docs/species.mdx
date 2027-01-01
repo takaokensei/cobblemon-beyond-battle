@@ -5,7 +5,7 @@ description: Which Pokémon have animations made for their own body.
 ---
 
 import SpeciesTable from '../../components/SpeciesTable.astro';
-import { count } from '../../data/mod.mjs';
+import { count, sharedBites } from '../../data/mod.mjs';
 import Scene from '../../components/Scene.astro';
 
 [Find a species](#species-list)
@@ -17,7 +17,7 @@ Any Pokémon that Cobblemon has can be your partner. Some also have animations m
 - **Own habit** ({count.habits} species): something it does now and then at rest. Pikachu rubs its cheeks.
 - **Own travel**: how it takes off, or how it runs on long trips.
 
-All others use an animation that fits their kind of body, or Cobblemon's own.
+{sharedBites.length} Pokémon also share one [bite](../moves/), fitted to each body. All others use an animation that fits their kind of body, or Cobblemon's own.
 
 <Scene autoplay={false} name="species" side={-1.15} label="Squirtle, Charmander and Bulbasaur on stands." />
 

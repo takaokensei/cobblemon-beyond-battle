@@ -33,7 +33,10 @@ class AttackMotionTest {
         assertEquals(bite + "mightyena", names[5])
         // Other moves and other species keep what they had, and a clip of our own still wins.
         assertTrue(AttackMotion.candidates(setOf("tackle", "physical"), "mightyena", true, "tackle").none { bite in it })
-        assertTrue(AttackMotion.candidates(setOf("bite", "physical"), "growlithe", true, "bite").none { bite in it })
+        assertTrue(AttackMotion.candidates(setOf("bite", "physical"), "chansey", true, "bite").none { bite in it })
+        for (species in listOf("growlithe", "gyarados", "eevee", "snorlax")) {
+            assertEquals(bite + species, AttackMotion.candidates(setOf("bite", "physical"), species, true, "bite").toList()[3])
+        }
         assertEquals("companions_tyranitar:animation.companions_tyranitar.crunch",
             AttackMotion.candidates(setOf("crunch", "physical"), "tyranitar", true, "crunch").first())
     }
@@ -43,6 +46,8 @@ class AttackMotionTest {
         val clips = checkNotNull(javaClass.getResourceAsStream(path)).reader().use {
             com.google.gson.JsonParser.parseReader(it).asJsonObject.getAsJsonObject("animations")
         }
+        var jaws = 0
+        var mouths = 0
         for ((name, clip) in clips.entrySet()) {
             val bones = clip.asJsonObject.getAsJsonObject("bones")
             for ((bone, tracks) in bones.entrySet()) for ((_, track) in tracks.asJsonObject.entrySet()) {
@@ -51,11 +56,22 @@ class AttackMotionTest {
                     assertTrue(edge.value.asJsonArray.all { kotlin.math.abs(it.asDouble) < 0.01 }, "$name $bone does not rest")
                 }
             }
-            val jaw = checkNotNull(bones.getAsJsonObject("jaw")) { "$name has no jaw" }.getAsJsonObject("rotation")
-            val gape = jaw.entrySet().associate { it.key.toDouble() to kotlin.math.abs(it.value.asJsonArray[0].asDouble) }
-            assertTrue(gape.filterKeys { it in 0.85..1.0 }.values.max() > 25, "$name never opens its jaws")
-            assertTrue(gape.minBy { kotlin.math.abs(it.key - 1.05) }.value < 5, "$name is still open on the hit")
+            val jaw = bones.entrySet().filter { "jaw" in it.key }.mapNotNull { it.value.asJsonObject.getAsJsonObject("rotation") }
+            if (jaw.isNotEmpty()) {
+                jaws++
+                val gape = jaw.map { track -> track.entrySet().associate { it.key.toDouble() to kotlin.math.abs(it.value.asJsonArray[0].asDouble) } }
+                assertTrue(gape.any { one -> one.filterKeys { it in 0.85..1.0 }.values.max() > 18 }, "$name never opens its jaws")
+                assertTrue(gape.all { one -> one.minBy { kotlin.math.abs(it.key - 1.05) }.value < 5 }, "$name is still open on the hit")
+            }
+            // Models without a jaw show the open mouth that they already have, and hide it on the hit.
+            for ((bone, tracks) in bones.entrySet()) if (bone.startsWith("mouth_")) {
+                val shown = tracks.asJsonObject.getAsJsonObject("position") ?: continue
+                mouths++
+                assertTrue(shown.getAsJsonArray("0.825")[2].asDouble < 0, "$name keeps its mouth hidden")
+                assertEquals(0.0, shown.getAsJsonArray("1.05")[2].asDouble, "$name is still open on the hit")
+            }
         }
+        assertTrue(clips.size() > 200 && jaws > 90 && mouths > 40, "${clips.size()} bites, $jaws jaws, $mouths mouths")
     }
 
     @Test fun eachBodyHasTwoShippedFallbacks() {

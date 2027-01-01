@@ -26,6 +26,13 @@ export async function viewer(dialog, link, signal) {
   const {scene, model, pivot, clips, renderer, camera, canvas, size, frame} = await miniature(host,standalone ? null : link.href,signal);
   if (signal.aborted) return;
   let pose;
+  // The fitted bite serves several moves. Show it under the one that was chosen, and nowhere else.
+  const at=clips.findIndex(c=>c.name==='shared_bite');
+  const bite=at<0 ? null : clips.splice(at,1)[0];
+  if(link.dataset.shared && bite){
+    bite.name=link.dataset.track;
+    clips.unshift(bite);
+  }
   if(link.dataset.battle){
     const {battlePose}=await import('./battle.js');
     signal.throwIfAborted();
@@ -123,7 +130,7 @@ export async function viewer(dialog, link, signal) {
     if(pose && name===pose.name)move={...move,effectOnly:false};
     canvas.dataset.animation=pose && name===pose.name ? (pose.generic?'generic':'battle') : standalone?'study':'dedicated';
     if(!fromMoves){
-      related.hidden=standalone || !labels[name];
+      related.hidden=standalone || !!link.dataset.shared || !labels[name];
       if(!related.hidden){
         related.href='../moves/#move-'+name;
         related.textContent=(pt?'Ver golpe · ':'View move · ')+labels[name][0];
