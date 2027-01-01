@@ -170,5 +170,7 @@ const recordings = {
   "rhyhorn-tailwhip": "rhyhorn-tailwhip",
   "omastar-surf": "omastar-surf",
   "poliwrath-surf": "poliwrath-surf",
-  "squirtle-withdraw": "squirtle-withdraw"
+  "squirtle-withdraw": "squirtle-withdraw",
+  "croconaw-surf": "croconaw-surf",
+  "heliolisk-surf": "heliolisk-surf"
 };

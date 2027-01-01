@@ -1648,5 +1648,33 @@
       "status": "redo",
       "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Wave hits at 43\u201346 but Totodile looks tiny and slips behind the legs. Try closer side view."
     }
+  ],
+  "croconaw-surf": [
+    {
+      "build": "8066559780886ae0c46464ba8905fdc9e1c6cdba",
+      "status": "approved",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Crest arrives at the red target at 43\u201346, Croconaw clear through the hit and upright again by 73."
+    }
+  ],
+  "heliolisk-surf": [
+    {
+      "build": "8066559780886ae0c46464ba8905fdc9e1c6cdba",
+      "status": "approved",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Yellow body and tail distinct at 43\u201346 with foam at the red target. Reset by 73, cut at 91 before exit."
+    }
+  ],
+  "surskit-surf": [
+    {
+      "build": "8066559780886ae0c46464ba8905fdc9e1c6cdba",
+      "status": "redo",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Spindly legs disappear against grass under the wave at 43\u201348. Try closer framing."
+    }
+  ],
+  "kabuto-surf": [
+    {
+      "build": "8066559780886ae0c46464ba8905fdc9e1c6cdba",
+      "status": "redo",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Shell barely distinguishable against dirt even at 43\u201348. Bring camera closer."
+    }
   ]
 }
