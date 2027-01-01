@@ -45,7 +45,8 @@ With the normal lab dependencies, a built project, a working graphical client an
 
 ```sh
 python3 tools/blender/move_lab/record.py --missing --plan
-python3 tools/blender/move_lab/record.py blastoise-surf dragonite-hyperbeam
+# After camera acceptance, replace PAIR with an eligible key from the plan.
+python3 tools/blender/move_lab/record.py PAIR
 ```
 
 Use `--missing --plan` to list the publication backlog. Select at most four
