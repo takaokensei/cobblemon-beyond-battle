@@ -950,6 +950,11 @@
       "build": "b68b62d84c0c0a6ba690684b606940506fedc9bd",
       "status": "redo",
       "reason": "Frames 1/14/28/58/63/66/70/78/91/116. White cloud still hides most of Clefairy during the hit. Shorten the approach for the final take."
+    },
+    {
+      "build": "0224ec604e4c243230c3235df9dae1a130d81042",
+      "status": "blocked",
+      "reason": "Frames 1/14/28/44/49/52/56/64/91/116. Third attempt. Even close up, white particles hide most of the body in frames 47/50/52/55 during contact."
     }
   ],
   "wigglytuff-bodyslam": [
@@ -1034,6 +1039,27 @@
       "build": "b68b62d84c0c0a6ba690684b606940506fedc9bd",
       "status": "redo",
       "reason": "Frames 1/14/28/52/57/60/64/72/91/116. Walrein covers the husk at impact. Shift the actor away from the lens for a side view."
+    }
+  ],
+  "mamoswine-powdersnow": [
+    {
+      "build": "0224ec604e4c243230c3235df9dae1a130d81042",
+      "status": "redo",
+      "reason": "Frames 1/14/28/56/61/64/68/76/91/116. Frames 58/62/66/72 show the flank nearly at the edge and tusks masking much of the powder. Increase side clearance."
+    }
+  ],
+  "froslass-icywind": [
+    {
+      "build": "0224ec604e4c243230c3235df9dae1a130d81042",
+      "status": "approved",
+      "reason": "Frames 1/14/28/56/61/64/68/76/91/116. Snow gust crosses the frame, husk flashes and Froslass settles as the trail dissipates."
+    }
+  ],
+  "venomoth-psybeam": [
+    {
+      "build": "0224ec604e4c243230c3235df9dae1a130d81042",
+      "status": "approved",
+      "reason": "Frames 1/14/28/48/53/56/60/68/91/116. Color-changing beam connects to the flashing target and clears before idle."
     }
   ]
 }

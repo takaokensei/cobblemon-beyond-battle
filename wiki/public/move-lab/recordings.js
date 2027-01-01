@@ -103,5 +103,7 @@ const recordings = {
   "fearow-aerialace": "fearow-aerialace",
   "lycanroc-crunch": "lycanroc-crunch",
   "incineroar-firefang": "incineroar-firefang",
-  "toxtricity-thundershock": "toxtricity-thundershock"
+  "toxtricity-thundershock": "toxtricity-thundershock",
+  "froslass-icywind": "froslass-icywind",
+  "venomoth-psybeam": "venomoth-psybeam"
 };
