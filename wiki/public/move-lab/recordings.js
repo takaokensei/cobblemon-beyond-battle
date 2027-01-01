@@ -137,5 +137,7 @@ const recordings = {
   "treecko-megadrain": "treecko-megadrain",
   "alakazam-kinesis": "alakazam-kinesis",
   "unown-hiddenpower": "unown-hiddenpower",
-  "wartortle-mist": "wartortle-mist"
+  "wartortle-mist": "wartortle-mist",
+  "pikachu-lightscreen": "pikachu-lightscreen",
+  "pikachu-nastyplot": "pikachu-nastyplot"
 };

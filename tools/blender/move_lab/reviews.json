@@ -1363,6 +1363,11 @@
       "build": "0a2face40267ce2f9b9541fdabc83f27e5a8f8de",
       "status": "redo",
       "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Pink aura but no distinct screen from the side. Try a three-quarter view."
+    },
+    {
+      "build": "5a3b7550b492374ef3e2ee9bbc6364bbc7444fbd",
+      "status": "approved",
+      "reason": "Frames 1/14/28/36/41/44/48/56/91/116. Oblique angle reveals the pink rectangular screen as Pikachu jumps, followed by a visible landing and reset."
     }
   ],
   "treecko-megadrain": [
@@ -1377,6 +1382,27 @@
       "build": "7f41b918b9c1a87e7e09ae9e7a67a03657f55b66",
       "status": "approved",
       "reason": "Frames 1/14/28/36/41/44/48/56/91/116. White snow mist spreads from Wartortle across the field and dissipates."
+    }
+  ],
+  "treecko-mudsport": [
+    {
+      "build": "5a3b7550b492374ef3e2ee9bbc6364bbc7444fbd",
+      "status": "redo",
+      "reason": "Frames 1/14/28/39/44/47/51/59/91/116. Main mud spray crosses the top and right at 62. Center the area of effect and allow more height."
+    }
+  ],
+  "charizard-mysticalfire": [
+    {
+      "build": "5a3b7550b492374ef3e2ee9bbc6364bbc7444fbd",
+      "status": "redo",
+      "reason": "Frames 1/14/28/69/74/77/81/89/91/116. Tail and wing cross the right edge during fire release. Reserve more space behind Charizard."
+    }
+  ],
+  "pikachu-nastyplot": [
+    {
+      "build": "5a3b7550b492374ef3e2ee9bbc6364bbc7444fbd",
+      "status": "approved",
+      "reason": "Frames 1/14/28/19/24/27/31/39/91/116. Dark thought bubble changes to a red exclamation mark before Pikachu resets."
     }
   ]
 }

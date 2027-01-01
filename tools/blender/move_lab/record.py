@@ -71,7 +71,7 @@ def camera(actor, move, box, length, family):
         offset = .5
     if actor == "tinkaton":
         rise, offset = 3, -.6
-    if actor in ("moltres", "flygon", "aggron"):
+    if actor in ("moltres", "flygon", "aggron", "charizard"):
         # Keep long tails and raised props away from the near plane.
         offset = 2
     if actor == "gyarados":
@@ -82,7 +82,7 @@ def camera(actor, move, box, length, family):
     radius = max(box["width"] * .65, length * (.95 if actor == "gyarados" else .5))
     if actor in ("dragonite", "volcarona", "ninetales", "slowbro", "mamoswine"):
         radius = max(radius, 3.2)
-    if actor in ("articuno", "moltres", "flygon", "aggron"):
+    if actor in ("articuno", "moltres", "flygon", "aggron", "charizard"):
         radius = max(radius, 5)
     if actor == "tinkaton":
         radius = 5
@@ -90,6 +90,8 @@ def camera(actor, move, box, length, family):
         offset, rise, depth = -3.5, 5, 11
     if actor == "mamoswine":
         offset, rise = 1, 0
+    if move == "mudsport":
+        radius, sky = 3.5, 5
     if move == "bulldoze":
         radius, sky = max(radius, 3.5), 5
     if actor == "grimmsnarl":
@@ -98,7 +100,7 @@ def camera(actor, move, box, length, family):
         radius, rise, depth = 5, 1, 13
     spread = 1.65 if family in ("wave", "beam", "bolt") or move == "surf" else .85
     height = max(2.2, box["height"] * 1.15, sky or 2 * spread)
-    if actor in ("moltres", "flygon", "aggron"):
+    if actor in ("moltres", "flygon", "aggron", "charizard"):
         height = max(height, 6.5)
     if actor == "tinkaton":
         height, spread = 6, 3
