@@ -1137,5 +1137,33 @@
       "status": "approved",
       "reason": "Frames 1/14/28/40/45/48/52/60/91/116. Boulders drop into the hit and debris clears with both bodies visible."
     }
+  ],
+  "lapras-icebeam": [
+    {
+      "build": "ecff503ea5bec84d7b46cf03b61e118919cd0662",
+      "status": "approved",
+      "reason": "Frames 1/14/28/48/53/56/60/68/91/116. Snowflake windup, bright ice beam to the flashing target and recovery clear."
+    }
+  ],
+  "pikachu-thunderbolt": [
+    {
+      "build": "ecff503ea5bec84d7b46cf03b61e118919cd0662",
+      "status": "redo",
+      "reason": "Frames 1/14/28/45/50/53/57/65/91/116. Pikachu too small to distinguish behind the main lightning branches. Bring the camera closer."
+    }
+  ],
+  "ariados-acidspray": [
+    {
+      "build": "ecff503ea5bec84d7b46cf03b61e118919cd0662",
+      "status": "approved",
+      "reason": "Frames 1/14/28/62/67/70/74/82/91/116. Purple spray arcs into the red husk, splatters and dissipates."
+    }
+  ],
+  "munchlax-amnesia": [
+    {
+      "build": "ecff503ea5bec84d7b46cf03b61e118919cd0662",
+      "status": "approved",
+      "reason": "Frames 1/14/28/46/51/54/58/66/91/116. Blue thought cloud forms above Munchlax, pulses and fades. Self move with husk in view."
+    }
   ]
 }

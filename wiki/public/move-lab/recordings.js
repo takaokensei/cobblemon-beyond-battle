@@ -113,5 +113,8 @@ const recordings = {
   "magneton-thundershock": "magneton-thundershock",
   "mamoswine-powdersnow": "mamoswine-powdersnow",
   "gengar-shadowball": "gengar-shadowball",
-  "golem-rockslide": "golem-rockslide"
+  "golem-rockslide": "golem-rockslide",
+  "ariados-acidspray": "ariados-acidspray",
+  "lapras-icebeam": "lapras-icebeam",
+  "munchlax-amnesia": "munchlax-amnesia"
 };
