@@ -130,6 +130,8 @@ def camera(actor, move, box, length, family):
         radius, height = max(radius, 3.5), max(height, 5)
     elif move == "present":
         actor_x = -.7
+    elif move == "surf" and actor in ("totodile", "dewpider", "mew", "skrelp"):
+        depth, offset, actor_x = 6, -.5, -1.8
     eye = rise + 1.62
     left = (actor_x - radius) / (depth + offset)
     right = (2.5 + spread) / depth

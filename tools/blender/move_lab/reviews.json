@@ -1620,5 +1620,33 @@
       "status": "approved",
       "reason": "Frames 1/14/28/39/44/47/51/59/91/116. Water arcs over Greninja and rains down during recovery. End at 91 before the walk."
     }
+  ],
+  "squirtle-withdraw": [
+    {
+      "build": "2a39444c395eee82dc8ce17259200a78a27bd09b",
+      "status": "approved",
+      "reason": "Frames 1/14/28/31/36/39/43/51/91/116. Squirtle tucks into the swirling water, reappears and stands up."
+    }
+  ],
+  "poliwrath-surf": [
+    {
+      "build": "2a39444c395eee82dc8ce17259200a78a27bd09b",
+      "status": "approved",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Frames 43\u201348 show wave, red hit and full body. End at 91 after recovery before walking to lens."
+    }
+  ],
+  "omastar-surf": [
+    {
+      "build": "2a39444c395eee82dc8ce17259200a78a27bd09b",
+      "status": "approved",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Frames 43\u201348 show wave and red hit at the feet with the shell distinct. Omastar stops and turns."
+    }
+  ],
+  "totodile-surf": [
+    {
+      "build": "2a39444c395eee82dc8ce17259200a78a27bd09b",
+      "status": "redo",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Wave hits at 43\u201346 but Totodile looks tiny and slips behind the legs. Try closer side view."
+    }
   ]
 }

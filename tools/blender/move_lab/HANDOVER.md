@@ -23,13 +23,13 @@ before another cast. See record.RETAKES for the original history offsets.
 
 ## Current checkpoint
 
-164 of the original 195 are published. 16 are blocked. 15 have no take.
-Hyper Beam is an additional replacement. The 165 PR clips occupy 61,995,615 bytes,
-averaging 375,731 bytes. Four unregistered concepts remain outside the queue.
+167 of the original 195 are published. 16 are blocked. 11 have no take.
+Hyper Beam is an additional replacement. The 168 PR clips occupy 62,798,763 bytes,
+averaging 373,802 bytes. Four unregistered concepts remain outside the queue.
 
-Next eligible keys including replacements: squirtle-withdraw, poliwrath-surf, omastar-surf, totodile-surf.
+Next eligible keys including replacements: totodile-surf, croconaw-surf, heliolisk-surf, surskit-surf.
 Use explicit keys for published replacements. The missing plan skips pending and
-exhausted pairs. Pending retries: none.
+exhausted pairs. Pending retries: totodile-surf.
 All current blocks: greninja-watershuriken, dragonite-dracometeor, tinkaton-playrough, weavile-iceshard, sableye-leer, machoke-seismictoss, furret-quickattack, clefairy-pound, grimmsnarl-playrough, walrein-icefang, greninja-doubleteam, charmander-growl, ariados-infestation, cyndaquil-lavaplume, chansey-present, breloom-spore.
 Detailed per-take evidence and revision IDs are in [reviews.json](reviews.json).
 

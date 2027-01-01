@@ -167,5 +167,8 @@ const recordings = {
   "greninja-watersport": "greninja-watersport",
   "nidoking-toxic": "nidoking-toxic",
   "pikachu-thunderwave": "pikachu-thunderwave",
-  "rhyhorn-tailwhip": "rhyhorn-tailwhip"
+  "rhyhorn-tailwhip": "rhyhorn-tailwhip",
+  "omastar-surf": "omastar-surf",
+  "poliwrath-surf": "poliwrath-surf",
+  "squirtle-withdraw": "squirtle-withdraw"
 };
