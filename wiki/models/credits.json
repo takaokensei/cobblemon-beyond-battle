@@ -601,5 +601,45 @@
     "license": "Game footage. Original asset rights retained. Check individual permissions before reuse.",
     "source": "https://modrinth.com/mod/cobblemon/version/PdOzYHKU",
     "changes": "Disposable Minecraft 1.21.1 client, real G order against a stationary 100 HP husk. Silent 960x540 H.264, CRF 23, 20 fps."
+  },
+  {
+    "files": [
+      "public/clips/excadrill-horndrill.mp4"
+    ],
+    "author": "Beyond Battle project, Cobblemon contributors and game asset owners",
+    "version": "Beyond Battle 1.0.0, commit a53fa704a6119f33d161ec1ab2fc37a9e7d53001, Cobblemon 1.8.4",
+    "license": "Game footage. Original asset rights retained. Check individual permissions before reuse.",
+    "source": "https://modrinth.com/mod/cobblemon/version/PdOzYHKU",
+    "changes": "Disposable Minecraft 1.21.1 client, real G order against a stationary 100 HP husk. Silent 960x540 H.264, CRF 23, 20 fps."
+  },
+  {
+    "files": [
+      "public/clips/pidgeot-gust.mp4"
+    ],
+    "author": "Beyond Battle project, Cobblemon contributors and game asset owners",
+    "version": "Beyond Battle 1.0.0, commit a53fa704a6119f33d161ec1ab2fc37a9e7d53001, Cobblemon 1.8.4",
+    "license": "Game footage. Original asset rights retained. Check individual permissions before reuse.",
+    "source": "https://modrinth.com/mod/cobblemon/version/PdOzYHKU",
+    "changes": "Disposable Minecraft 1.21.1 client, real G order against a stationary 100 HP husk. Silent 960x540 H.264, CRF 23, 20 fps."
+  },
+  {
+    "files": [
+      "public/clips/raichu-thunderbolt.mp4"
+    ],
+    "author": "Beyond Battle project, Cobblemon contributors and game asset owners",
+    "version": "Beyond Battle 1.0.0, commit a53fa704a6119f33d161ec1ab2fc37a9e7d53001, Cobblemon 1.8.4",
+    "license": "Game footage. Original asset rights retained. Check individual permissions before reuse.",
+    "source": "https://modrinth.com/mod/cobblemon/version/PdOzYHKU",
+    "changes": "Disposable Minecraft 1.21.1 client, real G order against a stationary 100 HP husk. Silent 960x540 H.264, CRF 23, 20 fps."
+  },
+  {
+    "files": [
+      "public/clips/talonflame-aerialace.mp4"
+    ],
+    "author": "Beyond Battle project, Cobblemon contributors and game asset owners",
+    "version": "Beyond Battle 1.0.0, commit a53fa704a6119f33d161ec1ab2fc37a9e7d53001, Cobblemon 1.8.4",
+    "license": "Game footage. Original asset rights retained. Check individual permissions before reuse.",
+    "source": "https://modrinth.com/mod/cobblemon/version/PdOzYHKU",
+    "changes": "Disposable Minecraft 1.21.1 client, real G order against a stationary 100 HP husk. Silent 960x540 H.264, CRF 23, 20 fps."
   }
 ]

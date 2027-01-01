@@ -374,6 +374,11 @@
       "build": "6546b3b5a2abb2bb7cb5203e27ccb912973f4e45",
       "status": "redo",
       "reason": "Frames 1/14/28/38/46/50/55/60/65/70/80/90/116. Body hardly moves and only a small white flash appears at the husk. Check the slash at closer range."
+    },
+    {
+      "build": "a53fa704a6119f33d161ec1ab2fc37a9e7d53001",
+      "status": "approved",
+      "reason": "Frames 1/14/28/44/49/52/55-64/91/116. White diagonal slash visible on the red husk at 57-59. Subtle body action."
     }
   ],
   "excadrill-horndrill": [
@@ -381,6 +386,11 @@
       "build": "6546b3b5a2abb2bb7cb5203e27ccb912973f4e45",
       "status": "redo",
       "reason": "Frames 1/14/28/42/47/50/54/62/91/116. Drill jump exits the upper edge before diving."
+    },
+    {
+      "build": "a53fa704a6119f33d161ec1ab2fc37a9e7d53001",
+      "status": "approved",
+      "reason": "Frames 1/14/28/42/47/50/54/62/91/116. Raised view fits the drill leap, red hit and return after burrowing."
     }
   ],
   "milotic-waterpulse": [
@@ -402,6 +412,20 @@
       "build": "18cd2b107553ebfbd700ad8685d8899abc2e7051",
       "status": "approved",
       "reason": "Frames 1/14/28/44/49/52/56/64/91/116. Visible web, stream and dissipation at target."
+    }
+  ],
+  "pidgeot-gust": [
+    {
+      "build": "a53fa704a6119f33d161ec1ab2fc37a9e7d53001",
+      "status": "approved",
+      "reason": "Frames 1/14/28/50/55/58/62/70/91/116. White gust travels from wings to red target and clears."
+    }
+  ],
+  "raichu-thunderbolt": [
+    {
+      "build": "a53fa704a6119f33d161ec1ab2fc37a9e7d53001",
+      "status": "approved",
+      "reason": "Frames 1/14/28/45/50/53/57/65/91/116. Full bolt connects, outer sparks at edge only."
     }
   ]
 }

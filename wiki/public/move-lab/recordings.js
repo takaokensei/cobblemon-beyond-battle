@@ -25,5 +25,9 @@ const recordings = {
   "mimikyu-shadowclaw": "mimikyu-shadowclaw",
   "ariados-stringshot": "ariados-stringshot",
   "hypno-hypnosis": "hypno-hypnosis",
-  "ninetales-willowisp": "ninetales-willowisp"
+  "ninetales-willowisp": "ninetales-willowisp",
+  "excadrill-horndrill": "excadrill-horndrill",
+  "pidgeot-gust": "pidgeot-gust",
+  "raichu-thunderbolt": "raichu-thunderbolt",
+  "talonflame-aerialace": "talonflame-aerialace"
 };
