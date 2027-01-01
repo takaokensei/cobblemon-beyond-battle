@@ -101,6 +101,11 @@
       "build": "51aed0d7c093da9964afc7dd0d3d6f2e9f656876",
       "status": "redo",
       "reason": "Frames 1/35/58/63/89/104/120. Upper black particles still touch the edge and the cloud has not dissipated by the last frame."
+    },
+    {
+      "build": "bd86ebad7125d0a56686bc3267560f2479064d58",
+      "status": "blocked",
+      "reason": "Frames 1/29/63/81/88/107/145/160. Bolt and recovery fit. Outer storm particles still cross the top edge at frame 107, despite a 105-degree field of view. Both subjects are small."
     }
   ],
   "breloom-drainpunch": [
