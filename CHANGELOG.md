@@ -1,12 +1,31 @@
 # Changelog
 
-## Unreleased
+## 1.1.0
 
-- **One bite, 245 bodies.** Bite, Crunch, Hyper Fang, Super Fang and the Fire, Ice, Thunder and Poison Fang now play a real lunge and snap, fitted to the legs, neck and mouth of each Pokémon. Most of them only played their cry or a generic push before. See each one on the [moves page](https://takaokensei.github.io/cobblemon-beyond-battle/moves/).
-- **Six more motions for every body.** Rams, strikes, slams, breaths, throws and casts are now real gestures, fitted to the legs, arms, wings, tail and mouth of up to 777 Pokémon. Each one hits or lets go at the moment of its move. Before, most Pokémon only played their cry or a generic push.
+Attacks look like attacks now. Settings, worlds and partners from 1.0.0 work as before.
+
+**New attack animations**
+
+- **Seven motions, fitted to every body.** Bites, charges, strikes, slams, breaths, throws and casts are real gestures now. Each one is adapted to the legs, arms, wings, tail and mouth of the Pokémon that uses it, up to 777 of them. Before, most only played their cry or a generic push.
+- **On time.** Each motion hits, or lets go, at the moment of its move. 126 moves use them.
+- Cobblemon's own attack animations still come first where they exist.
+- 59 older animations made for a single species gave way to these motions. The best ones stay, such as Inteleon's finger shot and Ponyta's stomp.
+
+**Closer combat**
+
 - **Contact moves make contact.** A partner walks up to its target and stops where its own body reaches it. Before, a small one could hit from three blocks away.
-- 59 older attacks made for one species gave way to these motions. The best ones stay, such as the finger shot of Inteleon and the stomp of Ponyta.
+
+**Fixed**
+
 - An attack keeps its animation when the partner stops after a run.
+
+**Known issues**
+
+- Tests with two simulated players pass, but no group of people has played it on a server yet.
+- Many big moves at once were not measured. If the game slows down, turn off *big effects* in the settings.
+- Shaders and other Cobblemon addons were not tested.
+
+See the new motions in 3D on the [moves page](https://takaokensei.github.io/cobblemon-beyond-battle/moves/).
 
 ## 1.0.0
 
