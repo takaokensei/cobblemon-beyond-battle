@@ -1,4 +1,5 @@
 """Luxray Thunder Fang body clip. Run with bpy 5.3.1 and an optional preview directory."""
+import json
 import math
 from pathlib import Path
 import sys
@@ -190,6 +191,30 @@ def animate(rig):
     return p
 
 
+def export(p):
+    clip = "animation.companions_luxray.thunderfang"
+    p.write(CLIP, clip)
+    # The exporter's usual per-channel tolerance compounds along planted
+    # limbs. Keep the solver's tick samples on their full parent chains.
+    data = json.loads(CLIP.read_text())
+    bones = data["animations"][clip]["bones"]
+    for f in range(round(p.seconds * FPS) + 1):
+        p.scene.frame_set(f)
+        stamp = str(f / FPS)
+        for name, channels in bones.items():
+            if name not in ("body", "hips") and not name.startswith(("torso", "ftorso", "leg_", "foot_")):
+                continue
+            control = p.keys[name]
+            if "rotation" in channels:
+                channels["rotation"][stamp] = [round(math.degrees(v), 3) for v in control.rotation_euler]
+            if "position" in channels:
+                channels["position"][stamp] = [round(v, 4) for v in control.location]
+    for channels in bones.values():
+        for kind, keys in channels.items():
+            channels[kind] = dict(sorted(keys.items(), key=lambda pair: float(pair[0])))
+    CLIP.write_text(json.dumps(data, indent=1) + "\n")
+
+
 def review(p, out):
     out.mkdir(parents=True, exist_ok=True)
     p.stage(width=760, height=500)
@@ -214,6 +239,6 @@ def review(p, out):
 if __name__ == "__main__":
     assert bpy.app.version == (5, 3, 1)
     pokemon = animate(Charge(fold(model(2)), {}))
-    pokemon.write(CLIP, "animation.companions_luxray.thunderfang")
+    export(pokemon)
     if len(sys.argv) > 1:
         review(pokemon, Path(sys.argv[1]).resolve())
