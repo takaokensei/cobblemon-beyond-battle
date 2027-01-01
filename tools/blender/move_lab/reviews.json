@@ -1647,6 +1647,11 @@
       "build": "2a39444c395eee82dc8ce17259200a78a27bd09b",
       "status": "redo",
       "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Wave hits at 43\u201346 but Totodile looks tiny and slips behind the legs. Try closer side view."
+    },
+    {
+      "build": "c0c025427f4127fe3a60007fb40d7959c9c0eb6d",
+      "status": "approved",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Frames 28\u201332 show Totodile alongside the wave and red flash, stops by 44. End at 54 before walking out."
     }
   ],
   "croconaw-surf": [
@@ -1675,6 +1680,27 @@
       "build": "8066559780886ae0c46464ba8905fdc9e1c6cdba",
       "status": "redo",
       "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Shell barely distinguishable against dirt even at 43\u201348. Bring camera closer."
+    }
+  ],
+  "drakloak-surf": [
+    {
+      "build": "c0c025427f4127fe3a60007fb40d7959c9c0eb6d",
+      "status": "approved",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Hovering body separate at wave contact 43\u201346 and visible through recovery. End at 73 before exit."
+    }
+  ],
+  "skrelp-surf": [
+    {
+      "build": "c0c025427f4127fe3a60007fb40d7959c9c0eb6d",
+      "status": "approved",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Early wave hits the red husk at 28\u201330 while Skrelp is distinct. End at 54 after reset at 44."
+    }
+  ],
+  "dracovish-surf": [
+    {
+      "build": "c0c025427f4127fe3a60007fb40d7959c9c0eb6d",
+      "status": "approved",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Foam at the red target and distinct jaw above it at 43\u201346. End at 73 after recovery."
     }
   ]
 }

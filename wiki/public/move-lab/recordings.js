@@ -172,5 +172,9 @@ const recordings = {
   "poliwrath-surf": "poliwrath-surf",
   "squirtle-withdraw": "squirtle-withdraw",
   "croconaw-surf": "croconaw-surf",
-  "heliolisk-surf": "heliolisk-surf"
+  "heliolisk-surf": "heliolisk-surf",
+  "dracovish-surf": "dracovish-surf",
+  "drakloak-surf": "drakloak-surf",
+  "skrelp-surf": "skrelp-surf",
+  "totodile-surf": "totodile-surf"
 };
