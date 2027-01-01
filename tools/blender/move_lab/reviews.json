@@ -737,5 +737,61 @@
       "status": "approved",
       "reason": "Frames 1/14/28/62/67/70/74/82/91/116. Purple projectile bursts across the red husk and disperses before reset."
     }
+  ],
+  "nidoking-hornattack": [
+    {
+      "build": "41f9653aad8111ee2ee5b21b55802884875a978f",
+      "status": "approved",
+      "reason": "Frames 1/14/28/42/47/50/54/62/91/116. Horn charge, yellow strike and full tail through recovery."
+    }
+  ],
+  "tauros-hornattack": [
+    {
+      "build": "41f9653aad8111ee2ee5b21b55802884875a978f",
+      "status": "approved",
+      "reason": "Frames 1/14/28/42/47/50/54/62/91/116. Tails fit even on opening frames 1/3/5/8, red hit and recovery before the later walk."
+    }
+  ],
+  "rhyhorn-hornattack": [
+    {
+      "build": "41f9653aad8111ee2ee5b21b55802884875a978f",
+      "status": "approved",
+      "reason": "Frames 1/14/28/42/47/50/54/62/91/116. Dust, horn flash against the red husk and retreat clearly visible."
+    }
+  ],
+  "onix-rockthrow": [
+    {
+      "build": "41f9653aad8111ee2ee5b21b55802884875a978f",
+      "status": "approved",
+      "reason": "Frames 1/14/28/54/59/62/66/74/91/116. Extra frames 40/48/52/55-58/60 show the entire tail sweep, rocks dropping and red impact."
+    }
+  ],
+  "geodude-rockthrow": [
+    {
+      "build": "876cc7f6ec55bc089fab0799d4c545463f488ac0",
+      "status": "approved",
+      "reason": "Frames 1/14/28/54/59/62/66/74/91/116. Visible rock release, flight, red flash and debris before settling."
+    }
+  ],
+  "graveler-rockthrow": [
+    {
+      "build": "876cc7f6ec55bc089fab0799d4c545463f488ac0",
+      "status": "approved",
+      "reason": "Frames 1/14/28/54/59/62/66/74/91/116. Arm lifts and throws rock to red target then lowers."
+    }
+  ],
+  "sudowoodo-rockthrow": [
+    {
+      "build": "876cc7f6ec55bc089fab0799d4c545463f488ac0",
+      "status": "approved",
+      "reason": "Frames 1/14/28/54/59/62/66/74/91/116. Body bends back, single rock and fragments visible at hit."
+    }
+  ],
+  "aggron-rockslide": [
+    {
+      "build": "876cc7f6ec55bc089fab0799d4c545463f488ac0",
+      "status": "redo",
+      "reason": "Frames 1/14/28/40/45/48/52/60/91/116. Tail leaves the right edge at 28 and 60. Falling rocks clipped above the target."
+    }
   ]
 }

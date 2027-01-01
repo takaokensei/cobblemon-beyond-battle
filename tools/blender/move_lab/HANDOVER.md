@@ -23,13 +23,13 @@ before another cast. See record.RETAKES for the original history offsets.
 
 ## Current checkpoint
 
-65 of the original 195 are published. 6 are blocked. 124 have no take.
-Hyper Beam is an additional replacement. The 66 PR clips occupy 26,392,849 bytes,
-averaging 399,892 bytes. Four unregistered concepts remain outside the queue.
+72 of the original 195 are published. 6 are blocked. 116 have no take.
+Hyper Beam is an additional replacement. The 73 PR clips occupy 28,589,573 bytes,
+averaging 391,638 bytes. Four unregistered concepts remain outside the queue.
 
-Next eligible keys including replacements: nidoking-hornattack, tauros-hornattack, rhyhorn-hornattack, onix-rockthrow.
+Next eligible keys including replacements: aggron-rockslide, sandslash-scratch, dugtrio-mudbomb, quagsire-mudbomb.
 Use explicit keys for published replacements. The missing plan skips pending and
-exhausted pairs. Pending retries: none.
+exhausted pairs. Pending retries: aggron-rockslide.
 All current blocks: greninja-watershuriken, dragonite-dracometeor, tinkaton-playrough, weavile-iceshard, sableye-leer, machoke-seismictoss.
 Detailed per-take evidence and revision IDs are in [reviews.json](reviews.json).
 

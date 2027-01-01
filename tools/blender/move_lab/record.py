@@ -63,7 +63,7 @@ def frame_count(pair):
 
 def camera(actor, move, box, length, family):
     """Fit a 16:9 frustum around the body, husk and main effect in blocks."""
-    sky = {"thunder": 26, "dracometeor": 18, "blizzard": 7, "eruption": 12, "pyroball": 5.5, "horndrill": 6, "seismictoss": 14}.get(move)
+    sky = {"thunder": 26, "dracometeor": 18, "blizzard": 7, "eruption": 12, "pyroball": 5.5, "horndrill": 6, "seismictoss": 14, "rockslide": 9}.get(move)
     close = move in ("quickattack", "drainpunch") or family in ("claws", "punch", "teeth", "dash")
     depth = 14 if sky else 9
     offset = 1.8 if move == "surf" else -2 if close else -.6
@@ -71,7 +71,7 @@ def camera(actor, move, box, length, family):
         offset = .5
     if actor == "tinkaton":
         rise, offset = 3, -.6
-    if actor in ("moltres", "flygon"):
+    if actor in ("moltres", "flygon", "aggron"):
         # Keep long tails and raised props away from the near plane.
         offset = 2
     if actor == "gyarados":
@@ -82,13 +82,13 @@ def camera(actor, move, box, length, family):
     radius = max(box["width"] * .65, length * (.95 if actor == "gyarados" else .5))
     if actor in ("dragonite", "volcarona", "ninetales", "slowbro"):
         radius = max(radius, 3.2)
-    if actor in ("articuno", "moltres", "flygon"):
+    if actor in ("articuno", "moltres", "flygon", "aggron"):
         radius = max(radius, 5)
     if actor == "tinkaton":
         radius = 5
     spread = 1.65 if family in ("wave", "beam", "bolt") or move == "surf" else .85
     height = max(2.2, box["height"] * 1.15, sky or 2 * spread)
-    if actor in ("moltres", "flygon"):
+    if actor in ("moltres", "flygon", "aggron"):
         height = max(height, 6.5)
     if actor == "tinkaton":
         height, spread = 6, 3

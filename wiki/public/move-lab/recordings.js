@@ -68,5 +68,12 @@ const recordings = {
   "arbok-acid": "arbok-acid",
   "ekans-bite": "ekans-bite",
   "kirlia-psybeam": "kirlia-psybeam",
-  "weezing-sludgebomb": "weezing-sludgebomb"
+  "weezing-sludgebomb": "weezing-sludgebomb",
+  "nidoking-hornattack": "nidoking-hornattack",
+  "onix-rockthrow": "onix-rockthrow",
+  "rhyhorn-hornattack": "rhyhorn-hornattack",
+  "tauros-hornattack": "tauros-hornattack",
+  "geodude-rockthrow": "geodude-rockthrow",
+  "graveler-rockthrow": "graveler-rockthrow",
+  "sudowoodo-rockthrow": "sudowoodo-rockthrow"
 };
