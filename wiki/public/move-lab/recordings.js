@@ -176,5 +176,11 @@ const recordings = {
   "dracovish-surf": "dracovish-surf",
   "drakloak-surf": "drakloak-surf",
   "skrelp-surf": "skrelp-surf",
-  "totodile-surf": "totodile-surf"
+  "totodile-surf": "totodile-surf",
+  "dewpider-surf": "dewpider-surf",
+  "druddigon-surf": "druddigon-surf",
+  "kabuto-surf": "kabuto-surf",
+  "surskit-surf": "surskit-surf",
+  "gorebyss-surf": "gorebyss-surf",
+  "mew-surf": "mew-surf"
 };

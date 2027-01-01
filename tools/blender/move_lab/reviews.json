@@ -1673,6 +1673,11 @@
       "build": "8066559780886ae0c46464ba8905fdc9e1c6cdba",
       "status": "redo",
       "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Spindly legs disappear against grass under the wave at 43\u201348. Try closer framing."
+    },
+    {
+      "build": "4d2a995299fd8fb16e51e925b012b262835d78a1",
+      "status": "approved",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Distinct legs and head above the blue trail, wave at red target at 43\u201345. End at 67 after recovery."
     }
   ],
   "kabuto-surf": [
@@ -1680,6 +1685,11 @@
       "build": "8066559780886ae0c46464ba8905fdc9e1c6cdba",
       "status": "redo",
       "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Shell barely distinguishable against dirt even at 43\u201348. Bring camera closer."
+    },
+    {
+      "build": "4d2a995299fd8fb16e51e925b012b262835d78a1",
+      "status": "approved",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Shell rides over wave with red target visible at 27\u201330. End at 60 after recovery and turn."
     }
   ],
   "drakloak-surf": [
@@ -1701,6 +1711,34 @@
       "build": "c0c025427f4127fe3a60007fb40d7959c9c0eb6d",
       "status": "approved",
       "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Foam at the red target and distinct jaw above it at 43\u201346. End at 73 after recovery."
+    }
+  ],
+  "druddigon-surf": [
+    {
+      "build": "4d2a995299fd8fb16e51e925b012b262835d78a1",
+      "status": "approved",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Full wings through 17\u201331, wave reaches flashing feet at 43\u201345, recovery by 60. End at 73."
+    }
+  ],
+  "dewpider-surf": [
+    {
+      "build": "4d2a995299fd8fb16e51e925b012b262835d78a1",
+      "status": "approved",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Bubble head clear alongside foam and red hit at 27\u201330, returns to stance by 44. End at 60."
+    }
+  ],
+  "mew-surf": [
+    {
+      "build": "d4800c59854d4f74a2d6d00eaca3de2e020d8746",
+      "status": "approved",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Mew hovers above the blue trail through the red flash at 42\u201345. End at 73 after recovery at 59."
+    }
+  ],
+  "gorebyss-surf": [
+    {
+      "build": "d4800c59854d4f74a2d6d00eaca3de2e020d8746",
+      "status": "approved",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Pink body separate from the wave and red hit in 43\u201345. End at 64 after recovery at 60 before moving behind the husk."
     }
   ]
 }
