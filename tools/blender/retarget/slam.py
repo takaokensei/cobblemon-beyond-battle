@@ -36,7 +36,7 @@ def step(rig, t):
     height = rig.size * .44 * flight(t)
     plants = []
     for tip, chain, _, level in rig.stand:
-        tuck = .09 if tip in rig.lead else .04
+        tuck = .17 if tip in rig.lead else .07
         offset = Vector((0, 0, height + tuck * rig.stride * flight(t)**2))
         plants.append((tip, chain, offset, level))
     return plants
@@ -48,22 +48,24 @@ def action(rig, t, gain=0, scale=1., response=None, rise=0.):
     torso = rig.roles.get("torso")
     if torso and torso != rig.body:
         turns[torso] = spin((10 * pulse(t, .6), 0, 0), scale)
-    for role, angle, lag in (("neck", 14, 1), ("head", -10, 1.6), ("tail", -26, 2)):
+    for role, angle, lag in (("neck", 14, 1), ("head", -10, 1.6), ("tail", -32, 2.5)):
         chain = rig.chains[role]
         for i, bone in enumerate(chain):
             beat = pulse(t, lag + 4 * i / len(chain))
             turns[bone] = spin((angle * beat, 0, 0), scale / len(chain)**.75)
     for i, bone in enumerate(rig.coils):
-        turns[bone] = spin((0, 0, (-1)**i * 12 * pulse(t, 3 + 4*i/len(rig.coils))), scale)
+        turns[bone] = spin((0, 0, (-1)**i * 14 * pulse(t, 3 + 4*i/len(rig.coils))), scale)
     for bone in rig.limbs:
         side = -1 if "left" in bone else 1
-        beat = pulse(t, 2 + side * .45)
-        angles = (-15, side * 38, side * 12) if "wing" in bone else (-56, side * 18, side * 8)
+        u, after = phase(t, 1.6 + side * .45)
+        beat = (curve(((0, 0), (.28, -.23), (.73, 1), (1, .38)), u) if not after else
+                curve(((0, .38), (2, -.17), (7, .15), (20, 0)), after))
+        angles = (32, side * 50, side * 16) if "wing" in bone else (96, side * 18, side * 8)
         turns[bone] = spin(angles, scale * beat)
 
     u, after = phase(t)
-    compression = (curve(((0, 0), (.3, -.1), (.38, 0), (1, 0)), u) if not after else
-                   curve(((0, 0), (2, -.14), (7, .025), (12, -.01), (20, 0)), after))
+    compression = (curve(((0, 0), (.3, -.13), (.38, 0), (1, 0)), u) if not after else
+                   curve(((0, 0), (2, -.18), (7, .025), (12, -.01), (20, 0)), after))
     z = .44 * rig.size * flight(t) + scale * rig.stride * compression
     if free:
         # Brake above the idle level, then drift back down.
@@ -71,6 +73,10 @@ def action(rig, t, gain=0, scale=1., response=None, rise=0.):
     moves = {rig.body: Vector((0, 0, z + rise))}
     rig.plants = step(rig, t)
     rig.reach(turns, moves, 1.)
+    if free and 0 < t < END:
+        bottom = min(v.z for _, v, _ in rig.points(rig.solve(turns, moves)))
+        clearance = .09 * rig.size * curve(((0, 0), (.4*HIT, 1), (HIT+4, 1), (END, 0)), t)
+        moves[rig.body].z += max(0., rig.floor + clearance - bottom)
     return turns, moves
 
 
