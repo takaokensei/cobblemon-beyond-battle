@@ -8,5 +8,7 @@ const recordings = {
   "eevee-quickattack": "eevee-quickattack",
   "gyarados-hydropump": "gyarados-hydropump",
   "breloom-drainpunch": "breloom-drainpunch",
-  "zapdos-thunder": "zapdos-thunder"
+  "zapdos-thunder": "zapdos-thunder",
+  "sceptile-leafstorm": "sceptile-leafstorm",
+  "typhlosion-eruption": "typhlosion-eruption"
 };

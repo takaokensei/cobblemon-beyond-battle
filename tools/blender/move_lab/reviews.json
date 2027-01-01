@@ -85,6 +85,11 @@
       "build": "117ce6f169a0177fda6a10782229f75b3eded75d",
       "status": "redo",
       "reason": "Frames 1/35/43/52/61/70. Clear beam and hit but the tail leaves the right edge at 43 and 70."
+    },
+    {
+      "build": "0aebe7b7ecf67195fde8d8ac01c213cb69de7d2b",
+      "status": "approved",
+      "reason": "Frames 1/25/35/45/60/74/100. Full tail through turn, visible beam and red impact, clear recovery."
     }
   ],
   "eevee-quickattack": [
@@ -182,6 +187,27 @@
       "build": "552695f80afa4899c998289af27f3a9963f7ff00",
       "status": "redo",
       "reason": "Frames 1/11/31/51/71/81/111. Top of crest and tail outside the frame during the cast."
+    }
+  ],
+  "sceptile-leafstorm": [
+    {
+      "build": "0aebe7b7ecf67195fde8d8ac01c213cb69de7d2b",
+      "status": "approved",
+      "reason": "Frames 1/14/28/51/56/59/63/71/91/116. Leaves reach the red target. Tail stays in view."
+    }
+  ],
+  "typhlosion-eruption": [
+    {
+      "build": "0aebe7b7ecf67195fde8d8ac01c213cb69de7d2b",
+      "status": "approved",
+      "reason": "Frames 1/14/28/61/66/69/73/81/91/116. Tall arc and fiery rain over the husk, red flash and visible recovery. Height takes priority."
+    }
+  ],
+  "cinderace-pyroball": [
+    {
+      "build": "0aebe7b7ecf67195fde8d8ac01c213cb69de7d2b",
+      "status": "redo",
+      "reason": "Frames 1/14/28/59-66/68/72/80/91/116. Ball crosses top edge at 61-64 before kick."
     }
   ]
 }
