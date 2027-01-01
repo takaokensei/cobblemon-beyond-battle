@@ -86,5 +86,8 @@ const recordings = {
   "leafeon-razorleaf": "leafeon-razorleaf",
   "ludicolo-bubblebeam": "ludicolo-bubblebeam",
   "roserade-magicalleaf": "roserade-magicalleaf",
-  "sandslash-scratch": "sandslash-scratch"
+  "sandslash-scratch": "sandslash-scratch",
+  "kangaskhan-pound": "kangaskhan-pound",
+  "raticate-superfang": "raticate-superfang",
+  "rillaboom-razorleaf": "rillaboom-razorleaf"
 };

@@ -873,5 +873,33 @@
       "status": "approved",
       "reason": "Frames 1/14/28/56/61/64/68/76/91/116. Sustained bubble stream connects, subsides and Ludicolo recovers before walking."
     }
+  ],
+  "rillaboom-razorleaf": [
+    {
+      "build": "53e933193cd0f6f6f170f36d922e4df88f7f5a63",
+      "status": "approved",
+      "reason": "Frames 1/14/28/49/54/57/61/69/91/116. Drum windup, leaves crossing to the hit and full recovery visible."
+    }
+  ],
+  "raticate-superfang": [
+    {
+      "build": "53e933193cd0f6f6f170f36d922e4df88f7f5a63",
+      "status": "approved",
+      "reason": "Frames 1/14/28/31/36/39/43/51/91/116. Dark biting effect, red hit and reset visible before walking."
+    }
+  ],
+  "furret-quickattack": [
+    {
+      "build": "53e933193cd0f6f6f170f36d922e4df88f7f5a63",
+      "status": "redo",
+      "reason": "Frames 1/14/28/61/66/69/73/81/91/116. Frames 68\u201374 show only the shadow during the dash hit. Retry from the opposite side of the dash path."
+    }
+  ],
+  "kangaskhan-pound": [
+    {
+      "build": "53e933193cd0f6f6f170f36d922e4df88f7f5a63",
+      "status": "approved",
+      "reason": "Frames 1/14/28/36/41/44/48/56/91/116. Full arm strike, white burst, red hit and return before walking."
+    }
   ]
 }

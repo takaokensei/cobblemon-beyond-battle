@@ -67,7 +67,7 @@ def camera(actor, move, box, length, family):
     close = move in ("quickattack", "drainpunch") or family in ("claws", "punch", "teeth", "dash")
     depth = 14 if sky else 9
     offset = 1.8 if move == "surf" else -2 if close else -.6
-    if actor in ("eevee", "garchomp"):
+    if actor in ("eevee", "garchomp", "furret"):
         offset = .5
     if actor == "tinkaton":
         rise, offset = 3, -.6
