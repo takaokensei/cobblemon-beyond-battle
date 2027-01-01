@@ -32,6 +32,19 @@ object AttackMotion {
             .map { "animation.companions_$species.$it" }.firstOrNull { it in clips }?.let { "companions_$species:$it" }
     }
 
+    // All of them close the jaws 1.05 s after the order. Leech Life is later, so it is not here.
+    private val bites = setOf("bite", "crunch", "firefang", "icefang", "thunderfang", "poisonfang", "hyperfang", "superfang")
+    private val biters by lazy {
+        val path = "/assets/companions/bedrock/animations/companions_bite.animation.json"
+        checkNotNull(AttackMotion::class.java.getResourceAsStream(path)).reader().use {
+            JsonParser.parseReader(it).asJsonObject.getAsJsonObject("animations").keySet().toSet()
+        }
+    }
+
+    /** One bite fitted to each body by `tools/blender/retarget/bite.py`. */
+    private fun shared(species: String, move: String): String? =
+        "animation.companions_bite.$species".takeIf { move in bites && it in biters }?.let { "companions_bite:$it" }
+
     /** Overloaded for the Java probe. */
     @JvmOverloads
     fun candidates(original: Set<String>, species: String, contact: Boolean, move: String = ""): Set<String> = buildSet {
@@ -43,6 +56,8 @@ object AttackMotion {
         addAll(attacks)
         // Some models have the Bedrock clip but no poser alias for it.
         for (name in (attacks.intersect(categories) + categories + cries)) {
+            // A physical clip made for the species beats ours. A special, a status or a cry does not.
+            if (name != "physical") shared(species, move)?.let(::add)
             add(name)
             add("$species:animation.$species.$name")
         }

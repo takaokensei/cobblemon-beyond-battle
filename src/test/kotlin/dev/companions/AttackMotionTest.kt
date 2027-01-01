@@ -25,6 +25,39 @@ class AttackMotionTest {
         assertEquals("special", AttackMotion.candidates(setOf("special"), "dedenne", false, "thunderbolt").first())
     }
 
+    @Test fun aSharedBiteFillsInOnlyWhereNobodyAnimatedIt() {
+        val bite = "companions_bite:animation.companions_bite."
+        val names = AttackMotion.candidates(setOf("crunch", "bite", "fang", "physical"), "mightyena", true, "crunch").toList()
+        assertEquals(listOf("crunch", "bite", "fang", "physical"), names.take(4))
+        assertEquals("mightyena:animation.mightyena.physical", names[4])
+        assertEquals(bite + "mightyena", names[5])
+        // Other moves and other species keep what they had, and a clip of our own still wins.
+        assertTrue(AttackMotion.candidates(setOf("tackle", "physical"), "mightyena", true, "tackle").none { bite in it })
+        assertTrue(AttackMotion.candidates(setOf("bite", "physical"), "growlithe", true, "bite").none { bite in it })
+        assertEquals("companions_tyranitar:animation.companions_tyranitar.crunch",
+            AttackMotion.candidates(setOf("crunch", "physical"), "tyranitar", true, "crunch").first())
+    }
+
+    @Test fun sharedBitesCloseWithTheHitAndEndAtRest() {
+        val path = "/assets/companions/bedrock/animations/companions_bite.animation.json"
+        val clips = checkNotNull(javaClass.getResourceAsStream(path)).reader().use {
+            com.google.gson.JsonParser.parseReader(it).asJsonObject.getAsJsonObject("animations")
+        }
+        for ((name, clip) in clips.entrySet()) {
+            val bones = clip.asJsonObject.getAsJsonObject("bones")
+            for ((bone, tracks) in bones.entrySet()) for ((_, track) in tracks.asJsonObject.entrySet()) {
+                val keys = track.asJsonObject.entrySet().sortedBy { it.key.toDouble() }
+                for (edge in listOf(keys.first(), keys.last())) {
+                    assertTrue(edge.value.asJsonArray.all { kotlin.math.abs(it.asDouble) < 0.01 }, "$name $bone does not rest")
+                }
+            }
+            val jaw = checkNotNull(bones.getAsJsonObject("jaw")) { "$name has no jaw" }.getAsJsonObject("rotation")
+            val gape = jaw.entrySet().associate { it.key.toDouble() to kotlin.math.abs(it.value.asJsonArray[0].asDouble) }
+            assertTrue(gape.filterKeys { it in 0.85..1.0 }.values.max() > 25, "$name never opens its jaws")
+            assertTrue(gape.minBy { kotlin.math.abs(it.key - 1.05) }.value < 5, "$name is still open on the hit")
+        }
+    }
+
     @Test fun eachBodyHasTwoShippedFallbacks() {
         val path = "/assets/companions/bedrock/animations/companions_body.animation.json"
         val clips = checkNotNull(javaClass.getResourceAsStream(path)).bufferedReader().use { it.readText() }
