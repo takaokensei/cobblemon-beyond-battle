@@ -134,5 +134,8 @@ const recordings = {
   "treecko-leafage": "treecko-leafage",
   "ariados-leechlife": "ariados-leechlife",
   "treecko-leechseed": "treecko-leechseed",
-  "treecko-megadrain": "treecko-megadrain"
+  "treecko-megadrain": "treecko-megadrain",
+  "alakazam-kinesis": "alakazam-kinesis",
+  "unown-hiddenpower": "unown-hiddenpower",
+  "wartortle-mist": "wartortle-mist"
 };

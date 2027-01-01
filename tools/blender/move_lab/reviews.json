@@ -1292,6 +1292,11 @@
       "build": "0a2face40267ce2f9b9541fdabc83f27e5a8f8de",
       "status": "redo",
       "reason": "Frames 1/14/28/43/48/51/55/63/91/116. Still edge-on throughout the hit. Try a three-quarter view to make the eye recognizable."
+    },
+    {
+      "build": "7f41b918b9c1a87e7e09ae9e7a67a03657f55b66",
+      "status": "approved",
+      "reason": "Frames 1/14/28/45/50/53/57/65/91/116. Three-quarter view shows the eye and floating body, blue aura, hit stars and recovery."
     }
   ],
   "raticate-hyperfang": [
@@ -1313,6 +1318,11 @@
       "build": "0a2face40267ce2f9b9541fdabc83f27e5a8f8de",
       "status": "redo",
       "reason": "Frames 1/14/28/21/26/29/33/41/91/116. Purple spirals stay beside Alakazam through 37\u201370 without reaching the husk. Reduce the gap."
+    },
+    {
+      "build": "7f41b918b9c1a87e7e09ae9e7a67a03657f55b66",
+      "status": "approved",
+      "reason": "Frames 1/14/28/3/6/10/18/91/116. Additional frames 16/20/24/30/33/39 show the bent spoon and purple spirals over the husk before reset."
     }
   ],
   "cyndaquil-lavaplume": [
@@ -1320,6 +1330,11 @@
       "build": "0a2face40267ce2f9b9541fdabc83f27e5a8f8de",
       "status": "redo",
       "reason": "Frames 1/14/28/61/66/69/73/81/91/116. Main plume extends above the frame and fire appears at husk well after damage. Prioritize height."
+    },
+    {
+      "build": "7f41b918b9c1a87e7e09ae9e7a67a03657f55b66",
+      "status": "blocked",
+      "reason": "Frames 1/14/28/61/66/69/73/81/91/116. Full column visible. Damage at 69, husk normal again by 78, falling fire only reaches the husk around 82\u201386. Possible mod timing issue."
     }
   ],
   "treecko-leafage": [
@@ -1355,6 +1370,13 @@
       "build": "0a2face40267ce2f9b9541fdabc83f27e5a8f8de",
       "status": "approved",
       "reason": "Frames 1/14/28/43/48/51/55/63/91/116. Green glow, red hit and returning lime orbs lead into reset."
+    }
+  ],
+  "wartortle-mist": [
+    {
+      "build": "7f41b918b9c1a87e7e09ae9e7a67a03657f55b66",
+      "status": "approved",
+      "reason": "Frames 1/14/28/36/41/44/48/56/91/116. White snow mist spreads from Wartortle across the field and dissipates."
     }
   ]
 }
