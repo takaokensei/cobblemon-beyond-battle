@@ -92,6 +92,8 @@ def camera(actor, move, box, length, family):
         height = max(height, 6.5)
     if actor == "tinkaton":
         height, spread = 6, 3
+    if actor == "mimikyu":
+        depth, offset, rise = 6, -.5, 0
     eye = rise + 1.62
     if move == "sing":
         depth, offset = 5, -.3

@@ -17,5 +17,7 @@ const recordings = {
   "moltres-fireblast": "moltres-fireblast",
   "luxray-thunderfang": "luxray-thunderfang",
   "garchomp-dragonclaw": "garchomp-dragonclaw",
-  "volcarona-firespin": "volcarona-firespin"
+  "volcarona-firespin": "volcarona-firespin",
+  "jigglypuff-sing": "jigglypuff-sing",
+  "absol-suckerpunch": "absol-suckerpunch"
 };

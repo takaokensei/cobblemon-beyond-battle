@@ -23,13 +23,14 @@ before another cast. See record.RETAKES for the original history offsets.
 
 ## Current checkpoint
 
-14 of the original 195 are published. 2 are blocked. 176 have no take.
-Hyper Beam is an additional replacement. The 15 PR clips occupy 6,908,097 bytes,
-averaging 460,540 bytes. Four unregistered concepts remain outside the queue.
+16 of the original 195 are published. 3 are blocked. 174 have no take.
+Hyper Beam is an additional replacement. The 17 PR clips occupy 7,428,723 bytes,
+averaging 436,984 bytes. Four unregistered concepts remain outside the queue.
 
-Next eligible keys including replacements: tinkaton-playrough, jigglypuff-sing, weavile-iceshard, absol-suckerpunch.
+Next eligible keys including replacements: weavile-iceshard, mimikyu-shadowclaw, hypno-hypnosis, butterfree-sleeppowder.
 Use explicit keys for published replacements. The missing plan skips pending and
-exhausted pairs. Pending retries: tinkaton-playrough, jigglypuff-sing, weavile-iceshard.
+exhausted pairs. Pending retries: weavile-iceshard, mimikyu-shadowclaw.
+All current blocks: greninja-watershuriken, dragonite-dracometeor, tinkaton-playrough.
 Detailed per-take evidence and revision IDs are in [reviews.json](reviews.json).
 
 Greninja Water Shuriken is blocked because the hand and tongue cross the

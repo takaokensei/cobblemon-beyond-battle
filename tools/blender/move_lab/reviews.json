@@ -245,6 +245,11 @@
       "build": "29cd0abfb18d6908992f328e44ed3435b59ce2e1",
       "status": "redo",
       "reason": "Frames 1/14/28/60/64-68/70/76/82/91/116. Hammer fits but the body disappears before impact and returns after the pink cloud. Check whether the animation hides it."
+    },
+    {
+      "build": "e6ca2744ffd368bc69370b2b2f3b9efc6f50b943",
+      "status": "blocked",
+      "reason": "Frames 1/14/28/43/48/51/55/63/91/116. In both wide and raised views the body disappears at the hit before the dust cloud. Cannot show both body and impact in this action."
     }
   ],
   "jigglypuff-sing": [
@@ -257,6 +262,11 @@
       "build": "29cd0abfb18d6908992f328e44ed3435b59ce2e1",
       "status": "redo",
       "reason": "Frames 1/14/28/66/71/74/78/87/97/106/120. Notes reach near the husk but no clear impact and too much empty space."
+    },
+    {
+      "build": "e6ca2744ffd368bc69370b2b2f3b9efc6f50b943",
+      "status": "approved",
+      "reason": "Frames 1/14/28/44/49/52/56/64/91/116. Clear singing with blue notes visibly crossing the husk at close range. Status contact without damage."
     }
   ],
   "volcarona-firespin": [
@@ -302,6 +312,20 @@
       "build": "889f3b5afe63b308a038b177deca5ba5c37feaff",
       "status": "redo",
       "reason": "Frames 1/14/28/32/40/45/50/55/60/65/70/75/91/116. Damage at 28 before the ice travels at 55 and hits at 65. Check repeatability."
+    }
+  ],
+  "absol-suckerpunch": [
+    {
+      "build": "e6ca2744ffd368bc69370b2b2f3b9efc6f50b943",
+      "status": "approved",
+      "reason": "Frames 1/14/18/21/26/30/36/40/50/63/80/91/116. Lunge, lifted red husk and delayed dark particles around the target. Returns to stance."
+    }
+  ],
+  "mimikyu-shadowclaw": [
+    {
+      "build": "e6ca2744ffd368bc69370b2b2f3b9efc6f50b943",
+      "status": "redo",
+      "reason": "Frames 1/14/28/34/39/42/46/54/91/116. Purple claw hit clear but body is hard to recognize on mobile against grass."
     }
   ]
 }
