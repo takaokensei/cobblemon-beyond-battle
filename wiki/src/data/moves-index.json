@@ -250,6 +250,35 @@
       0.913
     ]
   },
+  "aurasphere": {
+    "emitters": [
+      [
+        2.75,
+        "impact_fighting",
+        [
+          "target"
+        ],
+        true
+      ]
+    ],
+    "end": 3.65,
+    "family": "orb",
+    "hit": 2.75,
+    "release": 2.45,
+    "renderer": "AuraSphere.kt",
+    "sounds": [
+      [
+        2.75,
+        "impact.fighting",
+        0.8,
+        1
+      ]
+    ],
+    "source": "../src/main/resources/data/companions/action_effects/aurasphere_lucario.json",
+    "status": "Partially supported",
+    "timing": "action timeline + contact estimate",
+    "web": "orb + Snowstorm"
+  },
   "aurorabeam": {
     "emitters": [
       [

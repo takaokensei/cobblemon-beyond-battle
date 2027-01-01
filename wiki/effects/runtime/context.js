@@ -24,6 +24,8 @@ export function stageContext(pivot,model,shade,camera){
       bones.get('jaw') || bones.get('head') || node('eye') || node('face_right') || node('eye_left');
     if(move.renderer==='PsychicWave.kt' && node('hand_primary') && node('hand_secondary'))
       position(node('hand_primary'),origin).lerp(position(node('hand_secondary'),other),.5);
+    else if(move.renderer==='AuraSphere.kt' && node('aura_left') && node('aura_right'))
+      position(node('aura_left'),origin).lerp(position(node('aura_right'),other),.5);
     else if(loc==='eye' && socket)position(socket,origin);
     else if(upper && lower && !hand && !['leaves','bolt','rings','wave','column','quake','cut','dust'].includes(family))
       position(upper,origin).lerp(position(lower,other),.5);

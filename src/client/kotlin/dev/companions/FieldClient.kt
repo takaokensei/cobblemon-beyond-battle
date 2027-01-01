@@ -13,6 +13,7 @@ import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.mojang.blaze3d.platform.InputConstants
 import dev.companions.action.MoveCatalog
 import dev.companions.spectacle.AttackHold
+import dev.companions.spectacle.AuraSphere
 import dev.companions.spectacle.ChargeUp
 import dev.companions.spectacle.FlameShow
 import dev.companions.spectacle.RetimedClips
@@ -376,6 +377,7 @@ class FieldClient : ClientModInitializer {
             if (MoveCatalog.get(message.moveId)?.officialEffect == true) {
                 if (message.moveId == "thunderbolt" || message.moveId == "thunder") Stage.thunder(world, message)
                 if (message.moveId == "shadowball") Stage.shadow(world, message)
+                if (message.moveId == AuraSphere.MOVE) Stage.aura(world, message)
                 if (message.canceled) stopOwnMotion(world.getEntity(message.actorId) as? PokemonEntity, message.moveId)
                 return@registerGlobalReceiver
             }

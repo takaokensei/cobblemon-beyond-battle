@@ -134,6 +134,8 @@ for move in catalog:
     definitions={}
     emitters, audio, contacts=[],[],[]
     source=Path('../src/main/resources/data/companions/companions/moves/'+name+'.json')
+    # Aura Sphere has no effect in Cobblemon. Its own one is in the mod.
+    mine=Path('../src/main/resources/data/companions/action_effects/'+name+'_lucario.json')
     if source.exists():
         data=json.loads(source.read_text())
         release=data['chargeTicks']/20
@@ -143,7 +145,8 @@ for move in catalog:
             cue(0,'move.flamethrower.actor')
             cue(hit,'move.flamethrower.target')
     else:
-        duration=sequence(json.loads(z.read('data/cobblemon/action_effects/moves/'+name+'.json'))['timeline'],0)
+        action=mine.read_text() if mine.exists() else z.read('data/cobblemon/action_effects/moves/'+name+'.json')
+        duration=sequence(json.loads(action)['timeline'],0)
         hit=min(contacts,default=max([e[0] for e in emitters]+[0])*.6)
         hit=max(1,int(hit*20+.5))/20
         release=min([e[0] for e in emitters if not e[3]]+[hit])
@@ -154,6 +157,7 @@ for move in catalog:
         if name=='psychic': end=hit+2.2
         if name=='icebeam': end=hit+1.1
         if name=='thunderbolt': release=max(0,hit-.12)
+        if name=='aurasphere': release,end=hit-.3,hit+.9
     # Registered actor/target pairs without timeline sound instructions.
     # Match the authored emission and contact, never guess numbered variants.
     if not audio and not source.exists() and any(e[3] for e in emitters):
@@ -186,7 +190,7 @@ for move in catalog:
         'beam':'hyperbeam psybeam','drain':'absorb','arc':'acid mudbomb sludgebomb rockthrow eggbomb',
         'flash':'quickattack pound bodyslam stomp','swirl':'flamecharge flamewheel',
         'spray':'ember dragonbreath powdersnow icywind fairywind bubblebeam',
-        'web':'stringshot','orb':'shadowball','spike':'hornattack','quake':'bulldoze',
+        'web':'stringshot','orb':'shadowball aurasphere','spike':'hornattack','quake':'bulldoze',
         'dust':'playrough','dash':'seismictoss','cut':'aerialace','tongue':'lick',
     }.items() if name in ids.split()),None)
     if name not in active or not family:
@@ -199,11 +203,11 @@ for move in catalog:
         if definitions:
             file.write_text(json.dumps(definitions,sort_keys=True,separators=(',',':'))+'\n')
         index[name]=dict(release=round(release,3),hit=round(hit,3),end=round(end,3),
-            family=family if supported else None,emitters=emitters,sounds=sorted(audio),source=str(source) if source.exists() else 'data/cobblemon/action_effects/moves/'+name+'.json',status=status)
+            family=family if supported else None,emitters=emitters,sounds=sorted(audio),source=str(source) if source.exists() else str(mine) if mine.exists() else 'data/cobblemon/action_effects/moves/'+name+'.json',status=status)
     renderer=renderers.get(name,'Bedrock')
-    web=' + '.join(filter(None,[family if family in ('flame','pressure','squirt','beam','web','frost','rings','wave','column','quake','boulder','solar','recoil') or name=='thunderbolt' else '', 'Snowstorm' if definitions else ''])) if supported else '—'
+    web=' + '.join(filter(None,[family if family in ('flame','pressure','squirt','beam','web','frost','rings','wave','column','quake','boulder','solar','recoil') or name in ('thunderbolt','aurasphere') else '', 'Snowstorm' if definitions else ''])) if supported else '—'
     visual='Compared with game' if name in compared else 'Browser still' if name in inspected else 'Unverified'
-    data_source='Move JSON' if source.exists() else 'Cobblemon 1.8.4 action'
+    data_source='Move JSON' if source.exists() else 'Mod action' if mine.exists() else 'Cobblemon 1.8.4 action'
     if supported:
         if name not in active and name not in bites:
             index[name]['effectOnly']=True

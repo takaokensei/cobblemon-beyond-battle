@@ -66,7 +66,7 @@ internal class ElementCharge private constructor(
 
     companion object {
         // Signature moves that draw their own custom charge keep soundOnly (or null for Shadow Ball).
-        private val CUSTOM_CHARGE_EXCLUDED = setOf("shadowball")
+        private val CUSTOM_CHARGE_EXCLUDED = setOf("shadowball", "aurasphere")
         private val CUSTOM_CHARGE_SOUND_ONLY = setOf("thunderbolt", "thunder", "sludgebomb", "psychic", "dragonbreath")
         private val PER_CAST_PITCH_ELEMENTS = setOf(Element.FIRE, Element.WATER, Element.GRASS, Element.BUG, Element.POISON)
         private val WEIGHTED_ELEMENTS = setOf(Element.ROCK, Element.GROUND, Element.STEEL)

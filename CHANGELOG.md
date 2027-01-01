@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Aura Sphere.** A new order, for any partner that knows it. Lucario has a whole scene for it: it gathers aura between its paws, the sphere swings it round, it stops low, throws, and turns its back to the burst.
+
 ## 1.1.0
 
 Attacks look like attacks now. Settings, worlds and partners from 1.0.0 work as before.

@@ -17,7 +17,7 @@ for kind, body in re.findall(r'put\(SharedKind\.(\w+),(.*?)"\)\n', code, re.S):
             moves[name] = dict(kind=kind.lower(), tick=int(tick))
 # Flamethrower takes its ticks from Timing.
 moves['flamethrower'] = dict(kind='breath', tick=8)
-assert len(beats) == 7 and len(moves) == 126, (beats, len(moves))
+assert len(beats) == 7 and len(moves) == 127, (beats, len(moves))
 
 clips = {k: {n.split('.')[-1] for n in json.loads((ANIMATIONS/f'companions_{k}.animation.json').read_text())['animations']}
          for k in beats}

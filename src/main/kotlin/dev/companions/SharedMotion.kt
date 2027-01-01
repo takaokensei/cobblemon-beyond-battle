@@ -68,7 +68,7 @@ data class SharedMotion(val kind: SharedKind, val tick: Int, val hold: Int = HOL
                 8 to "cottonguard swordsdance kinesis nastyplot", 10 to "haze mist infestation", 11 to "protect",
                 13 to "scaryface", 15 to "doubleteam", 22 to "solarbeam waterpulse",
                 23 to "hypnosis thunderwave toxic dracometeor",
-                24 to "absorb megadrain gigadrain confusion psychic hiddenpower thundershock thunderbolt lightscreen reflect",
+                24 to "aurasphere absorb megadrain gigadrain confusion psychic hiddenpower thundershock thunderbolt lightscreen reflect",
                 25 to "thunder nightshade willowisp", 27 to "psybeam leer", 33 to "shadowball")
         }
 

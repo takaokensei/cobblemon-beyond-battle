@@ -5,6 +5,7 @@
   "acid": {"kind": "breath", "tick": 25, "count": 33},
   "acidspray": {"kind": "breath", "tick": 25, "count": 67},
   "aerialace": {"kind": "ram", "tick": 25, "count": 249},
+  "aurasphere": {"kind": "cast", "tick": 24, "count": 20},
   "aurorabeam": {"kind": "breath", "tick": 27, "count": 29},
   "bite": {"kind": "bite", "tick": 21, "count": 179},
   "blizzard": {"kind": "breath", "tick": 25, "count": 202},
