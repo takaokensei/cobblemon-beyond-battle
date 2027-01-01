@@ -11,5 +11,7 @@ const recordings = {
   "zapdos-thunder": "zapdos-thunder",
   "sceptile-leafstorm": "sceptile-leafstorm",
   "typhlosion-eruption": "typhlosion-eruption",
-  "articuno-blizzard": "articuno-blizzard"
+  "articuno-blizzard": "articuno-blizzard",
+  "cinderace-pyroball": "cinderace-pyroball",
+  "heracross-hornattack": "heracross-hornattack"
 };

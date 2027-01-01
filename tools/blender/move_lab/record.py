@@ -67,7 +67,7 @@ def camera(actor, move, box, length, family):
     close = move in ("quickattack", "drainpunch") or family in ("claws", "punch", "teeth", "dash")
     depth = 14 if sky else 9
     offset = 1.8 if move == "surf" else -2 if close else -.6
-    if actor == "eevee":
+    if actor in ("eevee", "garchomp"):
         offset = .5
     if actor in ("moltres", "tinkaton"):
         # Keep long tails and raised props away from the near plane.
@@ -78,7 +78,7 @@ def camera(actor, move, box, length, family):
     rise = 3 if close else 0
     # Project the near corners to include tails and the impact beyond the husk.
     radius = max(box["width"] * .65, length * (.95 if actor == "gyarados" else .5))
-    if actor == "dragonite":
+    if actor in ("dragonite", "volcarona"):
         radius = max(radius, 3.2)
     if actor in ("articuno", "moltres"):
         radius = max(radius, 5)
