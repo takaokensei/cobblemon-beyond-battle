@@ -126,7 +126,11 @@ public final class FlameProbe implements ClientModInitializer {
             if (tick == 58) class_304.method_1420(class_3675.method_15985(71, 0)); // G via KeyMapping.click
             // THUNDER_HOLD=1 keeps the key down until the charge is full.
             if (HOLD && tick >= 57 && tick <= 58 + 58) class_304.method_1416(class_3675.method_15985(71, 0), tick < 58 + 58);
-            if (tick > 60 && tick <= 60 + frames(now)) snap(mc, String.format(java.util.Locale.ROOT, "flame_%s_%03d.png", now.name, tick - 60));
+            // The first draw after the pan can still interpolate from the targeting angle.
+            int start = REPLAYS == null ? 60 : 61;
+            if (tick > start && tick <= start + frames(now)) {
+                snap(mc, String.format(java.util.Locale.ROOT, "flame_%s_%03d.png", now.name, tick - start));
+            }
             if (tick % 10 == 0) {
                 var at = class_2338.method_49638(base.method_1019(now.aim)).method_10084();
                 System.out.println("FLAME light=" + mc.field_1687.method_8314(class_1944.field_9282, at));
