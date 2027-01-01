@@ -88,7 +88,9 @@ internal class OfficialEffect private constructor(
         val impact = ticks(impactSeconds ?: (visibleSeconds * 0.6f)).coerceAtLeast(1)
         // The last pause only lets particles fade, so the partner is free shortly after the last visible step.
         val visible = ticks(visibleSeconds).coerceIn(impact, max(impact, ticks(total)))
-        spec = base.copy(chargeTicks = impact, emitTicks = visible - impact + 6, contactDelayTicks = 0, restTicks = 8)
+        val emit = visible - impact + 6
+        val scene = (source as? PokemonEntity)?.let { SignatureScene.ticks(it.pokemon.species.showdownId(), base.id) } ?: 0
+        spec = base.copy(chargeTicks = impact, emitTicks = emit, contactDelayTicks = 0, restTicks = max(8, scene - impact - emit))
         val move = Moves.getByName(base.id)
         layeredSoundType = move?.elementalType?.showdownId()?.takeIf(MoveSoundLayers::supports)
         travelSoundTick = (impact / 2).coerceAtLeast(1)
@@ -362,6 +364,8 @@ internal class OfficialEffect private constructor(
             val timeline = sequenceOf("${spec.id}_$species", spec.id).firstNotNullOfOrNull {
                 ActionEffects.actionEffects[ResourceLocation.fromNamespaceAndPath("cobblemon", "moves/$it")]
                     ?: ActionEffects.actionEffects[ResourceLocation.fromNamespaceAndPath("cobblemon", it)]
+                    // Cobblemon has no effect of its own for a few moves. Ours never plays in a battle.
+                    ?: ActionEffects.actionEffects[ResourceLocation.fromNamespaceAndPath("companions", it)]
             } ?: return null
             return OfficialEffect(source, victim, timeline, spec)
         }

@@ -12,6 +12,7 @@ object OfficialMoveCatalog {
         acid|Acid|Ácido
         acidspray|Acid Spray|Spray Ácido
         amnesia|Amnesia|Amnésia
+        aurasphere|Aura Sphere|Esfera de Aura
         aurorabeam|Aurora Beam|Raio Aurora
         blizzard|Blizzard|Nevasca
         bubble|Bubble|Bolha

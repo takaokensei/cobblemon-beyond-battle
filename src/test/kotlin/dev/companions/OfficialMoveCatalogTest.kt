@@ -38,7 +38,8 @@ class OfficialMoveCatalogTest {
             val statefulPattern = Regex("bedrock_stateful\\('([^']+)'")
             for (spec in OfficialMoveCatalog.specs) {
                 val aePath = "data/cobblemon/action_effects/moves/${spec.id}.json"
-                assertTrue(aePath in entries, "Missing Cobblemon action effect for '${spec.id}'")
+                val own = javaClass.getResource("/data/companions/action_effects/${spec.id}.json") != null
+                assertTrue(aePath in entries || own, "Missing Cobblemon action effect for '${spec.id}'")
                 val names = OfficialMoveCatalog.names[spec.id]
                 assertTrue(names != null && names.size == 3 && names.all { it.isNotBlank() }, "Invalid names for '${spec.id}'")
                 if (spec.id in addedShowcaseMoves) {

@@ -26,6 +26,7 @@ object Stage {
     private val splashes = ArrayDeque<Splash>()
     private val bolts = linkedMapOf<UUID, Thunderbolt>()
     private val orbs = linkedMapOf<UUID, ShadowBall>()
+    private val auras = linkedMapOf<UUID, AuraSphere>()
     private val shakes = ArrayDeque<Shake>()
 
     /** Client ticks since the game started. The partial tick is added when painting. */
@@ -67,6 +68,15 @@ object Stage {
         orbs[frame.action]?.receive(frame)
     }
 
+    internal fun aura(world: ClientLevel, frame: CastFrame) {
+        if (!enabled || world !== level || !frame.end.lengthSqr().isFinite()) return
+        if (frame.phase == Phase.CHARGE && !frame.canceled && frame.action !in auras) {
+            auras[frame.action] = AuraSphere(world, frame)
+            if (auras.size > MOST) auras.remove(auras.keys.first())
+        }
+        auras[frame.action]?.receive(frame)
+    }
+
     internal fun shake(at: Vec3, strength: Double, ticks: Double) {
         if (enabled) shakes += Shake(at, now, strength, ticks)
     }
@@ -74,7 +84,7 @@ object Stage {
     fun tick(mc: Minecraft) {
         if (mc.level !== level) {
             level = mc.level
-            shows.clear(); blasts.clear(); splashes.clear(); bolts.clear(); orbs.clear(); shakes.clear()
+            shows.clear(); blasts.clear(); splashes.clear(); bolts.clear(); orbs.clear(); auras.clear(); shakes.clear()
         }
         if (mc.isPaused) return
         now += 1
@@ -83,11 +93,12 @@ object Stage {
         splashes.removeIf { it.over(now) }
         bolts.values.removeIf { it.over(now) }
         orbs.values.removeIf { it.over() }
+        auras.values.removeIf { it.over() }
         shakes.removeIf { now - it.born > it.ticks }
     }
 
     fun paint(ctx: WorldRenderContext) {
-        if (shows.isEmpty() && blasts.isEmpty() && splashes.isEmpty() && bolts.isEmpty() && orbs.isEmpty()) return
+        if (shows.isEmpty() && blasts.isEmpty() && splashes.isEmpty() && bolts.isEmpty() && orbs.isEmpty() && auras.isEmpty()) return
         val partial = ctx.tickCounter().getGameTimeDeltaPartialTick(false).toDouble()
         val time = now + partial
         val eye = ctx.camera().position
@@ -95,10 +106,11 @@ object Stage {
             Painter.marks(ctx, light = false) { bolts.values.forEach { it.paint(this, time) } }
             Painter.sprites(ctx, Sprite.SPARK) { bolts.values.forEach { it.sparks(this, time) } }
         }
-        if (orbs.isNotEmpty()) {
+        if (orbs.isNotEmpty() || auras.isNotEmpty()) {
             val right = Vec3(ctx.camera().leftVector).scale(-1.0)
             val up = Vec3(ctx.camera().upVector)
             Painter.marks(ctx, light = false) { orbs.values.forEach { it.paint(this, right, up, time) } }
+            Painter.marks(ctx, light = false) { auras.values.forEach { it.paint(this, right, up, time) } }
         }
         if (splashes.isNotEmpty()) {
             Painter.marks(ctx, light = false) { splashes.forEach { it.wet(this, time) } }
@@ -121,6 +133,7 @@ object Stage {
     fun lights(add: java.util.function.ObjIntConsumer<BlockPos>) {
         shows.forEach { it.lights { at, light -> add.accept(BlockPos.containing(at), light) } }
         for (bolt in bolts.values) bolt.lights { at, light -> add.accept(BlockPos.containing(at), light) }
+        for (aura in auras.values) aura.lights { at, light -> add.accept(BlockPos.containing(at), light) }
         ChargeUp.lights { at, light -> add.accept(BlockPos.containing(at), light) }
         for (blast in blasts) blast.light(now).takeIf { it > 0 }?.let { add.accept(blast.lamp, it) }
     }
