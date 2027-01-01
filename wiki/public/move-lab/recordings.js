@@ -152,5 +152,12 @@ const recordings = {
   "rhyhorn-protect": "rhyhorn-protect",
   "lopunny-return": "lopunny-return",
   "pikachu-reflect": "pikachu-reflect",
-  "treecko-mudsport": "treecko-mudsport"
+  "treecko-mudsport": "treecko-mudsport",
+  "blastoise-scaryface": "blastoise-scaryface",
+  "bulbasaur-sludge": "bulbasaur-sludge",
+  "garchomp-sandattack": "garchomp-sandattack",
+  "primeape-seedbomb": "primeape-seedbomb",
+  "ariados-sonicboom": "ariados-sonicboom",
+  "chansey-solarbeam": "chansey-solarbeam",
+  "charmander-smokescreen": "charmander-smokescreen"
 };
