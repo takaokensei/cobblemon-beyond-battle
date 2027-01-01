@@ -159,5 +159,13 @@ const recordings = {
   "primeape-seedbomb": "primeape-seedbomb",
   "ariados-sonicboom": "ariados-sonicboom",
   "chansey-solarbeam": "chansey-solarbeam",
-  "charmander-smokescreen": "charmander-smokescreen"
+  "charmander-smokescreen": "charmander-smokescreen",
+  "blastoise-tackle": "blastoise-tackle",
+  "dragonite-supersonic": "dragonite-supersonic",
+  "rhyhorn-swordsdance": "rhyhorn-swordsdance",
+  "venomoth-stunspore": "venomoth-stunspore",
+  "greninja-watersport": "greninja-watersport",
+  "nidoking-toxic": "nidoking-toxic",
+  "pikachu-thunderwave": "pikachu-thunderwave",
+  "rhyhorn-tailwhip": "rhyhorn-tailwhip"
 };
