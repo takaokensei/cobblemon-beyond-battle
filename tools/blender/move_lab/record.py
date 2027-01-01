@@ -73,6 +73,8 @@ def camera(actor, move, box, length, family):
     rise = 3 if close else 0
     # Project the near corners to include tails and the impact beyond the husk.
     radius = max(box["width"] * .65, length * (.95 if actor == "gyarados" else .5))
+    if actor == "dragonite":
+        radius = max(radius, 3.2)
     spread = 1.65 if family in ("wave", "beam", "bolt") or move == "surf" else .85
     height = max(2.2, box["height"] * 1.15, sky or 2 * spread)
     eye = rise + 1.62
