@@ -1,9 +1,26 @@
 # Changelog
 
-## Unreleased
+## 1.2.0
 
-- **Aura Sphere.** A new order, for any partner that knows it. Lucario has a whole scene for it: it gathers aura between its paws, the sphere swings it round, it stops low, throws, and turns its back to the burst.
-- **Four moves are a whole scene.** Gengar's Shadow Ball is a black hole, Mewtwo's Psychic breaks the world like glass, Dragonite's Draco Meteor opens the sky, and Articuno's Blizzard stops time. Each has its own camera, effects and sound. Turn them off with *move scenes* in the settings. With a shader pack on, the older effects and sounds play instead.
+Four moves are now a whole scene, and Aura Sphere is a new order. Settings, worlds and partners from 1.1.0 work as before.
+
+**Move scenes**
+
+- **Gengar's Shadow Ball** is a black hole, **Mewtwo's Psychic** breaks the world like glass, **Dragonite's Draco Meteor** opens the sky, and **Articuno's Blizzard** stops time.
+- Each scene has its own camera, effects, body motion and sound. The interface hides while it plays. The sounds are partly made with AI (ElevenLabs).
+- Turn them off with *move scenes* in the settings. With a shader pack on, the older effects and sounds play instead.
+
+**New order**
+
+- **Aura Sphere,** for any partner that knows it. Lucario has its own motion for it: it gathers aura between its paws, the sphere swings it round, it stops low, throws, and turns its back to the burst.
+
+**Known issues**
+
+- In a scene, the partner cannot take another order until it ends, about five seconds.
+- The scenes were not measured on a real graphics card. If the game slows down, turn off *move scenes*.
+- Nobody has watched another player's scene on a server yet, and the switch to the older effects was not tried with a real shader pack.
+
+See the scenes with sound on the [moves page](https://takaokensei.github.io/cobblemon-beyond-battle/moves/).
 
 ## 1.1.0
 
