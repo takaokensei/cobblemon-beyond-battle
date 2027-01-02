@@ -409,6 +409,9 @@
     "end": 2.7,
     "family": "snowstorm",
     "hit": 1.55,
+    "own": {
+      "articuno": 3.8
+    },
     "release": 1.25,
     "renderer": "Bedrock",
     "sounds": [
@@ -957,6 +960,9 @@
     "end": 4.995,
     "family": "snowstorm",
     "hit": 2.85,
+    "own": {
+      "dragonite": 3.9
+    },
     "release": 1.17,
     "renderer": "Bedrock",
     "sounds": [
@@ -3891,6 +3897,9 @@
     "end": 3.75,
     "family": "rings",
     "hit": 1.55,
+    "own": {
+      "mewtwo": 3.6
+    },
     "release": 1.2,
     "renderer": "PsychicWave.kt",
     "sounds": [
@@ -4584,6 +4593,9 @@
     "end": 2.32,
     "family": "orb",
     "hit": 2,
+    "own": {
+      "gengar": 3.4
+    },
     "release": 0.01,
     "renderer": "ShadowBall.kt",
     "sounds": [
