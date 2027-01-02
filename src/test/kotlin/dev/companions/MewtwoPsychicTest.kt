@@ -30,7 +30,7 @@ class MewtwoPsychicTest {
             assertEquals("1.8.0", root["format_version"].asString)
             val anim = root.getAsJsonObject("animations").getAsJsonObject("animation.companions_mewtwo.psychic")
             assertNotNull(anim, "Missing animation.companions_mewtwo.psychic")
-            assertEquals(3.35, anim["animation_length"].asDouble, 0.001)
+            assertEquals(5.2, anim["animation_length"].asDouble, 0.001)
             assertEquals("companions_mewtwo:animation.companions_mewtwo.psychic", AttackMotion.own("mewtwo", "psychic"))
 
             val clipBones = anim.getAsJsonObject("bones")

@@ -1,0 +1,16 @@
+{
+  "timeline": [
+    { "type": "add_holds", "holds": ["effects"] },
+    { "type": "animation", "animation": ["dracometeor", "dragon", "status"], "delay": 0.75 },
+    { "type": "entity_particles", "effect": "cobblemon:dracometeor_actorpulse", "locators": ["mouth", "special", "target"] },
+    { "type": "entity_molang", "entityCondition": "q.entity.is_user == true", "expressions": ["q.sound('move.dracometeor.actor_1');"] },
+    { "type": "pause", "pause": 1.75 },
+    { "type": "entity_molang", "entityCondition": "q.entity.is_user == true", "expressions": ["q.sound('move.dracometeor.actor_2');"] },
+    { "type": "pause", "pause": 1.4 },
+    { "type": "entity_particles", "effect": "cobblemon:dracometeor_targetfloorscorch", "locators": ["root"], "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false" },
+    { "type": "entity_molang", "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false", "expressions": ["q.sound('move.dracometeor.target_1');"] },
+    { "type": "entity_molang", "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false", "expressions": ["q.sound('move.dracometeor.target_3');"] },
+    { "type": "remove_holds", "holds": ["effects"] },
+    { "type": "pause", "pause": 1.0 }
+  ]
+}

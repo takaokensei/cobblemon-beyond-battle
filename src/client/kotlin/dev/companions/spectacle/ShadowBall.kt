@@ -83,7 +83,7 @@ internal class ShadowBall(private val world: ClientLevel, private var frame: Cas
     }
 
     fun paint(p: Painter, right: Vec3, up: Vec3, time: Double) {
-        if (!p.near(frame.end, 64.0) || Umbra.plays(frame)) return
+        if (!p.near(frame.end, 64.0) || Scenes.plays(frame)) return
         val hit = impact
         if (hit != null) {
             collapse(p, right, up, time - hit)

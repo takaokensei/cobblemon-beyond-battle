@@ -1,0 +1,14 @@
+{
+  "timeline": [
+    { "type": "add_holds", "holds": ["effects"] },
+    { "type": "animation", "animation": ["psychic", "special"], "delay": 2.3 },
+    { "type": "entity_particles", "effect": "cobblemon:psychic_actor", "locators": ["root"] },
+    { "type": "entity_molang", "entityCondition": "q.entity.is_user == true", "expressions": ["q.sound('move.psychic.actor');"] },
+    { "type": "pause", "pause": 1.3 },
+    { "type": "entity_particles", "effect": "cobblemon:psychic_impact", "locators": ["target"], "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false" },
+    { "type": "entity_particles", "effect": "cobblemon:psychic_impactdots", "locators": ["target"], "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false" },
+    { "type": "entity_molang", "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false", "expressions": ["q.sound('move.psychic.target');"] },
+    { "type": "remove_holds", "holds": ["effects"] },
+    { "type": "pause", "pause": 1.0 }
+  ]
+}

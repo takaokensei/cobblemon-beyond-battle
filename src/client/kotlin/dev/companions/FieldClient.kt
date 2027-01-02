@@ -18,7 +18,7 @@ import dev.companions.spectacle.ChargeUp
 import dev.companions.spectacle.FlameShow
 import dev.companions.spectacle.RetimedClips
 import dev.companions.spectacle.Stage
-import dev.companions.spectacle.Umbra
+import dev.companions.spectacle.Scenes
 import net.fabricmc.api.ClientModInitializer
 import net.fabricmc.loader.api.FabricLoader
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
@@ -379,6 +379,7 @@ class FieldClient : ClientModInitializer {
                 if (message.moveId == "thunderbolt" || message.moveId == "thunder") Stage.thunder(world, message)
                 if (message.moveId == "shadowball") Stage.shadow(world, message)
                 if (message.moveId == AuraSphere.MOVE) Stage.aura(world, message)
+                Scenes.receive(world, message)
                 if (message.canceled) stopOwnMotion(world.getEntity(message.actorId) as? PokemonEntity, message.moveId)
                 return@registerGlobalReceiver
             }
@@ -391,7 +392,7 @@ class FieldClient : ClientModInitializer {
         }
 
         WorldRenderEvents.LAST.register(Stage::paint)
-        Umbra.register()
+        Scenes.register()
         AimPreview.register()
         ChargeUp.register()
         PartnerDance.register()

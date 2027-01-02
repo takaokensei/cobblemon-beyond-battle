@@ -1,6 +1,6 @@
 package dev.companions.spectacle.mixin;
 
-import dev.companions.spectacle.Umbra;
+import dev.companions.spectacle.Scenes;
 import net.minecraft.client.Camera;
 import net.minecraft.client.renderer.GameRenderer;
 import org.joml.Matrix4f;
@@ -14,6 +14,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class SceneHandMixin {
     @Inject(method = "renderItemInHand", at = @At("HEAD"), cancellable = true)
     private void companions$scene(Camera camera, float partial, Matrix4f view, CallbackInfo info) {
-        if (Umbra.away()) info.cancel();
+        if (Scenes.away()) info.cancel();
     }
 }

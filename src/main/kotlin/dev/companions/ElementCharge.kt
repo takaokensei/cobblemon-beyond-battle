@@ -85,7 +85,7 @@ internal class ElementCharge private constructor(
             "thundershock" to Element.ELECTRIC, "thunderwave" to Element.ELECTRIC,
         )
 
-        fun opening(move: String, ticks: Int, typeName: String? = null, pitchVariation: Float? = null): ElementCharge? {
+        fun opening(move: String, ticks: Int, typeName: String? = null, pitchVariation: Float? = null, scene: Boolean = false): ElementCharge? {
             // Skip instant starts, multi-hit flurries, unusually long delays, and Shadow Ball's bespoke orb.
             if (ticks !in 8..30 || move in CUSTOM_CHARGE_EXCLUDED) return null
             val element = LEGACY_MOVE_TYPES[move] ?: Element.byName(typeName) ?: return null
@@ -98,7 +98,7 @@ internal class ElementCharge private constructor(
                 ticks = ticks,
                 waterGun = move == "watergun",
                 pitchVariation = variation,
-                soundOnly = move in CUSTOM_CHARGE_SOUND_ONLY,
+                soundOnly = scene || move in CUSTOM_CHARGE_SOUND_ONLY,
             )
         }
     }

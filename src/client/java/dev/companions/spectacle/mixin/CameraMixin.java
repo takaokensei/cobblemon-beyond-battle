@@ -1,7 +1,7 @@
 package dev.companions.spectacle.mixin;
 
 import dev.companions.spectacle.Stage;
-import dev.companions.spectacle.Umbra;
+import dev.companions.spectacle.Scenes;
 import net.minecraft.client.Camera;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.BlockGetter;
@@ -27,7 +27,7 @@ abstract class CameraMixin {
 
     @Inject(method = "setup", at = @At("TAIL"))
     private void companions$shake(BlockGetter level, Entity entity, boolean detached, boolean mirrored, float partial, CallbackInfo info) {
-        Umbra.Shot shot = Umbra.view(getPosition(), yRot, xRot, partial);
+        Scenes.Shot shot = Scenes.view(getPosition(), yRot, xRot, partial);
         if (shot != null) {
             setPosition(shot.at);
             setRotation(shot.yaw, shot.pitch);

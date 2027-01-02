@@ -1,8 +1,6 @@
 #version 150
 // Gengar's Shadow Ball. A black hole that bends the light behind it, and a realm of its own that swallows the world.
-// Places are in blocks from the camera. Creatures are what stands in front of the ground depth, so they stay in the realm.
-uniform sampler2D Scene, Depth, Ground;
-uniform mat4 Unproject, Project;
+#moj_import <companions:scene.glsl>
 uniform vec4 Hole;   // place, radius of the black part
 uniform vec4 Spin;   // axis of the disc, its strength
 uniform vec4 Trail;  // where the throw began, strength
@@ -13,32 +11,7 @@ uniform vec4 Mood;   // height of the floor, seconds, darkness outside the realm
 in vec2 at;
 out vec4 fragColor;
 
-vec3 sceneAt(vec2 p) { return texture(Scene, p).rgb; }
-float depthAt(vec2 p) { return texture(Depth, p).r; }
-float groundAt(vec2 p) { return texture(Ground, p).r; }
-
 const vec3 INK = vec3(.012, .004, .030), PLUM = vec3(.16, .035, .30), VIOLET = vec3(.52, .17, .92), LILAC = vec3(.86, .74, 1.0), ROSE = vec3(1.0, .22, .42);
-
-float hash(vec3 p) { p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
-float noise(vec3 p) {
-    vec3 i = floor(p), f = fract(p);
-    f = f * f * (3. - 2. * f);
-    return mix(mix(mix(hash(i), hash(i + vec3(1, 0, 0)), f.x), mix(hash(i + vec3(0, 1, 0)), hash(i + vec3(1, 1, 0)), f.x), f.y),
-        mix(mix(hash(i + vec3(0, 0, 1)), hash(i + vec3(1, 0, 1)), f.x), mix(hash(i + vec3(0, 1, 1)), hash(i + 1.), f.x), f.y), f.z);
-}
-float cloud(vec3 p, int octaves) {
-    float sum = 0., w = .5;
-    for (int i = 0; i < octaves; i++) { sum += w * noise(p); p = p.yzx * 2.03 + 7.1; w *= .5; }
-    return sum;
-}
-vec3 place(vec2 p, float depth) { vec4 v = Unproject * vec4(vec3(p, depth) * 2. - 1., 1.); return v.xyz / v.w; }
-vec3 onScreen(vec3 p) { vec4 v = Project * vec4(p, 1.); return v.w <= 0. ? vec3(-1) : vec3(v.xy / v.w * .5 + .5, v.w); }
-bool inside(vec2 p) { return all(greaterThan(p, vec2(.002))) && all(lessThan(p, vec2(.998))); }
-bool creature(vec2 p, out float far) {
-    float d = depthAt(p);
-    far = length(place(p, d));
-    return d < 1. && length(place(p, groundAt(p))) - far > .03;
-}
 
 // Two slanted eyes and a grin, in the plane that Face looks along. rgb, and how much it covers.
 vec4 face(vec3 dir) {
