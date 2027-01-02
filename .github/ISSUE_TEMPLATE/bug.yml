@@ -20,7 +20,7 @@ body:
     id: versions
     attributes:
       label: Versions
-      placeholder: Beyond Battle 1.1.0, Cobblemon 1.8.4, Fabric Loader 0.19.5
+      placeholder: Beyond Battle 1.2.0, Cobblemon 1.8.4, Fabric Loader 0.19.5
     validations: {required: true}
   - type: dropdown
     id: where

@@ -24,7 +24,7 @@ export const groups = [
     items: ['commands', 'voice', 'servers', 'data-packs', 'help'],
   },
 ];
-export const release = { version: '1.1.0', pending: true };
+export const release = { version: '1.2.0', pending: true };
 export const labels = {
   install: 'Instalação',
   'first-ten-minutes': 'Primeiros dez minutos',
