@@ -22,6 +22,13 @@ retains the respective creators' rights. Review permissions before reuse.
 The speech recognition library and voice models by Vosk
 (https://alphacephei.com/vosk/) keep their own licenses.
 
+The sounds of the move scenes (Articuno, Gengar, Mewtwo and Dragonite), in the
+mod and in the wiki videos, mix sounds synthesized for this project with sounds
+generated with ElevenLabs Sound Effects. They are outside the Apache license
+and come only as part of this mod and its documentation: do not extract, reuse
+or redistribute them as separate sound files. ElevenLabs' terms apply
+(https://elevenlabs.io/sound-effects-terms).
+
 The skills in .agents/skills/ that come from other projects keep their own
 licenses. See .agents/skills/SOURCES.md.
 

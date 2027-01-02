@@ -10,6 +10,7 @@
     "SceneFovMixin",
     "SceneCastMixin",
     "SceneToastMixin",
+    "SceneSoundsMixin",
     "SceneParticlesMixin",
     "SceneSpotParticlesMixin",
     "PartSizeMixin",

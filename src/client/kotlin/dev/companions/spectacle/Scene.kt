@@ -6,6 +6,7 @@ import dev.companions.Playback
 import dev.companions.settings.Settings
 import net.minecraft.client.Minecraft
 import net.minecraft.client.multiplayer.ClientLevel
+import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.level.ClipContext
 import net.minecraft.world.phys.HitResult
@@ -48,6 +49,7 @@ internal abstract class Scene(
     }
     private var hit: Double? = null
     private var left: Double? = null
+    private val voice = SceneVoice(actor.pokemon.species.showdownId(), mine).also { it.begin(start) }
     var away = false
         private set
     /** How far the camera has gone from the player, 0 to 1. */
@@ -63,6 +65,7 @@ internal abstract class Scene(
         frame = next
         if (now) {
             hit = Stage.now
+            voice.hit(next.end)
             Stage.shake(next.end, shake, 12.0)
         }
         if (playback.ended && hit == null) leave()
@@ -93,7 +96,14 @@ internal abstract class Scene(
     protected open fun alone(age: Double) = false
     fun alone(entity: Entity) = entity === actor && alone(Stage.now - born)
 
-    fun leave() { if (left == null) left = Stage.now }
+    fun leave() {
+        if (left == null) left = Stage.now
+        if (hit == null) voice.fade()
+    }
+
+    /** Only where this move happens, so another fight keeps its sound. */
+    fun mutes(id: ResourceLocation, at: Vec3) = SceneSoundPolicy.replaces(move, id) &&
+        (at.closerThan(start, 8.0) || at.closerThan(frame.end, 8.0) || at.closerThan(start.lerp(frame.end, 0.55), 4.0))
     fun over() = actor.isRemoved || !actor.isAlive || Stage.now - born > end + 10 || hit == null && left?.let { Stage.now - it > 12 } == true
 
     /** Steps in front of a wall instead of looking through it. */

@@ -3,6 +3,7 @@
 ## Unreleased
 
 - **Aura Sphere.** A new order, for any partner that knows it. Lucario has a whole scene for it: it gathers aura between its paws, the sphere swings it round, it stops low, throws, and turns its back to the burst.
+- **Four moves are a whole scene.** Gengar's Shadow Ball is a black hole, Mewtwo's Psychic breaks the world like glass, Dragonite's Draco Meteor opens the sky, and Articuno's Blizzard stops time. Each has its own camera, effects and sound. Turn them off with *move scenes* in the settings. With a shader pack on, the older effects and sounds play instead.
 
 ## 1.1.0
 

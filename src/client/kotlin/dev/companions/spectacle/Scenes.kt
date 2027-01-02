@@ -21,6 +21,7 @@ import net.fabricmc.loader.api.FabricLoader
 import net.minecraft.client.Minecraft
 import net.minecraft.client.multiplayer.ClientLevel
 import net.minecraft.client.renderer.ShaderInstance
+import net.minecraft.client.resources.sounds.SoundInstance
 import net.minecraft.core.BlockPos
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.entity.Entity
@@ -84,6 +85,7 @@ internal object Scenes {
 
     private fun attempt(work: () -> Unit): Boolean = runCatching(work).onFailure {
         broken = true
+        scene?.leave()
         scene = null
         log.warn("Move scenes are off for this game: {}", it.toString())
     }.isSuccess
@@ -101,12 +103,13 @@ internal object Scenes {
         val mine = actor.ownerUUID == player.uuid
         // Somebody else's scene does not take the sky of a player who is busy elsewhere.
         if (!mine && (now != null || actor.distanceToSqr(player) > 24.0 * 24.0)) return
+        now?.leave()
         scene = make(world, actor, frame, mine).also { it.receive(frame) }
     }
 
     fun tick(mc: Minecraft) {
         val now = scene ?: return
-        if (mc.level !== now.world || now.over()) { scene = null; return }
+        if (mc.level !== now.world || now.over()) { now.leave(); scene = null; return }
         val player = mc.player ?: return
         if (player.hurtTime > 0 || player.isShiftKeyDown || player.distanceToSqr(now.actor) > 40.0 * 40.0) now.leave()
     }
@@ -128,6 +131,10 @@ internal object Scenes {
     /** The scene draws the move itself, so Cobblemon's particles of that move stay out of it. */
     @JvmStatic
     fun hides(effect: ResourceLocation): Boolean = scene?.let { it !is Umbra && effect.path.startsWith(it.move) } == true
+
+    /** The scene brings its own sound, so the one the move has elsewhere stays out of it. */
+    @JvmStatic
+    fun mutes(sound: SoundInstance): Boolean = scene?.mutes(sound.location, Vec3(sound.x, sound.y, sound.z)) == true
 
     /** From [far] on the player is in the picture. Nearer, the camera would look out from inside the head. */
     class Shot(@JvmField val at: Vec3, @JvmField val yaw: Float, @JvmField val pitch: Float, @JvmField val far: Boolean)
