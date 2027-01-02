@@ -88,6 +88,7 @@ object Stage {
         }
         if (mc.isPaused) return
         now += 1
+        Scenes.tick(mc)
         shows.removeIf { it.over(now) }
         blasts.removeIf { it.over(now) }
         splashes.removeIf { it.over(now) }

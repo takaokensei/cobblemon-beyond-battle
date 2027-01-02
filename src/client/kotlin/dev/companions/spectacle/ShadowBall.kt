@@ -32,6 +32,8 @@ internal class ShadowBall(private val world: ClientLevel, private var frame: Cas
     private var impact: Double? = null
     private var surface = false
     private val seed = frame.action.hashCode()
+    // Gengar has a scene of its own, with a longer wait.
+    private val go = if ((actor() as? PokemonEntity)?.pokemon?.species?.showdownId() == "gengar") Umbra.LAUNCH else 33.0
     private val normal get() = frame.hitNormal
 
     private fun actor() = (world.getEntity(frame.actorId) as? LivingEntity)?.takeIf {
@@ -67,7 +69,7 @@ internal class ShadowBall(private val world: ClientLevel, private var frame: Cas
 
     fun over(): Boolean {
         val hit = impact ?: return playback.ended || actor() == null ||
-            (chargeBorn?.let { Stage.now - it > 55 } ?: (Stage.now - createdAt > 180))
+            (chargeBorn?.let { Stage.now - it > go + 22 } ?: (Stage.now - createdAt > 180))
         return Stage.now - hit >= (if (surface) 48 else 14) || surface && !solid(frame.end)
     }
 
@@ -81,7 +83,7 @@ internal class ShadowBall(private val world: ClientLevel, private var frame: Cas
     }
 
     fun paint(p: Painter, right: Vec3, up: Vec3, time: Double) {
-        if (!p.near(frame.end, 64.0)) return
+        if (!p.near(frame.end, 64.0) || Scenes.plays(frame)) return
         val hit = impact
         if (hit != null) {
             collapse(p, right, up, time - hit)
@@ -116,10 +118,10 @@ internal class ShadowBall(private val world: ClientLevel, private var frame: Cas
         }
 
         val age = time - cb
-        if (age >= 33) launch = start
+        if (age >= go) launch = start
         // 1.66 s of gathering, then 0.36 s to contact in Cobblemon 1.8.4. Wait shy of the face on late packets.
-        val travel = ((age - 33) / 7).coerceIn(0.0, 0.96)
-        val charge = (age / 31).coerceIn(0.0, 1.0)
+        val travel = ((age - go) / (if (go > 33) Umbra.HIT - go else 7.0)).coerceIn(0.0, 0.96)
+        val charge = (age / (go - 2)).coerceIn(0.0, 1.0)
         val baseRadius = 0.06 + 0.52 * charge + 0.035 * sin(age * 0.83)
         val radius = (bodyScale * baseRadius * (1.0 + 0.72 * holdPower)).coerceAtMost(delta.length() * 0.45)
         val wobble = minOf(0.36 * (1.0 + 0.4 * holdPower), delta.length() * 0.10) * sin(travel * PI)

@@ -28,25 +28,28 @@ public final class SettingsScreen extends OptionsSubScreen {
             "settings.companions.voice", tip("voice"),
             (name, value) -> Component.translatable("settings.companions.voice." + value.name().toLowerCase(Locale.ROOT)),
             new OptionInstance.Enum<>(voices, Codec.INT.xmap(voices::get, Settings.Voice::ordinal)),
-            now.getVoice(), value -> save(value, null, null, null));
+            now.getVoice(), value -> save(value, null, null, null, null));
         var shake = new OptionInstance<Integer>(
             "settings.companions.shake", tip("shake"),
             (name, value) -> value == 0 ? CommonComponents.optionNameValue(name, CommonComponents.OPTION_OFF)
                 : Component.translatable("options.percent_value", name, value),
-            new OptionInstance.IntRange(0, 100), now.getShake(), value -> save(null, value, null, null));
+            new OptionInstance.IntRange(0, 100), now.getShake(), value -> save(null, value, null, null, null));
         list.addSmall(voice, shake,
             OptionInstance.createBoolean("settings.companions.effects", tip("effects"), now.getEffects(),
-                value -> save(null, null, value, null)),
+                value -> save(null, null, value, null, null)),
             OptionInstance.createBoolean("settings.companions.glow", tip("glow"), now.getGlow(),
-                value -> save(null, null, null, value)));
+                value -> save(null, null, null, value, null)),
+            OptionInstance.createBoolean("settings.companions.scenes", tip("scenes"), now.getScenes(),
+                value -> save(null, null, null, null, value)));
     }
 
     /** Changes one value and keeps the others. */
-    private static void save(Settings.Voice voice, Integer shake, Boolean effects, Boolean glow) {
+    private static void save(Settings.Voice voice, Integer shake, Boolean effects, Boolean glow, Boolean scenes) {
         var now = Settings.getNow();
         Settings.INSTANCE.change(new Settings.Values(
             voice != null ? voice : now.getVoice(), shake != null ? shake : now.getShake(),
-            effects != null ? effects : now.getEffects(), glow != null ? glow : now.getGlow()));
+            effects != null ? effects : now.getEffects(), glow != null ? glow : now.getGlow(),
+            scenes != null ? scenes : now.getScenes()));
     }
 
     private static <T> OptionInstance.TooltipSupplier<T> tip(String name) {

@@ -10,5 +10,53 @@
     "sounds": [
       { "type": "event", "name": "cobblemon:move.flamethrower.target" }
     ]
+  },
+  "scene.articuno.prep": {
+    "subtitle": "subtitles.companions.scene.articuno.prep",
+    "sounds": [
+      { "name": "companions:scene/articuno_prep", "preload": true }
+    ]
+  },
+  "scene.articuno.hit": {
+    "subtitle": "subtitles.companions.scene.articuno.hit",
+    "sounds": [
+      { "name": "companions:scene/articuno_hit", "preload": true }
+    ]
+  },
+  "scene.gengar.prep": {
+    "subtitle": "subtitles.companions.scene.gengar.prep",
+    "sounds": [
+      { "name": "companions:scene/gengar_prep", "preload": true }
+    ]
+  },
+  "scene.gengar.hit": {
+    "subtitle": "subtitles.companions.scene.gengar.hit",
+    "sounds": [
+      { "name": "companions:scene/gengar_hit", "preload": true }
+    ]
+  },
+  "scene.mewtwo.prep": {
+    "subtitle": "subtitles.companions.scene.mewtwo.prep",
+    "sounds": [
+      { "name": "companions:scene/mewtwo_prep", "preload": true }
+    ]
+  },
+  "scene.mewtwo.hit": {
+    "subtitle": "subtitles.companions.scene.mewtwo.hit",
+    "sounds": [
+      { "name": "companions:scene/mewtwo_hit", "preload": true }
+    ]
+  },
+  "scene.dragonite.prep": {
+    "subtitle": "subtitles.companions.scene.dragonite.prep",
+    "sounds": [
+      { "name": "companions:scene/dragonite_prep", "preload": true }
+    ]
+  },
+  "scene.dragonite.hit": {
+    "subtitle": "subtitles.companions.scene.dragonite.hit",
+    "sounds": [
+      { "name": "companions:scene/dragonite_hit", "preload": true }
+    ]
   }
 }

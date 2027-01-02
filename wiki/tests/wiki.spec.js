@@ -695,7 +695,7 @@ test('source sprites survive scrubbing and disappear when effects are off',async
   const audio=await pinArchive(page);
   await page.goto('species/');
   for(const [id,track,time] of [['charizard','flamethrower',.89],['bayleef','razorleaf',1.65],
-      ['pikachu','thunderbolt',1.385],['blastoise','hydropump',1.65],['mewtwo','psychic',1.65]]){
+      ['pikachu','thunderbolt',1.385],['blastoise','hydropump',1.65],['mewtwo','psychic',3.7]]){
     await page.locator('#species-'+id+' [data-track="'+track+'"]').first().evaluate(a=>a.click());
     const canvas=page.locator('dialog canvas');
     const seek=page.locator('dialog [data-seek]');

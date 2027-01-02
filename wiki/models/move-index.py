@@ -113,6 +113,19 @@ def sequence(steps,t):
         else: uncertain.add(name)
     return t
 
+def contact(path):
+    at=0
+    for step in json.loads(path.read_text())['timeline']:
+        if 'is_user == false' in step.get('entityCondition',''): return round(at,3)
+        at+=step.get('pause',step.get('delay',0))
+
+# One species can have its own, longer motion for a move. The web effect waits for its contact.
+own={}
+for path in sorted(Path('../src/main/resources/data/companions/action_effects').glob('*_*.json')):
+    name,_,actor=path.stem.partition('_')
+    at=contact(path)
+    if name in active and at is not None: own.setdefault(name,{})[actor]=at
+
 index={}
 uncertain=set()
 root=Path('../src/client/kotlin/dev/companions/spectacle')
@@ -212,6 +225,7 @@ for move in catalog:
         if name not in active and name not in bites:
             index[name]['effectOnly']=True
             if motion: index[name]['recoil']=motion
+        if name in own and not mine.exists(): index[name]['own']=own[name]
         index[name].update(renderer=renderer,web=web,timing='ticks' if source.exists() else 'action timeline + contact estimate')
     if name in battle:
         b=battle[name]

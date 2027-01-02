@@ -334,7 +334,8 @@ internal class OfficialEffect private constructor(
             val delay = duration(inner)
             if (userAnimation && clock == 0f && charge == null) {
                 val typeName = com.cobblemon.mod.common.api.moves.Moves.getByName(spec.id)?.elementalType?.name
-                charge = ElementCharge.opening(spec.id, ticks(delay), typeName)
+                val scene = source is PokemonEntity && SignatureScene.ticks(source.pokemon.species.showdownId(), spec.id) > 0
+                charge = ElementCharge.opening(spec.id, ticks(delay), typeName, scene = scene)
                 if (diagnostics && charge != null) LOG.info("FieldLab windup move={} el={} ticks={}", spec.id, charge?.element?.name?.lowercase(), ticks(delay))
             }
             return wait(delay)

@@ -74,7 +74,7 @@ export async function viewer(dialog, link, signal) {
     signal.throwIfAborted();
   }
   const audio = moveAudio(dialog.querySelector('[data-move-sound]'),signal);
-  let track, move;
+  let track, move, source, wait=0;
   const reset = ()=>pivot.rotation.set(0,standalone ? 1.75 : move?.family==='flame'?-1.84:move?.family?2.1:2.48,0);
   reset();
   let paused = motion.matches, enabled = true, time = 0, previous = 0, duration, bodyDuration;
@@ -89,7 +89,7 @@ export async function viewer(dialog, link, signal) {
     seek.value=String(time);
     seek.style.setProperty('--progress', (100*time/duration).toFixed(2)+'%');
     const useTrace=replay && track==='flamethrower';
-    const live=effects.draw(track,move,labels[track]?.[1],time,enabled && !useTrace);
+    const live=effects.draw(track,source,labels[track]?.[1],time-wait,enabled && !useTrace);
     canvas.dataset.particles=live+(replay?.(time,enabled && useTrace,move)||0);
     let loading=false, failed=false;
     pivot.traverseVisible(o=>{
@@ -126,8 +126,14 @@ export async function viewer(dialog, link, signal) {
   }
   function change(name) {
     track=name;
-    move=moves[name];
-    if(pose && name===pose.name)move={...move,effectOnly:false};
+    source=move=moves[name];
+    // A species with its own motion hits later. Its whole effect moves with the hit.
+    const hit=move?.own?.[link.dataset.id];
+    wait=hit ? hit-move.hit : 0;
+    if(wait)move={...move,release:move.release+wait,hit,end:move.end+wait,
+      still:move.still==null ? undefined : move.still+wait,
+      sounds:move.sounds.map(([at,...cue])=>[at+wait,...cue])};
+    if(pose && name===pose.name)source=move={...move,effectOnly:false};
     canvas.dataset.animation=pose && name===pose.name ? (pose.generic?'generic':'battle') : standalone?'study':'dedicated';
     if(!fromMoves){
       related.hidden=standalone || !!link.dataset.shared || !labels[name];

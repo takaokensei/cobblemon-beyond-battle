@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 CLIP = ROOT / "src/main/resources/assets/companions/bedrock/animations/companions_mewtwo.animation.json"
 
 p = Pokemon(ROOT / "local/cobblemon.jar", "0150_mewtwo", "ground_idle")
-p.seconds = 3.35
+p.seconds = 5.2
 
 
 def key(bone, times_values, what="turn", late=0.0, mirror=1):
@@ -27,19 +27,22 @@ def key(bone, times_values, what="turn", late=0.0, mirror=1):
     for t, (x, y, z) in times_values:
         tt = min(max(0.02, t + late), p.seconds - 0.04)
         p.key(bone, tt, **{what: (x, y * mirror, z * mirror)})
+        if t == T_RISE:
+            # The float drifts a little further instead of standing still.
+            p.key(bone, T_SNAP - 0.22 + late, **{what: (x * 1.18, y * mirror * 1.12, z * mirror * 1.12)})
     p.key(bone, p.seconds, **{what: (0, 0, 0)})
 
 
 # Keyframe beats: gather -> float peak -> telekinetic SNAP -> strain hold (a, b, c) -> settle.
-# Cobblemon's timeline launches the wave 1.55 s in, and it runs until about 2.8 s.
-# The palms snap forward on the launch and stay out until the last ring leaves.
-T_COIL = 0.55
-T_RISE = 1.32
-T_SNAP = 1.55
-T_HOLD_A = 1.85
-T_HOLD_B = 2.30
-T_HOLD_C = 2.78
-T_EASE = 3.08
+# The times follow Mindbreak.kt: the world is broken at 2.0 s, and the rings meet on the target at 3.6 s.
+# It hangs in the air in between, and the palms close on the hit and stay out until the last ring is gone.
+T_COIL = 0.60
+T_RISE = 2.00
+T_SNAP = 3.45
+T_HOLD_A = 3.75
+T_HOLD_B = 4.10
+T_HOLD_C = 4.50
+T_EASE = 4.85
 
 # 1. Body: crouch-gather, levitate upward, surge forward at release, tremble gently, settle down.
 key("body", [
