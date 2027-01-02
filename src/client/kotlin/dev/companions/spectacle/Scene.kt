@@ -102,7 +102,7 @@ internal abstract class Scene(
     }
 
     /** Only where this move happens, so another fight keeps its sound. */
-    fun mutes(id: ResourceLocation, at: Vec3) = SceneSoundPolicy.replaces(move, id) &&
+    fun mutes(id: ResourceLocation, at: Vec3) = voice.recorded && SceneSoundPolicy.replaces(move, id) &&
         (at.closerThan(start, 8.0) || at.closerThan(frame.end, 8.0) || at.closerThan(start.lerp(frame.end, 0.55), 4.0))
     fun over() = actor.isRemoved || !actor.isAlive || Stage.now - born > end + 10 || hit == null && left?.let { Stage.now - it > 12 } == true
 

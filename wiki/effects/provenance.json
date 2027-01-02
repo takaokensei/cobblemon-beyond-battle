@@ -1,5 +1,5 @@
 {
-  "../reference/test-deps.json": "68bb3839dea873646fd9deef76711579abe0d623e0ea52e283bd6996bce342df",
+  "../reference/test-deps.json": "d7266725e8c0a38cda6aaf047d0cf31eec6396fb2d0fc9e17791151872e85ed7",
   "../src/client/kotlin/dev/companions/FieldSoundController.kt": "6fedd2a610cb65cfc1f3736e0e40f9e9b47ccab49743e8d69ad9f4d52834fbbd",
   "../src/client/kotlin/dev/companions/spectacle/AttackHold.kt": "6f12116ff378c0356f810156435dfca1dac1fd6c86af0ffc1d691a6e5fd81009",
   "../src/client/kotlin/dev/companions/spectacle/AuraSphere.kt": "a119fb305fce367307adefdc6ed6006a6a745107833e23bb9e597bb8c4df3189",
@@ -27,9 +27,9 @@
   "../src/client/kotlin/dev/companions/spectacle/QuickAttack.kt": "10562afa3659f42fbb82f2c56b708e38e016df0d460b6298359dcde774eb63d1",
   "../src/client/kotlin/dev/companions/spectacle/RetimedClips.kt": "5a0707fed94082ced6be3276fff503648151363b80b75aae12160f9ad062ddd4",
   "../src/client/kotlin/dev/companions/spectacle/RockSlide.kt": "f043b692c7643887b5c83d3ff6b7f699b7ff94c1eaf3e6e18ab5ec32503c84db",
-  "../src/client/kotlin/dev/companions/spectacle/Scene.kt": "b43237d5cb5178c217003089b00746f0e3fff94abae22bf409411f093c820809",
+  "../src/client/kotlin/dev/companions/spectacle/Scene.kt": "d28a66eb3e0d6c032f3ec6f2675b232fb7ec88342703d6d5328260ba7355783e",
   "../src/client/kotlin/dev/companions/spectacle/SceneSoundPolicy.kt": "fbfc7ecb1925beb4d9c52f40e9441ed9275918ee234dd6cf9decb16e68e5797c",
-  "../src/client/kotlin/dev/companions/spectacle/SceneVoice.kt": "3101fe2c5b8b4569c3ad26c418a8c37b17c1f36a3080dab13c07cc1e5151c6c0",
+  "../src/client/kotlin/dev/companions/spectacle/SceneVoice.kt": "3ce14284dea35b4abacce9a7fcf4683ca0542aa2fd239038710a42f664b1c73e",
   "../src/client/kotlin/dev/companions/spectacle/Scenes.kt": "5ac20d0ebb17987d660b3b8e783606d85419ef23df8791f2c4debb22f003c082",
   "../src/client/kotlin/dev/companions/spectacle/ShadowBall.kt": "210cf9ec78263cc3835ab5c1c091315e619708b8d93d50c324d216202ded8683",
   "../src/client/kotlin/dev/companions/spectacle/SludgeBomb.kt": "416c6a3ab642688d0f675fccc4118eeb5ba5d23cc14a2a6c01364d83bc4e2560",

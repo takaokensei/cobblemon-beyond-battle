@@ -14,7 +14,7 @@ python3 tools/lab.py work
 python3 tools/profiles.py --comparators
 ```
 
-Run `lab.py C1` and `lab.py C2` once before a release. They check that the mod still works next to CobbleStrike and Fight or Flight. Everyday changes only need the checks in the table of [AGENTS.md](../AGENTS.md#verify).
+Run `lab.py C1` and `lab.py C2` once before a release. They check that the mod still works next to CobbleStrike and Fight or Flight. `LAB_WITH=M python3 tools/lab.py client` does the same for Mega Showdown, in the real game. Everyday changes only need the checks in the table of [AGENTS.md](../AGENTS.md#verify).
 
 Deliverables go to `build/libs/` and `build/profiles/` with `SHA256SUMS`. **Do not** install `fieldchecks.jar` or `fieldlabprobe.jar` in personal instances, and keep comparator profiles `C1` (CobbleStrike) and `C2` (Fight or Flight) separate from `A` and `B`.
 

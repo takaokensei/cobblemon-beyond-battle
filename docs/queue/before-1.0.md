@@ -27,9 +27,9 @@ For an agent that can build with Java 21. The stories are in [signature moves](m
 | Move | Branch | Hit at |
 |---|---|---|
 | ~~Waterfall, Gyarados~~ | `ai/move-waterfall` | **Done.** 1.4 s |
-| Earthquake, Golem | `ai/move-earthquake` | 1.0 s |
+| ~~Earthquake, Golem~~ | `ai/move-earthquake` | **Done.** |
 | ~~Hyper Beam, Dragonite~~ | `ai/move-hyperbeam` | **Done.** 1.6 s |
-| Aura Sphere, Lucario | `ai/move-aurasphere` | 1.5 s |
+| ~~Aura Sphere, Lucario~~ | `ai/move-aurasphere` | **Done.** |
 
 ## Three features to remember
 

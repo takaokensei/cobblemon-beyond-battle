@@ -4,6 +4,7 @@ Many agents can start at the same time with the same prompt. Each one finds a fr
 
 | Queue | For | Tasks |
 |---|---|---|
+| [**Scenes and wild fights**](scenes.md) | A stronger model that can build and film. **Only with the prompt that names this file** | A fight with a wild Pokémon, and 20 moves that are a whole scene |
 | [**Before 1.0**](before-1.0.md) | Everyone. **Before the other queues** | A solid mod, four new moves, three features, and work that needs no Java |
 | [**Play test fixes**](play-test.md) | A stronger model | What the owner saw go wrong in the game, and the farm as a team |
 | [Small tasks](small-tasks.md) | A fast, cheap model | Life in the world, traces, sound, help, in two rounds |
