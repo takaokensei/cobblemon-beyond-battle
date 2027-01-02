@@ -287,7 +287,8 @@ def run(profile, scene_path=None):
     classes.mkdir()
     runtime = [fetch("loader",n) for n in LOCK["loader"]]
     gt = fetch("test",next(n for n in LOCK["test"] if n.startswith("fabric-gametest-")))
-    for f in [JAR,cobble,fetch("main","fabric-api.jar"),gt]+[fetch(profile,n) for n in LOCK.get(profile,{})]:
+    # LAB_WITH=M adds Mega Showdown to a check in the real game. Its own start-up crashes a GameTest server.
+    for f in [JAR,cobble,fetch("main","fabric-api.jar"),gt]+[fetch(group,n) for group in {profile, os.environ.get("LAB_WITH")} for n in LOCK.get(group,{})]:
         shutil.copy2(f,mods)
     # Use only server libraries supplied by the Loom download. Never access the player's worlds.
     with zipfile.ZipFile(CACHE/"1.21.1"/"minecraft-server.jar") as z:

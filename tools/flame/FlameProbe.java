@@ -22,7 +22,12 @@ public final class FlameProbe implements ClientModInitializer {
     // THUNDER_PROBE=1 films the same electric field order as the standard client check.
     private static final boolean THUNDER = "1".equals(System.getenv("THUNDER_PROBE"));
     private static final boolean HOLD = "1".equals(System.getenv("THUNDER_HOLD"));
-    private static final List<Scene> SCENES = THUNDER ? List.of(
+    // FLAME_SPECIES="charizard mega_evolution=mega_x" FLAME_MOVE=flamethrower films one partner against a husk by day.
+    private static final String SPECIES = System.getenv("FLAME_SPECIES");
+    private static final String MOVE = System.getenv().getOrDefault("FLAME_MOVE", "flamethrower");
+    private static final List<Scene> SCENES = SPECIES != null ? List.of(
+        new Scene("partner", SPECIES + " level=60", new class_243(-3.2, 0, 6), new class_243(2.5, 1, 7), 120, "time set 6000",
+            "summon husk {2.5 0.0 7.0} {NoAI:1b,PersistenceRequired:1b}")) : THUNDER ? List.of(
         new Scene("meadow", "pikachu level=60", new class_243(-3, 0, 5), new class_243(2.5, 0, 6), 105,
             "time set 6000"),
         new Scene("masonry", "pikachu level=60", new class_243(3, 0, 5), new class_243(-2, 1.6, 7), 105,
@@ -116,7 +121,7 @@ public final class FlameProbe implements ClientModInitializer {
             p.field_13987.method_14363(at.field_1352, at.field_1351, at.field_1350, 0f, 10f);
             var mon = PokemonProperties.Companion.parse(now.species).create();
             mon.getMoveSet().clear();
-            String move = THUNDER ? "thunderbolt" : HYDRO ? "hydropump" : "flamethrower";
+            String move = THUNDER ? "thunderbolt" : HYDRO ? "hydropump" : MOVE;
             mon.getMoveSet().setMove(0, com.cobblemon.mod.common.api.moves.Moves.INSTANCE.getByName(move).create());
             Cobblemon.INSTANCE.getStorage().getParty(p).set(0, mon);
             partner = mon.sendOut(p.method_51469(), at.method_1019(now.partner), null, e -> kotlin.Unit.INSTANCE);

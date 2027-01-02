@@ -8,7 +8,7 @@ import zipfile
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from lab import JAR, LOCAL, LOCK, ROOT, VERSION, config, fetch
+from lab import CONFIGS, JAR, LOCAL, LOCK, ROOT, VERSION, config, fetch
 
 REF = json.loads((ROOT / "reference/versions.lock.json").read_text(encoding="utf8"))
 DEPS = {"minecraft": REF["minecraft"], "fabric-loader": REF["fabric_loader"]["version"]}
@@ -16,6 +16,8 @@ OUT = ROOT / "build/profiles"
 EXTRAS = {
     "C1": {"cobblestrike": "0.6.3", "kopperlib": "1.6.0", "forgeconfigapiport": "21.1.6"},
     "C2": {"fightorflight": "0.12.0", "architectury": "13.0.11", "cloth-config": "15.0.140"},
+    "M": {"mega_showdown": "1.4+1.8.4+1.21.1-release", "accessories": "1.1.0-beta.54+1.21.1",
+          "owo": "0.12.15.4+1.21", "architectury": "13.0.11"},
 }
 
 
@@ -26,7 +28,7 @@ def require(ok, label):
 
 def metadata(src):
     with zipfile.ZipFile(src) as z:
-        return json.loads(z.read("fabric.mod.json"))
+        return json.loads(z.read("fabric.mod.json"), strict=False)  # Fabric also accepts line breaks inside a text.
 
 
 def identity(src):
@@ -103,7 +105,7 @@ def generate(profile, base):
         for name in LOCK[profile]:
             files.append(entry(profile, name))
         actual = dict(identity(LOCAL / name) for name in LOCK[profile])
-        require(actual == EXTRAS[profile] and len(files) == 5, "Components of " + profile)
+        require(actual == EXTRAS[profile] and len(files) == len(base) + len(EXTRAS[profile]), "Components of " + profile)
     require(len({f["path"].casefold() for f in files}) == len(files), "Path collision")
     index = {"game": "minecraft", "formatVersion": 1, "versionId": f"{VERSION}-{profile}",
              "name": f"Companions {profile} - " + ("Treino" if profile == "A" else "Laboratorio"),
@@ -112,7 +114,7 @@ def generate(profile, base):
     override = "overrides/mods/" + JAR.name
     contents = {"modrinth.index.json": json.dumps(index, indent=2, sort_keys=True).encode(),
                 override: JAR.read_bytes()}
-    if profile in EXTRAS:
+    if profile in CONFIGS:
         cfg = config(profile)
         contents["overrides/config/" + cfg.name] = cfg.read_bytes()
     with zipfile.ZipFile(dest, "w") as z:
@@ -160,7 +162,7 @@ def cobbleverse(base):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--comparators", action="store_true", help="Also build C1 and C2 for isolated trials")
+    parser.add_argument("--comparators", action="store_true", help="Also build C1, C2 and M for isolated trials")
     parser.add_argument("--cobbleverse", action="store_true", help="Assemble B locally from the official pack")
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)

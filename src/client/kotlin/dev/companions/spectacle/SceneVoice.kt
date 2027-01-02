@@ -18,17 +18,23 @@ internal class SceneVoice(private val name: String, private val mine: Boolean) {
     private val sounds = Minecraft.getInstance().soundManager
     private var lead: Take? = null
 
-    fun begin(at: Vec3) { lead = play("prep", at) }
+    /** Without recordings of its own, a scene keeps the sounds the move has elsewhere. */
+    val recorded = sounds.getSoundEvent(id("prep")) != null
+
+
+    fun begin(at: Vec3) { if (recorded) lead = play("prep", at) }
 
     fun hit(at: Vec3) {
         lead?.fade(1)
-        play("hit", at)
+        if (recorded) play("hit", at)
     }
 
     /** The move ended early. A hit that already sounds rings out by itself. */
     fun fade() { lead?.fade(6) }
 
-    private fun play(part: String, at: Vec3) = Take(ResourceLocation.fromNamespaceAndPath("companions", "scene.$name.$part"), at, mine).also {
+    private fun id(part: String) = ResourceLocation.fromNamespaceAndPath("companions", "scene.$name.$part")
+
+    private fun play(part: String, at: Vec3) = Take(id(part), at, mine).also {
         sounds.play(it)
         if (trace) log.info("SceneVoice play={} mine={}", it.location, mine)
     }

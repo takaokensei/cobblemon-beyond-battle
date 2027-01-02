@@ -39,7 +39,7 @@ A feature is done when a player can use it without reading a manual: order it wi
 
 ## Fight beside you
 
-Only against hostile monsters. Never players, villagers, pets or wild Pokémon.
+Only against hostile monsters. Never players, villagers, pets or wild Pokémon. The one exception is the [wild fight prototype](scenes.md#first-a-fight-with-a-wild-pokémon), which has its own rule and is off by default.
 
 | Feature | Branch | What the player can do |
 |---|---|---|
