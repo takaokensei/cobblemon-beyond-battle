@@ -25,6 +25,8 @@
   "settings.companions.effects.tip": "Off keeps only Cobblemon's own particles. Helps slow computers.",
   "settings.companions.glow": "Light from partners",
   "settings.companions.glow.tip": "Glowing Pokémon and moves light up the ground around them.",
+  "settings.companions.scenes": "Move scenes",
+  "settings.companions.scenes.tip": "A few moves change the sky and move the camera for some seconds. They have one bright flash. Sneak to leave a scene.",
   "wheel.companions.moves": "Field moves",
   "wheel.companions.move_help": "1–4 Orders   •   5–8 Moves   •   Esc Close",
   "wheel.companions.scroll": "Scroll for more",

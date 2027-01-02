@@ -2,7 +2,7 @@
 
     python tools/blender/gengar_shadowball.py [folder for preview pictures] [step]
 
-The clip goes on top of the idle pose. Times follow the official effect: the ball leaves at 1.67 s and lands at 2.0 s.
+The clip goes on top of the idle pose. Times follow Umbra.kt: the ball leaves at 3.0 s and lands at 3.4 s.
 """
 import math
 import sys
@@ -14,8 +14,9 @@ ROOT = Path(__file__).resolve().parents[2]
 CLIP = ROOT / "src/main/resources/assets/companions/bedrock/animations/companions_gengar.animation.json"
 
 p = Pokemon(ROOT / "local/cobblemon.jar", "0094_gengar")
-p.seconds = 2.55
-GATHER, WIND, THROW, HOLD, BACK = 0.34, 1.52, 1.70, 1.98, 2.24
+p.seconds = 5.0
+# From STILL on nothing trembles: it holds the ball, and grins.
+GATHER, STILL, WIND, THROW, HOLD, BACK = 0.5, 2.35, 2.86, 3.04, 3.6, 4.3
 
 
 def act(bone, gather, swell, throw, late=0.0, what="turn", shake=0.0, beat=0.0):
@@ -25,7 +26,7 @@ def act(bone, gather, swell, throw, late=0.0, what="turn", shake=0.0, beat=0.0):
     t, i = GATHER + 0.13, 0
     while t < WIND - 0.10:
         grow = (t - GATHER) / (WIND - GATHER)
-        jolt = shake * grow * (1 if i % 2 else -1)
+        jolt = shake * grow * max(0.0, min(1.0, (STILL - t) / 0.2)) * (1 if i % 2 else -1)
         base = tuple(a + (b - a) * grow for a, b in zip(gather, swell))
         poses[t] = (base[0] + jolt, base[1] + jolt * math.sin(i * 1.7 + beat), base[2] + jolt * 0.6 * math.cos(i * 2.3 + beat))
         t, i = t + 0.09, i + 1
@@ -55,9 +56,9 @@ act("tail2", (8, 0, 0), (-16, 0, 0), (26, 0, 0), late=0.10, shake=2.2, beat=1)
 
 # It squints while it strains, then opens wide and cackles as the ball leaves. Parts swap places by a tenth of a pixel.
 for side in ("right", "left"):
-    p.snap(f"half_eyelid_{side}", {0: (0, 0, 0), GATHER: (0, 0, -0.2), WIND + 0.08: (0, 0, 0)})
-p.snap("mouth_closed", {0: (0, 0, 0), WIND + 0.08: (0, 0, 0.2), BACK: (0, 0, 0)})
-p.snap("mouth_open", {0: (0, 0, 0), WIND + 0.08: (0, 0, -0.2), BACK: (0, 0, 0)})
+    p.snap(f"half_eyelid_{side}", {0: (0, 0, 0), GATHER: (0, 0, -0.2), STILL: (0, 0, 0)})
+p.snap("mouth_closed", {0: (0, 0, 0), STILL: (0, 0, 0.2), BACK: (0, 0, 0)})
+p.snap("mouth_open", {0: (0, 0, 0), STILL: (0, 0, -0.2), BACK: (0, 0, 0)})
 
 if __name__ == "__main__":
     p.write(CLIP, "animation.companions_gengar.shadowball")

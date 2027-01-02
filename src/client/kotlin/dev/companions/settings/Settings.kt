@@ -18,6 +18,8 @@ object Settings {
         val shake: Int = 100,
         val effects: Boolean = true,
         val glow: Boolean = true,
+        /** Scenes that change the sky and move the camera for a few seconds. */
+        val scenes: Boolean = true,
     )
 
     private val log = LoggerFactory.getLogger("companions/settings")
@@ -56,6 +58,7 @@ object Settings {
             shake = value("shake", base.shake) { it.asInt.coerceIn(0, 100) },
             effects = flag("effects", base.effects),
             glow = flag("glow", base.glow),
+            scenes = flag("scenes", base.scenes),
         )
     }
 
@@ -63,6 +66,7 @@ object Settings {
         linkedMapOf(
             "voice" to values.voice.name.lowercase(java.util.Locale.ROOT), "shake" to values.shake,
             "effects" to values.effects, "glow" to values.glow,
+            "scenes" to values.scenes,
         ),
     ) + "\n"
 }

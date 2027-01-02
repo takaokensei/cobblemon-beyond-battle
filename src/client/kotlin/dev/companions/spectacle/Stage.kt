@@ -66,6 +66,7 @@ object Stage {
             if (orbs.size > MOST) orbs.remove(orbs.keys.first())
         }
         orbs[frame.action]?.receive(frame)
+        Umbra.receive(world, frame)
     }
 
     internal fun aura(world: ClientLevel, frame: CastFrame) {
@@ -88,6 +89,7 @@ object Stage {
         }
         if (mc.isPaused) return
         now += 1
+        Umbra.tick(mc)
         shows.removeIf { it.over(now) }
         blasts.removeIf { it.over(now) }
         splashes.removeIf { it.over(now) }

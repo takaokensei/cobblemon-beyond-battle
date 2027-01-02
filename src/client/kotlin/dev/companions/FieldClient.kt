@@ -18,6 +18,7 @@ import dev.companions.spectacle.ChargeUp
 import dev.companions.spectacle.FlameShow
 import dev.companions.spectacle.RetimedClips
 import dev.companions.spectacle.Stage
+import dev.companions.spectacle.Umbra
 import net.fabricmc.api.ClientModInitializer
 import net.fabricmc.loader.api.FabricLoader
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
@@ -390,6 +391,7 @@ class FieldClient : ClientModInitializer {
         }
 
         WorldRenderEvents.LAST.register(Stage::paint)
+        Umbra.register()
         AimPreview.register()
         ChargeUp.register()
         PartnerDance.register()
