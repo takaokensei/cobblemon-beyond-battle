@@ -46,7 +46,12 @@ object PsychicWave {
             as? ClientPlayNetworking.PlayPayloadHandler<CastFrame>
         ClientPlayNetworking.registerGlobalReceiver(CastFrame.TYPE) { frame, context ->
             previous?.receive(frame, context)
-            if (frame.moveId != "psychic" || Scenes.plays(frame)) return@registerGlobalReceiver
+            if (frame.moveId != "psychic") return@registerGlobalReceiver
+            if (Scenes.plays(frame)) {
+                // Holding the key starts these rings before the scene takes over.
+                casts.remove(frame.action)
+                return@registerGlobalReceiver
+            }
             val world = context.client().level ?: return@registerGlobalReceiver
             if (world !== level) {
                 casts.clear()

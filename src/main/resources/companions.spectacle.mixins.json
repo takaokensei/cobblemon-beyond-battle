@@ -6,6 +6,8 @@
   "client": [
     "CameraMixin",
     "SceneHandMixin",
+    "SceneHudMixin",
+    "SceneToastMixin",
     "SceneParticlesMixin",
     "SceneSpotParticlesMixin",
     "PartSizeMixin",
