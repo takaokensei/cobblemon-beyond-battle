@@ -23,7 +23,8 @@ import net.minecraft.client.multiplayer.ClientLevel
 import net.minecraft.client.renderer.ShaderInstance
 import net.minecraft.core.BlockPos
 import net.minecraft.resources.ResourceLocation
-import net.minecraft.world.entity.LivingEntity
+import net.minecraft.world.entity.Entity
+import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.ClipContext
 import net.minecraft.world.phys.HitResult
 import net.minecraft.world.phys.Vec3
@@ -51,6 +52,7 @@ internal object Scenes {
     private val shaders = mutableMapOf<String, ShaderInstance>()
     private var copy: RenderTarget? = null
     private var ground: RenderTarget? = null
+    private var bodies: RenderTarget? = null
     private var grounded = false
     private var broken = false
     private var scene: Scene? = null
@@ -73,6 +75,8 @@ internal object Scenes {
             if (scene == null || ctx.world() !== scene?.world) return@register
             grounded = attempt { ground = take(ground, color = false) }
         }
+        // Clouds, rain, water and particles come later. They must not count as creatures, so the depth is taken here.
+        WorldRenderEvents.AFTER_ENTITIES.register { if (grounded) grounded = attempt { bodies = take(bodies, color = false) } }
         WorldRenderEvents.LAST.register(::paint)
     }
 
@@ -114,6 +118,13 @@ internal object Scenes {
     @JvmStatic
     fun away(): Boolean = scene?.away == true
 
+    @JvmStatic
+    fun fov(chosen: Double): Double = scene?.let { chosen + (70.0 - chosen) * it.weight } ?: chosen
+
+    /** Every player but one who is being hit, and sometimes the partner. */
+    @JvmStatic
+    fun leavesOut(entity: Entity): Boolean = scene?.let { it.away && (entity is Player && !it.hits(entity) || it.alone(entity)) } == true
+
     /** The scene draws the move itself, so Cobblemon's particles of that move stay out of it. */
     @JvmStatic
     fun hides(effect: ResourceLocation): Boolean = scene?.let { it !is Umbra && effect.path.startsWith(it.move) } == true
@@ -149,7 +160,7 @@ internal object Scenes {
             shader.safeGetUniform("Unproject").set(Matrix4f(project).invert())
             now.light(time, eye) { name, x, y, z, w -> shader.safeGetUniform(name).set(x.toFloat(), y.toFloat(), z.toFloat(), w.toFloat()) }
             shader.setSampler("Scene", copy!!.colorTextureId)
-            shader.setSampler("Depth", copy!!.depthTextureId)
+            shader.setSampler("Depth", bodies!!.depthTextureId)
             shader.setSampler("Ground", ground!!.depthTextureId)
             RenderSystem.disableDepthTest()
             RenderSystem.depthMask(false)

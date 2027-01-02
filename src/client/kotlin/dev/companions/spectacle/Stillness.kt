@@ -32,6 +32,9 @@ internal class Stillness(world: ClientLevel, actor: PokemonEntity, frame: CastFr
         set.put("Mood", start.y + 0.01 - set.eye.y, age / 20, ramp(age, 8.0, 30.0) * 0.45 * gone * back, size)
     }
 
+    /** Its wings are wide enough to beat in front of the camera. */
+    override fun alone(age: Double) = age > CUT && age < 95
+
     override fun camera(time: Double, age: Double, after: Double?): Pair<Vec3, Vec3> {
         if (age < CUT) {
             val near = ramp(age, 8.0, 44.0)

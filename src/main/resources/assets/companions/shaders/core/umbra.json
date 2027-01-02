@@ -9,6 +9,8 @@
     { "name": "Project", "type": "matrix4x4", "count": 16, "values": [1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1] },
     { "name": "Hole", "type": "float", "count": 4, "values": [0,0,0,0] },
     { "name": "Spin", "type": "float", "count": 4, "values": [0,1,0,1] },
+    { "name": "Pull", "type": "float", "count": 4, "values": [0,1,0,1] },
+    { "name": "Soil", "type": "float", "count": 4, "values": [0,0,0,0] },
     { "name": "Trail", "type": "float", "count": 4, "values": [0,0,0,0] },
     { "name": "Realm", "type": "float", "count": 4, "values": [0,0,0,0] },
     { "name": "Face", "type": "float", "count": 4, "values": [0,0,1,0] },

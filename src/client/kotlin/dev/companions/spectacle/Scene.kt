@@ -6,6 +6,7 @@ import dev.companions.Playback
 import dev.companions.settings.Settings
 import net.minecraft.client.Minecraft
 import net.minecraft.client.multiplayer.ClientLevel
+import net.minecraft.world.entity.Entity
 import net.minecraft.world.level.ClipContext
 import net.minecraft.world.phys.HitResult
 import net.minecraft.world.phys.Vec3
@@ -49,6 +50,9 @@ internal abstract class Scene(
     private var left: Double? = null
     var away = false
         private set
+    /** How far the camera has gone from the player, 0 to 1. */
+    var weight = 0.0
+        private set
 
     protected fun spot(ahead: Double, aside: Double, up: Double) =
         start.add(front.scale(ahead * size)).add(side.scale(aside * size)).add(0.0, up * size, 0.0)
@@ -83,6 +87,12 @@ internal abstract class Scene(
         fun place(name: String, p: Vec3, w: Double) = set(name, p.x - eye.x, p.y - eye.y, p.z - eye.z, w)
     }
 
+    fun hits(entity: Entity) = entity !== Minecraft.getInstance().player && entity.boundingBox.inflate(0.6).contains(frame.end)
+
+    /** Whether the partner itself stays out of the picture, because the camera stands where it would be in the way. */
+    protected open fun alone(age: Double) = false
+    fun alone(entity: Entity) = entity === actor && alone(Stage.now - born)
+
     fun leave() { if (left == null) left = Stage.now }
     fun over() = actor.isRemoved || !actor.isAlive || Stage.now - born > end + 10 || hit == null && left?.let { Stage.now - it > 12 } == true
 
@@ -97,7 +107,7 @@ internal abstract class Scene(
         if (!mine || Settings.now.shake == 0) return null
         val age = time - born
         val quit = left?.let { 1 - ease((time - it) / 8) } ?: 1.0
-        val weight = ramp(age, 2.0, 15.0) * (1 - ramp(age, home, home + 13)) * quit
+        weight = ramp(age, 2.0, 15.0) * (1 - ramp(age, home, home + 13)) * quit
         if (weight <= 0) return null
         val (at, look) = camera(time, age, hit?.let { time - it }) ?: return null
         val middle = spot(0.25, 0.0, 1.05)
