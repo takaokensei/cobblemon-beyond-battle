@@ -174,13 +174,33 @@ test('copy uses only executable commands', async ({ page, context }) => {
   await page.locator('[data-copy]:visible').click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('/companionsfarm size 4');
 });
+for (const [path, off, on] of [['moves/', 'Turn sound on', 'Turn sound off'], ['pt-br/moves/', 'Ligar som', 'Desligar som']]) {
+  test('a move scene starts silent and its sound can be turned on, on ' + path, async ({ page }) => {
+    await page.goto(path);
+    const clips = page.locator('.clip:has(video[src*="/scene-"])');
+    await expect(clips).toHaveCount(4);
+    const video = clips.first().locator('video');
+    const sound = clips.first().locator('.sound');
+    await sound.scrollIntoViewIfNeeded();
+    expect(await video.evaluate(v => v.muted)).toBe(true);
+    await expect(sound).toHaveAccessibleName(off);
+    await sound.click();
+    await expect(sound).toHaveAccessibleName(on);
+    await expect(sound).toHaveAttribute('aria-pressed', 'true');
+    await expect.poll(() => video.evaluate(v => !v.paused && !v.muted)).toBe(true);
+    expect((await sound.boundingBox()).height).toBeGreaterThanOrEqual(44);
+    await sound.click();
+    expect(await video.evaluate(v => v.muted)).toBe(true);
+    await expect(sound).toHaveAccessibleName(off);
+  });
+}
 for (const path of ['./', 'pt-br/moves/']) {
   test('showcase controls preserve manual pause on ' + path, async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('island.static', 'true'));
     await page.goto(path);
     const frame = page.locator('.clip-frame').first();
     const clip = frame.locator('video');
-    const toggle = frame.getByRole('button');
+    const toggle = frame.getByRole('button').first();
     const pt = path.startsWith('pt-br');
     await frame.scrollIntoViewIfNeeded();
     await expect(page.locator('.clip video[controls]')).toHaveCount(0);

@@ -1,5 +1,5 @@
 ---
-const { name, caption, hideCaption = false } = Astro.props;
+const { name, caption, hideCaption = false, sound = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const pt = Astro.locals.starlightRoute.locale === 'pt-br';
 const src = `${base}/clips/${name}.mp4`;
@@ -20,6 +20,14 @@ const src = `${base}/clips/${name}.mp4`;
         <path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/>
       </svg>
     </button>
+    {sound && <button type="button" class="sound" hidden aria-pressed="false">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+        <path d="M4 9v6h4l5 5V4L8 9z"/>
+        <path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M18 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path class="off" d="m16 9 6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>{pt ? 'Ligar som' : 'Turn sound on'}</span>
+    </button>}
   </div>
   <noscript><a href={src}>{pt ? 'Assistir ao vídeo' : 'Watch video'}</a></noscript>
   {!hideCaption && <figcaption>{caption}</figcaption>}
@@ -91,6 +99,28 @@ const src = `${base}/clips/${name}.mp4`;
     frame.addEventListener('pause', update, true);
     clip.addEventListener('clipchange', () => { update(); sync(); });
     button.hidden = false;
+    const sound = frame.querySelector<HTMLButtonElement>('.sound');
+    if (sound) {
+      const label = sound.querySelector('span')!;
+      const words = document.documentElement.lang.startsWith('pt') ? ['Ligar som', 'Desligar som'] : ['Turn sound on', 'Turn sound off'];
+      sound.addEventListener('click', event => {
+        event.stopPropagation();
+        const v = video(clip);
+        v.muted = !v.muted;
+        if (!v.muted) {
+          // From the start, so the lead-up is heard whole.
+          v.currentTime = 0;
+          manual.delete(clip);
+          v.play().catch(update);
+        }
+      });
+      video(clip).addEventListener('volumechange', () => {
+        const on = !video(clip).muted;
+        sound.setAttribute('aria-pressed', String(on));
+        label.textContent = words[Number(on)];
+      });
+      sound.hidden = false;
+    }
     posters.observe(clip);
     observer.observe(frame);
   }
@@ -108,6 +138,12 @@ const src = `${base}/clips/${name}.mp4`;
     background:rgb(8 22 30 / .78); color:white; border:1px solid #ffffff66;
     cursor:pointer;
   }
+  .clip-frame button.sound:not([hidden]) {
+    right:auto; left:8px; display:flex; align-items:center; gap:8px; width:auto; padding:0 16px 0 12px;
+    border-radius:22px; font:inherit; font-size:.9rem; line-height:1;
+  }
+  .sound span { margin:0 }
+  .sound[aria-pressed=true] .off, .sound[aria-pressed=false] .on { display:none }
   button svg { margin:0 }
   button[aria-pressed=true] .play, button[aria-pressed=false] .pause { display:none }
   button:focus-visible { outline:3px solid white; outline-offset:2px; box-shadow:0 0 0 6px #102230 }

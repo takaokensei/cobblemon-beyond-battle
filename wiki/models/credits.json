@@ -495,5 +495,22 @@
     "license": "CC BY-NC 3.0 https://creativecommons.org/licenses/by-nc/3.0/",
     "source": "https://modrinth.com/mod/cobblemon/version/PdOzYHKU",
     "changes": "Animated Charmander portrait and vertex-painted, texture-free web adaptations of Cobblemon rigs with named Beyond Battle animations. Includes Lapras used in the lake. Meshopt compressed."
+  },
+  {
+    "files": [
+      "public/clips/scene-articuno.jpg",
+      "public/clips/scene-articuno.mp4",
+      "public/clips/scene-dragonite.jpg",
+      "public/clips/scene-dragonite.mp4",
+      "public/clips/scene-gengar.jpg",
+      "public/clips/scene-gengar.mp4",
+      "public/clips/scene-mewtwo.jpg",
+      "public/clips/scene-mewtwo.mp4"
+    ],
+    "author": "takaokensei (capture, effects and sound), Cobblemon contributors and game asset owners",
+    "version": "Cobblemon 1.8.4",
+    "license": "Game footage. Original asset rights retained. Sound partly generated with ElevenLabs Sound Effects, outside the Apache license. Check individual permissions before reuse.",
+    "source": "https://modrinth.com/mod/cobblemon/version/PdOzYHKU",
+    "changes": "In-game capture of four move scenes, made during development, with the scene sound mixed over the silent capture."
   }
 ]
